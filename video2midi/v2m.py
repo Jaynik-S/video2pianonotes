@@ -280,13 +280,16 @@ def loadsettings(cfgfile: str) -> None:
   global colorBtns, colorWindow_colorBtns_channel_labels
 
   settings.loadsettings(cfgfile)
-  settings.compatibleColors(colorBtns)
+  settings.compatibleColors(prefs.keyp_colors)
+
+  if 'colorWindow' in globals():
+    sync_color_buttons()
 
   if len(colorWindow_colorBtns_channel_labels) > 0:
    for i in range(len(colorBtns)):
      colorWindow_colorBtns_channel_labels[i].text = "Ch:" + str(prefs.keyp_colors_channel[i]+1)
 
-  update_size
+  update_size()
 
   if 'glwindows' in globals():
     glBindTexture(GL_TEXTURE_2D, Gl.bgImgGL)
@@ -305,8 +308,7 @@ def loadsettings(cfgfile: str) -> None:
     ignore_notes_with_minimal_duration_btn.switch_status = prefs.ignore_minimal_duration
 
 
-
-update_size
+update_size()
 
 for i in range(144):
   notes.append(0)
@@ -365,6 +367,8 @@ def updatekeys( append=0 ):
 updatekeys( 1 )
 
 loadsettings(inifile)
+if os.path.exists(settingsfile) and os.path.abspath(settingsfile) != os.path.abspath(inifile):
+  loadsettings(settingsfile)
 
 tStart = t0 = time.time()-1
 frames = 0
@@ -705,7 +709,11 @@ def halign(sender):
   vertical_align_keys(align=0)
 
 
-wh = ( (len(prefs.keyp_colors) // 2)+2 ) * 24 - 24
+def get_color_window_height() -> int:
+  return ((len(prefs.keyp_colors) // 2) + 2) * 24 - 24
+
+
+wh = get_color_window_height()
 colorWindow = GLWindow(24, 50, 274, wh, "color map")
 settingsWindow = GLWindow(24+275, 80, 550, 380, "Settings")
 helpWindow = GLWindow(24+270, 50, 750, 535, "help")
@@ -713,6 +721,43 @@ helpWindow = GLWindow(24+270, 50, 750, 535, "help")
 extraWindow = GLWindow(24+270+550+6, 80, 510, 250, "extra/experimental")
 
 sparksWindow = GLWindow(24+270+550+6, 300, 510, 185, "sparks & color settings")
+
+
+def sync_color_buttons() -> None:
+  global colorBtns, colorWindow_colorBtns_channel_labels, colorWindow_colorBtns_channel_btns
+
+  settings.compatibleColors(prefs.keyp_colors)
+
+  colorBtns = []
+  colorWindow_colorBtns_channel_labels = []
+  colorWindow_colorBtns_channel_btns = []
+  colorWindow.child = []
+  colorWindow.h = get_color_window_height()
+
+  for i in range(len(prefs.keyp_colors)):
+    cx,cy = (i % 2) * 130,  ( i // 2 ) * 20
+    offsetx,offsety=4,4
+    colorBtns.append( GLColorButton(offsetx+cx,offsety+cy ,20,20,i, prefs.keyp_colors[i], onPallete_click ) )
+    colorWindow.appendChild(colorBtns[i])
+
+    colorWindow_label1 = GLLabel(offsetx+25+cx,offsety+cy , "Ch:" + str(prefs.keyp_colors_channel[i]+1) )
+    colorWindow_colorBtns_channel_labels.append( colorWindow_label1 )
+    colorWindow.appendChild(colorWindow_label1)
+
+    colorWindow_colorBtns_channel_btns.append( GLButton(offsetx+cx+70,offsety+cy ,20,20,(i+1), [128,128,128], "+" ,update_channels) )
+    colorWindow_colorBtns_channel_btns.append( GLButton(offsetx+cx+70+20,offsety+cy ,20,20,-(i+1), [128,128,128], "-" ,update_channels) )
+    colorWindow_colorBtns_channel_btns.append( GLButton(offsetx+cx+70+40,offsety+cy ,20,20,i, [128,128,128], "x" ,disable_color, hint="ctrl+0 - shortcut, disable selected color") )
+
+  for button in colorWindow_colorBtns_channel_btns:
+    colorWindow.appendChild(button)
+
+  if Gl.keyp_colormap_id >= len(prefs.keyp_colors):
+    Gl.keyp_colormap_id = -1
+
+  if 'sparks_slider_delta' in globals() and Gl.keyp_colormap_id == -1:
+    sparks_slider_delta.id = -1
+    sparks_slider_delta.color = [128, 128, 255]
+    sparks_slider_delta.setvalue(50)
 
 
 glwindows = []
@@ -852,21 +897,7 @@ settingsWindow.appendChild(settingsWindow_rollcheck_priority_button)
 print ('creating new colors '+str(len( prefs.keyp_colors )))
 
 sparks_slider_delta = GLSlider(6,25, 150,18, -50,150,50,update_sparks_delta, label="Sparks delta")
-for i in range( len( prefs.keyp_colors ) ):
- cx,cy = (i % 2) * 130,  ( i // 2 ) * 20
- offsetx,offsety=4,4
- colorBtns.append( GLColorButton(offsetx+cx,offsety+cy ,20,20,i, prefs.keyp_colors[i], onPallete_click ) )
- colorWindow.appendChild(colorBtns[i])
- colorWindow_label1 = GLLabel(offsetx+25+cx,offsety+cy , "Ch:" + str(prefs.keyp_colors_channel[i]+1) )
-
- colorWindow_colorBtns_channel_labels.append( colorWindow_label1 )
- colorWindow.appendChild(colorWindow_label1)
-
- colorWindow_colorBtns_channel_btns.append( GLButton(offsetx+cx+70,offsety+cy ,20,20,(i+1), [128,128,128], "+" ,update_channels) )
- colorWindow_colorBtns_channel_btns.append( GLButton(offsetx+cx+70+20,offsety+cy ,20,20,-(i+1), [128,128,128], "-" ,update_channels) )
- colorWindow_colorBtns_channel_btns.append( GLButton(offsetx+cx+70+40,offsety+cy ,20,20,i, [128,128,128], "x" ,disable_color, hint="ctrl+0 - shortcut, disable selected color") )
-for i in colorWindow_colorBtns_channel_btns:
- colorWindow.appendChild( i )
+sync_color_buttons()
 
 extraWindow.appendChild( GLButton(5,  20 ,128,25,1, [128,128,128], "read colors" ,readcolors) )
 extraWindow.appendChild( GLButton(135,20 ,128,25,1, [128,128,128], "update color" ,updatecolor) )
