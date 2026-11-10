@@ -95,14 +95,30 @@ json_output="$data_dir/annotations/$stem.json"
 ascii_output="$data_dir/annotations/$stem.txt"
 html_output="$data_dir/annotations/$stem.html"
 
+# A unique directory distinguishes this run from any prior output for the song.
+staging_dir="$(mktemp -d "$data_dir/midi/.v2m-XXXXXXXX")"
+cleanup_staging() {
+  rm -f -- "$staging_dir/"*.mid
+  rmdir -- "$staging_dir"
+}
+trap cleanup_staging EXIT
+staged_midi="$staging_dir/$stem.mid"
+
 "$python_cmd" -m video2midi.v2m "$target" \
-  --output-midi "$midi_output" \
+  --output-midi "$staged_midi" \
   --config "$script_dir/video2midi/.v2m.ini"
 
-if [[ ! -f "$midi_output" ]]; then
+if [[ ! -s "$staged_midi" ]]; then
   echo "Expected MIDI output was not created: $midi_output" >&2
   exit 1
 fi
+
+for channel_output in "$staging_dir/${stem}_channel_"*.mid; do
+  if [[ -f "$channel_output" ]]; then
+    mv -f -- "$channel_output" "$data_dir/midi/$(basename "$channel_output")"
+  fi
+done
+mv -f -- "$staged_midi" "$midi_output"
 
 "$python_cmd" -m midi2annotations.main "$midi_output" --output "$json_output"
 "$python_cmd" -m midi2annotations.main "$json_output" --ascii "$ascii_output" --html "$html_output"

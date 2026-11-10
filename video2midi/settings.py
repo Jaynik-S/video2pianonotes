@@ -1,6 +1,8 @@
 
 import os
-from configparser import ConfigParser
+import copy
+import math
+from configparser import ConfigParser, Error as ConfigError
 
 from video2midi.prefs import prefs
 
@@ -21,6 +23,7 @@ def savesettings(settingsfile: str) -> None:
 	config.set(section, 'sensitivity', str(int(prefs.keyp_delta)))
 	config.set(section, 'octave', str(int(prefs.octave)))
 	config.set(section, 'output_midi_tempo', str(int(prefs.tempo)))
+	config.set(section, 'midi_file_format', str(prefs.midi_file_format))
 	config.set(section, 'frame_start', str(int(prefs.startframe)))
 	config.set(section, 'blackkey_relative_position', str(float(prefs.blackkey_relative_position)))
 	config.set(section, 'keys_pos_count', str(prefs.keys_pos_cnt))
@@ -41,10 +44,10 @@ def savesettings(settingsfile: str) -> None:
 	config.set(section, 'color_channel_accordance',skeyp_colors_channel[0:-1])
 	config.set(section, 'channel_prog_accordance', skeyp_colors_channel_prog[0:-1])
 
-	config.set(section, 'xoffset_whitekeys',str(int(prefs.xoffset_whitekeys)))
-	config.set(section, 'yoffset_whitekeys',str(int(prefs.yoffset_whitekeys)))
-	config.set(section, 'yoffset_blackkeys',str(int(prefs.yoffset_blackkeys)))
-	config.set(section, 'whitekey_width',str(int(prefs.whitekey_width)))
+	config.set(section, 'xoffset_whitekeys',str(prefs.xoffset_whitekeys))
+	config.set(section, 'yoffset_whitekeys',str(prefs.yoffset_whitekeys))
+	config.set(section, 'yoffset_blackkeys',str(prefs.yoffset_blackkeys))
+	config.set(section, 'whitekey_width',str(prefs.whitekey_width))
 
 	skeyp_colors=''
 	for i in prefs.keyp_colors:
@@ -64,7 +67,7 @@ def savesettings(settingsfile: str) -> None:
 
 	skeys_pos=''
 	for i in prefs.keys_pos:
-		skeys_pos+= str(int(i[0]))+':'+str(int(i[1]))+','
+		skeys_pos+= str(i[0])+':'+str(i[1])+','
 	config.set(section, 'keys_pos', skeys_pos[0:-1])
 
 	s=''
@@ -85,6 +88,17 @@ def savesettings(settingsfile: str) -> None:
 
 
 def loadsettings(cfgfile: str) -> None:
+	previous = {name: copy.deepcopy(value) for name, value in vars(prefs).items() if not name.startswith('__')}
+	try:
+		_readsettings(cfgfile)
+		validate_settings()
+	except (ValueError, IndexError, ConfigError) as exc:
+		for name, value in previous.items():
+			setattr(prefs, name, value)
+		raise ValueError(f'Invalid settings in {cfgfile}: {exc}') from exc
+
+
+def _readsettings(cfgfile: str) -> None:
 	print('starting read settings...')
 
 	if not os.path.exists( cfgfile ):
@@ -129,8 +143,7 @@ def loadsettings(cfgfile: str) -> None:
 		prefs.octave = config.getint(section, 'octave')
 
 	if config.has_option(section, 'midi_file_format'):
-		midi_file_format = config.getint(section, 'midi_file_format')
-		print(midi_file_format)
+		prefs.midi_file_format = config.getint(section, 'midi_file_format')
 	if config.has_option(section, 'output_midi_tempo'):
 		prefs.tempo = config.getint(section, 'output_midi_tempo')
 	if config.has_option(section, 'frame_start'):
@@ -160,13 +173,13 @@ def loadsettings(cfgfile: str) -> None:
 		print('read color channel = prog ', prefs.keyp_colors_channel_prog)
 
 	if config.has_option(section, 'xoffset_whitekeys'):
-		prefs.xoffset_whitekeys = config.getint(section, 'xoffset_whitekeys')
+		prefs.xoffset_whitekeys = config.getfloat(section, 'xoffset_whitekeys')
 	if config.has_option(section, 'yoffset_whitekeys'):
-		prefs.yoffset_whitekeys = config.getint(section, 'yoffset_whitekeys')
+		prefs.yoffset_whitekeys = config.getfloat(section, 'yoffset_whitekeys')
 	if config.has_option(section, 'yoffset_blackkeys'):
-		prefs.yoffset_blackkeys = config.getint(section, 'yoffset_blackkeys')
+		prefs.yoffset_blackkeys = config.getfloat(section, 'yoffset_blackkeys')
 	if config.has_option(section, 'whitekey_width'):
-		prefs.whitekey_width = config.getint(section, 'whitekey_width')
+		prefs.whitekey_width = config.getfloat(section, 'whitekey_width')
 
 	if config.has_option(section, 'keyp_colors'):
 		skeyp_colors = config.get(section, 'keyp_colors')
@@ -190,7 +203,7 @@ def loadsettings(cfgfile: str) -> None:
 			prefs.keys_pos = []
 			for cur in skeys_pos.split(','):
 				c = cur.split(':')
-				prefs.keys_pos.append( [ int(c[0]), int(c[1]) ])
+				prefs.keys_pos.append( [ float(c[0]), float(c[1]) ])
 			print( len(prefs.keyp_colors) )
 			print( len(prefs.keyp_colors_channel))
 
@@ -247,3 +260,34 @@ def compatibleColors(colorBtns: list) -> None:
 
 	print('percolor_delta:', len(prefs.percolor_delta))
 	print('keyp_colors_sparks_sensitivity:', len(prefs.keyp_colors_sparks_sensitivity))
+
+
+def validate_settings() -> None:
+	for name in ('tempo', 'whitekey_width', 'resize_width', 'resize_height'):
+		value = getattr(prefs, name)
+		if not math.isfinite(value) or value <= 0:
+			raise ValueError(f'{name} must be finite and greater than zero')
+	for name in ('minimal_duration', 'keyp_delta', 'startframe', 'sync_notes_start_pos_time_delta'):
+		value = getattr(prefs, name)
+		if not math.isfinite(value) or value < 0:
+			raise ValueError(f'{name} must be finite and non-negative')
+	if prefs.midi_file_format not in (0, 1, 2):
+		raise ValueError('midi_file_format must be 0, 1 or 2')
+	if not 0 <= prefs.octave <= 7 or not 1 <= prefs.keys_pos_cnt <= 144:
+		raise ValueError('octave must be 0..7 and key count must be 1..144')
+	for name, maximum in (('keyp_colors_channel', 15), ('keyp_colors_channel_prog', 127)):
+		if any(not 0 <= value <= maximum for value in getattr(prefs, name)):
+			raise ValueError(f'{name} values must be 0..{maximum}')
+	for name in ('xoffset_whitekeys', 'yoffset_whitekeys', 'yoffset_blackkeys', 'blackkey_relative_position'):
+		if not math.isfinite(getattr(prefs, name)):
+			raise ValueError(f'{name} must be finite')
+	for position in prefs.keys_pos:
+		if len(position) != 2 or not all(math.isfinite(value) for value in position):
+			raise ValueError('key positions must contain two finite coordinates')
+	for name in ('keyp_colors', 'keyp_colors_alternate'):
+		for color in getattr(prefs, name):
+			if len(color) != 3 or not all(0 <= value <= 255 for value in color):
+				raise ValueError(f'{name} must contain RGB colors in 0..255')
+	for name in ('percolor_delta', 'keyp_colors_sparks_sensitivity', 'keyp_colors_alternate_sensitivity'):
+		if not all(math.isfinite(value) for value in getattr(prefs, name)):
+			raise ValueError(f'{name} values must be finite')

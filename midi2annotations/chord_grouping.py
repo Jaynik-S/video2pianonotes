@@ -2,14 +2,19 @@
 
 from __future__ import annotations
 
+import math
+
 from .note_schema import ChordGroup, NoteEvent
+from .validation import finite_seconds
 
 
 def group_notes_by_onset(notes: list[NoteEvent], tolerance_sec: float) -> list[list[NoteEvent]]:
     """Cluster notes whose onsets fall within the configured tolerance."""
 
-    if tolerance_sec < 0:
-        raise ValueError("group tolerance must be non-negative")
+    tolerance_sec = finite_seconds(tolerance_sec, "group tolerance")
+    for note in notes:
+        finite_seconds(note.start_sec, "start_sec")
+        finite_seconds(note.end_sec, "end_sec")
 
     if not notes:
         return []
@@ -19,7 +24,13 @@ def group_notes_by_onset(notes: list[NoteEvent], tolerance_sec: float) -> list[l
     group_anchor_start = notes[0].start_sec
 
     for note in notes[1:]:
-        if note.start_sec - group_anchor_start > tolerance_sec:
+        difference = note.start_sec - group_anchor_start
+        # Subtracting late-song onsets carries the precision of both operands.
+        slack = (
+            math.ulp(note.start_sec) + math.ulp(group_anchor_start) + math.ulp(tolerance_sec)
+            if tolerance_sec > 0 else 0.0
+        )
+        if difference > tolerance_sec + slack:
             groups.append(_sort_group(current_group))
             current_group = [note]
             group_anchor_start = note.start_sec

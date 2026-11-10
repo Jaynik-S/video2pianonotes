@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .chord_grouping import build_chord_groups
 from .exporter import build_export_dict, export_to_json
+from .file_output import atomic_text_output
 from .hand_inference import infer_hands
 from .html_renderer import render_html
 from .midi_parser import MidiParserError, normalize_notes, parse_midi_file
@@ -165,9 +166,8 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _write_text_output(path: str | Path, content: str) -> None:
-    output_path = Path(path)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(content, encoding="utf-8")
+    with atomic_text_output(path) as handle:
+        handle.write(content)
 
 
 if __name__ == "__main__":

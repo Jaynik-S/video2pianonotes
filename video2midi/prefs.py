@@ -15,6 +15,7 @@ class prefs:
 
 	octave = 3
 	tempo = 120
+	midi_file_format = 0
 	startframe = 1
 
 	blackkey_relative_position = 0.4
@@ -68,6 +69,6 @@ class prefs:
 	percolor_delta=[90]*20
 	autoclose = 1
 	sync_notes_start_pos = False
-	sync_notes_start_pos_time_delta = 1000
+	sync_notes_start_pos_time_delta = 1.0 # seconds; the GUI displays milliseconds
 	save_to_disk_message = ''
 	save_to_disk_per_channel = False

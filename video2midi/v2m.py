@@ -14,6 +14,8 @@ Q to start
 '''
 
 
+from __future__ import annotations
+
 import argparse
 import datetime
 import math
@@ -21,6 +23,7 @@ import ntpath
 import sys
 import os
 import time
+import tempfile
 from os.path import expanduser
 
 MODULE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -82,13 +85,14 @@ if not os.path.exists( filepath ):
 
 import cv2
 import pygame
-from midiutil.MidiFile import MIDIFile
 from OpenGL.GL import *
 from OpenGL.GLU import *
 from pygame.locals import *
 
 print(f'open file [{filepath}]')
 vidcap = cv2.VideoCapture( filepath )
+if not vidcap.isOpened():
+  sys.exit('Cannot open video: ' + filepath)
 
 outputmid = requested_outputmid or default_output_path(filepath)
 
@@ -98,6 +102,7 @@ import video2midi.settings as settings
 from video2midi.gl import *
 from video2midi.midi import *
 from video2midi.prefs import prefs
+from video2midi.transcription import NoteTracker, classify_key, sample_colors
 
 width=640
 height=480
@@ -112,44 +117,30 @@ lastkeygrabid=-1
 frame= 0
 printed_for_frame=0
 convertCvtColor=1
-# For OpenCV 2.X ..
-CAP_PROP_FRAME_COUNT =0
-CAP_PROP_POS_FRAMES  =0
-CAP_PROP_POS_MSEC    =0
-CAP_PROP_FRAME_WIDTH =0
-CAP_PROP_FRAME_HEIGHT=0
-CAP_PROP_FPS         =0
-COLOR_BGR2RGB        =0
-print("OpenCV version:" + cv2.__version__ )
-
-if cv2.__version__.startswith('2.'):
-  CAP_PROP_FRAME_COUNT  = cv2.cv.CV_CAP_PROP_FRAME_COUNT
-  CAP_PROP_POS_FRAMES   = cv2.cv.CV_CAP_PROP_POS_FRAMES
-  CAP_PROP_POS_MSEC     = cv2.cv.CV_CAP_PROP_POS_MSEC
-  CAP_PROP_FRAME_WIDTH  = cv2.cv.CV_CAP_PROP_FRAME_WIDTH
-  CAP_PROP_FRAME_HEIGHT = cv2.cv.CV_CAP_PROP_FRAME_HEIGHT
-  CAP_PROP_FPS          = cv2.cv.CV_CAP_PROP_FPS
-else:
-  # 3, 4 , etc ...
-  CAP_PROP_FRAME_COUNT  = cv2.CAP_PROP_FRAME_COUNT
-  CAP_PROP_POS_FRAMES   = cv2.CAP_PROP_POS_FRAMES
-  CAP_PROP_POS_MSEC     = cv2.CAP_PROP_POS_MSEC
-  CAP_PROP_FRAME_WIDTH  = cv2.CAP_PROP_FRAME_WIDTH
-  CAP_PROP_FRAME_HEIGHT = cv2.CAP_PROP_FRAME_HEIGHT
-  CAP_PROP_FPS          = cv2.CAP_PROP_FPS
-
+print("OpenCV version:" + cv2.__version__)
+CAP_PROP_FRAME_COUNT = cv2.CAP_PROP_FRAME_COUNT
+CAP_PROP_POS_FRAMES = cv2.CAP_PROP_POS_FRAMES
+CAP_PROP_POS_MSEC = cv2.CAP_PROP_POS_MSEC
+CAP_PROP_FRAME_WIDTH = cv2.CAP_PROP_FRAME_WIDTH
+CAP_PROP_FRAME_HEIGHT = cv2.CAP_PROP_FRAME_HEIGHT
+CAP_PROP_FPS = cv2.CAP_PROP_FPS
 COLOR_BGR2RGB         = cv2.COLOR_BGR2RGB
 
 vidcap.set(CAP_PROP_POS_FRAMES, frame)
 vidcap.set(cv2.CAP_PROP_BUFFERSIZE, 2)
 success,image = vidcap.read()
+if not success or image is None:
+  vidcap.release()
+  sys.exit('Cannot read the first video frame: ' + filepath)
 
-debug_keys = 0
 
 length = int(vidcap.get(CAP_PROP_FRAME_COUNT))
 video_width  = int(vidcap.get(CAP_PROP_FRAME_WIDTH))
 video_height = int(vidcap.get(CAP_PROP_FRAME_HEIGHT))
 fps    = float(vidcap.get(CAP_PROP_FPS))
+if not math.isfinite(fps) or fps <= 0 or length <= 0 or video_width <= 0 or video_height <= 0:
+  vidcap.release()
+  sys.exit('Video must have a valid frame rate and frame count')
 
 width = video_width
 height = video_height
@@ -191,10 +182,6 @@ def resize_window() -> None:
 def getFrame(framenum:int = -1) -> None:
   global image
   global success
-  global width
-  global height
-  global convertCvtColor
-  global fps
 
 
   if ( fps == 0 ):
@@ -237,10 +224,6 @@ volume = 100
 basenote = prefs.octave * 12
 
 
-notes=[]
-notes_db=[]
-notes_de=[]
-notes_channel=[]
 notes_tmp=[]
 notes_pressed_color=[]
 
@@ -260,10 +243,10 @@ colorBtns = []
 use_snap_notes_to_grid = False
 notes_grid_size=32
 
-midi_file_format = 0
 
 line_height = 20
 running = 1
+conversion_status = 0
 
 #cfg
 inifile = resolve_config_path(cli_args.config_path)
@@ -277,16 +260,26 @@ def update_size() -> None:
     fit_to_the_screen()
 
 def loadsettings(cfgfile: str) -> None:
-  global colorBtns, colorWindow_colorBtns_channel_labels
+  global showoutputpath
 
-  settings.loadsettings(cfgfile)
+  try:
+    settings.loadsettings(cfgfile)
+  except ValueError as exc:
+    if 'glwindows' not in globals():
+      vidcap.release()
+      pygame.quit()
+      sys.exit(str(exc))
+    prefs.save_to_disk_message = str(exc)
+    showoutputpath = time.time() + 5
+    print(exc, file=sys.stderr)
+    return False
   settings.compatibleColors(colorBtns)
 
   if len(colorWindow_colorBtns_channel_labels) > 0:
    for i in range(len(colorBtns)):
      colorWindow_colorBtns_channel_labels[i].text = "Ch:" + str(prefs.keyp_colors_channel[i]+1)
 
-  update_size
+  update_size()
 
   if 'glwindows' in globals():
     glBindTexture(GL_TEXTURE_2D, Gl.bgImgGL)
@@ -294,6 +287,7 @@ def loadsettings(cfgfile: str) -> None:
     settingsWindow_slider1.setvalue(prefs.keyp_delta)
     settingsWindow_slider2.setvalue(prefs.minimal_duration * 100)
     settingsWindow_slider3.setvalue(prefs.tempo)
+    settingsWindow_slider4.setvalue(prefs.midi_file_format)
     settingsWindow_slider7.setvalue(prefs.keys_pos_cnt)
     sparks_switch.switch_status = prefs.use_sparks
     sparks_slider_delta.value = 0
@@ -306,13 +300,8 @@ def loadsettings(cfgfile: str) -> None:
 
 
 
-update_size
 
 for i in range(144):
-  notes.append(0)
-  notes_db.append(0)
-  notes_de.append(0)
-  notes_channel.append(0)
   notes_tmp.append(0)
   notes_pressed_color.append([0,0,0])
 
@@ -369,14 +358,6 @@ loadsettings(inifile)
 tStart = t0 = time.time()-1
 frames = 0
 
-def snap_to_grid( input_value , input_grid_size ):
-    quantized = int( (input_value - int(input_value)) * input_grid_size ) / input_grid_size
-    result = (quantized + int(input_value))
-    #print ("value before:", input_value , " after :", result)
-    return result
-
-
-
 def framerate():
     global t0, frames
     t = time.time()
@@ -390,10 +371,10 @@ def framerate():
         frames = 0
 
 
-def loadImage(idframe=130):
-  global image
-  global convertCvtColor
-  if running != 0:
+def loadImage(idframe=None, seek=True):
+  if idframe is None:
+    idframe = min(130, length - 1)
+  if running != 0 and seek:
     getFrame(idframe)
   #image2=cv2.resize(image, (int(video_width/4) , int(video_height/4)))
 
@@ -474,7 +455,6 @@ def readcolors(sender):
     readkeycolor(i)
 
 def update_alternate_sensitivity(sender,value):
-  global lastkeygrabid
   if ( lastkeygrabid != -1 ):
     prefs.keyp_colors_alternate_sensitivity[ lastkeygrabid ] = value
 
@@ -492,8 +472,10 @@ def update_blackkey_relative_position(sender,value):
 def update_sync_notes_start_pos_time_delta(sender,value):
   prefs.sync_notes_start_pos_time_delta = value *0.001
 
+def update_midi_file_format(sender, value):
+  prefs.midi_file_format = int(value)
+
 def change_use_alternate_keys(sender):
-  global extra_label1
   prefs.use_alternate_keys = not prefs.use_alternate_keys
   update_alternate_label()
 
@@ -652,10 +634,11 @@ def btndown_save_settings(sender):
   settings.savesettings(settingsfile)
 
 def btndown_load_settings(sender):
-  old_resize = prefs.resize
-  loadsettings( settingsfile )
+  old_size = (prefs.resize, prefs.resize_width, prefs.resize_height)
+  if loadsettings(settingsfile) is False:
+    return
   update_alternate_label()
-  if (prefs.resize != old_resize):
+  if (prefs.resize, prefs.resize_width, prefs.resize_height) != old_size:
     resize_window()
 
 def change_autoclose(sender):
@@ -758,12 +741,12 @@ settingsWindow.appendChild( GLButton(260, 20 ,140,20,0    , [128,128,128], "star
 settingsWindow.appendChild( GLButton(260, 40 ,140,20,0    , [128,128,128], "set start frame"                   , set_start_frame_to_current_frame, hint = "s - hot key, (mods : shift + s, set processing start frame to the beginning)" ) )
 settingsWindow.appendChild( GLButton(260+141, 40 ,140,20,0, [128,128,128], "set end frame"                     , sef_end_frame_to_current_frame  , hint = "e - hot key, (mods : shift + e, set processing end frame to the ending)" ) )
 
-notes_overlap_btn = GLButton(260, 80 ,140,20,0, [128,128,128],  "notes overlap"                     , switch_notes_overlap            , hint = "o - hot key", switch=1, switch_status=0)
-ignore_notes_with_minimal_duration_btn = GLButton(260,100 ,272,20,0, [128,128,128],  "ignore notes with minimal duration", switch_ignore_notes_with_minimal_duration, hint = "i - hot key", switch=1, switch_status=0)
+notes_overlap_btn = GLButton(260, 80 ,140,20,0, [128,128,128],  "notes overlap"                     , switch_notes_overlap            , hint = "o - hot key", switch=1, switch_status=prefs.notes_overlap)
+ignore_notes_with_minimal_duration_btn = GLButton(260,100 ,272,20,0, [128,128,128],  "ignore notes with minimal duration", switch_ignore_notes_with_minimal_duration, hint = "i - hot key", switch=1, switch_status=prefs.ignore_minimal_duration)
 settingsWindow.appendChild( notes_overlap_btn )
 settingsWindow.appendChild( ignore_notes_with_minimal_duration_btn )
 
-settingsWindow.appendChild( GLButton(260+141, 80 ,140,20,0, [128,128,128],  "sync notes"                    , switch_sync_notes_start_pos     , hint = "sync notes start pos", switch=1, switch_status=0) )
+settingsWindow.appendChild( GLButton(260+141, 80 ,140,20,0, [128,128,128],  "sync notes"                    , switch_sync_notes_start_pos     , hint = "sync notes start pos", switch=1, switch_status=prefs.sync_notes_start_pos) )
 settingsWindow.appendChild( GLButton(260,120 ,140,20,0, [128,128,128],  "resize window"                     , switch_resize_windows           , hint = "r - hot key") )
 
 exit_switch = GLButton(260+141, 120 ,140,20,1, [128,128,128], "auto-close" ,change_autoclose,switch=1, switch_status= prefs.autoclose, hint = "exit after the completion of the midi reconstruction" )
@@ -821,7 +804,7 @@ settingsWindow_slider3 = GLSlider(1,133, 240,18, 30,240,prefs.tempo,label="Outpu
 settingsWindow_slider3.round=0
 settingsWindow.appendChild(settingsWindow_slider3)
 
-settingsWindow_slider4 = GLSlider(1,175, 240,18, 0,2,midi_file_format,label="Output midi format")
+settingsWindow_slider4 = GLSlider(1,175, 240,18, 0,2,prefs.midi_file_format,update_midi_file_format,label="Output midi format")
 settingsWindow_slider4.round=0
 settingsWindow.appendChild(settingsWindow_slider4)
 
@@ -829,7 +812,7 @@ settingsWindow_slider5 = GLSlider(1,215, 240,18, 0,1000,prefs.blackkey_relative_
 settingsWindow_slider5.round=0
 settingsWindow.appendChild(settingsWindow_slider5)
 
-settingsWindow_slider6 = GLSlider(1,255, 240,18, 0,1000,prefs.sync_notes_start_pos_time_delta, update_sync_notes_start_pos_time_delta, label="sync notes time delta (ms)")
+settingsWindow_slider6 = GLSlider(1,255, 240,18, 0,1000,prefs.sync_notes_start_pos_time_delta * 1000, update_sync_notes_start_pos_time_delta, label="sync notes time delta (ms)")
 settingsWindow_slider6.round=0
 settingsWindow.appendChild(settingsWindow_slider6)
 
@@ -905,7 +888,7 @@ sparksWindow.appendChild( GLLabel( 6,50,  "alt + up / down - move sparks label u
 
 selected_color_delta = GLSlider(6,100, 200,18, 0,130,50,update_percolor_delta, label="percolor sensitivity")
 selected_color_delta.round=1
-use_percolor_delta = GLButton(313,100 ,190,22,1, [128,128,128], "use percolor sensitivity" ,change_use_percolor_delta,switch=1, switch_status=prefs.use_sparks )
+use_percolor_delta = GLButton(313,100 ,190,22,1, [128,128,128], "use percolor sensitivity" ,change_use_percolor_delta,switch=1, switch_status=prefs.use_percolor_delta )
 sparksWindow.appendChild( selected_color_delta )
 sparksWindow.appendChild( use_percolor_delta )
 #colorSettingsWindow.appendChild( GLButton(413   ,24 ,64,22,1, [96,96,128], "Pallette" , None ) )
@@ -940,15 +923,8 @@ def iswhitekey( key_num: int ) -> int:
   return 0
 
 def drawframe( lastimage = None):
- global pyfont
- global helptext
  global mousex, mousey
- global keyp_colormap_colors_pos
- global keyp_colormap_pos
- global frame, image
  global printed_for_frame
- global notes_tmp
- global notes_pressed_color
  #global old_spark_color
  #global cur_spark_color
  print_for_frame_debug = False
@@ -989,66 +965,11 @@ def drawframe( lastimage = None):
 
   if (pixpos[0] == -1) and (pixpos[1] == -1):
      continue
-  if lastimage is not None:
-    keybgr=lastimage[ pixpos[1], pixpos[0] ]
-  else:
-    keybgr=image[ pixpos[1], pixpos[0] ]
-  key= [ keybgr[2], keybgr[1],keybgr[0] ]
-
-  keybgr=[0,0,0]
-  sparkkey=[0,0,0]
-  if prefs.use_sparks:
-    sh = int(sparks_slider_height.value)
-    if sh == 0:
-        sh = 1
-    for spark_y_add_pos in range (sh):
-     sparkpixpos = getkeyp_pixel_pos(prefs.keys_pos[i][0],prefs.keyp_spark_y_pos - spark_y_add_pos )
-     if not ((sparkpixpos[0] == -1) and (sparkpixpos[1] == -1)):
-       keybgr   = image[ sparkpixpos[1], sparkpixpos[0] ]
-       sparkkey = [ sparkkey[0] + keybgr[2],
-                    sparkkey[1] + keybgr[1],
-                    sparkkey[2] + keybgr[0] ]
-    sparkkey = [ sparkkey[0] / sh,  sparkkey[1] / sh,sparkkey[2] / sh]
-    #cur_spark_color[i] = sparkkey
-  else:
-    sparkkey = [0,0,0]
-
-  note=i
-  if ( note > 144 ):
-    print("skip note > 144")
-    continue
-  keypressed=0
-
-  pressedcolor=[0,0,0]
-  if prefs.use_alternate_keys:
-    delta = prefs.keyp_delta + prefs.keyp_colors_alternate_sensitivity[i]
-    if ( abs( int(key[0]) - prefs.keyp_colors_alternate[i][0] ) > delta ) and ( abs( int(key[1]) - prefs.keyp_colors_alternate[i][1] ) > delta ) and ( abs( int(key[2]) - prefs.keyp_colors_alternate[i][2] ) > delta ):
-      keypressed=1
-      pressedcolor=prefs.keyp_colors_alternate[i]
-  else:
-      for key_id in range( len(prefs.keyp_colors) ):
-       keyc = prefs.keyp_colors[key_id]
-       spark_delta = prefs.keyp_colors_sparks_sensitivity[key_id]
-       delta = prefs.keyp_delta
-       if prefs.use_percolor_delta:
-         if key_id < len( prefs.percolor_delta ):
-           delta =  prefs.percolor_delta[ key_id ]
-
-
-       if (keyc[0] != 0 ) or (keyc[1] != 0 ) or (keyc[2] != 0 ) :
-         if ( abs( int(key[0]) - keyc[0] ) < delta ) and ( abs( int(key[1]) - keyc[1] ) < delta ) and ( abs( int(key[2]) - keyc[2] ) < delta ):
-          keypressed=1
-          pressedcolor = keyc
-          notes_pressed_color[i] = keyc
-          if prefs.use_sparks:
-            #unpressed_by_spark_delta = ( abs( int(sparkkey[0]) - keyc[0] ) < spark_delta ) and ( abs( int(sparkkey[1]) - keyc[1] ) < spark_delta ) and ( abs( int(sparkkey[2]) - keyc[2] ) < spark_delta )
-            has_spark_delta = ((sparkkey[0] - keyc[0] ) > spark_delta ) or ((sparkkey[1] - keyc[1] ) > spark_delta ) or ((sparkkey[2] - keyc[2] ) > spark_delta )
-            #unpressed_by_spark_fade = ( cur_spark_color[i][0] <  old_spark_color[i][0]) and ( cur_spark_color[i][1] <  old_spark_color[i][1]) and ( cur_spark_color[i][2] <  old_spark_color[i][2])
-            #unpressed_by_spark_fade_delta = ( abs( cur_spark_color[i][0] - old_spark_color[i][0]) > 20 )
-            if print_for_frame_debug:
-             print("note %d key_id %d spark_delta %d sparkkey vs keyc %d %d, %d %d, %d %d" % (note, key_id, spark_delta, sparkkey[0], keyc[0], sparkkey[1], keyc[1], sparkkey[2], keyc[2]))
-            if ( not has_spark_delta ):
-             keypressed=2
+  key, sparkkey = read_key_colors(i, pixpos, lastimage)
+  detection = classify_key(key, sparkkey, i, prefs, preview=True)
+  keypressed = detection.state
+  if not prefs.use_alternate_keys and detection.state:
+    notes_pressed_color[i] = detection.color
   notes_tmp[i] = keypressed
 
  if prefs.rollcheck:
@@ -1147,297 +1068,115 @@ def drawframe( lastimage = None):
 
 
 
+def read_key_colors(index, pixel, key_image=None):
+  spark_pixels = []
+  if prefs.use_sparks:
+    for offset in range(max(1, int(sparks_slider_height.value))):
+      spark_pixels.append(getkeyp_pixel_pos(prefs.keys_pos[index][0], prefs.keyp_spark_y_pos - offset))
+  return sample_colors(image, pixel, spark_pixels, key_image=key_image)
+
+
 def processmidi():
- global frame
- global width
- global height
- global length
- global fps
+  global frame, outputmid, basenote, conversion_status
+  conversion_status = 0
+  settings.validate_settings()
+  if not 0 <= prefs.startframe < length or endframe < prefs.startframe:
+    raise ValueError('Selected start/end frames are outside the video range')
+  basenote = prefs.octave * 12
+  tracker = NoteTracker(len(prefs.keys_pos), fps, prefs.minimal_duration,
+                        prefs.ignore_minimal_duration, prefs.notes_overlap,
+                        notes_grid_size if use_snap_notes_to_grid else None)
+  mf = midinotes(int(prefs.midi_file_format))
+  mf.setup_track(0, prefs.miditrackname, prefs.tempo)
+  for index, channel in enumerate(prefs.keyp_colors_channel):
+    mf.addProgramChange(0, channel, prefs.keyp_colors_channel_prog[index])
 
- global notes
- global notes_db
- global notes_de
- global notes_channel
+  def emit(timed_notes):
+    for note in timed_notes:
+      pitch = basenote + note.key
+      if not 0 <= pitch <= 127:
+        raise ValueError(f'MIDI pitch {pitch} is outside 0..127; lower the base octave or key count')
+      mf.addNote(0, note.channel, pitch, note.start_sec * prefs.tempo / 60.0,
+                 note.duration_sec * prefs.tempo / 60.0, volume)
 
- global success,image
- global separate_note_id
- global outputmid
- global basenote
+  frame = prefs.startframe
+  getFrame(frame)
+  if not success or image is None:
+    raise ValueError(f'Cannot read video at start frame {frame}')
+  lastimage = image.copy()
+  while success and frame <= min(endframe, length - 1):
+    if frame % 10 == 0:
+      glBindTexture(GL_TEXTURE_2D, Gl.bgImgGL)
+      if frame % 200 == 0:
+        loadImage(frame, seek=False)
+        lastimage = image.copy()
+      glEnable(GL_TEXTURE_2D)
+      drawframe(lastimage)
+      glColor4f(1.0, 0.5, 1.0, 0.5)
+      glDisable(GL_TEXTURE_2D)
+      progress = frame / float(length)
+      DrawQuad(0, height * .5 - 10, progress * width, height * .5 + 10)
+      pygame.display.flip()
+      print(f'processing frame: {frame} / {length} % {math.trunc(progress * 100)}')
 
- print("video " + str(width) + "x" + str(height))
+    channels = [None] * len(prefs.keys_pos)
+    for index, position in enumerate(prefs.keys_pos):
+      pixel = getkeyp_pixel_pos(*position)
+      if pixel == [-1, -1]:
+        continue
+      key, sparks = read_key_colors(index, pixel)
+      detection = classify_key(key, sparks, index, prefs)
+      if detection.state:
+        channels[index] = detection.channel
+        if separate_note_id != -1:
+          channels[index] = 0 if separate_note_id < index else 1
+      if prefs.debug:
+        pixx, pixy = pixel
+        if detection.state:
+          cv2.rectangle(image, (pixx-5, pixy-5), (pixx+5, pixy+5), (128,128,255), -1)
+          cv2.putText(image, str(channels[index]), (pixx-5, pixy-10), 0, .3, (64,128,255))
+        cv2.rectangle(image, (pixx-1, pixy-1), (pixx+1, pixy+1), (255,0,255))
+    if prefs.rollcheck:
+      for index in range(1, len(channels) - 1):
+        suppress = not iswhitekey(index) if prefs.rollcheck_priority == 0 else iswhitekey(index)
+        if suppress and (channels[index-1] is not None or channels[index+1] is not None):
+          channels[index] = None
+    emit(tracker.update(frame, channels))
+    if prefs.debug:
+      cv2.imwrite(os.path.join(tempfile.gettempdir(), f'frame{frame}.jpg'), image)
+    # The next frame index is the exclusive note-off boundary at end/EOF/Space.
+    frame += 1
+    framerate()
+    stop = False
+    for event in pygame.event.get():
+      if event.type == pygame.QUIT or (event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE):
+        raise SystemExit(1)
+      if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE:
+        stop = True
+    if stop or frame > min(endframe, length - 1):
+      break
+    getFrame()
+  emit(tracker.finish(frame))
+  print(f'saved notes: {len(mf.notes)}')
 
- basenote = prefs.octave * 12
- mf = midinotes( int(midi_file_format))
- track = 0 # the only track
- time = 0 # start at the beginning
-
- mf.setup_track(time, prefs.miditrackname, prefs.tempo)
- first_note_time=0
-
- channel_has_note = [ 0 for x in range(16) ]
- for i in range(len(prefs.keyp_colors_channel)):
-  mf.addProgramChange(track, prefs.keyp_colors_channel[i], prefs.keyp_colors_channel_prog[i])
-
- print("starting from frame:" + str(prefs.startframe))
- getFrame( prefs.startframe )
- notecnt=0
- lastimage = image.copy()
- while success:
-
-  if (frame % 10 == 0):
-   glBindTexture(GL_TEXTURE_2D, Gl.bgImgGL)
-   if (frame % 200 == 0):
-     loadImage(frame)
-     lastimage = image.copy()
-   #glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR)
-   #glTexImage2D(GL_TEXTURE_2D, 0, 3, video_width, video_height, 0, GL_BGR, GL_UNSIGNED_BYTE, image )
-   #glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_NEAREST)
-   glEnable(GL_TEXTURE_2D)
-   drawframe( lastimage )
-
-   glColor4f(1.0, 0.5, 1.0, 0.5)
-   glDisable(GL_TEXTURE_2D)
-   p= frame / float( length )
-   DrawQuad(0,height *0.5 -10, p  * width ,height *0.5 +10)
- #  glPopMatrix();:
-   pygame.display.flip()
-
-#  if (frame % 100 == 0):
-   print("processing frame: " + str(frame) + " / " + str(length) + " % " + str( math.trunc(p * 100)))
-
-#  if ( resize == 1 ):
-#    image=cv2.resize(image, (width , height))
-
-  # processing white keys
-  for i in range( len(prefs.keys_pos) ):
-    pixpos = getkeyp_pixel_pos(prefs.keys_pos[i][0],prefs.keys_pos[i][1])
-
-    if (pixpos[0] == -1) and (pixpos[1] == -1):
-      continue
-    keybgr=image[ pixpos[1], pixpos[0] ]
-    key= [ keybgr[2], keybgr[1],keybgr[0] ]
-
-    keybgr=[0,0,0]
-    sparkkey=[0,0,0]
-    if prefs.use_sparks:
-     sh = int(sparks_slider_height.value)
-     if sh == 0:
-        sh = 1
-     for spark_y_add_pos in range (sh):
-       sparkpixpos = getkeyp_pixel_pos(prefs.keys_pos[i][0],prefs.keyp_spark_y_pos - spark_y_add_pos )
-       if not ((sparkpixpos[0] == -1) and (sparkpixpos[1] == -1)):
-         keybgr   = image[ sparkpixpos[1], sparkpixpos[0] ]
-         sparkkey = [ sparkkey[0] + keybgr[2],
-                      sparkkey[1] + keybgr[1],
-                      sparkkey[2] + keybgr[0] ]
-     sparkkey = [ sparkkey[0] / sh,  sparkkey[1] / sh,sparkkey[2] / sh]
-    else:
-      sparkkey = [0,0,0]
-
-    note=i
-    if ( note > 144 ):
-      print("skip note > 144")
-      continue
-
-
-    keypressed=0
-    note_channel=0
-
-#    deltaclr = abs( int(key[0]) - keyp_colors[0][0] ) +  abs( int(key[1]) - keyp_colors[0][1] ) + abs( int(key[2]) - keyp_colors[0][2] )
-    deltaclr = prefs.keyp_delta*prefs.keyp_delta*prefs.keyp_delta
-
-    deltaid = 0
-    if prefs.use_alternate_keys:
-      delta = prefs.keyp_delta + prefs.keyp_colors_alternate_sensitivity[i]
-      if ( abs( int(key[0]) - prefs.keyp_colors_alternate[i][0] ) > delta ) and ( abs( int(key[1]) - prefs.keyp_colors_alternate[i][1] ) > delta ) and ( abs( int(key[2]) - prefs.keyp_colors_alternate[i][2] ) > delta ):
-        keypressed = 1
-        pressedcolor = prefs.keyp_colors_alternate[i]
-    else:
-      for j in range(len(prefs.keyp_colors)):
-       delta = prefs.keyp_delta
-       if prefs.use_percolor_delta:
-         if j < len( prefs.percolor_delta ):
-           delta =  prefs.percolor_delta[ j ]
-       deltaclr = delta*delta*delta
-
-       if (prefs.keyp_colors[j][0] != 0 ) or ( prefs.keyp_colors[j][1] != 0 ) or ( prefs.keyp_colors[j][2] != 0 ):
-        if ( abs( int(key[0]) - prefs.keyp_colors[j][0] ) < delta ) and ( abs( int(key[1]) - prefs.keyp_colors[j][1] ) < delta ) and ( abs( int(key[2]) - prefs.keyp_colors[j][2] ) < delta ):
-         delta = abs( int(key[0]) - prefs.keyp_colors[j][0] ) +  abs( int(key[1]) - prefs.keyp_colors[j][1] ) + abs( int(key[2]) - prefs.keyp_colors[j][2] )
-         if ( delta < deltaclr ):
-          deltaclr = delta
-          deltaid = j
-         keypressed=1
-         if prefs.use_sparks:
-           has_spark_delta = ((sparkkey[0] - prefs.keyp_colors[j][0] ) > prefs.keyp_colors_sparks_sensitivity[j] ) or ((sparkkey[1] - prefs.keyp_colors[j][1] ) > prefs.keyp_colors_sparks_sensitivity[j] ) or ((sparkkey[2] - prefs.keyp_colors[j][2] ) > prefs.keyp_colors_sparks_sensitivity[j] )
-           #if ( abs( int(sparkkey[0]) - keyp_colors[j][0] ) < keyp_colors_sparks_sensitivity[j] ) and ( abs( int(sparkkey[1]) - keyp_colors[j][1] ) < keyp_colors_sparks_sensitivity[j] ) and ( abs( int(sparkkey[2]) - keyp_colors[j][2] ) < keyp_colors_sparks_sensitivity[j] ):
-           if ( not has_spark_delta ):
-             keypressed=0
-
-
-    if ( keypressed != 0 ):
-       note_channel=prefs.keyp_colors_channel[ deltaid ]
-
-    if ( prefs.debug == 1 ):
-      if (keypressed == 1 ):
-        cv2.rectangle(image, (pixx-5,pixy-5), (pixx+5,pixy+5), (128,128,255), -1 )
-        cv2.putText(image, str(note_channel), (pixx-5,pixy-10), 0, 0.3, (64,128,255))
-#      cv2.rectangle(image, (pixx-5,pixy-5), (pixx+5,pixy+5), (255,0,255))
-      cv2.rectangle(image, (pixx-1,pixy-1), (pixx+1,pixy+1), (255,0,255))
-#      cv2.putText(image, str(note), (pixx-5,pixy+20), 0, 0.5, (255,0,255))
-
-    # reg pressed key; when keypressed==2 and previous keypressed state is 0 or 2 we should also goes here
-    if keypressed==1 or (keypressed==2 and notes[note] != 1):
-      # if key is not pressed
-      if ( notes[note] == 0 ):
-        if ( debug_keys == 1 ):
-          print("note pressed on :" + str( note ))
-        notes_db[ note ] = frame
-        if (first_note_time == 0):
-          first_note_time = frame / fps
-        notes_channel[ note ] = note_channel
-        if ( separate_note_id != -1 ):
-          if ( separate_note_id < note ):
-            notes_channel[ note ] = 0
-          else:
-            notes_channel[ note ] = 1
-
-      # always update to last press state
-      notes[ note ] = keypressed
-    notes_tmp[ note] = keypressed
- # save fall notes and then we can check for a near keys with priority...
-  if prefs.rollcheck:
-    for i in range(1, len( prefs.keys_pos)-1 ):
-      if notes[ i ] != 0:
-        if prefs.rollcheck_priority == 0:
-          if not iswhitekey(i):
-          # Priority on Black keys
-            if notes[i+1] >0 and notes_tmp[i] >0: notes[i] = 0
-            if notes[i-1] >0 and notes_tmp[i] >0: notes[i] = 0
-        else:
-          if iswhitekey(i):
-          # Priority on White keys
-            if notes[i+1] >0 and notes_tmp[i] >0: notes[i] = 0
-            if notes[i-1] >0 and notes_tmp[i] >0: notes[i] = 0
-  #
-  for i in range( len( prefs.keys_pos) ):
-    note=i
-    keypressed =  notes[ note ]
-    if notes_tmp[ i ] != 0:
-      if ( notes[note] != 0 ) and ( notes_channel[ note ] != note_channel ) and ( prefs.notes_overlap == 1 ):
-        # case if one key over other
-        time = notes_db[note] / fps
-        duration = ( frame - notes_db[note] ) / fps
-        if (use_snap_notes_to_grid == 1):
-          #print ("1 time:", time , "first_note_time:",first_note_time)
-          time = snap_to_grid( time - first_note_time , notes_grid_size ) + 1
-          duration = snap_to_grid( duration , notes_grid_size )
-          #print ("1 time after:", time , "after before:",duration)
-
-
-        ignore = 0
-        if ( duration < prefs.minimal_duration ):
-          if ( debug_keys == 1 ):
-            print(" duration:" + str(duration) + " < minimal_duration:" + str(prefs.minimal_duration))
-          duration = prefs.minimal_duration
-          if ( prefs.ignore_minimal_duration == 1 ):
-            ignore=1
-
-
-        if ( debug_keys == 1 ):
-          print("keys (one over other), note released :" + str(note) + " de = " + str(notes_de[note]) + "- db =" + str(notes_db[note]))
-          print("midi add white keys, note : " +str(note) + " time:" +str(time) + " duration:" + str(duration))
-
-        if ( not ignore ):
-          mf.addNote(track, notes_channel[note] , basenote + note, time * prefs.tempo / 60.0 , duration * prefs.tempo / 60.0 , volume )
-          channel_has_note[ note_channel ] = 1
-          notecnt+=1
-
-        notes_db[ note ] = frame
-        notes_channel[ note ] = note_channel
-    else:
-      # if key been presed and released: two cases goes here keypressed==0 or (keypressed==2 and previous state is keypressed==1)
-      if ( notes[note] != 0):
-        notes[ note ] = 0
-        notes_de[ note ] = frame
-        time = notes_db[note] / fps
-        duration = ( notes_de[note] - notes_db[note] ) / fps
-
-        if (use_snap_notes_to_grid):
-          if (first_note_time == 0):
-            first_note_time = time
-          #print ("2 time:", time , "first_note_time:",first_note_time)
-          time = snap_to_grid( time - first_note_time , notes_grid_size ) + 1
-          duration = snap_to_grid( duration , notes_grid_size )
-
-        ignore=0
-        if ( duration < prefs.minimal_duration ):
-          if ( debug_keys == 1 ):
-            print(" duration:" + str(duration) + " < minimal_duration:" + str(prefs.minimal_duration))
-          duration = prefs.minimal_duration
-          if ( prefs.ignore_minimal_duration == 1 ):
-            ignore=1
-
-        if ( debug_keys == 1 ):
-          print("keys, note released :" + str(note ) + " de = " + str(notes_de[note]) + "- db =" + str(notes_db[note]))
-          print("midi add white keys, note : " +str(note) + " time:" +str(time) + " duration:" + str(duration))
-        if ( not ignore ):
-          mf.addNote(track, notes_channel[note] , basenote+ note, time * prefs.tempo / 60.0 , duration * prefs.tempo / 60.0 , volume )
-
-          channel_has_note[ note_channel ] = 1
-          notecnt+=1
-        # coming here when use sparks is true and previous state is keypressed==1. We consider the key is released and then pressed again
-        if (keypressed==2):
-          notes[ note ] = keypressed
-          notes_db[ note ] = frame
-          notes_channel[ note ] = note_channel
-
-  xapp=0
-  if ( prefs.debug == 1 ):
-    cv2.imwrite("/tmp/frame%d.jpg" % frame, image)  # save frame as JPEG file
-
-#  success,image = vidcap.read()
-  getFrame()
-
-  frame += 1
-  framerate()
-
-  if ( frame > endframe ):
-    success = False
-
-  for event in pygame.event.get():
-   if event.type == pygame.QUIT:
-     success = False
-     pygame.quit()
-     quit()
-   elif event.type == pygame.KEYDOWN:
-    if event.key == pygame.K_SPACE:
-     success = False
-    if event.key == pygame.K_ESCAPE:
-     running = 0
-     pygame.quit()
-     quit()
-
- print("saved notes: " + str(notecnt))
-
- output_dir = os.path.dirname(outputmid)
- if output_dir:
-  os.makedirs(output_dir, exist_ok=True)
-
- if not requested_outputmid:
-  #search free id for name ...
-  fileid=0
-  while os.path.exists( outputmid ):
-   outputmid = os.path.join(DEFAULT_MIDI_DIR, os.path.splitext(ntpath.basename( filepath ))[0] + "_"+str(fileid)+ ".mid")
-   fileid+=1
-   if ( fileid > 999 ): break
- if prefs.sync_notes_start_pos:
-   mf.sync_start_pos(prefs.sync_notes_start_pos_time_delta, False)
-
- if prefs.save_to_disk_per_channel:
-   status, prefs.save_to_disk_message = mf.save_to_disk_per_channel(outputmid)
- else:
-   status, prefs.save_to_disk_message = mf.save_to_disk(outputmid)
- return status
+  output_dir = os.path.dirname(outputmid)
+  if output_dir:
+    os.makedirs(output_dir, exist_ok=True)
+  if not requested_outputmid:
+    fileid = 0
+    while os.path.exists(outputmid):
+      outputmid = os.path.join(DEFAULT_MIDI_DIR, os.path.splitext(ntpath.basename(filepath))[0] + f'_{fileid}.mid')
+      fileid += 1
+      if fileid > 999:
+        raise OSError('No unused MIDI output filename is available')
+  if prefs.sync_notes_start_pos:
+    mf.sync_start_pos(prefs.sync_notes_start_pos_time_delta * prefs.tempo / 60.0, False)
+  status = 1
+  if requested_outputmid or not prefs.save_to_disk_per_channel:
+    status, prefs.save_to_disk_message = mf.save_to_disk(outputmid)
+  if prefs.save_to_disk_per_channel and status == 1:
+    status, prefs.save_to_disk_message = mf.save_to_disk_per_channel(outputmid)
+  return status
 
 
 def doinit():
@@ -1447,30 +1186,28 @@ def doinit():
 
 def reconstruct():
   global frame
-  global showoutputpath
+  global showoutputpath, conversion_status
   helpWindow.hidden=1
   frame=prefs.startframe
   t1 = datetime.datetime.now()
-  processmidi()
+  try:
+    conversion_status = processmidi()
+  except (ValueError, OSError) as exc:
+    conversion_status = -1
+    prefs.save_to_disk_message = str(exc)
+  print(prefs.save_to_disk_message)
   t2 = datetime.datetime.now()
   print("""  processing time: {} / {} = {};  """.format( t1,t2, t2-t1 ))
-  frame=prefs.startframe
+  frame = min(max(prefs.startframe, 0), length - 1)
   getFrame(frame)
   showoutputpath = time.time() + 5
+  return conversion_status
 
 
 
 def main():
-  global pyfont
-  global mousex, mousey
-  global keyp_colormap_colors_pos
-  global keyp_colormap_pos
-  global success,image
   global endframe
-  global basenote
-  global glwindows
   global separate_note_id
-  global frame
   global width,height
   global screen
   global lastkeygrabid
@@ -1504,7 +1241,7 @@ def main():
      if event.type == pygame.QUIT:
       running = 0
       pygame.quit()
-      quit()
+      raise SystemExit(0 if conversion_status == 1 else 1)
      elif event.type == pygame.VIDEORESIZE:
        prefs.resize = 1
        prefs.resize_width = event.w
@@ -1549,7 +1286,7 @@ def main():
       if event.key == pygame.K_ESCAPE:
         running = 0
         pygame.quit()
-        quit()
+        raise SystemExit(0 if conversion_status == 1 else 1)
 
       if event.key == pygame.K_F2:
         btndown_save_settings(None)
@@ -1769,7 +1506,13 @@ def main():
     ms = clock.tick(60)
 
 
-main()
-if prefs.autoclose == 1:
-  reconstruct()
-print ('done...')
+if __name__ == '__main__':
+  try:
+    main()
+    if prefs.autoclose == 1:
+      reconstruct()
+    print('done...')
+    sys.exit(0 if conversion_status == 1 else 1)
+  finally:
+    vidcap.release()
+    pygame.quit()

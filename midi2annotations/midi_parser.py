@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from .note_schema import ExtractedNote, NoteEvent
+from .validation import finite_seconds, midi_integer
 
 try:
     import pretty_midi
@@ -33,8 +34,7 @@ class EmptyMidiError(MidiParserError):
 def midi_to_pitch_name(midi_note: int) -> str:
     """Convert a MIDI note number into scientific pitch notation."""
 
-    if not 0 <= midi_note <= 127:
-        raise ValueError(f"MIDI note must be between 0 and 127, got {midi_note}")
+    midi_note = midi_integer(midi_note, "MIDI note")
 
     octave = (midi_note // 12) - 1
     pitch_class = PITCH_CLASS_NAMES[midi_note % 12]
@@ -81,6 +81,13 @@ def normalize_notes(extracted_notes: list[ExtractedNote]) -> list[NoteEvent]:
     """Normalize raw extracted notes into canonical note events."""
 
     normalized: list[NoteEvent] = []
+    for raw_note in extracted_notes:
+        finite_seconds(raw_note.start_sec, "start_sec")
+        finite_seconds(raw_note.end_sec, "end_sec")
+        midi_integer(raw_note.pitch_midi, "pitch_midi")
+        midi_integer(raw_note.velocity, "velocity")
+        if not isinstance(raw_note.metadata, dict):
+            raise ValueError("Note metadata must be an object")
     for note_id, raw_note in enumerate(sort_notes(extracted_notes)):
         end_sec = max(raw_note.end_sec, raw_note.start_sec)
         normalized.append(

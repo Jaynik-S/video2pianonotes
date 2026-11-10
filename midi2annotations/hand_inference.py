@@ -5,21 +5,22 @@ from __future__ import annotations
 from statistics import mean
 
 from .note_schema import ChordGroup, NoteEvent
+from .validation import midi_integer
 
 
 def infer_hands(notes: list[NoteEvent], groups: list[ChordGroup], split_midi: int) -> None:
     """Infer RH/LH assignments in-place for note and group records."""
 
+    split_midi = midi_integer(split_midi, "hand split MIDI")
     if not notes or not groups:
         return
 
-    notes_by_group = {
-        group.chord_id: sorted(
-            [note for note in notes if note.chord_id == group.chord_id],
-            key=lambda note: (note.pitch_midi, note.id),
-        )
-        for group in groups
-    }
+    notes_by_group: dict[int, list[NoteEvent]] = {group.chord_id: [] for group in groups}
+    for note in notes:
+        if note.chord_id in notes_by_group:
+            notes_by_group[note.chord_id].append(note)
+    for group_notes in notes_by_group.values():
+        group_notes.sort(key=lambda note: (note.pitch_midi, note.id))
 
     lowest_pitches = [min(group.pitches_midi) for group in groups]
     highest_pitches = [max(group.pitches_midi) for group in groups]

@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass, field
 from typing import Any, Optional
 
+from .validation import finite_seconds, midi_integer
+
 
 SECONDS_FIELD_NAMES = {"start_sec", "end_sec", "duration_sec"}
 
@@ -17,6 +19,10 @@ class PipelineConfig:
     hand_split_midi: int = 60
     pretty_json: bool = True
     include_metadata: bool = True
+
+    def __post_init__(self) -> None:
+        finite_seconds(self.group_tolerance_sec, "group tolerance")
+        midi_integer(self.hand_split_midi, "hand split MIDI")
 
 
 @dataclass(frozen=True)

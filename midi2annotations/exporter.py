@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from .note_schema import ParseResult, PipelineConfig
+from .file_output import atomic_text_output
 
 
 def build_export_dict(result: ParseResult, config: PipelineConfig) -> dict[str, Any]:
@@ -36,9 +37,7 @@ def build_export_dict(result: ParseResult, config: PipelineConfig) -> dict[str, 
 def export_to_json(data: dict[str, Any], output_path: str | Path, pretty: bool = True) -> None:
     """Persist JSON output to disk."""
 
-    output = Path(output_path)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with output.open("w", encoding="utf-8") as handle:
+    with atomic_text_output(output_path) as handle:
         if pretty:
             json.dump(data, handle, indent=2, sort_keys=False)
             handle.write("\n")

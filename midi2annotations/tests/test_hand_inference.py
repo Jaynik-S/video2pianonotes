@@ -65,3 +65,36 @@ def test_single_register_passage_can_resolve_to_one_hand() -> None:
     infer_hands(notes, groups, split_midi=60)
 
     assert all(note.hand == "RH" for note in notes)
+
+
+def test_lookup_scans_notes_once_for_many_groups() -> None:
+    class CountedNotes(list):
+        scans = 0
+
+        def __iter__(self):
+            self.scans += 1
+            return super().__iter__()
+
+    notes = CountedNotes(make_note(i, 48 + i % 36, i * 0.1, i * 0.1 + 0.05) for i in range(100))
+    groups = build_chord_groups(notes, 0.03)
+    notes.scans = 0
+    infer_hands(notes, groups, 60)
+    assert notes.scans == 1
+
+
+def test_shuffled_mixed_groups_keep_midpoint_and_smoothing_assignments() -> None:
+    # The five-note chord deliberately keeps the legacy midpoint split:
+    # its 55 (below the register threshold) is nevertheless RH.
+    pitches_by_group = [[62], [57], [64], [48, 50, 52, 55, 72], [64], [40], [65]]
+    notes = [make_note(group_id * 10 + i, pitch, group_id, group_id + 0.5)
+             for group_id, pitches in enumerate(pitches_by_group)
+             for i, pitch in enumerate(pitches)]
+    groups = build_chord_groups(notes, 0.03)
+    notes.reverse()
+    infer_hands(notes, groups, 60)
+    assert [(note.id, note.hand) for note in sorted(notes, key=lambda note: note.id)] == [
+        (0, "RH"), (10, "RH"), (20, "RH"),
+        (30, "LH"), (31, "LH"), (32, "LH"), (33, "RH"), (34, "RH"),
+        (40, "RH"), (50, "LH"), (60, "RH"),
+    ]
+    assert [group.hand for group in groups] == ["RH", "RH", "RH", None, "RH", "LH", "RH"]

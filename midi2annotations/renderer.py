@@ -6,6 +6,7 @@ from dataclasses import dataclass
 import math
 
 from .quantizer import QuantizedScore, RenderNote
+from .validation import positive_integer
 
 
 @dataclass(frozen=True)
@@ -44,8 +45,7 @@ def build_hand_sequence(
 def build_render_systems(score: QuantizedScore, system_width: int) -> list[RenderSystem]:
     """Split the full score into wrapped systems with shared RH/LH column widths."""
 
-    if system_width <= 0:
-        raise ValueError("system_width must be greater than zero")
+    positive_integer(system_width, "system_width")
 
     total_columns = score.total_columns
     if total_columns == 0:

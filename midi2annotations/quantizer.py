@@ -9,6 +9,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from .validation import finite_seconds, midi_integer, positive_integer
+
 
 PITCH_NAME_PATTERN = re.compile(r"^([A-Ga-g](?:#)?)(-?\d+)$")
 VALID_HANDS = {"RH", "LH"}
@@ -20,6 +22,10 @@ class RenderConfig:
 
     time_step_sec: float = 0.05
     system_width: int = 50
+
+    def __post_init__(self) -> None:
+        finite_seconds(self.time_step_sec, "time_step_sec", positive=True)
+        positive_integer(self.system_width, "system_width")
 
 
 @dataclass(frozen=True)
@@ -67,8 +73,7 @@ def load_note_event_json(path: str | Path) -> dict[str, Any]:
     with json_path.open("r", encoding="utf-8") as handle:
         payload = json.load(handle)
 
-    if "notes" not in payload or not isinstance(payload["notes"], list):
-        raise ValueError("Input JSON must contain a top-level 'notes' array")
+    _validate_payload(payload)
     return payload
 
 
@@ -79,8 +84,8 @@ def quantize_note_events(
 ) -> QuantizedScore:
     """Convert note-event JSON into a fixed-grid quantized score."""
 
-    if time_step_sec <= 0:
-        raise ValueError("time_step_sec must be greater than zero")
+    time_step_sec = finite_seconds(time_step_sec, "time_step_sec", positive=True)
+    _validate_payload(payload)
 
     quantized_notes: list[RenderNote] = []
     rh_columns: dict[int, list[RenderNote]] = {}
@@ -119,9 +124,32 @@ def load_and_quantize_json(path: str | Path, time_step_sec: float) -> QuantizedS
 def quantize_start_time(start_sec: float, time_step_sec: float) -> int:
     """Convert a note onset time into a stable column index using half-up rounding."""
 
-    if start_sec < 0:
-        raise ValueError("start_sec must be non-negative")
-    return int(math.floor((start_sec / time_step_sec) + 0.5))
+    start_sec = finite_seconds(start_sec, "start_sec")
+    time_step_sec = finite_seconds(time_step_sec, "time_step_sec", positive=True)
+    position = start_sec / time_step_sec
+    if not math.isfinite(position):
+        raise ValueError("start_sec / time_step_sec is too large to quantize")
+    column = math.floor(position)
+    fraction = position - column
+    # Correct one-ULP division drift only at a fractional half-grid boundary.
+    if fraction >= 0.5 or (fraction > 0 and 0.5 - fraction <= math.ulp(position)):
+        column += 1
+    return column
+
+
+def _validate_payload(payload: Any) -> None:
+    if not isinstance(payload, dict):
+        raise ValueError("Input JSON root must be an object")
+    if not isinstance(payload.get("notes"), list):
+        raise ValueError("Input JSON must contain a top-level 'notes' array")
+    if not isinstance(payload.get("metadata", {}), dict):
+        raise ValueError("Input JSON metadata must be an object")
+    duration = payload.get("metadata", {}).get("duration_sec")
+    if duration is not None:
+        finite_seconds(duration, "metadata.duration_sec")
+    for index, note in enumerate(payload["notes"]):
+        if not isinstance(note, dict):
+            raise ValueError(f"notes[{index}] must be an object")
 
 
 def normalize_pitch_name(pitch_name: str) -> tuple[str, int]:
@@ -139,16 +167,23 @@ def _build_render_note(raw_note: dict[str, Any], time_step_sec: float) -> Render
         pitch_label, octave = normalize_pitch_name(str(raw_note["pitch_name"]))
         hand = str(raw_note["hand"])
         start_sec = float(raw_note["start_sec"])
-        pitch_midi = int(raw_note["pitch_midi"])
+        pitch_midi = midi_integer(raw_note["pitch_midi"], "pitch_midi")
         note_id = int(raw_note["id"])
         chord_id = int(raw_note["chord_id"])
     except KeyError as exc:
         raise ValueError(f"Missing required note field: {exc.args[0]}") from exc
-    except (TypeError, ValueError) as exc:
+    except (TypeError, ValueError, OverflowError) as exc:
         raise ValueError(f"Invalid note value: {exc}") from exc
 
     if hand not in VALID_HANDS:
         raise ValueError(f"Unsupported hand value '{hand}'. Expected one of {sorted(VALID_HANDS)}")
+    for field in ("end_sec", "duration_sec"):
+        if field in raw_note:
+            finite_seconds(raw_note[field], field)
+    if "velocity" in raw_note:
+        midi_integer(raw_note["velocity"], "velocity")
+    if not isinstance(raw_note.get("metadata", {}), dict):
+        raise ValueError("Note metadata must be an object")
 
     return RenderNote(
         id=note_id,

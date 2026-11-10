@@ -55,18 +55,6 @@ def DrawQuad(vx,vy,vx2,vy2) -> None:
 		glCallList(Gl.listQuad1)
 		glPopMatrix()
 
-def DrawQuad_old(x,y,x2,y2, texx=1, texy=-1) -> None:
-	glBegin(GL_QUADS)
-	glTexCoord2f(0, texy)
-	glVertex2f(x, y)
-	glTexCoord2f(texx, texy)
-	glVertex2f(x2, y)
-	glTexCoord2f(texx, 0)
-	glVertex2f(x2, y2)
-	glTexCoord2f(0, 0)
-	glVertex2f(x, y2)
-	glEnd()
-
 def DrawRect(vx,vy,vx2,vy2,w=1) -> None:
 	glLineWidth(w)
 	if Gl.listRect1 == -1 :
@@ -91,27 +79,6 @@ def DrawRect(vx,vy,vx2,vy2,w=1) -> None:
 		glScalef(vx2-vx,vy2-vy,1)
 		glCallList(Gl.listRect1)
 		glPopMatrix()
-
-def DrawRect_old(x,y,x2,y2,w=1) -> None:
-	glLineWidth(w)
-	glBegin(GL_LINE_LOOP)
-	glVertex2f(x, y)
-	glVertex2f(x2, y)
-	glVertex2f(x2, y2)
-	glVertex2f(x, y2)
-	glEnd()
-
-def DrawQuadT(x,y,x2,y2) -> None:
-	glBegin(GL_QUADS)
-	glTexCoord2i(0, 1)
-	glVertex2f(x, y)
-	glTexCoord2i(1, 1)
-	glVertex2f(x2, y)
-	glTexCoord2i(1, 0)
-	glVertex2f(x2, y2)
-	glTexCoord2i(0, 0)
-	glVertex2f(x, y2)
-	glEnd()
 
 def DrawTriangle(x,y, s,r=0) -> None:
 	glBegin(GL_TRIANGLES)
@@ -152,8 +119,6 @@ def getTextSize(text) -> list[int]:
 
 
 def RenderText(x,y, text) -> None:
-	global fontChars
-	global fonts
 	glPushAttrib(GL_ENABLE_BIT)
 
 	glDisable(GL_DEPTH_TEST)
@@ -219,9 +184,6 @@ def RenderText(x,y, text) -> None:
 	glPopAttrib()
 
 def GenFontTexture() -> None:
-	global fontChars
-	global fonts
-	global fontSize
 
 	#surface
 	texture_buffer_surf = pygame.Surface((512, 512))
