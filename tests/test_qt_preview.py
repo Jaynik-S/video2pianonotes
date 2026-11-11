@@ -71,6 +71,22 @@ def test_selection_modifiers_and_selected_drag_preserve_group(canvas):
     assert started.count() == finished.count() == 1
 
 
+@pytest.mark.parametrize('replace_model', [False, True])
+def test_shorter_calibration_drops_invalid_shift_selection_anchor(canvas, replace_model):
+    import copy
+    from video2midi.calibration import Calibration
+    click_key(canvas, 3)
+    settings = copy.deepcopy(canvas.calibration.settings) if replace_model else canvas.calibration.settings
+    settings.keys_pos_cnt = 1
+    settings.keys_pos[:] = [[20., 40.]]
+    calibration = Calibration(settings, 100, 50) if replace_model else canvas.calibration
+    canvas.set_calibration(calibration)
+    click_key(canvas, 0, Qt.ShiftModifier)
+    assert canvas.selection == {0}
+    QTest.keyClick(canvas, Qt.Key_Right)
+    assert canvas.calibration.point(0)[0] == 21
+
+
 def test_escape_restores_drag_and_emits_cancel(canvas):
     click_key(canvas, 1)
     before = [list(p) for p in canvas.calibration.settings.keys_pos]

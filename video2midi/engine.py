@@ -216,5 +216,6 @@ def convert_video(
             raise OSError(message)
         outputs.extend(output.with_name(f'{output.stem}_channel_{channel+1}{output.suffix}')
                        for channel in channels)
-    message = f'Saved {len(midi.notes)} notes to {output}'
+    destination = str(outputs[0]) if len(outputs) == 1 else f'{len(outputs)} MIDI files in {output.parent}'
+    message = f'Saved {len(midi.notes)} notes to {destination}'
     return ConversionResult('partial' if partial else 'saved', tuple(outputs), len(midi.notes), message)

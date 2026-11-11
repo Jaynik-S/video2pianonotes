@@ -126,7 +126,7 @@ class SettingsPanel(QWidget):
         self.program.setRange(0, 127)
         commit_on_edit(self.program, lambda: self.color_value('keyp_colors_channel_prog', self.program.value()))
         midi.addRow('Selected color program (0–127)', self.program)
-        self.check(midi, 'save_to_disk_per_channel', 'Also export each MIDI channel')
+        self.check(midi, 'save_to_disk_per_channel', 'Export MIDI files per channel')
         self.split = QSpinBox()
         self.split.setRange(-1, 143)
         self.split.setSpecialValueText('Off')
@@ -246,6 +246,7 @@ class SettingsPanel(QWidget):
         values = s.keyp_colors_alternate_sensitivity
         self.reference_delta.setValue(values[index] if index < len(values) else 0)
         self.reference_delta.blockSignals(False)
+        self.reference_delta.setEnabled(s.use_alternate_keys and bool(self.selection))
 
     def color_value(self, name, value):
         if self.settings is None:

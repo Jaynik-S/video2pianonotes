@@ -289,6 +289,38 @@ def test_save_commits_pending_numeric_text(loaded_window, monkeypatch, tmp_path)
     assert load_settings(target).tempo == 137
 
 
+def test_reference_sensitivity_follows_pin_selection(loaded_window):
+    w = loaded_window
+    w.apply_changes({'use_alternate_keys': True}, 'Use reference colors')
+    assert not w.sidebar.reference_delta.isEnabled()
+    w.canvas.select_all()
+    assert w.sidebar.reference_delta.isEnabled()
+    w.canvas.selection.clear()
+    w.selection_changed()
+    assert not w.sidebar.reference_delta.isEnabled()
+
+
+def test_channel_midi_extension_collision_requires_confirmation(loaded_window, monkeypatch, tmp_path):
+    w = loaded_window
+    w.output_path = tmp_path/'score.midi'
+    w.output_edit.setText(str(w.output_path))
+    w.settings.save_to_disk_per_channel = True
+    channel = tmp_path/'score_channel_1.midi'
+    channel.write_bytes(b'previous MIDI')
+    prompts = []
+    def decline(*args):
+        prompts.append(args[2])
+        return QtWidgets.QMessageBox.No
+    monkeypatch.setattr(QtWidgets.QMessageBox, 'question', decline)
+    w.start_conversion()
+    if w._converting:
+        w.conversion_controller.stop('cancel')
+        wait_until(lambda: not w._converting)
+    assert prompts and str(channel) in prompts[0]
+    assert channel.read_bytes() == b'previous MIDI'
+    assert not w.output_path.exists()
+
+
 def test_central_full_workflow_runs_real_qt_export_and_annotations(clip, monkeypatch, tmp_path):
     from pathlib import Path
     import json
@@ -329,3 +361,19 @@ raise SystemExit(main(sys.argv[1:]))
     assert (tmp_path/'data/annotations/piano.txt').exists()
     assert (tmp_path/'data/annotations/piano.html').exists()
     assert not list(midi.parent.glob('.v2m-*'))
+
+
+@pytest.mark.parametrize('per_channel', [False, True])
+def test_repeated_default_exports_keep_original_filename_stem(loaded_window, tmp_path, per_channel):
+    w = loaded_window
+    w.binding_output = w._custom_output = False
+    w.output_edit.setReadOnly(False)
+    w.output_path = tmp_path/'repeated.mid'
+    w.output_edit.setText(str(w.output_path))
+    w.settings.save_to_disk_per_channel = per_channel
+    for _ in range(3):
+        w.start_conversion()
+        wait_until(lambda: not w._converting)
+    suffix = '_channel_1' if per_channel else ''
+    for stem in ['repeated', 'repeated_0', 'repeated_1']:
+        assert (tmp_path/f'{stem}{suffix}.mid').is_file()

@@ -43,6 +43,17 @@ def test_metadata_reads_source_dimensions_and_frame_count(conversion):
     assert (info.path, info.width, info.height, info.fps, info.frame_count) == (conversion.source, 160, 80, 25, 48)
 
 
+def test_channel_only_success_message_names_a_generated_file(conversion):
+    from dataclasses import replace
+    from video2midi.engine import convert_video
+    conversion.settings.save_to_disk_per_channel = True
+    conversion.settings.keyp_colors_channel = [0]*len(conversion.settings.keyp_colors)
+    result = convert_video(replace(conversion, explicit_output=False))
+    assert len(result.outputs) == 1
+    assert str(result.outputs[0]) in result.message
+    assert not conversion.output.exists()
+
+
 def test_cancel_before_start_creates_no_output_directory(conversion):
     from video2midi.engine import ConversionRequest, convert_video
     output = conversion.output.parent / 'not-created' / 'result.mid'

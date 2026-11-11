@@ -66,6 +66,8 @@ class VideoPreview(QWidget):
         self._cancel_gesture()
         self.calibration = calibration
         valid = set(range(len(calibration.settings.keys_pos))) if calibration else set()
+        if self._selection_anchor not in valid:
+            self._selection_anchor = None
         self._set_selection(self.selection & valid)
         self._detections = ()
         self.update()

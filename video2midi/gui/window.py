@@ -714,7 +714,7 @@ class MainWindow(QMainWindow):
                 raise ValueError('Choose a MIDI output path different from the source video.')
             candidates = [self.output_path]
             if self.settings.save_to_disk_per_channel:
-                candidates += [self.output_path.with_name(self.output_path.stem+f'_channel_{i}.mid') for i in range(1, 17)]
+                candidates += [self.output_path.with_name(self.output_path.stem+f'_channel_{i}'+self.output_path.suffix) for i in range(1, 17)]
             existing = [p for p in candidates if p.exists()]
             if existing and self._custom_output:
                 answer = QMessageBox.question(self, 'Replace MIDI outputs?', 'Replace these files?\n'+'\n'.join(str(p) for p in existing), QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
@@ -770,9 +770,8 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage(result.message)
         if result.status in ('saved', 'partial'):
             self.exit_code = 0
-            if result.outputs:
-                self.output_path = Path(result.outputs[0])
-                self.output_edit.setText(str(self.output_path))
+            # Keep the requested stem for repeat exports; the engine reports
+            # the numbered aggregate/channel paths in the result and status.
             self.folder_button.show()
             print(result.message, flush=True)
             for output in result.outputs:

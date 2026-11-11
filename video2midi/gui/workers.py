@@ -136,6 +136,7 @@ class PreviewController(QObject):
         self._inflight = False
         self._closing = False
         self._failed = False
+        self._restoring = False
         self._thread.start()
 
     @property
@@ -152,6 +153,7 @@ class PreviewController(QObject):
         self._calibration = None
         self._delivered_index = None
         self._failed = False
+        self._restoring = False
         self._dispatch()
 
     def seek(self, index):
@@ -182,7 +184,7 @@ class PreviewController(QObject):
         command = {'generation': self._generation, 'frame_revision': self._frame_revision,
                    'detection_revision': self._detection_revision, 'index': self._target}
         if self._opened_generation != self._generation:
-            command.update(kind='open', path=self._path)
+            command.update(kind='open', path=self._path, restore=self._restoring)
         elif self._delivered_index != self._target:
             command['kind'] = 'seek'
         elif self._calibration is not None:
@@ -209,11 +211,16 @@ class PreviewController(QObject):
             return
         if 'error' in response:
             self._failed = response['kind'] == 'open'
-            if response['kind'] == 'open' and self._active_path is not None:
+            if response['kind'] == 'open' and self._active_path is not None and not response.get('restore'):
+                # An ignored successful open may have replaced the worker's capture.
+                # Reopen the last committed source before exposing any more frames.
                 self._path = self._active_path
-                self._target = self._delivered_index = self._active_index
-                self._opened_generation = self._generation
+                self._target = self._active_index
+                self._delivered_index = self._opened_generation = None
                 self._failed = False
+                self._restoring = True
+            elif response.get('restore'):
+                self._restoring = False
             if response['kind'] == 'seek':
                 self._delivered_index = self._target
             self.error.emit(response['error'])
@@ -222,8 +229,10 @@ class PreviewController(QObject):
         if response['kind'] == 'open':
             self._opened_generation = self._generation
             self._active_path = response['path']
+            self._restoring = False
             self._target = min(self._target, response['info'].frame_count - 1)
-            self.loaded.emit(response['info'])
+            if not response.get('restore'):
+                self.loaded.emit(response['info'])
             if response['generation'] != self._generation:
                 self._dispatch()
                 return

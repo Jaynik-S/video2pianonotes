@@ -202,6 +202,49 @@ def test_failed_replacement_preserves_loaded_capture(app, video):
         until(app, lambda: not controller.is_running)
 
 
+def test_stale_success_then_latest_open_failure_restores_committed_source(app, tmp_path, monkeypatch):
+    import cv2
+    import video2midi.engine as engine
+    old, stale = tmp_path / 'old.avi', tmp_path / 'stale.avi'
+    for path, value in [(old, 10), (stale, 200)]:
+        writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*'FFV1'), 10, (32, 24))
+        assert writer.isOpened()
+        for _ in range(6):
+            writer.write(np.full((24, 32, 3), value, np.uint8))
+        writer.release()
+    entered, release = threading.Event(), threading.Event()
+    inspect = engine.inspect_video
+
+    def slow_inspect(path):
+        if str(path) == str(stale):
+            entered.set()
+            assert release.wait(3)
+        return inspect(path)
+
+    monkeypatch.setattr(engine, 'inspect_video', slow_inspect)
+    controller = PreviewController()
+    loaded = QSignalSpy(controller.loaded)
+    frames, errors = QSignalSpy(controller.frameReady), QSignalSpy(controller.error)
+    try:
+        controller.open(str(old))
+        until(app, lambda: frames.count() == 1)
+        assert frames.at(0)[1][0, 0, 0] == 10
+        controller.open(str(stale))
+        until(app, entered.is_set)
+        controller.open(str(tmp_path / 'missing.avi'))
+        release.set()
+        until(app, lambda: errors.count() == 1)
+        controller.seek(5)
+        until(app, lambda: frames.at(frames.count() - 1)[0] == 5)
+        assert frames.at(frames.count() - 1)[1][0, 0, 0] == 10
+        assert loaded.count() == 1
+        assert str(loaded.at(0)[0].path) == str(old)
+    finally:
+        release.set()
+        controller.shutdown()
+        until(app, lambda: not controller.is_running)
+
+
 def test_repeated_quick_conversions_wait_for_native_thread_cleanup(app, monkeypatch):
     import video2midi.engine as engine
     from types import SimpleNamespace
