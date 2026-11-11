@@ -1,206 +1,138 @@
-# video2midi
-youtube synthesia video to midi, just for fun )
+# Video-to-MIDI desktop workspace
 
-Воссоздание midi с видео роликов synthesia и ей подобным..
-![Alt text](docs/mainwindow.png?raw=true "main window")
+A native Windows calibration interface built with PySide6 Qt Widgets. It uses
+OpenCV and the existing Synthesia-style color detector, note tracker and MIDI
+writer. Playback is silent. Calibration remains manual and pin based.
 
-!!! 01 Nov 2024 I wrote a small site where everyone can share their MIDI files. So you can share your recreated MIDI on it. So everyone can use your MIDI for example for learning or just listening. And we can create a big database with good midi.. [https://midishare.svsdval.ru/](https://midishare.svsdval.ru/) (no authentication required)
+## Setup and launch
 
-[Mo Beigi's (محمد قاسم بیگی), article in which the author describes in detail his process of recreating the perfect midi.](https://mobeigi.com/blog/music/creating-perfect-midi-files-from-synthesia-piano-videos/)  (Thanks to Mo Beigi for permission to add this good article.)
+Use Python 3.10+ and an x64 Python environment on Windows. From the repository
+root, install the full project requirements and launch its central CLI:
 
-[Video example on YouTube, creating midi from hybrid synthesia video & real piano video2midi 0.4.5.2](https://www.youtube.com/watch?v=5M-Q62Rhk54)
-
-[Video example on YouTube, creating 2 channels midi, version video2midi 0.3.9.1](https://www.youtube.com/watch?v=NkAPkb7i2Ec)
-
-[Video example on YouTube, creating 6 channels midi, version video2midi 0.3.9.1](https://www.youtube.com/watch?v=seJz35iDKVY)
-
-[Video example on YouTube, creating 2 channels midi, version video2midi 0.3.0](https://youtu.be/AY0wME73Z98)
-
-[Manual "How to" Or "How to use video2midi after installing"](https://github.com/svsdval/video2midi/wiki/First-steps,-or-How-to-use-after-installing)
-
-GH already added new [discuss functionality](https://github.com/svsdval/video2midi/discussions) so we can talk without opening an issue... if you have any questions or comments, [you can open discuss](https://github.com/svsdval/video2midi/discussions) or you can write to [whatsapp](https://api.whatsapp.com/send/?phone=79635368469&text&app_absent=0) / [telegram](https://t.me/svsd_val) , i'll try to answer / help  ;)
-
-
-# EN:
-# Dependencies
-
-- python-opengl
-- python-opencv
-- python-pygame
-- python-midiutil
-
-# Install dependencies
-
-#### Debian based Linux:
-```bash
-sudo apt install python-opencv python-pygame python-midiutil python-opengl
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
 ```
 
-#### Arch Linux:
-```bash
-sudo pacman -S hdf5 python-opencv python-pygame python-opengl
-# Venv
-pip install midiutil
-```
-Or thanks to C0rn3j you can install video2midi just from AUR now using your favorite AUR helper:
-```bash
-yay -S video2midi-git
+Choose a video workflow to select a local file or YouTube URL. Downloads require
+FFmpeg on PATH. The standalone workspace accepts the original module arguments:
+
+```powershell
+.\.venv\Scripts\python.exe -m video2midi.v2m
+.\.venv\Scripts\python.exe -m video2midi.v2m data/videos/song.mp4 --config video2midi/.v2m.ini --output-midi data/midi/song.mid
 ```
 
-#### Windows + Anaconda (Python 3.9+):
-- [Read these instructions to use video2midi from GitHub on Windows](https://github.com/svsdval/video2midi/wiki/Using-video2midi-from-github-on-Windows)
+An explicit output path is fixed in the workspace so pipeline staging stays
+reliable. Without one, the workspace suggests `data/midi/<video>.mid` and avoids
+replacing existing MIDI outputs. MIDI-only and annotation CLI commands continue
+to work independently of opening the desktop interface.
 
-# Usage
+## Calibrate and convert
 
-Download the video with your favorite melody (I recommend 720p), or use the repo root `run.sh` to fetch it with `yt-dlp`, then launch the program, adjust the keys in it, press Q and after the processing completes a MIDI file will be created.
+1. Open a video and move to a useful frame with highlighted piano keys. Use the
+   timeline, frame field, frame buttons or silent playback.
+2. Select all pins and drag the keyboard into place. Adjust the selected span
+   or Alt+wheel to fit its width. Select white or black pins to adjust their rows.
+3. Use individual selection, Ctrl-click or Shift-click to tune a pin or region.
+   Drag or nudge with arrows; the toolbar controls the pixel increment and anchor.
+   Numeric First X/Y and Span fields allow precise placement.
+4. Select a color-map entry and choose **Pick from video**, then click a lit key.
+   Set the MIDI channel for that color. Repeat for white/black note colors as
+   required. Black RGB entries are disabled colors.
+5. Set the base octave, sensitivity, output tempo and conversion range. Preview
+   pins reflect the existing detector; sparks retain their separate preview
+   and conversion policies. Hollow dashed pins indicate color matches filtered
+   by the spark check. Frame indices start at zero; the range end is inclusive.
+6. Save the calibration and choose **Export MIDI**. With Close after export
+   enabled, the window closes after a successful export and the central launcher
+   continues the requested downstream stages. With it disabled, close the window
+   when ready to return to the terminal workflow.
 
-##### GNU/Linux:
-```bash
-python3 -m video2midi.v2m ./data/videos/synthesia_video.mkv
+Pin positions remain stable across resizing, sidebar movement, display scaling,
+zoom and pan. Spacing and rotation transform existing adjustments. **Rebuild pin
+layout** intentionally generates a new keyboard pattern; Undo restores the old
+layout. The pattern fields in Layout tools apply when rebuilding.
+
+## Keyboard and mouse
+
+Canvas shortcuts apply when the preview has focus. Text fields keep their normal
+editing shortcuts.
+
+| Action | Control |
+| --- | --- |
+| Select one / toggle / continuous key range | Click / Ctrl-click / Shift-click |
+| Select rectangle / add rectangle | Drag empty space / Ctrl-drag |
+| Select all pins | Ctrl+A |
+| Move selected pins | Drag or arrow keys |
+| Fine / coarse nudge | Shift ?0.1 / Ctrl ?10 |
+| Selected horizontal spacing | Alt+wheel; Shift+Alt+wheel for finer steps |
+| Zoom / pan | Ctrl+wheel / middle-drag |
+| Frame backward / forward | Comma / period |
+| Jump 100 frames backward / forward | Page Down / Page Up |
+| First / last frame | Home / End |
+| Play / pause | Space |
+| Set start / end frame | S / E |
+| Export MIDI | Q in preview, or Ctrl+Enter |
+| Undo / redo | Ctrl+Z / Ctrl+Y |
+| Save calibration / Save As | Ctrl+S or F2 / Ctrl+Shift+S |
+| Load calibration | Ctrl+Shift+O or F3 |
+| Cancel gesture or eyedropper | Escape |
+| Shortcut reference | F1 |
+
+During conversion, Space means **Stop and save partial**, and Escape means
+**Cancel**. Partial export closes active notes at the boundary after the last
+processed frame. Cancellation creates no output for the current conversion;
+completed exports from earlier runs remain intact.
+
+## Settings and compatibility
+
+The shared startup profile is `video2midi/.v2m.ini`; `--config` selects another.
+Save initially uses the per-video `<video>.ini`. Explicit Load or Save As selects
+an active profile destination for subsequent Save operations. Saving is atomic;
+unknown INI keys and sections survive, including when saving to another file.
+Invalid loads leave the current calibration intact.
+
+New metadata records the calibration reference width/height. Legacy `resize=1`
+profiles retain their recorded dimensions and original sampling arithmetic.
+Older `resize=0` profiles lack the automatically fitted window size: source video
+dimensions are assumed. **Layout tools ? Legacy coordinate size** can restore
+that original reference explicitly. Opening a profile does not rewrite it.
+
+Advanced sections preserve per-color sensitivity, alternate unpressed reference
+colors, per-pin offsets, sparks, neighboring-key suppression, minimum duration,
+overlap, onset synchronization, grid snapping, MIDI formats, program changes,
+forced two-channel splitting and per-channel exports. The split pin and lower
+indices use MIDI channel 2; higher indices use channel 1, matching the original
+converter. Tempo is expressed in BPM; video timing remains absolute source-frame
+time. Trimming the range does not move notes to time zero.
+
+Video decoding and conversion use separate worker-owned captures. Preview
+requests are coalesced and its frame cache is bounded. Conversion processes every
+frame independently of preview playback. Loading, seeking, worker errors and
+output paths appear in the workspace; the launcher only continues after a
+successful staged MIDI export.
+
+## Development
+
+`engine.py` performs conversion without importing a GUI framework. `calibration.py`
+contains reference-space geometry and transforms. `prefs.py` and `settings.py`
+provide session settings and backward-compatible INI APIs. `gui/` contains native
+controls, the painted canvas and Qt worker controllers; `v2m.py` is an import-safe
+CLI entrypoint. `transcription.py` and `midi.py` retain the existing recognition,
+note tracking and MIDI generation logic.
+
+Run the tests from the repository root with the same environment:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest
 ```
 
-##### Windows + Anaconda (Python 3.9+):
-  In the Start menu, search for and open Anaconda command prompt:
-  ```bash
-  cd path to video2pianonotes
-  python -m video2midi.v2m data/videos/synthesia_video.mkv
-  ```
+Qt tests select an offscreen platform for automation. Native Windows rendering,
+playback and DPI checks should also be performed when changing presentation or
+worker scheduling. The original synthetic MIDI event baselines remain in the
+regression suite; successful execution alone is insufficient proof of parity.
 
-  Controls:
-  * **h** - show/hide this help
-  * **q** - begin to recreate midi
-  * **s** - set start frame, (mods : shift, set processing start frame to the beginning)
-  * **e** - set end frame, (mods : shift, set processing end frame to the ending), on some formats, it does not work correctly, it seems like an OpenCV bug
-  * **p** - if the key is specified, it will forcibly divide the output into 2 channels regardless of the settings. Splitting will be carried out depending on the position of the key relative to the specified key. Used on video with one key color.
-  * **o** - enable or disable the ability to recognize the overlap of keys with each other. In this case, at the moment of overlapping, the end of one note and the beginning of another will be created.
-  * **i** - enable or disable ignore/lengthening of notes with minimal duration ( if enabled the notes whose duration will be less than that specified will be ignored. If disabled the notes whose duration will be less than that specified will be automatically equated to the minimum duration.)
-  * **r** - enable or disable resize function
-  * **Mouse wheel** - keys adjustment
-  * **Left mouse button** - dragging the selected key / select color from the color map
-  * **CTRL + Left mouse button** - update selected color in the color map
-  * **CTRL + 0** - disable selected color in the color map
-  * **Right mouse button** - dragging all keys, if the key is selected, the transfer is carried out relative to it.
-  * **Arrows** - keys adjustment (mods : shift)
-  * **PageUp/PageDown** - scrolling video (mods : shift)
-  * **Home/End** - go to the beginning or end of the video
-  * **F2/F3** - save / load settings.
-  * **[ / ]** - change base octave
-  * **Escape** - quit
-  * **Space** - abort re-creation and save midi file to disk
-
-
-# How it works
-
-We scan the virtual keyboard, frame by frame, and write the keys to a MIDI file...
-
-![Alt text](docs/frame47.jpg?raw=true "input from image")
-
-# Additional features
-
-The shared default settings live in `video2midi/.v2m.ini`. You can still save per-video sidecar settings next to the source media as `<video>.ini`.
-
-You can also customize the separation into channels depending on the color of the key. To do this, you need to modify the color matching to the midi channel of the track in the `v2m.ini` file.
-By default, each key color will be recorded in its own channel, so if you want to combine the channels, simply specify the same numbers for different colors.
-
-```python
-color_channel_accordance = 0,0, 1,1, 2,2, 3,3, 4,4, 5,5
-```
-
-![Alt text](docs/multichannel.png?raw=true "multi channel midi export")
-
-You can customize the channel mapping to a MIDI instrument. To do this, in the v2m.ini file, you need to modify the correspondence of the midi channel to the instrument.
-The default all channels is 0 midi instrument.
-
-```python
-channel_prog_accordance = 0,0, 0,0, 0,0, 0,0, 0,0, 0,0
-```
-
-# RU:
-
-## зависимости
-
-- python-opengl
-- python-opencv
-- python-pygame
-- python-midiutil
-
-## установка зависимостей.
-
-#### Debian based Linux:
-```bash
-sudo apt install python-opencv python-pygame python-midiutil python-opengl
-```
-
-#### Arch Linux:
-```bash
-sudo pacman -S hdf5 python-opencv python-pygame python-opengl
-# Venv
-pip install midiutil
-```
-
-#### Windows + Anaconda (python 3.9+):
- - [Читаем эту инструкцию что бы юзать video2midi под Windows](https://github.com/svsdval/video2midi/wiki/Using-video2midi-from-github-on-Windows)
-
-## использование
-
- Скачиваем видео с понравившейся мелодией ( рекомендую 720p ) , либо используем корневой `run.sh`, который скачает ролик через `yt-dlp`, запускаем программу, в ней регулируем клавиши жмём Q и после завершения работы будет создан midi файл.
-
-##### GNU/Linux:
-  ```bash
-  python3 -m video2midi.v2m ./data/videos/synthesia_video.mkv
-  ```
-
-##### Windows + Anaconda (python 3.9+):
- in start menu search and open Anaconda command prompt:
-  ```bash
-  cd path to video2pianonotes
-  python -m video2midi.v2m data/videos/synthesia_video.mkv
-  ```
-
-## Управление:
-  * **h** - показать/спрятать помощь
-  * **q** - приступить к воссозданию midi
-  * **s** - Установить начальный кадр обработки (модификатор: shift, сброс на начальный кадр видео)
-  * **e** - Установить конечный кадр обработки (модификатор: shift, сброс на конечный кадр видео), на некоторых форматах, не работает корректно, похоже на баг OpenCV
-  * **p** - Если клавиша указана, принудительно разделит вывод на 2 канала не зависимо от настроек. Раздиление будет проведено в зависимости от положения клавиши относительно указаной клавиши. Используется на видео с одним цветом клавиш.
-  * **o** - Включить/выключить возможность распознавать перекрытие клавиш друг другом. В данном случае в момент перекрытия будет создано окончание одной ноты и начало другой.
-  * **i** - Включить/выключить игнорирование/удлинение нот меньше минимальной длительности ноты ( Если включено данные ноты не будут записаны в midi. Если выключено ноты длительность которых будет меньше указанной будут автоматически приравнены минимальной длительности. )
-  * **r** - Включить/выключить функцию масштабирования
-  * **Mouse wheel** - подстройка клавиш
-  * **Левая кнопка мыши** - перетаскивание выбранной клавиши / выбор цвета из карты цветов.
-  * **CTRL + Левая кнопка мыши** - обновить выбранный цвет к карте цветов.
-  * **Правая кнопка мыши** - перетаскивание всех клавиш, если клавиша выбрана, перенос осуществляется относительно неё
-  * **CTRL + 0** - Выключить выбранный цвет.
-  * **Стрелки** - подстройка клавиш (модификатор: shift)
-  * **PageUp/PageDown** - прокрутка видео (модификатор: shift, шаг по кадру)
-  * **Home/End** - переход в начало или конец видео
-  * **[ / ]** - изменить базовую октаву
-  * **F2/F3** - записать / загрузить настройки.
-  * **ESCAPE** - выход / quit
-  * **SPACE** - прервать воссоздание и записать midi файл на диск / abort re-creation and save midi file to disk
-
-## как это работает
-
-Кадр за кадром сканируется видео поток отслеживая изменения виртуальной клавиатуры после всё что зафиксировано дампим на винт.
-
-![Alt text](docs/frame47.jpg?raw=true "input from image")
-
-# Дополнительные возможности
-
-Базовый конфиг лежит в `video2midi/.v2m.ini`, а настройки конкретного ролика по-прежнему можно сохранять рядом с исходным видео как `<video>.ini`.
-
-Вы можете настроить разбиение на каналы в зависимости от цвета клавиши. Для этого в файле v2m.ini нужно поправить соответствие цвета каналу midi трека.
-По умолчанию каждый цвет активирующий клавишу будет записан в собственный канал, таким образом если хотите объединить каналы просто укажите для разных цветов одинаковые номера.
-
-```python
-color_channel_accordance = 0,0, 1,1, 2,2, 3,3, 4,4, 5,5
-```
-
-![Alt text](docs/multichannel.png?raw=true "multi channel midi export")
-
-Вы можете настроить соотнесение канала к MIDI инструменту. Для этого в файле v2m.ini нужно поправить соответствие канала midi инструменту.
-По умолчанию канал равен 0 midi инструменту
-
-```python
-channel_prog_accordance = 0,0, 0,0, 0,0, 0,0, 0,0, 0,0
-```
+This converter originated from [svsdval/video2midi](https://github.com/svsdval/video2midi).
+The original visual examples and installation screenshots remain in `docs/` as
+historical reference.

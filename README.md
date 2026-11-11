@@ -27,6 +27,10 @@ video2pianonotes/
 ---
 
 ## Setup
+
+Use **Python 3.10 or newer**. On Windows, use an **x64 Python environment** for
+the validated OpenCV and PySide6 desktop stack.
+
 ```bash
 python -m pip install -r requirements.txt
 ```
@@ -62,9 +66,10 @@ Choose a workflow:
   locations/names, the video INI, JSON options, grouping tolerance, RH/LH split,
   render time step, wrapping width, or export formats. MIDI workflows can also
   export JSON only.
-- Video conversion still opens the existing calibration GUI. Adjust it as usual
-  and press **Q** to convert; annotation stages then continue automatically for
-  the full pipeline.
+- Video conversion opens the native **PySide6 calibration workspace**. Adjust
+  the pins, sample the key colors, and choose **Export MIDI** (Q with the preview
+  focused, or Ctrl+Enter). Annotation stages continue after successful export
+  and closing the video workspace. Close-after-export is enabled by default.
 - Existing output files require confirmation in interactive mode. Downloaded
   videos with an existing title receive a numbered suffix instead of replacing
   a local video.
@@ -74,6 +79,36 @@ Choose a workflow:
 The menu discovers inputs and chooses default outputs relative to the repository,
 even when you launch `main.py` from another directory. Manually entered relative
 paths can refer to your current directory or the repository.
+
+### Video calibration workspace
+
+Run `python main.py video` to open the desktop workspace, or pass a video path
+directly. The preview supports silent playback, frame stepping, zoom and pan.
+Settings appear in a resizable sidebar; advanced detection and output options
+remain available in collapsed sections.
+
+- Click a pin; Ctrl-click adds/removes pins; Shift-click selects a key range.
+  Drag empty space for a rectangle selection, or Ctrl+A to select all pins.
+- Drag the selection or use arrows to move it. Shift gives finer movement,
+  Ctrl gives larger movement, and the toolbar sets the base pixel increment.
+- Alt+wheel adjusts selected spacing; Shift+Alt+wheel makes smaller changes.
+  Numeric X/Y/span fields, first/center/last anchors, rotation and row selection
+  make regional and global adjustments precise without rebuilding the pins.
+- Ctrl+wheel zooms; middle-drag pans; Fit and 100% set the view. Resizing and
+  zooming do not change the engine's sample pixels.
+- Select a color-map entry and choose **Pick from video** to sample its color.
+  Ctrl+Z/Y undo and redo calibration/settings edits. F1 lists all shortcuts.
+
+Existing INI profiles are supported. Newly saved profiles record their fixed
+calibration dimensions. For old profiles made in an automatically fitted window,
+use **Layout tools → Legacy coordinate size** if their original window dimensions
+must be restored. Save defaults to a per-video `<video>.ini`; Save As establishes
+the destination for subsequent saves. The source video is never modified.
+
+Conversion runs in a worker while the window remains responsive. **Stop and
+save partial** flushes held notes and exports the processed portion; **Cancel**
+discards the current conversion. See [the video workspace guide](video2midi/README.md)
+for settings, shortcuts and compatibility details.
 
 ### Existing commands and noninteractive use
 
