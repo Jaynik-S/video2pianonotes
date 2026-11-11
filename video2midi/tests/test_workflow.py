@@ -19,6 +19,8 @@ def workflow(tmp_path):
     if not bash:
         pytest.skip('Bash is unavailable')
     shutil.copyfile(repo/'run.sh', tmp_path/'run.sh')
+    for name in ['main.py', 'workflows.py']:
+        shutil.copyfile(repo/name, tmp_path/name)
     for directory in ['.venv/bin', 'data/videos', 'data/midi', 'data/annotations']:
         (tmp_path/directory).mkdir(parents=True, exist_ok=True)
     (tmp_path/'data/videos/song.avi').write_bytes(b'converter stub input')
@@ -27,23 +29,28 @@ def workflow(tmp_path):
     instrument.notes.append(pretty_midi.Note(80, 60, .2, .5))
     reference.instruments.append(instrument)
     reference.write(str(tmp_path/'reference.mid'))
-    stub = tmp_path/'.venv/bin/python'
-    stub.write_text(
-        '#!/usr/bin/env bash\nset -euo pipefail\n'
-        'root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"\n'
-        'if [[ "$1" == "-m" && "$2" == "video2midi.v2m" ]]; then\n'
-        '  if [[ "$STUB_MODE" == "fail" ]]; then exit 1; fi\n'
-        '  if [[ "$STUB_MODE" != "no-output" ]]; then\n'
-        '    cp "$root/reference.mid" "$5"\n'
-        '    if [[ "$STUB_MODE" == "channels" ]]; then\n'
-        '      cp "$root/reference.mid" "${5%.mid}_channel_1.mid"\n'
-        '    fi\n'
-        '  fi\n'
-        '  exit 0\n'
-        'fi\n'
-        f'exec "{Path(sys.executable).as_posix()}" "$@"\n',
-        encoding='utf-8', newline='\n',
+    # Stub only the external GUI process. The central CLI and annotations are real.
+    (tmp_path/'video2midi').mkdir()
+    (tmp_path/'video2midi/__init__.py').touch()
+    (tmp_path/'video2midi/.v2m.ini').write_text('[options]\n')
+    (tmp_path/'video2midi/v2m.py').write_text(
+        'from pathlib import Path\nimport os, shutil, sys\n'
+        'root=Path(__file__).resolve().parents[1]\n'
+        'mode=os.environ["STUB_MODE"]\n'
+        'if mode == "fail": sys.exit(1)\n'
+        'if mode != "no-output":\n'
+        '    target=Path(sys.argv[sys.argv.index("--output-midi")+1])\n'
+        '    shutil.copyfile(root/"reference.mid",target)\n'
+        '    if mode == "channels":\n'
+        '        shutil.copyfile(root/"reference.mid",target.with_name(target.stem+"_channel_1.mid"))\n',
     )
+    stub = tmp_path/'.venv/bin/python'
+    with stub.open('w', encoding='utf-8', newline='\n') as handle:
+        handle.write(
+            '#!/usr/bin/env bash\nset -euo pipefail\n'
+            'root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"\n'
+            f'exec "{Path(sys.executable).as_posix()}" "$@"\n',
+        )
     stub.chmod(0o755)
 
     def run(mode):
