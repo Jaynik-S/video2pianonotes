@@ -1,293 +1,236 @@
+"""Validated, atomic INI persistence for independent video sessions."""
 
-import os
+from __future__ import annotations
+
 import copy
+import locale
 import math
+import os
+import tempfile
 from configparser import ConfigParser, Error as ConfigError
+from pathlib import Path
 
-from video2midi.prefs import prefs
-
-
-def savesettings(settingsfile: str) -> None:
-	print('save settings to '+settingsfile)
-	config = ConfigParser()
-	section='options'
-	config.add_section(section)
-	config.set(section, 'midi_track_name', prefs.miditrackname)
-	config.set(section, 'debug', str(int(prefs.debug)))
-	config.set(section, 'notes_overlap', str(int(prefs.notes_overlap)))
-	config.set(section, 'resize', str(int(prefs.resize)))
-	config.set(section, 'resize_width', str(prefs.resize_width))
-	config.set(section, 'resize_height', str(prefs.resize_height))
-	config.set(section, 'minimal_note_duration', str(prefs.minimal_duration))
-	config.set(section, 'ignore_notes_with_minimal_duration', str(int(prefs.ignore_minimal_duration)))
-	config.set(section, 'sensitivity', str(int(prefs.keyp_delta)))
-	config.set(section, 'octave', str(int(prefs.octave)))
-	config.set(section, 'output_midi_tempo', str(int(prefs.tempo)))
-	config.set(section, 'midi_file_format', str(prefs.midi_file_format))
-	config.set(section, 'frame_start', str(int(prefs.startframe)))
-	config.set(section, 'blackkey_relative_position', str(float(prefs.blackkey_relative_position)))
-	config.set(section, 'keys_pos_count', str(prefs.keys_pos_cnt))
-	# Sparks
-	config.set(section, 'keyp_spark_y_pos', str(int(prefs.keyp_spark_y_pos)))
-	config.set(section, 'use_sparks', str( int(prefs.use_sparks) ))
-	# extra
-	config.set(section, 'rollcheck', str( int(prefs.rollcheck) ))
-	config.set(section, 'rollcheck_priority', str( int(prefs.rollcheck_priority) ))
-	config.set(section, 'use_alternate_keys', str( int(prefs.use_alternate_keys) ))
-
-	skeyp_colors_channel = ''
-	for i in prefs.keyp_colors_channel:
-		skeyp_colors_channel+= str(i)+','
-	skeyp_colors_channel_prog = ''
-	for i in prefs.keyp_colors_channel_prog:
-		skeyp_colors_channel_prog+= str(i)+','
-	config.set(section, 'color_channel_accordance',skeyp_colors_channel[0:-1])
-	config.set(section, 'channel_prog_accordance', skeyp_colors_channel_prog[0:-1])
-
-	config.set(section, 'xoffset_whitekeys',str(prefs.xoffset_whitekeys))
-	config.set(section, 'yoffset_whitekeys',str(prefs.yoffset_whitekeys))
-	config.set(section, 'yoffset_blackkeys',str(prefs.yoffset_blackkeys))
-	config.set(section, 'whitekey_width',str(prefs.whitekey_width))
-
-	skeyp_colors=''
-	for i in prefs.keyp_colors:
-		skeyp_colors+= str(int(i[0]))+':'+str(int(i[1]))+':'+str(int(i[2]))+','
-	config.set(section, 'keyp_colors', skeyp_colors[0:-1])
-
-	skeyp_colors_sparks_sensitivity=''
-	for i in prefs.keyp_colors_sparks_sensitivity:
-		skeyp_colors_sparks_sensitivity += str(round(i,2))+','
-	config.set(section, 'keyp_colors_sparks_sensitivity', skeyp_colors_sparks_sensitivity[0:-1])
-
-	spercolor_sensitivity=''
-	for i in prefs.percolor_delta:
-		spercolor_sensitivity += str(round(i,2))+','
-	config.set(section, 'percolor_sensitivity', spercolor_sensitivity[0:-1])
-	config.set(section, 'use_percolor_sensitivity', str( int(prefs.use_percolor_delta) ))
-
-	skeys_pos=''
-	for i in prefs.keys_pos:
-		skeys_pos+= str(i[0])+':'+str(i[1])+','
-	config.set(section, 'keys_pos', skeys_pos[0:-1])
-
-	s=''
-	for i in prefs.keyp_colors_alternate:
-		s+= str(int(i[0]))+':'+str(int(i[1]))+':'+str(int(i[2]))+','
-	config.set(section, 'keyp_colors_alternate', s[0:-1])
-
-	s=''
-	for i in prefs.keyp_colors_alternate_sensitivity:
-		s+= str(int(i))+','
-	config.set(section, 'keyp_colors_alternate_sensitivity', s[0:-1])
-
-	with open(settingsfile, 'w') as configfile:
-		config.write(configfile)
+from video2midi.prefs import VideoSettings, _pad_arrays, prefs
 
 
+# The left-hand names are the established INI contract.
+_SCALARS = {
+	'midi_track_name': ('miditrackname', str),
+	'debug': ('debug', bool),
+	'notes_overlap': ('notes_overlap', bool),
+	'resize': ('resize', bool),
+	'resize_width': ('resize_width', int),
+	'resize_height': ('resize_height', int),
+	'minimal_note_duration': ('minimal_duration', float),
+	'ignore_notes_with_minimal_duration': ('ignore_minimal_duration', bool),
+	'sensitivity': ('keyp_delta', float),
+	'octave': ('octave', int),
+	'output_midi_tempo': ('tempo', float),
+	'midi_file_format': ('midi_file_format', int),
+	'frame_start': ('startframe', int),
+	'frame_end': ('endframe', int),
+	'blackkey_relative_position': ('blackkey_relative_position', float),
+	'keys_pos_count': ('keys_pos_cnt', int),
+	'keyp_spark_y_pos': ('keyp_spark_y_pos', float),
+	'use_sparks': ('use_sparks', bool),
+	'spark_height': ('spark_height', int),
+	'rollcheck': ('rollcheck', bool),
+	'rollcheck_priority': ('rollcheck_priority', bool),
+	'use_alternate_keys': ('use_alternate_keys', bool),
+	'xoffset_whitekeys': ('xoffset_whitekeys', float),
+	'yoffset_whitekeys': ('yoffset_whitekeys', float),
+	'yoffset_blackkeys': ('yoffset_blackkeys', float),
+	'whitekey_width': ('whitekey_width', float),
+	'keys_angle': ('keys_angle', float),
+	'use_percolor_sensitivity': ('use_percolor_delta', bool),
+	'autoclose': ('autoclose', bool),
+	'sync_notes_start_pos': ('sync_notes_start_pos', bool),
+	'sync_notes_start_pos_time_delta': ('sync_notes_start_pos_time_delta', float),
+	'save_to_disk_message': ('save_to_disk_message', str),
+	'save_to_disk_per_channel': ('save_to_disk_per_channel', bool),
+	'snap_grid': ('snap_grid', int),
+	'split_key': ('split_key', int),
+	'calibration_width': ('calibration_width', int),
+	'calibration_height': ('calibration_height', int),
+	'line_height': ('line_height', float),
+}
+_ARRAYS = {
+	'color_channel_accordance': ('keyp_colors_channel', int, 1),
+	'channel_prog_accordance': ('keyp_colors_channel_prog', int, 1),
+	'keyp_colors': ('keyp_colors', int, 3),
+	'keyp_colors_sparks_sensitivity': ('keyp_colors_sparks_sensitivity', float, 1),
+	'percolor_sensitivity': ('percolor_delta', float, 1),
+	'keys_pos': ('keys_pos', float, 2),
+	'keyp_colors_alternate': ('keyp_colors_alternate', int, 3),
+	'keyp_colors_alternate_sensitivity': ('keyp_colors_alternate_sensitivity', float, 1),
+}
 
+
+def _new_config():
+	# Track names and future plugin data may legitimately contain percent signs.
+	return ConfigParser(interpolation=None)
+
+
+def _read_config(path, config):
+	try:
+		text = path.read_text(encoding='utf-8-sig')
+	except UnicodeDecodeError:
+		# Original Windows INIs used the platform encoding before UTF-8 persistence.
+		text = path.read_text(encoding=locale.getpreferredencoding(False))
+	config.read_string(text, source=str(path))
+
+
+def load_settings(path, base=None) -> VideoSettings:
+	"""Return a validated copy; failures never mutate the caller's settings."""
+	options = copy.deepcopy(base) if base is not None else VideoSettings()
+	path = Path(path)
+	try:
+		config = _new_config()
+		if path.exists():
+			_read_config(path, config)
+			for key, (attribute, converter) in _SCALARS.items():
+				if config.has_option('options', key):
+					value = config.getboolean('options', key) if converter is bool else converter(config.get('options', key))
+					setattr(options, attribute, value)
+			for key, (attribute, converter, width) in _ARRAYS.items():
+				if not config.has_option('options', key):
+					continue
+				raw = config.get('options', key).strip()
+				if not raw:
+					continue
+				values = []
+				for item in raw.split(','):
+					parts = item.split(':')
+					if len(parts) != width:
+						raise ValueError(f'{key} entries must contain {width} values')
+					values.append(converter(parts[0]) if width == 1 else [converter(part) for part in parts])
+				setattr(options, attribute, values)
+			options._ini_data = {'DEFAULT': dict(config.defaults())}
+			options._ini_data.update({section: dict(config.items(section, raw=True)) for section in config.sections()})
+		_pad_arrays(options)
+		validate_settings(options)
+	except (ValueError, TypeError, IndexError, ConfigError, UnicodeError) as exc:
+		raise ValueError(f'Invalid settings in {path}: {exc}') from exc
+	return options
+
+
+def save_settings(path, settings) -> None:
+	"""Replace the file atomically, retaining unknown loaded and destination data."""
+	options = copy.deepcopy(settings)
+	_pad_arrays(options)
+	validate_settings(options)
+	path = Path(path)
+	config = _new_config()
+	config.read_dict(options._ini_data)
+	if path.exists():
+		_read_config(path, config)
+	if not config.has_section('options'):
+		config.add_section('options')
+	for key, (attribute, converter) in _SCALARS.items():
+		value = getattr(options, attribute)
+		config.set('options', key, str(int(value)) if converter is bool else str(value))
+	for key, (attribute, _, width) in _ARRAYS.items():
+		values = getattr(options, attribute)
+		serialized = ','.join(str(value) if width == 1 else ':'.join(str(part) for part in value) for value in values)
+		config.set('options', key, serialized)
+	temporary = None
+	try:
+		with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=path.parent,
+				prefix=f'.{path.name}.', suffix='.tmp', delete=False) as stream:
+			temporary = Path(stream.name)
+			config.write(stream)
+			stream.flush()
+			os.fsync(stream.fileno())
+		os.replace(temporary, path)
+	finally:
+		if temporary is not None and temporary.exists():
+			temporary.unlink()
+
+
+def _finite(value, name):
+	if not isinstance(value, (int, float)) or not math.isfinite(value):
+		raise ValueError(f'{name} must be finite')
+	return value
+
+
+def _integer(value, name, minimum, maximum=None):
+	_finite(value, name)
+	if int(value) != value or value < minimum or (maximum is not None and value > maximum):
+		raise ValueError(f'{name} must be an integer in {minimum}..{maximum if maximum is not None else "infinity"}')
+
+
+def validate_settings(options=None) -> None:
+	"""Validate values independently of the GUI and the legacy singleton."""
+	options = prefs if options is None else options
+	palette_count = len(options.keyp_colors)
+	required_lengths = [
+		('keyp_colors_channel', max(palette_count, int(options.use_alternate_keys and bool(options.keys_pos)))),
+		('keyp_colors_channel_prog', len(options.keyp_colors_channel)),
+	]
+	if options.use_sparks:
+		required_lengths.append(('keyp_colors_sparks_sensitivity', palette_count))
+	if options.use_alternate_keys:
+		required_lengths.extend((name, len(options.keys_pos)) for name in
+								('keyp_colors_alternate', 'keyp_colors_alternate_sensitivity'))
+	for name, count in required_lengths:
+		if len(getattr(options, name)) < count:
+			raise ValueError(f'{name} must contain at least {count} entries')
+	for name in ('tempo', 'whitekey_width'):
+		if _finite(getattr(options, name), name) <= 0:
+			raise ValueError(f'{name} must be greater than zero')
+	for name in ('minimal_duration', 'keyp_delta', 'sync_notes_start_pos_time_delta', 'line_height'):
+		if _finite(getattr(options, name), name) < 0:
+			raise ValueError(f'{name} must be non-negative')
+	for name in ('resize_width', 'resize_height', 'spark_height'):
+		_integer(getattr(options, name), name, 1)
+	_integer(options.startframe, 'startframe', 0)
+	_integer(options.endframe, 'endframe', -1)
+	if options.endframe != -1 and options.endframe < options.startframe:
+		raise ValueError('endframe must be -1 or at least startframe')
+	_integer(options.octave, 'octave', 0, 7)
+	_integer(options.keys_pos_cnt, 'keys_pos_cnt', 1, 144)
+	_integer(options.midi_file_format, 'midi_file_format', 0, 2)
+	_integer(options.split_key, 'split_key', -1, 143)
+	if options.snap_grid not in (0, 32):
+		raise ValueError('snap_grid must be 0 or 32')
+	for name in ('calibration_width', 'calibration_height'):
+		_integer(getattr(options, name), name, 0)
+	if bool(options.calibration_width) != bool(options.calibration_height):
+		raise ValueError('calibration dimensions must both be zero or both be positive')
+	for name in ('xoffset_whitekeys', 'yoffset_whitekeys', 'yoffset_blackkeys', 'keyp_spark_y_pos', 'keys_angle'):
+		_finite(getattr(options, name), name)
+	if not 0 <= _finite(options.blackkey_relative_position, 'blackkey_relative_position') <= 1:
+		raise ValueError('blackkey_relative_position must be in 0..1')
+	for name, maximum in (('keyp_colors_channel', 15), ('keyp_colors_channel_prog', 127)):
+		for value in getattr(options, name):
+			_integer(value, name, 0, maximum)
+	for position in options.keys_pos:
+		if len(position) != 2:
+			raise ValueError('key positions must contain two finite coordinates')
+		for value in position:
+			_finite(value, 'key position')
+	for name in ('keyp_colors', 'keyp_colors_alternate'):
+		for color in getattr(options, name):
+			if len(color) != 3:
+				raise ValueError(f'{name} must contain RGB colors')
+			for value in color:
+				_integer(value, name, 0, 255)
+	for name in ('percolor_delta', 'keyp_colors_sparks_sensitivity', 'keyp_colors_alternate_sensitivity'):
+		for value in getattr(options, name):
+			_finite(value, name)
+	if any(value < 0 for value in options.percolor_delta):
+		raise ValueError('percolor_delta must be non-negative')
 
 
 def loadsettings(cfgfile: str) -> None:
-	previous = {name: copy.deepcopy(value) for name, value in vars(prefs).items() if not name.startswith('__')}
-	try:
-		_readsettings(cfgfile)
-		validate_settings()
-	except (ValueError, IndexError, ConfigError) as exc:
-		for name, value in previous.items():
-			setattr(prefs, name, value)
-		raise ValueError(f'Invalid settings in {cfgfile}: {exc}') from exc
+	"""Load into the existing singleton for legacy imports."""
+	loaded = load_settings(cfgfile, prefs)
+	vars(prefs).update(vars(loaded))
 
 
-def _readsettings(cfgfile: str) -> None:
-	print('starting read settings...')
-
-	if not os.path.exists( cfgfile ):
-		print('cannot find settings file: '+cfgfile)
-		return
-
-	print('reading settings from file: '+cfgfile)
-	config = ConfigParser()
-	config.read( cfgfile )
-	section = 'options'
-	if config.has_option(section, 'midi_track_name'):
-		prefs.miditrackname = config.get(section, 'midi_track_name')
-	if config.has_option(section, 'debug'):
-		prefs.debug = config.getboolean(section, 'debug')
-	if config.has_option(section, 'notes_overlap'):
-		prefs.notes_overlap = config.getboolean(section, 'notes_overlap')
-	if config.has_option(section, 'resize'):
-		prefs.resize = config.getboolean(section, 'resize')
-	if config.has_option(section, 'resize_width'):
-		prefs.resize_width = config.getint(section, 'resize_width')
-	if config.has_option(section, 'resize_height'):
-		prefs.resize_height = config.getint(section, 'resize_height')
-	if config.has_option(section, 'minimal_note_duration'):
-		prefs.minimal_duration = config.getfloat(section, 'minimal_note_duration')
-	if config.has_option(section, 'color_channel_accordance'):
-		clr_chnls = config.get(section, 'color_channel_accordance')
-	else:
-		clr_chnls = ''
-
-	if config.has_option(section, 'channel_prog_accordance'):
-		clr_chnls_prog = config.get(section, 'channel_prog_accordance')
-	else:
-		clr_chnls_prog = ''
-
-	if config.has_option(section, 'ignore_notes_with_minimal_duration'):
-		prefs.ignore_minimal_duration = config.getboolean(section, 'ignore_notes_with_minimal_duration')
-	if config.has_option(section, 'notes_overlap'):
-		prefs.notes_overlap = config.getboolean(section, 'notes_overlap')
-	if config.has_option(section, 'sensitivity'):
-		prefs.keyp_delta = config.getint(section, 'sensitivity')
-	if config.has_option(section, 'octave'):
-		prefs.octave = config.getint(section, 'octave')
-
-	if config.has_option(section, 'midi_file_format'):
-		prefs.midi_file_format = config.getint(section, 'midi_file_format')
-	if config.has_option(section, 'output_midi_tempo'):
-		prefs.tempo = config.getint(section, 'output_midi_tempo')
-	if config.has_option(section, 'frame_start'):
-		prefs.startframe = config.getint(section, 'frame_start')
-	if config.has_option(section, 'blackkey_relative_position'):
-		prefs.blackkey_relative_position = config.getfloat(section, 'blackkey_relative_position')
-
-	if config.has_option(section, 'keys_pos_count'):
-		prefs.keys_pos_cnt = config.getint(section, 'keys_pos_count')
-
-	# Sparks
-	if config.has_option(section, 'keyp_spark_y_pos'):
-		prefs.keyp_spark_y_pos = config.getint(section, 'keyp_spark_y_pos')
-
-	if config.has_option(section, 'use_sparks'):
-		prefs.use_sparks = config.getint(section, 'use_sparks')
-	if config.has_option(section, 'use_alternate_keys'):
-		prefs.use_alternate_keys = config.getboolean(section, 'use_alternate_keys')
-
-	if ( clr_chnls != "" ):
-		prefs.keyp_colors_channel = [ int(x) for x in clr_chnls.split(',') ]
-		print('read color = channel', prefs.keyp_colors_channel)
-
-	if ( clr_chnls_prog != '' ):
-		prefs.keyp_colors_channel_prog = [ int(x) for x in clr_chnls_prog.split(',') ]
-
-		print('read color channel = prog ', prefs.keyp_colors_channel_prog)
-
-	if config.has_option(section, 'xoffset_whitekeys'):
-		prefs.xoffset_whitekeys = config.getfloat(section, 'xoffset_whitekeys')
-	if config.has_option(section, 'yoffset_whitekeys'):
-		prefs.yoffset_whitekeys = config.getfloat(section, 'yoffset_whitekeys')
-	if config.has_option(section, 'yoffset_blackkeys'):
-		prefs.yoffset_blackkeys = config.getfloat(section, 'yoffset_blackkeys')
-	if config.has_option(section, 'whitekey_width'):
-		prefs.whitekey_width = config.getfloat(section, 'whitekey_width')
-
-	if config.has_option(section, 'keyp_colors'):
-		skeyp_colors = config.get(section, 'keyp_colors')
-		if ( skeyp_colors.strip() != '' ):
-			prefs.keyp_colors[:] = []
-			for cur in skeyp_colors.split(','):
-				c = cur.split(':')
-				prefs.keyp_colors.append( [ int(c[0]), int(c[1]),int(c[2]) ])
-
-	if config.has_option(section, 'keyp_colors_sparks_sensitivity'):
-		skeyp_colors_sparks_sensitivity = config.get(section, 'keyp_colors_sparks_sensitivity')
-		if ( skeyp_colors_sparks_sensitivity.strip() != '' ):
-			prefs.keyp_colors_sparks_sensitivity[:] = []
-			for cur in skeyp_colors_sparks_sensitivity.split(','):
-				prefs.keyp_colors_sparks_sensitivity.append( float(cur) )
-
-
-	if config.has_option(section, 'keys_pos'):
-		skeys_pos = config.get(section, 'keys_pos')
-		if ( skeys_pos.strip() != '' ):
-			prefs.keys_pos = []
-			for cur in skeys_pos.split(','):
-				c = cur.split(':')
-				prefs.keys_pos.append( [ float(c[0]), float(c[1]) ])
-			print( len(prefs.keyp_colors) )
-			print( len(prefs.keyp_colors_channel))
-
-	if config.has_option(section, 'keyp_colors_alternate'):
-		s = config.get(section, 'keyp_colors_alternate')
-		if ( s.strip() != '' ):
-			prefs.keyp_colors_alternate[:] = []
-			for cur in s.split(','):
-				c = cur.split(':')
-				print(' Append :' + str(cur))
-				prefs.keyp_colors_alternate.append( [ int(c[0]), int(c[1]),int(c[2]) ])
-
-	if config.has_option(section, 'keyp_colors_alternate_sensitivity'):
-		s = config.get(section, 'keyp_colors_alternate_sensitivity')
-		if ( s.strip() != '' ):
-			prefs.keyp_colors_alternate_sensitivity[:] = []
-			for cur in s.split(','):
-				prefs.keyp_colors_alternate_sensitivity.append( int(cur) )
-	if config.has_option(section, 'rollcheck'):
-		prefs.rollcheck = config.getboolean(section, 'rollcheck')
-	if config.has_option(section, 'rollcheck_priority'):
-		prefs.rollcheck_priority = config.getboolean(section, 'rollcheck_priority')
-
-	if config.has_option(section, 'use_percolor_sensitivity'):
-		prefs.use_percolor_delta = config.getboolean(section, 'use_percolor_sensitivity')
-
-	if config.has_option(section, 'percolor_sensitivity'):
-		s = config.get(section, 'percolor_sensitivity')
-		prefs.percolor_delta = [ float(x) for x in s.split(',') ]
-		print('percolor_sensitivity', prefs.percolor_delta)
+def savesettings(settingsfile: str) -> None:
+	save_settings(settingsfile, prefs)
 
 
 def compatibleColors(colorBtns: list) -> None:
-	while ( len(prefs.keyp_colors) < len(colorBtns) ):
-		print('Warning, append array keyp_colors', len(prefs.keyp_colors))
-		prefs.keyp_colors.append( [0,0,0] )
-
-	while ( len(prefs.keyp_colors_channel) < len(prefs.keyp_colors) ):
-		print('Warning, append array keyp_colors_channel', len(prefs.keyp_colors_channel))
-		prefs.keyp_colors_channel.append( len(prefs.keyp_colors_channel) // 2 )
-
-	while ( len(prefs.keyp_colors_channel_prog) < len(prefs.keyp_colors) ):
-		print('Warning, append array keyp_colors_channel_prog', len(prefs.keyp_colors_channel_prog))
-		prefs.keyp_colors_channel_prog.append(0)
-
-	while len( prefs.percolor_delta ) < len(prefs.keyp_colors):
-		prefs.percolor_delta.append(0)
-
-	while ( len(prefs.keyp_colors_sparks_sensitivity) < len(prefs.keyp_colors) ):
-		print( 'add sparks',len(prefs.keyp_colors_sparks_sensitivity) , len(prefs.keyp_colors) )
-		prefs.keyp_colors_sparks_sensitivity.append(50)
-	print('keyp_colors:', len(prefs.keyp_colors) )
-	print('keyp_colors_channel:', len(prefs.keyp_colors_channel))
-
-	print('percolor_delta:', len(prefs.percolor_delta))
-	print('keyp_colors_sparks_sensitivity:', len(prefs.keyp_colors_sparks_sensitivity))
-
-
-def validate_settings() -> None:
-	for name in ('tempo', 'whitekey_width', 'resize_width', 'resize_height'):
-		value = getattr(prefs, name)
-		if not math.isfinite(value) or value <= 0:
-			raise ValueError(f'{name} must be finite and greater than zero')
-	for name in ('minimal_duration', 'keyp_delta', 'startframe', 'sync_notes_start_pos_time_delta'):
-		value = getattr(prefs, name)
-		if not math.isfinite(value) or value < 0:
-			raise ValueError(f'{name} must be finite and non-negative')
-	if prefs.midi_file_format not in (0, 1, 2):
-		raise ValueError('midi_file_format must be 0, 1 or 2')
-	if not 0 <= prefs.octave <= 7 or not 1 <= prefs.keys_pos_cnt <= 144:
-		raise ValueError('octave must be 0..7 and key count must be 1..144')
-	for name, maximum in (('keyp_colors_channel', 15), ('keyp_colors_channel_prog', 127)):
-		if any(not 0 <= value <= maximum for value in getattr(prefs, name)):
-			raise ValueError(f'{name} values must be 0..{maximum}')
-	for name in ('xoffset_whitekeys', 'yoffset_whitekeys', 'yoffset_blackkeys', 'blackkey_relative_position'):
-		if not math.isfinite(getattr(prefs, name)):
-			raise ValueError(f'{name} must be finite')
-	for position in prefs.keys_pos:
-		if len(position) != 2 or not all(math.isfinite(value) for value in position):
-			raise ValueError('key positions must contain two finite coordinates')
-	for name in ('keyp_colors', 'keyp_colors_alternate'):
-		for color in getattr(prefs, name):
-			if len(color) != 3 or not all(0 <= value <= 255 for value in color):
-				raise ValueError(f'{name} must contain RGB colors in 0..255')
-	for name in ('percolor_delta', 'keyp_colors_sparks_sensitivity', 'keyp_colors_alternate_sensitivity'):
-		if not all(math.isfinite(value) for value in getattr(prefs, name)):
-			raise ValueError(f'{name} values must be finite')
+	_pad_arrays(prefs, len(colorBtns))

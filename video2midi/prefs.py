@@ -1,74 +1,91 @@
+"""Per-video settings, with a singleton for the original settings API."""
 
-class prefs:
-	debug = 0
-	miditrackname='Sample Track'
-	notes_overlap = False
+from dataclasses import dataclass, field
 
-	resize= 0
-	resize_width=1280
-	resize_height=720
 
-	minimal_duration = 0.1
-	ignore_minimal_duration = False
+def _default_colors():
+	return [
+		[166, 250, 103], [58, 146, 0],
+		[102, 185, 207], [8, 113, 174],
+		[255, 255, 85], [254, 210, 0],
+		[255, 212, 85], [255, 138, 0],
+		[253, 125, 114], [255, 37, 9],
+	] + [[0, 0, 0] for _ in range(14)]
 
-	keyp_delta = 90 # sensitivity
 
-	octave = 3
-	tempo = 120
-	midi_file_format = 0
-	startframe = 1
+def _pad_arrays(options, color_count=0):
+	"""Extend short legacy arrays without discarding any saved entries."""
+	while len(options.keyp_colors) < color_count:
+		options.keyp_colors.append([0, 0, 0])
+	count = len(options.keyp_colors)
+	while len(options.keyp_colors_channel) < count:
+		options.keyp_colors_channel.append(min(15, len(options.keyp_colors_channel) // 2))
+	program_count = max(count, len(options.keyp_colors_channel))
+	options.keyp_colors_channel_prog.extend([0] * max(0, program_count - len(options.keyp_colors_channel_prog)))
+	for name, default in (('percolor_delta', 0),
+						  ('keyp_colors_sparks_sensitivity', 50)):
+		values = getattr(options, name)
+		values.extend([default] * max(0, count - len(values)))
+	while len(options.keyp_colors_alternate) < 144:
+		options.keyp_colors_alternate.append([0, 0, 0])
+	options.keyp_colors_alternate_sensitivity.extend(
+		[0] * max(0, len(options.keyp_colors_alternate) - len(options.keyp_colors_alternate_sensitivity)))
 
-	blackkey_relative_position = 0.4
 
-	keyp_spark_y_pos = -110
-	use_sparks= False
+@dataclass
+class VideoSettings:
+	"""Mutable settings owned by one video session, never by the UI module."""
 
-	use_alternate_keys = False
-	rollcheck = False
-	rollcheck_priority = 0
+	debug: bool = False
+	miditrackname: str = 'Sample Track'
+	notes_overlap: bool = False
+	resize: bool = False
+	resize_width: int = 1280
+	resize_height: int = 720
+	minimal_duration: float = .1
+	ignore_minimal_duration: bool = False
+	keyp_delta: float = 90
+	octave: int = 3
+	tempo: float = 120
+	midi_file_format: int = 0
+	startframe: int = 1
+	endframe: int = -1
+	blackkey_relative_position: float = .4
+	keyp_spark_y_pos: float = -110
+	use_sparks: bool = False
+	spark_height: int = 1
+	use_alternate_keys: bool = False
+	rollcheck: bool = False
+	rollcheck_priority: bool = False
+	keyp_colors_channel: list = field(default_factory=lambda: [value // 2 for value in range(24)])
+	keyp_colors_channel_prog: list = field(default_factory=lambda: [0] * 24)
+	xoffset_whitekeys: float = 60
+	yoffset_whitekeys: float = 673
+	yoffset_blackkeys: float = -30
+	whitekey_width: float = 24.6
+	keyp_colors_alternate: list = field(default_factory=lambda: [[0, 0, 0] for _ in range(144)])
+	keyp_colors_alternate_sensitivity: list = field(default_factory=lambda: [0] * 144)
+	keyp_colors: list = field(default_factory=_default_colors)
+	keyp_colors_sparks_sensitivity: list = field(default_factory=lambda: [50] * 25)
+	keys_pos_cnt: int = 89
+	keys_pos: list = field(default_factory=list)
+	keys_angle: float = 90
+	use_percolor_delta: bool = False
+	percolor_delta: list = field(default_factory=lambda: [90] * 20)
+	autoclose: bool = True
+	sync_notes_start_pos: bool = False
+	sync_notes_start_pos_time_delta: float = 1.0
+	save_to_disk_message: str = ''
+	save_to_disk_per_channel: bool = False
+	snap_grid: int = 0
+	split_key: int = -1
+	calibration_width: int = 0
+	calibration_height: int = 0
+	line_height: float = 20
+	_ini_data: dict = field(default_factory=dict, repr=False, compare=False)
 
-	keyp_colors_channel =      [ 0,0, 1,1, 2,2, 3,3, 4,4, 5,5, 6,6, 7,7, 8,8, 9,9, 10,10, 11,11 ] # MIDI channel per color
-	keyp_colors_channel_prog = [ 0,0, 0,0, 0,0, 0,0, 0,0, 0,0, 0,0, 0,0, 0,0, 0,0,  0, 0,  0, 0 ] # MIDI program ID per channel
+	def __post_init__(self):
+		_pad_arrays(self)
 
-	xoffset_whitekeys = 60
-	yoffset_whitekeys = 673
-	yoffset_blackkeys = -30
-	whitekey_width=24.6
 
-	keyp_colors_alternate = []
-	keyp_colors_alternate_sensitivity = []
-	keyp_colors = [
-	#L.GREEN		 D.GREEN
-	[166,250,103], [ 58,146,  0],
-	#L.BLUE		  D.BLUE
-	[102,185,207], [  8,113,174],
-	#L.YELLOW		D.YELLOW
-	[255,255,85 ], [254,210,  0],
-	#L.ORANGE		D.ORANGE
-	[255,212,85 ], [255,138,  0],
-	#L.RED		   D.RED
-	[253,125,114], [255, 37,  9],
-	#EMPTY
-	[0  ,  0,  0], [  0,  0,  0],
-	[0  ,  0,  0], [  0,  0,  0],
-	[0  ,  0,  0], [  0,  0,  0],
-	[0  ,  0,  0], [  0,  0,  0],
-	[0  ,  0,  0], [  0,  0,  0],
-	[0  ,  0,  0], [  0,  0,  0],
-	[0  ,  0,  0], [  0,  0,  0],
-	]
-	keyp_colors_sparks_sensitivity = [50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50]
-
-	keys_pos_cnt=89
-
-	keys_pos=[]
-	keys_angle = 90
-
-	use_percolor_delta=False
-
-	percolor_delta=[90]*20
-	autoclose = 1
-	sync_notes_start_pos = False
-	sync_notes_start_pos_time_delta = 1.0 # seconds; the GUI displays milliseconds
-	save_to_disk_message = ''
-	save_to_disk_per_channel = False
+prefs = VideoSettings()

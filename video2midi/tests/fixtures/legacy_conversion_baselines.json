@@ -1,0 +1,2646 @@
+{
+  "plain": {
+    "aggregate": {
+      "type": 1,
+      "ticks_per_beat": 960,
+      "tracks": [
+        [
+          {
+            "type": "set_tempo",
+            "tempo": 437956,
+            "time": 0
+          },
+          {
+            "type": "end_of_track",
+            "time": 0
+          }
+        ],
+        [
+          {
+            "type": "track_name",
+            "name": "Legacy baseline",
+            "time": 0
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 11,
+            "channel": 2
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 42,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 613,
+            "note": 50,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 700,
+            "note": 50,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 964,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 1139,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 1490,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 4208,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "end_of_track",
+            "time": 4208
+          }
+        ]
+      ]
+    },
+    "outputs": {
+      "output.mid": {
+        "type": 1,
+        "ticks_per_beat": 960,
+        "tracks": [
+          [
+            {
+              "type": "set_tempo",
+              "tempo": 437956,
+              "time": 0
+            },
+            {
+              "type": "end_of_track",
+              "time": 0
+            }
+          ],
+          [
+            {
+              "type": "track_name",
+              "name": "Legacy baseline",
+              "time": 0
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 11,
+              "channel": 2
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 42,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 613,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 700,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 964,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 1139,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 1490,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 4208,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "end_of_track",
+              "time": 4208
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "resized_fractional": {
+    "aggregate": {
+      "type": 1,
+      "ticks_per_beat": 960,
+      "tracks": [
+        [
+          {
+            "type": "set_tempo",
+            "tempo": 437956,
+            "time": 0
+          },
+          {
+            "type": "end_of_track",
+            "time": 0
+          }
+        ],
+        [
+          {
+            "type": "track_name",
+            "name": "Legacy baseline",
+            "time": 0
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 11,
+            "channel": 2
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 42,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 613,
+            "note": 50,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 700,
+            "note": 50,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 964,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 1139,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 1490,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 4208,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "end_of_track",
+            "time": 4208
+          }
+        ]
+      ]
+    },
+    "outputs": {
+      "output.mid": {
+        "type": 1,
+        "ticks_per_beat": 960,
+        "tracks": [
+          [
+            {
+              "type": "set_tempo",
+              "tempo": 437956,
+              "time": 0
+            },
+            {
+              "type": "end_of_track",
+              "time": 0
+            }
+          ],
+          [
+            {
+              "type": "track_name",
+              "name": "Legacy baseline",
+              "time": 0
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 11,
+              "channel": 2
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 42,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 613,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 700,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 964,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 1139,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 1490,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 4208,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "end_of_track",
+              "time": 4208
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "sparks": {
+    "aggregate": {
+      "type": 1,
+      "ticks_per_beat": 960,
+      "tracks": [
+        [
+          {
+            "type": "set_tempo",
+            "tempo": 437956,
+            "time": 0
+          },
+          {
+            "type": "end_of_track",
+            "time": 0
+          }
+        ],
+        [
+          {
+            "type": "track_name",
+            "name": "Legacy baseline",
+            "time": 0
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 11,
+            "channel": 2
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 42,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 613,
+            "note": 50,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 700,
+            "note": 50,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 876,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 964,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 1139,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 4208,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "end_of_track",
+            "time": 4208
+          }
+        ]
+      ]
+    },
+    "outputs": {
+      "output.mid": {
+        "type": 1,
+        "ticks_per_beat": 960,
+        "tracks": [
+          [
+            {
+              "type": "set_tempo",
+              "tempo": 437956,
+              "time": 0
+            },
+            {
+              "type": "end_of_track",
+              "time": 0
+            }
+          ],
+          [
+            {
+              "type": "track_name",
+              "name": "Legacy baseline",
+              "time": 0
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 11,
+              "channel": 2
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 42,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 613,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 700,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 876,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 964,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 1139,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 4208,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "end_of_track",
+              "time": 4208
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "sparks_outside": {
+    "aggregate": {
+      "type": 1,
+      "ticks_per_beat": 960,
+      "tracks": [
+        [
+          {
+            "type": "set_tempo",
+            "tempo": 437956,
+            "time": 0
+          },
+          {
+            "type": "end_of_track",
+            "time": 0
+          }
+        ],
+        [
+          {
+            "type": "track_name",
+            "name": "Legacy baseline",
+            "time": 0
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 11,
+            "channel": 2
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 42,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 613,
+            "note": 50,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 700,
+            "note": 50,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 876,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 964,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 1139,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 4208,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "end_of_track",
+            "time": 4208
+          }
+        ]
+      ]
+    },
+    "outputs": {
+      "output.mid": {
+        "type": 1,
+        "ticks_per_beat": 960,
+        "tracks": [
+          [
+            {
+              "type": "set_tempo",
+              "tempo": 437956,
+              "time": 0
+            },
+            {
+              "type": "end_of_track",
+              "time": 0
+            }
+          ],
+          [
+            {
+              "type": "track_name",
+              "name": "Legacy baseline",
+              "time": 0
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 11,
+              "channel": 2
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 42,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 613,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 700,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 876,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 964,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 1139,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 4208,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "end_of_track",
+              "time": 4208
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "alternate": {
+    "aggregate": {
+      "type": 1,
+      "ticks_per_beat": 960,
+      "tracks": [
+        [
+          {
+            "type": "set_tempo",
+            "tempo": 437956,
+            "time": 0
+          },
+          {
+            "type": "end_of_track",
+            "time": 0
+          }
+        ],
+        [
+          {
+            "type": "track_name",
+            "name": "Legacy baseline",
+            "time": 0
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 11,
+            "channel": 2
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 42,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 49,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 613,
+            "note": 50,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 700,
+            "note": 50,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 964,
+            "note": 51,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 1139,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 1490,
+            "note": 49,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 4208,
+            "note": 51,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "end_of_track",
+            "time": 4208
+          }
+        ]
+      ]
+    },
+    "outputs": {
+      "output.mid": {
+        "type": 1,
+        "ticks_per_beat": 960,
+        "tracks": [
+          [
+            {
+              "type": "set_tempo",
+              "tempo": 437956,
+              "time": 0
+            },
+            {
+              "type": "end_of_track",
+              "time": 0
+            }
+          ],
+          [
+            {
+              "type": "track_name",
+              "name": "Legacy baseline",
+              "time": 0
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 11,
+              "channel": 2
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 42,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 49,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 613,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 700,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 964,
+              "note": 51,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 1139,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 1490,
+              "note": 49,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 4208,
+              "note": 51,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "end_of_track",
+              "time": 4208
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "per_color": {
+    "aggregate": {
+      "type": 1,
+      "ticks_per_beat": 960,
+      "tracks": [
+        [
+          {
+            "type": "set_tempo",
+            "tempo": 437956,
+            "time": 0
+          },
+          {
+            "type": "end_of_track",
+            "time": 0
+          }
+        ],
+        [
+          {
+            "type": "track_name",
+            "name": "Legacy baseline",
+            "time": 0
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 11,
+            "channel": 2
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 42,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 48,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 613,
+            "note": 50,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 700,
+            "note": 50,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 964,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 1139,
+            "note": 48,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 1490,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 4208,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "end_of_track",
+            "time": 4208
+          }
+        ]
+      ]
+    },
+    "outputs": {
+      "output.mid": {
+        "type": 1,
+        "ticks_per_beat": 960,
+        "tracks": [
+          [
+            {
+              "type": "set_tempo",
+              "tempo": 437956,
+              "time": 0
+            },
+            {
+              "type": "end_of_track",
+              "time": 0
+            }
+          ],
+          [
+            {
+              "type": "track_name",
+              "name": "Legacy baseline",
+              "time": 0
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 11,
+              "channel": 2
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 42,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 48,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 613,
+              "note": 50,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 700,
+              "note": 50,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 964,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 1139,
+              "note": 48,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 1490,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 4208,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "end_of_track",
+              "time": 4208
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "roll_black": {
+    "aggregate": {
+      "type": 1,
+      "ticks_per_beat": 960,
+      "tracks": [
+        [
+          {
+            "type": "set_tempo",
+            "tempo": 437956,
+            "time": 0
+          },
+          {
+            "type": "end_of_track",
+            "time": 0
+          }
+        ],
+        [
+          {
+            "type": "track_name",
+            "name": "Legacy baseline",
+            "time": 0
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 11,
+            "channel": 2
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 42,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 964,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 1139,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 1490,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 4208,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "end_of_track",
+            "time": 4208
+          }
+        ]
+      ]
+    },
+    "outputs": {
+      "output.mid": {
+        "type": 1,
+        "ticks_per_beat": 960,
+        "tracks": [
+          [
+            {
+              "type": "set_tempo",
+              "tempo": 437956,
+              "time": 0
+            },
+            {
+              "type": "end_of_track",
+              "time": 0
+            }
+          ],
+          [
+            {
+              "type": "track_name",
+              "name": "Legacy baseline",
+              "time": 0
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 11,
+              "channel": 2
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 42,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 964,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 1139,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 1490,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 4208,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "end_of_track",
+              "time": 4208
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "roll_white": {
+    "aggregate": {
+      "type": 1,
+      "ticks_per_beat": 960,
+      "tracks": [
+        [
+          {
+            "type": "set_tempo",
+            "tempo": 437956,
+            "time": 0
+          },
+          {
+            "type": "end_of_track",
+            "time": 0
+          }
+        ],
+        [
+          {
+            "type": "track_name",
+            "name": "Legacy baseline",
+            "time": 0
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 11,
+            "channel": 2
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 42,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 613,
+            "note": 50,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 700,
+            "note": 50,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 964,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 1139,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 1139,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 1489,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 4208,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "end_of_track",
+            "time": 4208
+          }
+        ]
+      ]
+    },
+    "outputs": {
+      "output.mid": {
+        "type": 1,
+        "ticks_per_beat": 960,
+        "tracks": [
+          [
+            {
+              "type": "set_tempo",
+              "tempo": 437956,
+              "time": 0
+            },
+            {
+              "type": "end_of_track",
+              "time": 0
+            }
+          ],
+          [
+            {
+              "type": "track_name",
+              "name": "Legacy baseline",
+              "time": 0
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 11,
+              "channel": 2
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 42,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 613,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 700,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 964,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 1139,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 1139,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 1489,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 4208,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "end_of_track",
+              "time": 4208
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "overlap": {
+    "aggregate": {
+      "type": 1,
+      "ticks_per_beat": 960,
+      "tracks": [
+        [
+          {
+            "type": "set_tempo",
+            "tempo": 437956,
+            "time": 0
+          },
+          {
+            "type": "end_of_track",
+            "time": 0
+          }
+        ],
+        [
+          {
+            "type": "track_name",
+            "name": "Legacy baseline",
+            "time": 0
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 11,
+            "channel": 2
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 42,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 613,
+            "note": 50,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 700,
+            "note": 50,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 701,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 701,
+            "note": 48,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 964,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 1139,
+            "note": 48,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 1490,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 4208,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "end_of_track",
+            "time": 4208
+          }
+        ]
+      ]
+    },
+    "outputs": {
+      "output.mid": {
+        "type": 1,
+        "ticks_per_beat": 960,
+        "tracks": [
+          [
+            {
+              "type": "set_tempo",
+              "tempo": 437956,
+              "time": 0
+            },
+            {
+              "type": "end_of_track",
+              "time": 0
+            }
+          ],
+          [
+            {
+              "type": "track_name",
+              "name": "Legacy baseline",
+              "time": 0
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 11,
+              "channel": 2
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 42,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 613,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 700,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 701,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 701,
+              "note": 48,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 964,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 1139,
+              "note": 48,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 1490,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 4208,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "end_of_track",
+              "time": 4208
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "split_sync_snap": {
+    "aggregate": {
+      "type": 1,
+      "ticks_per_beat": 960,
+      "tracks": [
+        [
+          {
+            "type": "set_tempo",
+            "tempo": 437956,
+            "time": 0
+          },
+          {
+            "type": "end_of_track",
+            "time": 0
+          }
+        ],
+        [
+          {
+            "type": "track_name",
+            "name": "Legacy baseline",
+            "time": 0
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 11,
+            "channel": 2
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 42,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 2192,
+            "note": 50,
+            "velocity": 100,
+            "channel": 0
+          },
+          {
+            "type": "note_on",
+            "time": 2192,
+            "note": 48,
+            "velocity": 100,
+            "channel": 1
+          },
+          {
+            "type": "note_on",
+            "time": 2192,
+            "note": 49,
+            "velocity": 100,
+            "channel": 1
+          },
+          {
+            "type": "note_on",
+            "time": 2192,
+            "note": 51,
+            "velocity": 100,
+            "channel": 0
+          },
+          {
+            "type": "note_off",
+            "time": 2260,
+            "note": 50,
+            "velocity": 100,
+            "channel": 0
+          },
+          {
+            "type": "note_off",
+            "time": 3014,
+            "note": 48,
+            "velocity": 100,
+            "channel": 1
+          },
+          {
+            "type": "note_off",
+            "time": 3014,
+            "note": 51,
+            "velocity": 100,
+            "channel": 0
+          },
+          {
+            "type": "note_off",
+            "time": 3356,
+            "note": 49,
+            "velocity": 100,
+            "channel": 1
+          },
+          {
+            "type": "end_of_track",
+            "time": 3356
+          }
+        ]
+      ]
+    },
+    "outputs": {
+      "output.mid": {
+        "type": 1,
+        "ticks_per_beat": 960,
+        "tracks": [
+          [
+            {
+              "type": "set_tempo",
+              "tempo": 437956,
+              "time": 0
+            },
+            {
+              "type": "end_of_track",
+              "time": 0
+            }
+          ],
+          [
+            {
+              "type": "track_name",
+              "name": "Legacy baseline",
+              "time": 0
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 11,
+              "channel": 2
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 42,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 2192,
+              "note": 50,
+              "velocity": 100,
+              "channel": 0
+            },
+            {
+              "type": "note_on",
+              "time": 2192,
+              "note": 48,
+              "velocity": 100,
+              "channel": 1
+            },
+            {
+              "type": "note_on",
+              "time": 2192,
+              "note": 49,
+              "velocity": 100,
+              "channel": 1
+            },
+            {
+              "type": "note_on",
+              "time": 2192,
+              "note": 51,
+              "velocity": 100,
+              "channel": 0
+            },
+            {
+              "type": "note_off",
+              "time": 2260,
+              "note": 50,
+              "velocity": 100,
+              "channel": 0
+            },
+            {
+              "type": "note_off",
+              "time": 3014,
+              "note": 48,
+              "velocity": 100,
+              "channel": 1
+            },
+            {
+              "type": "note_off",
+              "time": 3014,
+              "note": 51,
+              "velocity": 100,
+              "channel": 0
+            },
+            {
+              "type": "note_off",
+              "time": 3356,
+              "note": 49,
+              "velocity": 100,
+              "channel": 1
+            },
+            {
+              "type": "end_of_track",
+              "time": 3356
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "minimum_ignore": {
+    "aggregate": {
+      "type": 1,
+      "ticks_per_beat": 960,
+      "tracks": [
+        [
+          {
+            "type": "set_tempo",
+            "tempo": 437956,
+            "time": 0
+          },
+          {
+            "type": "end_of_track",
+            "time": 0
+          }
+        ],
+        [
+          {
+            "type": "track_name",
+            "name": "Legacy baseline",
+            "time": 0
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 11,
+            "channel": 2
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 42,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 964,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 1139,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 1490,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 4208,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "end_of_track",
+            "time": 4208
+          }
+        ]
+      ]
+    },
+    "outputs": {
+      "output.mid": {
+        "type": 1,
+        "ticks_per_beat": 960,
+        "tracks": [
+          [
+            {
+              "type": "set_tempo",
+              "tempo": 437956,
+              "time": 0
+            },
+            {
+              "type": "end_of_track",
+              "time": 0
+            }
+          ],
+          [
+            {
+              "type": "track_name",
+              "name": "Legacy baseline",
+              "time": 0
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 11,
+              "channel": 2
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 42,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 964,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 1139,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 1490,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 4208,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "end_of_track",
+              "time": 4208
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "debug": {
+    "aggregate": {
+      "type": 1,
+      "ticks_per_beat": 960,
+      "tracks": [
+        [
+          {
+            "type": "set_tempo",
+            "tempo": 437956,
+            "time": 0
+          },
+          {
+            "type": "end_of_track",
+            "time": 0
+          }
+        ],
+        [
+          {
+            "type": "track_name",
+            "name": "Legacy baseline",
+            "time": 0
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 11,
+            "channel": 2
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 42,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 613,
+            "note": 50,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 700,
+            "note": 50,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 964,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 1139,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 1490,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 4208,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "end_of_track",
+            "time": 4208
+          }
+        ]
+      ]
+    },
+    "outputs": {
+      "output.mid": {
+        "type": 1,
+        "ticks_per_beat": 960,
+        "tracks": [
+          [
+            {
+              "type": "set_tempo",
+              "tempo": 437956,
+              "time": 0
+            },
+            {
+              "type": "end_of_track",
+              "time": 0
+            }
+          ],
+          [
+            {
+              "type": "track_name",
+              "name": "Legacy baseline",
+              "time": 0
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 11,
+              "channel": 2
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 42,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 613,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 700,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 964,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 1139,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 1490,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 4208,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "end_of_track",
+              "time": 4208
+            }
+          ]
+        ]
+      }
+    }
+  },
+  "per_channel": {
+    "aggregate": {
+      "type": 1,
+      "ticks_per_beat": 960,
+      "tracks": [
+        [
+          {
+            "type": "set_tempo",
+            "tempo": 437956,
+            "time": 0
+          },
+          {
+            "type": "end_of_track",
+            "time": 0
+          }
+        ],
+        [
+          {
+            "type": "track_name",
+            "name": "Legacy baseline",
+            "time": 0
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 11,
+            "channel": 2
+          },
+          {
+            "type": "program_change",
+            "time": 0,
+            "program": 42,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 263,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_on",
+            "time": 613,
+            "note": 50,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 700,
+            "note": 50,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_on",
+            "time": 964,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 1139,
+            "note": 48,
+            "velocity": 100,
+            "channel": 2
+          },
+          {
+            "type": "note_off",
+            "time": 1490,
+            "note": 49,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "note_off",
+            "time": 4208,
+            "note": 51,
+            "velocity": 100,
+            "channel": 5
+          },
+          {
+            "type": "end_of_track",
+            "time": 4208
+          }
+        ]
+      ]
+    },
+    "outputs": {
+      "output.mid": {
+        "type": 1,
+        "ticks_per_beat": 960,
+        "tracks": [
+          [
+            {
+              "type": "set_tempo",
+              "tempo": 437956,
+              "time": 0
+            },
+            {
+              "type": "end_of_track",
+              "time": 0
+            }
+          ],
+          [
+            {
+              "type": "track_name",
+              "name": "Legacy baseline",
+              "time": 0
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 11,
+              "channel": 2
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 42,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 613,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 700,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 964,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 1139,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 1490,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 4208,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "end_of_track",
+              "time": 4208
+            }
+          ]
+        ]
+      },
+      "output_channel_3.mid": {
+        "type": 1,
+        "ticks_per_beat": 960,
+        "tracks": [
+          [
+            {
+              "type": "set_tempo",
+              "tempo": 437956,
+              "time": 0
+            },
+            {
+              "type": "end_of_track",
+              "time": 0
+            }
+          ],
+          [
+            {
+              "type": "track_name",
+              "name": "Legacy baseline channel=3 ",
+              "time": 0
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 11,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_on",
+              "time": 613,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 700,
+              "note": 50,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "note_off",
+              "time": 1139,
+              "note": 48,
+              "velocity": 100,
+              "channel": 2
+            },
+            {
+              "type": "end_of_track",
+              "time": 1139
+            }
+          ]
+        ]
+      },
+      "output_channel_6.mid": {
+        "type": 1,
+        "ticks_per_beat": 960,
+        "tracks": [
+          [
+            {
+              "type": "set_tempo",
+              "tempo": 437956,
+              "time": 0
+            },
+            {
+              "type": "end_of_track",
+              "time": 0
+            }
+          ],
+          [
+            {
+              "type": "track_name",
+              "name": "Legacy baseline channel=6 ",
+              "time": 0
+            },
+            {
+              "type": "program_change",
+              "time": 0,
+              "program": 42,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 263,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_on",
+              "time": 964,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 1490,
+              "note": 49,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "note_off",
+              "time": 4208,
+              "note": 51,
+              "velocity": 100,
+              "channel": 5
+            },
+            {
+              "type": "end_of_track",
+              "time": 4208
+            }
+          ]
+        ]
+      }
+    }
+  }
+}
