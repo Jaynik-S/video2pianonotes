@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "source": "agra",
+  "fps": 29.97280992045517,
+  "pitch_origin": {
+    "first_pin_midi": 24,
+    "first_pin_name": "C1",
+    "settings_octave": 2,
+    "formula": "pitch = octave * 12 + pin_index"
+  },
+  "coverage": "Selected sustained-activity snapshots plus one target-only F4 onset/offset reference; other events are unlabelled.",
+  "clock": {
+    "kind": "Actual sequential decoded-frame presentation timestamps (OpenCV CAP_PROP_POS_MSEC / 1000), absolute source origin. FPS remains the onset-tolerance frame-rate parameter; engine legacy timestamps use frame/FPS.",
+    "presentation_timestamp_audit": {
+      "decoded_timestamps": 694,
+      "frame_step_min": 0.006881,
+      "frame_step_max": 0.0334030000000034,
+      "nominal_clock_max_error": 0.026482571939164187
+    },
+    "historical_clock_kind": "zero-based source frame index divided by reported FPS; absolute source origin retained"
+  },
+  "provenance": {
+    "reviewers": 1,
+    "basis": "Visible bar continuity at strike line, keyboard positions, visible pitch labels; not inferred from MIDI.",
+    "snapshot_source": {
+      "file": "manual_snapshots.json",
+      "bytes": 4704,
+      "sha256": "7aefe3abad05a49c8a7fab1adaca1a1367773cc58ffcf788b047cd5be79bfcf7"
+    },
+    "snapshot_review_image": {
+      "file": "agra_annotated_snapshots.jpg",
+      "bytes": 393536,
+      "sha256": "86f1d8fcc39f5923bbdc9925ecb2695d077d5de9bfa1f447ab91f7dac975b0d8"
+    },
+    "historical_pitch_diagnostic": "Audit reported predictions after -12 semitone normalization because supplied profiles use octave=3. Provenance only; benchmark scoring never transposes predictions.",
+    "timing_source": {
+      "file": "manual_timing_interval.json",
+      "bytes": 752,
+      "sha256": "b65720dcd6b20391abea8f9dc5e8be743074e4e4011dbc0ba9df1cf4057ea801"
+    },
+    "timing_review_image": {
+      "file": "agra_F4_temporal.jpg",
+      "bytes": 64210,
+      "sha256": "b6d028d18736bad1c9b8da92f7c700be4bb42aeb445d43688801c296a5e4860d"
+    },
+    "frame_seek_verification": {
+      "file": "audit_seek_map.json",
+      "sha256": "ffe26aa8499b3760b7047de56075286868fe7abd1eb74177a4031b602009c9af",
+      "method": "Root independently matched full decoded BGR pixel SHA-256 hashes from audited frame seeks to sequentially decoded frames, then recorded the matching frame and its presentation timestamp. The human image/pitch labels are unchanged.",
+      "correction": "agra seeks 75/90/108/180 identify sequential frames 76/91/109/181; requested300 matches300. Lala indexes match. Historical frame/FPS snapshot times are superseded."
+    },
+    "superseded_audit_raw_snapshot_score": {
+      "tp": 6,
+      "fp": 4,
+      "fn": 3,
+      "f1": 0.631578947368421,
+      "status": "Historical/superseded: classifier measurements used requested rather than actual decoded image indexes."
+    },
+    "corrected_raw_snapshot_measurement": {
+      "tp": 8,
+      "fp": 3,
+      "fn": 1,
+      "f1": 0.8,
+      "status": "Root diagnostic measurement at matching sequential frame indexes; uses explicit C1=MIDI24 pitch mapping, not benchmark event ground truth."
+    }
+  },
+  "snapshots": [
+    {
+      "time": 2.512058253724364,
+      "time_requested": 2.5,
+      "pitches": [
+        60,
+        84
+      ],
+      "uncertainty": "Single-reviewer exact selected frame; labels chosen away from most transitions, no quantified pitch uncertainty.",
+      "audit_requested_frame": 75,
+      "audit_nominal_time": 2.502267895437314,
+      "decoded_frame": 76,
+      "decoded_frame_bgr_sha256": "c5f4dcf38f4d7d6a18b490d00ce5a9bff691ae799c1192077f86a4a9fa73e038",
+      "matching_sequential_frames": [
+        76
+      ]
+    },
+    {
+      "time": 3.013093727035874,
+      "time_requested": 3.0,
+      "pitches": [
+        68,
+        84
+      ],
+      "uncertainty": "Single-reviewer exact selected frame; labels chosen away from most transitions, no quantified pitch uncertainty.",
+      "audit_requested_frame": 90,
+      "audit_nominal_time": 3.0027214745247766,
+      "decoded_frame": 91,
+      "decoded_frame_bgr_sha256": "5e39b32487ee4ffa398385de2e040fa0059e27f27b476f87b423fa436aa52f3b",
+      "matching_sequential_frames": [
+        91
+      ]
+    },
+    {
+      "time": 3.6143028926447993,
+      "time_requested": 3.6,
+      "pitches": [
+        72,
+        84
+      ],
+      "uncertainty": "Single-reviewer exact selected frame; labels chosen away from most transitions, no quantified pitch uncertainty.",
+      "audit_requested_frame": 108,
+      "audit_nominal_time": 3.603265769429732,
+      "decoded_frame": 109,
+      "decoded_frame_bgr_sha256": "24bae74982584d6f86d5731df9b06ad5e7e5f24fede4a2420607948087d86840",
+      "matching_sequential_frames": [
+        109
+      ]
+    },
+    {
+      "time": 6.019239762175163,
+      "time_requested": 6.0,
+      "pitches": [
+        73,
+        82
+      ],
+      "uncertainty": "Single-reviewer exact selected frame; labels chosen away from most transitions, no quantified pitch uncertainty.",
+      "audit_requested_frame": 180,
+      "audit_nominal_time": 6.005442949049553,
+      "decoded_frame": 181,
+      "decoded_frame_bgr_sha256": "7fafdd84484b4ab69049e6b8c4fbf2471812b21971845d043593564717c1584e",
+      "matching_sequential_frames": [
+        181
+      ]
+    },
+    {
+      "time": 9.994087781414924,
+      "time_requested": 10.0,
+      "pitches": [
+        73
+      ],
+      "uncertainty": "Single-reviewer exact selected frame; labels chosen away from most transitions, no quantified pitch uncertainty.",
+      "audit_requested_frame": 300,
+      "audit_nominal_time": 10.009071581749255,
+      "decoded_frame": 300,
+      "decoded_frame_bgr_sha256": "2307fafe5b9016f9df8ab883690655f11a1bc77c649b38575d20413116ed9168",
+      "matching_sequential_frames": [
+        300
+      ]
+    }
+  ],
+  "events": [
+    {
+      "pitch": 65,
+      "name": "F4",
+      "onset": [
+        2.612265348386666,
+        2.679070078161534
+      ],
+      "offset": [
+        2.8126795377112703,
+        2.8794842674861383
+      ],
+      "onset_frame_interval": [
+        79,
+        81
+      ],
+      "offset_frame_interval": [
+        85,
+        87
+      ],
+      "channel": null,
+      "uncertainty": "Conservative bounds from the same single-reviewer audit images; requested seek images were matched by full BGR SHA-256 to actual sequential frames, and boundaries now use their presentation timestamps. Historical requested-frame and nominal-time bounds are preserved separately.",
+      "audit_onset_frame_interval": [
+        78,
+        80
+      ],
+      "audit_offset_frame_interval": [
+        84,
+        86
+      ],
+      "audit_nominal_onset_seconds_interval": [
+        2.6023586112548065,
+        2.6690857551331346
+      ],
+      "audit_nominal_offset_seconds_interval": [
+        2.8025400428897913,
+        2.86926718676812
+      ],
+      "onset_boundary_frames": [
+        {
+          "audit_requested_frame": 78,
+          "decoded_frame": 79,
+          "time": 2.612265348386666,
+          "decoded_frame_bgr_sha256": "fa510c96dbd0b1d11cddf5981b189e1fd08a85f3a9be92956070f46cdec3dbf1",
+          "matching_sequential_frames": [
+            79
+          ]
+        },
+        {
+          "audit_requested_frame": 80,
+          "decoded_frame": 81,
+          "time": 2.679070078161534,
+          "decoded_frame_bgr_sha256": "e7f5368cefce86f2ca282225cfb02eff146a118bd8022542e9bc2ddaa82d3127",
+          "matching_sequential_frames": [
+            81
+          ]
+        }
+      ],
+      "offset_boundary_frames": [
+        {
+          "audit_requested_frame": 84,
+          "decoded_frame": 85,
+          "time": 2.8126795377112703,
+          "decoded_frame_bgr_sha256": "01536e3dfd36d6118591bd93d4e256d4125dd9c72f3d179e0a89514d857185da",
+          "matching_sequential_frames": [
+            85
+          ]
+        },
+        {
+          "audit_requested_frame": 86,
+          "decoded_frame": 87,
+          "time": 2.8794842674861383,
+          "decoded_frame_bgr_sha256": "912876723a7667046b6bb8597ed06e043dd678e3f5c9891d9849a085efda3036",
+          "matching_sequential_frames": [
+            87
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Selected single-reviewer diagnostic seed; not a complete transcription.",
+    "No independent second review, extensive event annotations, held-out intervals, or unseen-video/style release validation.",
+    "Snapshot scores are sustained pitch presence, never note-event F1.",
+    "Reference timestamps are corrected image PTS; legacy output retains nominal source-frame/FPS timing. Clock deviations remain part of measured error."
+  ],
+  "event_selection": {
+    "kind": "target_only",
+    "windows": [
+      {
+        "pitch": 65,
+        "onset_window": [
+          2.562265348386666,
+          2.729070078161534
+        ]
+      }
+    ],
+    "policy": "Only exact MIDI65 predictions with onset in the labeled onset interval expanded by onset tolerance are scored. Recovery of one target only; other pitches/onsets are excluded. This is not full precision. Wrong-octave predictions cannot recover the target, so recall fails."
+  }
+}

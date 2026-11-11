@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-11-11",
+  "audit_revision": "098923356dc7ccc44bc64e163f3b3ce6e4891102",
+  "provenance": {
+    "artifact_directory_name": "video2pianonotes-audit-20261111",
+    "inventory_sha256": "63455f5e4afccd57e2191258fe75d39ac781b7ea3b60e52ef42c46219930cccd",
+    "report_sha256": "9076a3edc186935c71aacfb90997209b3d727be57bd2798bf7c0448c0fcc55d9",
+    "method": "Audited local assets and single-reviewer independent visual seed labels. Existing MIDI is only a legacy compatibility oracle.",
+    "report_artifact": "REPORT.md with explicit source-frame/PTS and benchmark-coverage errata appended by root"
+  },
+  "cases": {
+    "lala": {
+      "source_url": "https://www.youtube.com/watch?v=D-X1CwyQLYo",
+      "source": {
+        "path": "data/videos/lala.mkv",
+        "sha256": "9e7396e0dfc44270e6e88f8a9bfb213c00fd222dc8b37d85391779ed6e7a0dc2",
+        "bytes": 7789262
+      },
+      "settings": {
+        "path": "data/videos/lala.ini",
+        "sha256": "c5d076e90361d7ed291f6a1cf6f16e94acba048114072e519ea4d3d5ae00eedb",
+        "bytes": 5818
+      },
+      "legacy_midi": {
+        "path": "data/midi/lala.mid",
+        "sha256": "173eb5fc9b1dcd914acb24471e7a96b92b53187ae7d32aaa47751318520eb427",
+        "bytes": 4065,
+        "note_count": 460,
+        "events_sha256": "48ea5f1fb2a92538c85f117f5ef6f5d82a2fd867c68dd8734f54f6e4789a565e",
+        "events_hash_policy": "Sorted [pitch,start_seconds,end_seconds,channel], times rounded to 9 decimals, compact JSON UTF-8 SHA-256.",
+        "first_onset_seconds": 3.303125,
+        "last_offset_seconds": 114.64739583333333
+      },
+      "video": {
+        "width": 2560,
+        "height": 1440,
+        "fps": 29.97002997002997,
+        "frames": 3492,
+        "duration": 116.5164,
+        "frame_count_kind": "OpenCV reported; lala sequential decoding has 3491 frames."
+      },
+      "clock": {
+        "kind": "Actual sequential decoded-frame presentation timestamps (OpenCV CAP_PROP_POS_MSEC / 1000), absolute source origin. FPS remains the onset-tolerance frame-rate parameter; engine legacy timestamps use frame/FPS.",
+        "presentation_timestamp_audit": {
+          "decoded_timestamps": 3491,
+          "frame_step_min": 0.03299999999998704,
+          "frame_step_max": 0.034000000000006025,
+          "nominal_clock_max_error": 0.0005000000000023874
+        },
+        "historical_clock_kind": "zero-based source frame index divided by reported FPS; absolute source origin retained"
+      },
+      "profile": {
+        "saved_first_pin_midi": 36,
+        "saved_octave": 3,
+        "accuracy_first_pin_midi": 24,
+        "accuracy_octave_override": 2,
+        "valid_pins": 86,
+        "total_pins": 89,
+        "effective_settings_summary": {
+          "octave": 3,
+          "tempo": 120.0,
+          "startframe": 1,
+          "endframe": -1,
+          "resize": false,
+          "resize_width": 1280,
+          "resize_height": 720,
+          "minimal_duration": 0.1,
+          "ignore_minimal_duration": false,
+          "keyp_delta": 30.0,
+          "notes_overlap": true,
+          "use_sparks": false,
+          "use_alternate_keys": false,
+          "rollcheck": false,
+          "snap_grid": 0,
+          "sync_notes_start_pos": false,
+          "save_to_disk_per_channel": false,
+          "calibration_width": 2560,
+          "calibration_height": 1440,
+          "split_key": -1
+        }
+      },
+      "audit_legacy_run": {
+        "note_count": 460,
+        "seconds_single_run": 56.00390630000038,
+        "normalized_events_identical": true,
+        "byte_identical": true
+      },
+      "reference": "lala_reference.json",
+      "frame_seek_verification": {
+        "file": "audit_seek_map.json",
+        "sha256": "ffe26aa8499b3760b7047de56075286868fe7abd1eb74177a4031b602009c9af",
+        "method": "Root independently matched full decoded BGR pixel SHA-256 hashes from audited frame seeks to sequentially decoded frames, then recorded the matching frame and its presentation timestamp. The human image/pitch labels are unchanged.",
+        "correction": "agra seeks 75/90/108/180 identify sequential frames 76/91/109/181; requested300 matches300. Lala indexes match. Historical frame/FPS snapshot times are superseded."
+      }
+    },
+    "agra": {
+      "source_url": "https://www.youtube.com/watch?v=sM2aD_tyEg4",
+      "source": {
+        "path": "data/videos/agra.mp4",
+        "sha256": "c5b4d1f81932f1ff66d2bfe09a4f303ecef9b1e220d3956d331b0236eb53aed0",
+        "bytes": 16093168
+      },
+      "settings": {
+        "path": "data/videos/agra.mp4.ini",
+        "sha256": "0984b5d1cd38ec35348214846bacd2363a08e5bda39abf3080267ff9d325f33b",
+        "bytes": 5890
+      },
+      "legacy_midi": {
+        "path": "data/midi/agra.mid",
+        "sha256": "8f5a4202c577fcfcc132c91777b017731884806bd96d0fa27d655e299777f30d",
+        "bytes": 2717,
+        "note_count": 311,
+        "events_sha256": "fb31c029c0de353b7dcde47fe445526f4dd8ff793625fe40b9b2443ac5d1ca60",
+        "events_hash_policy": "Sorted [pitch,start_seconds,end_seconds,channel], times rounded to 9 decimals, compact JSON UTF-8 SHA-256.",
+        "first_onset_seconds": 2.23518295,
+        "last_offset_seconds": 23.020347349999998
+      },
+      "video": {
+        "width": 2040,
+        "height": 1004,
+        "fps": 29.97280992045517,
+        "frames": 694,
+        "duration": 23.154318925779943,
+        "frame_count_kind": "OpenCV reported 694 frames; sequential decoding also has 694 frames."
+      },
+      "clock": {
+        "kind": "Actual sequential decoded-frame presentation timestamps (OpenCV CAP_PROP_POS_MSEC / 1000), absolute source origin. FPS remains the onset-tolerance frame-rate parameter; engine legacy timestamps use frame/FPS.",
+        "presentation_timestamp_audit": {
+          "decoded_timestamps": 694,
+          "frame_step_min": 0.006881,
+          "frame_step_max": 0.0334030000000034,
+          "nominal_clock_max_error": 0.026482571939164187
+        },
+        "historical_clock_kind": "zero-based source frame index divided by reported FPS; absolute source origin retained"
+      },
+      "profile": {
+        "saved_first_pin_midi": 36,
+        "saved_octave": 3,
+        "accuracy_first_pin_midi": 24,
+        "accuracy_octave_override": 2,
+        "valid_pins": 85,
+        "total_pins": 89,
+        "effective_settings_summary": {
+          "octave": 3,
+          "tempo": 135.0,
+          "startframe": 1,
+          "endframe": -1,
+          "resize": false,
+          "resize_width": 1280,
+          "resize_height": 720,
+          "minimal_duration": 0.1,
+          "ignore_minimal_duration": false,
+          "keyp_delta": 30.0,
+          "notes_overlap": true,
+          "use_sparks": false,
+          "use_alternate_keys": false,
+          "rollcheck": false,
+          "snap_grid": 0,
+          "sync_notes_start_pos": false,
+          "save_to_disk_per_channel": false,
+          "calibration_width": 2040,
+          "calibration_height": 1004,
+          "split_key": -1
+        }
+      },
+      "audit_legacy_run": {
+        "note_count": 311,
+        "seconds_single_run": 5.913360599999578,
+        "normalized_events_identical": true,
+        "byte_identical": true
+      },
+      "reference": "agra_reference.json",
+      "frame_seek_verification": {
+        "file": "audit_seek_map.json",
+        "sha256": "ffe26aa8499b3760b7047de56075286868fe7abd1eb74177a4031b602009c9af",
+        "method": "Root independently matched full decoded BGR pixel SHA-256 hashes from audited frame seeks to sequentially decoded frames, then recorded the matching frame and its presentation timestamp. The human image/pitch labels are unchanged.",
+        "correction": "agra seeks 75/90/108/180 identify sequential frames 76/91/109/181; requested300 matches300. Lala indexes match. Historical frame/FPS snapshot times are superseded."
+      }
+    },
+    "grenade": {
+      "source_url": "https://www.youtube.com/watch?v=4idiUM4SpUA",
+      "title": "Grenade, Pianella Piano",
+      "source": {
+        "path": null,
+        "external_path_argument": "--source",
+        "audit_filename": "grenade.mp4",
+        "bytes": 4203601,
+        "sha256": "bfce560eafa6a23548f334c1d5e40a40b2df03c4b90e4806e43f91b08260a26d"
+      },
+      "video": {
+        "width": 1280,
+        "height": 720,
+        "fps": 59.94005994005994,
+        "frames": 1799,
+        "duration": 30.013316666666668
+      },
+      "clock": {
+        "kind": "Re-encoded diagnostic copy, nominal source section 0-30 seconds; zero-based frame/FPS clock.",
+        "presentation_timestamp_audit": {
+          "decoded_timestamps": 1799,
+          "frame_step_min": 0.016682999999996895,
+          "frame_step_max": 0.016684000000001475,
+          "nominal_clock_max_error": 3.3333333604446125e-07
+        }
+      },
+      "sample_identity": "yt-dlp source section 0-30 seconds with force-keyframes-at-cuts, <=720p MP4 video/audio merged; future downloads/transcodes may differ. No automatic downloads.",
+      "settings": null,
+      "legacy_midi": null,
+      "reference": null,
+      "limits": "No independent labels. Overlay stress case only; exclude hands below strike line. Requires separately reviewed --reference and explicit --settings."
+    }
+  }
+}

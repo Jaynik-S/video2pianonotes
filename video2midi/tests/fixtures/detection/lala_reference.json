@@ -1,0 +1,393 @@
+{
+  "schema_version": 1,
+  "source": "lala",
+  "fps": 29.97002997002997,
+  "pitch_origin": {
+    "first_pin_midi": 24,
+    "first_pin_name": "C1",
+    "settings_octave": 2,
+    "formula": "pitch = octave * 12 + pin_index"
+  },
+  "coverage": "All visible note attacks across all pitches in source-time onset window [3.15,9.25]. First isolated melody phrase only; no dense chords, polyphony, or full-video ground truth. Independent visual inspection of strike/key-fill transitions in sequentially decoded original frames. Also retains seven selected sustained-activity snapshots.",
+  "clock": {
+    "kind": "Actual sequential decoded-frame presentation timestamps (OpenCV CAP_PROP_POS_MSEC / 1000), absolute source origin. FPS remains the onset-tolerance frame-rate parameter; engine legacy timestamps use frame/FPS.",
+    "presentation_timestamp_audit": {
+      "decoded_timestamps": 3491,
+      "frame_step_min": 0.03299999999998704,
+      "frame_step_max": 0.034000000000006025,
+      "nominal_clock_max_error": 0.0005000000000023874
+    },
+    "historical_clock_kind": "zero-based source frame index divided by reported FPS; absolute source origin retained"
+  },
+  "provenance": {
+    "reviewers": 1,
+    "basis": "Visible bar continuity at strike line, keyboard positions, visible pitch labels; not inferred from MIDI.",
+    "snapshot_source": {
+      "file": "manual_snapshots.json",
+      "bytes": 4704,
+      "sha256": "7aefe3abad05a49c8a7fab1adaca1a1367773cc58ffcf788b047cd5be79bfcf7"
+    },
+    "snapshot_review_image": {
+      "file": "lala_annotated_snapshots.jpg",
+      "bytes": 559729,
+      "sha256": "f284dfadfe7fb8d21cdefa13265120c06cb63ff405de540f15069f14c0e39b69"
+    },
+    "historical_pitch_diagnostic": "Audit reported predictions after -12 semitone normalization because supplied profiles use octave=3. Provenance only; benchmark scoring never transposes predictions.",
+    "frame_seek_verification": {
+      "file": "audit_seek_map.json",
+      "sha256": "ffe26aa8499b3760b7047de56075286868fe7abd1eb74177a4031b602009c9af",
+      "method": "Root independently matched full decoded BGR pixel SHA-256 hashes from audited frame seeks to sequentially decoded frames, then recorded the matching frame and its presentation timestamp. The human image/pitch labels are unchanged.",
+      "correction": "agra seeks 75/90/108/180 identify sequential frames 76/91/109/181; requested300 matches300. Lala indexes match. Historical frame/FPS snapshot times are superseded."
+    },
+    "phrase_reference": {
+      "review": "Single-reviewer manual frame-by-frame inspection",
+      "contact_sheet": "lala_first_phrase_boundaries.jpg",
+      "contact_sheet_sha256": "c8e5c375dcf3dcaa0751251a8744a5e143f6a6b56cc3517a5a6fb404939c8192",
+      "uncertainty": "Each transition is bounded by the last inactive/active preceding frame and first active/inactive frame; exact source PTS, not MIDI timing. MIDI was used only to locate approximate inspection windows, not set boundaries.",
+      "frames": [
+        {
+          "frame": 98,
+          "time": 3.27,
+          "bgr_sha256": "dc2a752b3edebfd6ae7bec9c36e5948959672208a378e65f3fc0639b807cca40"
+        },
+        {
+          "frame": 99,
+          "time": 3.303,
+          "bgr_sha256": "e63b4071d50c51f40befe4d16a1766f2e473d1b7c2ff289a5cbbc1699b75816c"
+        },
+        {
+          "frame": 118,
+          "time": 3.9370000000000003,
+          "bgr_sha256": "34d0c69b61607c958f9cfb3f7aa488d4e2da3e74de38aa8532248d5cffcfa108"
+        },
+        {
+          "frame": 119,
+          "time": 3.971,
+          "bgr_sha256": "fbb43b896587540e08daab23b9e9999acf1f6ac2d7071ce754aa911cb5c4cb8e"
+        },
+        {
+          "frame": 133,
+          "time": 4.438,
+          "bgr_sha256": "907aa34c9d2840ed83448e711b18eb991a7a8e6988955f7d9f0bddb85a1175c5"
+        },
+        {
+          "frame": 134,
+          "time": 4.471,
+          "bgr_sha256": "ed96c28e94bf870a6e182bd4a0147703ae21170aebea409aa046f21d0ae41cf6"
+        },
+        {
+          "frame": 147,
+          "time": 4.905,
+          "bgr_sha256": "fb425be3e8ca552695750431ec74b79eb80b5d6a73e03097faa21774d99f1017"
+        },
+        {
+          "frame": 148,
+          "time": 4.938,
+          "bgr_sha256": "14343ceece301b3b1d9ac049603e2b578eb1178b569da10318459c0c31a43d3c"
+        },
+        {
+          "frame": 160,
+          "time": 5.339,
+          "bgr_sha256": "6d0f6446b6524fe332c3fd42df4cebb3437931eb0dd1a05f62658f2a5631279f"
+        },
+        {
+          "frame": 161,
+          "time": 5.372,
+          "bgr_sha256": "cf3856e940cb6b78398453a5abb24ad9046f5b8f06b6dcddbab076e345d0ae93"
+        },
+        {
+          "frame": 174,
+          "time": 5.806,
+          "bgr_sha256": "28aa553a7a6eff1d446efcfc20f4147670589c3b4e3f672d78379d87bf3a1381"
+        },
+        {
+          "frame": 175,
+          "time": 5.839,
+          "bgr_sha256": "ef283ce8784776f50bbe827c3b3af1ca1d4681cb5eeb0b4008ba7b5d5e56cc30"
+        },
+        {
+          "frame": 190,
+          "time": 6.34,
+          "bgr_sha256": "35228bf36bc5025430a6371175db38bdcb796849882233a534a7089e8138d49f"
+        },
+        {
+          "frame": 191,
+          "time": 6.373,
+          "bgr_sha256": "833024a26f0e83af37e8fd24321854aa45ad4c7bc54cb049f98bdcde0fb7012a"
+        },
+        {
+          "frame": 273,
+          "time": 9.109,
+          "bgr_sha256": "df19cff6ac512c1b8627df3b2243a8d3794857c0a82c5edf584db0e2e209b6e1"
+        },
+        {
+          "frame": 274,
+          "time": 9.142,
+          "bgr_sha256": "1fdf833e475a8c2f0e92932946338701dd46a8bb59056cefb428d11a708e6502"
+        }
+      ],
+      "file": "lala_phrase_reference.json",
+      "sha256": "e00eb9929c781480ce317634d72c952ba2def9fe28423593f43174959549300c"
+    }
+  },
+  "snapshots": [
+    {
+      "time": 3.504,
+      "time_requested": 3.5,
+      "pitches": [
+        61
+      ],
+      "uncertainty": "Single-reviewer exact selected frame; labels chosen away from most transitions, no quantified pitch uncertainty.",
+      "audit_requested_frame": 105,
+      "audit_nominal_time": 3.5035000000000003,
+      "decoded_frame": 105,
+      "decoded_frame_bgr_sha256": "651a08b92a403ca511c54da229abaed22233da8732afde5c3bfe7e28b5c487a5",
+      "matching_sequential_frames": [
+        105
+      ]
+    },
+    {
+      "time": 4.204,
+      "time_requested": 4.2,
+      "pitches": [
+        66
+      ],
+      "uncertainty": "Single-reviewer exact selected frame; labels chosen away from most transitions, no quantified pitch uncertainty.",
+      "audit_requested_frame": 126,
+      "audit_nominal_time": 4.2042,
+      "decoded_frame": 126,
+      "decoded_frame_bgr_sha256": "af2d804312c5ac58610a89935afe0800e47b3978c84ed1ed39b5a55a3e7832f5",
+      "matching_sequential_frames": [
+        126
+      ]
+    },
+    {
+      "time": 4.705,
+      "time_requested": 4.7,
+      "pitches": [
+        68
+      ],
+      "uncertainty": "Single-reviewer exact selected frame; labels chosen away from most transitions, no quantified pitch uncertainty.",
+      "audit_requested_frame": 141,
+      "audit_nominal_time": 4.7047,
+      "decoded_frame": 141,
+      "decoded_frame_bgr_sha256": "d309dcb910f6e4d962e0042e6fefcd100417ab8b710d5fc39c43b703ac26900b",
+      "matching_sequential_frames": [
+        141
+      ]
+    },
+    {
+      "time": 5.105,
+      "time_requested": 5.1,
+      "pitches": [
+        69
+      ],
+      "uncertainty": "Single-reviewer exact selected frame; labels chosen away from most transitions, no quantified pitch uncertainty.",
+      "audit_requested_frame": 153,
+      "audit_nominal_time": 5.1051,
+      "decoded_frame": 153,
+      "decoded_frame_bgr_sha256": "d2f34324597bf259923498a167c12c8f18ad14168e6b97a597144edfd724d0af",
+      "matching_sequential_frames": [
+        153
+      ]
+    },
+    {
+      "time": 5.606,
+      "time_requested": 5.6,
+      "pitches": [
+        68
+      ],
+      "uncertainty": "Single-reviewer exact selected frame; labels chosen away from most transitions, no quantified pitch uncertainty.",
+      "audit_requested_frame": 168,
+      "audit_nominal_time": 5.6056,
+      "decoded_frame": 168,
+      "decoded_frame_bgr_sha256": "a278b0228e17335481350754d805b89236204fa7efd2f959991308e06be7b343",
+      "matching_sequential_frames": [
+        168
+      ]
+    },
+    {
+      "time": 6.006,
+      "time_requested": 6.0,
+      "pitches": [
+        66
+      ],
+      "uncertainty": "Single-reviewer exact selected frame; labels chosen away from most transitions, no quantified pitch uncertainty.",
+      "audit_requested_frame": 180,
+      "audit_nominal_time": 6.006,
+      "decoded_frame": 180,
+      "decoded_frame_bgr_sha256": "3a4561663cab9e1fd1a1fdbe0f8b7e26d6bbd31cbd1dc53f89da432fd8ded0e1",
+      "matching_sequential_frames": [
+        180
+      ]
+    },
+    {
+      "time": 7.007000000000001,
+      "time_requested": 7.0,
+      "pitches": [
+        62
+      ],
+      "uncertainty": "Single-reviewer exact selected frame; labels chosen away from most transitions, no quantified pitch uncertainty.",
+      "audit_requested_frame": 210,
+      "audit_nominal_time": 7.007000000000001,
+      "decoded_frame": 210,
+      "decoded_frame_bgr_sha256": "90539b98a4f909fa561741e7f61dd8d30532cd8d56f83dd410741556b4470643",
+      "matching_sequential_frames": [
+        210
+      ]
+    }
+  ],
+  "events": [
+    {
+      "pitch": 61,
+      "onset": [
+        3.27,
+        3.303
+      ],
+      "offset": [
+        3.9370000000000003,
+        3.971
+      ],
+      "onset_frames": [
+        98,
+        99
+      ],
+      "offset_frames": [
+        118,
+        119
+      ]
+    },
+    {
+      "pitch": 66,
+      "onset": [
+        3.9370000000000003,
+        3.971
+      ],
+      "offset": [
+        4.438,
+        4.471
+      ],
+      "onset_frames": [
+        118,
+        119
+      ],
+      "offset_frames": [
+        133,
+        134
+      ]
+    },
+    {
+      "pitch": 68,
+      "onset": [
+        4.438,
+        4.471
+      ],
+      "offset": [
+        4.905,
+        4.938
+      ],
+      "onset_frames": [
+        133,
+        134
+      ],
+      "offset_frames": [
+        147,
+        148
+      ]
+    },
+    {
+      "pitch": 69,
+      "onset": [
+        4.905,
+        4.938
+      ],
+      "offset": [
+        5.339,
+        5.372
+      ],
+      "onset_frames": [
+        147,
+        148
+      ],
+      "offset_frames": [
+        160,
+        161
+      ]
+    },
+    {
+      "pitch": 68,
+      "onset": [
+        5.339,
+        5.372
+      ],
+      "offset": [
+        5.806,
+        5.839
+      ],
+      "onset_frames": [
+        160,
+        161
+      ],
+      "offset_frames": [
+        174,
+        175
+      ]
+    },
+    {
+      "pitch": 66,
+      "onset": [
+        5.806,
+        5.839
+      ],
+      "offset": [
+        6.34,
+        6.373
+      ],
+      "onset_frames": [
+        174,
+        175
+      ],
+      "offset_frames": [
+        190,
+        191
+      ]
+    },
+    {
+      "pitch": 62,
+      "onset": [
+        6.34,
+        6.373
+      ],
+      "offset": [
+        9.109,
+        9.142
+      ],
+      "onset_frames": [
+        190,
+        191
+      ],
+      "offset_frames": [
+        273,
+        274
+      ]
+    }
+  ],
+  "limits": [
+    "Selected single-reviewer diagnostic seed; not a complete transcription.",
+    "No independent second review, extensive event annotations, held-out intervals, or unseen-video/style release validation.",
+    "Snapshot scores are sustained pitch presence, never note-event F1.",
+    "Reference timestamps are corrected image PTS; legacy output retains nominal source-frame/FPS timing. Clock deviations remain part of measured error.",
+    "Complete all-pitch event coverage is only the first monophonic phrase onset window [3.15,9.25]. No dense chords/polyphony/full-video or held-out-style event gate is satisfied."
+  ],
+  "event_selection": {
+    "kind": "complete_windows",
+    "windows": [
+      {
+        "onset_window": [
+          3.15,
+          9.25
+        ]
+      }
+    ]
+  }
+}

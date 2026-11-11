@@ -1,0 +1,53 @@
+# Detection benchmark seed
+
+Run from the repository root with the existing environment. The runner never downloads inputs. Every destination is under the caller's `--output-dir`, which must **not exist**, even as an empty directory. The runner atomically creates and reserves that directory before conversion; another invocation cannot reuse it or alter its MIDI/report. Choose a new path for each run without creating it first. Existing destinations and input/reference aliases remain rejected. If a run fails after reservation, use another new path for a retry; the runner does not remove partial outputs.
+
+```powershell
+# Compatibility: saved profile and archived MIDI, with raw exact-pitch seed scores.
+.\.venv\Scripts\python.exe tools/benchmark_detection.py --case agra --predicted-midi data/midi/agra.mid --compatibility --output-dir "$env:TEMP\agra-compatibility"
+
+# Recognition: explicitly correct first pin C1=MIDI24, preserving the original INI.
+.\.venv\Scripts\python.exe tools/benchmark_detection.py --case agra --mode legacy --octave 2 --output-dir "$env:TEMP\agra-accuracy"
+
+# Any independently annotated video/profile or already generated MIDI.
+.\.venv\Scripts\python.exe tools/benchmark_detection.py --source source.avi --settings profile.ini --reference reference.json --output-dir "$env:TEMP\custom-benchmark"
+.\.venv\Scripts\python.exe tools/benchmark_detection.py --predicted-midi result.mid --reference reference.json --output-dir "$env:TEMP\midi-benchmark"
+```
+
+`--case lala` and `--case agra` resolve the frozen assets relative to the repository and verify SHA-256 before running. Explicit experimental settings can be supplied with `--settings`; the original frozen profile is still checked. `--mode` sets `VideoSettings.detection_mode` when that field is available; older revisions accept only legacy conversion. Existing MIDI mode is a declaration recorded in the report, not proof of its origin. `--octave` only changes conversion settings and is rejected for existing MIDI.
+
+The manifest includes the exact audit-copy identity for the third video, its URL, 0–30 second source section, re-encoding method, and nominal clock. It has no labels. `--case grenade` therefore requires `--source` pointing to that exact external copy, `--settings`, and a separately reviewed `--reference`. A fresh download may have different bytes and is not interchangeable with the frozen audit copy. Do not treat the video of hands below the strike line as falling-bar reference material.
+
+## Reference format
+
+The two seed JSON files are examples. Times are absolute source seconds; frames are zero-based. `fps` sets the one-frame onset tolerance. The audited labels use actual image presentation timestamps after independent BGR pixel-hash matching of seek images against sequentially decoded frames. The fixture's `decoded_frame` identifies the reviewed image; `audit_requested_frame` and `audit_nominal_time` preserve the original audit request and frame/FPS time. The manifest records timestamp deviations and the `lala` reported-versus-decoded frame-count discrepancy. Legacy conversion still uses nominal frame/FPS timing, so that clock difference remains visible in measured errors.
+
+Four audited `agra` snapshot seeks returned sequential frame requested+1 (75→76, 90→91, 108→109, 180→181); 300→300, and all `lala` indexes match. Timing-reference boundaries were corrected in the same way. The audit's raw classifier snapshot F1 of approximately 0.632 is **historical and superseded**, because requested-frame measurements did not describe the exact reviewed images. Corrected raw classifier counts are TP8/FP3/FN1 (F1 0.80). These are separate from exported-MIDI activity counts TP6/FP9/FN3 (F1 0.50), which are unchanged at the corrected image timestamps. Neither measurement constitutes complete note-event accuracy.
+
+```json
+{
+  "fps": 30,
+  "pitch_origin": {"first_pin_midi": 24, "first_pin_name": "C1"},
+  "coverage": "Describe exactly which events/pitches/times were independently reviewed.",
+  "events": [{"pitch": 60, "onset": [1.0, 1.033333333], "offset": [2.0, 2.033333333], "channel": 0}],
+  "snapshots": [{"time": 1.5, "frame": 45, "pitches": [60]}]
+}
+```
+
+Use identical interval endpoints for exact boundaries. Unknown channels should be omitted or `null`. Overlapping onset/offset uncertainty is valid if at least one positive-duration realization exists (`offset.upper > onset.lower`). Predictions must always have positive duration. Boundary errors are zero inside each interval and signed nearest-bound distance outside it. Feasible reference duration bounds are `[max(0, offset.lower - onset.upper), offset.upper - onset.lower]`; their midpoint determines offset tolerance, and duration error measures distance to those bounds.
+
+Without `event_selection`, **all supplied predicted events are scored** against the event references. Only use this for complete annotated coverage or a deliberately cropped prediction set; do not invent missing truth from an existing MIDI. The `agra` seed uses explicit `target_only` pitch/onset windows around one F4 event. The `lala` reference has seven independently inspected events in `complete_windows` onset coverage `[3.15, 9.25]`, which includes **all pitches**: a spurious attack at another pitch inside the window counts as a false positive. Predictions outside the declared windows are excluded, with original input indices/counts recorded. Windows must cover each labeled onset interval plus onset tolerance. Target-recovery precision is not full-transcription precision and cannot diagnose arbitrary false attacks or octave substitutions elsewhere. Snapshot scoring still uses all predictions.
+
+## Metrics and provenance
+
+Onset matching is one-to-one at **exact MIDI pitch**, with tolerance `max(50 ms, 1/fps)`. Augmenting paths give maximum cardinality. Candidate ties use nearest interval error then reference input index; predictions are processed in input order. This is deterministic, not a claim of globally minimum timing error. The report includes a stricter one-frame onset score, unmatched indices, and matched timing-error distributions. Offset F1 uses an **independent maximum-cardinality joint matching**, with edges requiring both onset tolerance and offset tolerance `max(50 ms, 20% midpoint feasible duration)`; its explicit prediction/reference indices are `offset_matches`. It retains all event predictions/references in its denominator. Timing-error distributions and `matches[*].offset_correct` describe the chosen onset pairing, which can differ from the independent joint pairing; those flags do not determine offset F1. Channel accuracy uses only onset matches with a labeled reference channel; absent channel labels do not penalize note presence. Repeated-note merge/split overlap candidates are diagnostic flags, not causal classifications or extra matching rules. Coincident duplicate predictions remain false positives rather than split diagnoses.
+
+Sustained snapshots independently compare active pitch sets (`start <= t < end`), collapse duplicate active pitches, and ignore channels. Their F1 and exact-snapshot fraction are **not event F1**. Both-empty event sets yield precision/recall/F1 1; otherwise a zero denominator yields 0. Absent reference categories are reported as `null`, not empty perfect scores.
+
+`report.json` records effective recognized settings, explicit overrides, source/profile/reference/prediction hashes, canonical event hash, Git revision and dirty state, Python/package/platform versions, elapsed run time, operation/mode provenance, output identities, and coverage. Unknown INI sections are excluded from effective-settings serialization; the original profile SHA still identifies the whole file. A conflicting explicit first-pin profile marks the accuracy pitch contract ineligible; raw literal-pitch scores remain diagnostic. Without a supplied profile, existing MIDI calibration provenance is unverified. No score silently transposes or aligns predictions. MIDI parsing preserves actual channels and tempo, pairs repeated overlapping notes FIFO, ignores sustain controllers, and rejects dangling/zero-duration events and asynchronous type 2 files. Debug profiles are rejected because the application writes debug frames outside the selected output directory.
+
+The audit's original saved profiles use octave 3 (first pin MIDI36), while their visible first pin is C1 (MIDI24). Its historical −12 normalization is recorded solely as provenance. Use the explicit octave-2 conversion override for accuracy. `--compatibility` compares original bytes and canonical parsed events against the archived local MIDI; preserving an old output does not prove recognition accuracy.
+
+## Coverage limits
+
+This is a reusable benchmark foundation containing **12 selected single-reviewer sustained snapshots, one bounded F4 target event, and seven independently inspected bounded events from the first monophonic Synthesia phrase**. Phrase boundaries were inspected frame by frame from visual strike/key-fill transitions, with source PTS and BGR hashes; MIDI was used only to locate approximate inspection windows. Coverage remains narrow: it does not satisfy independent second review, dense chords/polyphony, extensive representative event annotations, held-out time intervals, unseen videos/styles, or adaptive release gates. The third video has no independent transcription reference. Source/INI/MIDI binaries and audit images remain external; provenance includes the artifact names and hashes.
