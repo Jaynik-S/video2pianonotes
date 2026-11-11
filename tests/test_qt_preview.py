@@ -1,0 +1,212 @@
+"""Canvas gestures against the actual Qt widget and calibration model."""
+
+import os
+os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
+
+import numpy as np
+import pytest
+
+pytest.importorskip('PySide6')
+from PySide6.QtCore import QPoint, QPointF, Qt
+from PySide6.QtTest import QSignalSpy, QTest
+from PySide6.QtWidgets import QApplication
+
+from video2midi.gui.preview import VideoPreview
+
+
+@pytest.fixture(scope='session')
+def app():
+    return QApplication.instance() or QApplication([])
+
+
+@pytest.fixture
+def canvas(app):
+    from video2midi.calibration import Calibration
+    from video2midi.prefs import VideoSettings
+    settings = VideoSettings()
+    settings.keys_pos_cnt = 4
+    settings.xoffset_whitekeys = 0
+    settings.yoffset_whitekeys = 0
+    settings.keys_pos = [[20., 40.], [40., 40.], [60., 40.], [80., 40.]]
+    widget = VideoPreview()
+    widget.resize(432, 232)
+    widget.set_calibration(Calibration(settings, 100, 50))
+    widget.set_frame(0, np.zeros((50, 100, 3), np.uint8))
+    widget.show()
+    app.processEvents()
+    yield widget
+    widget.close()
+
+
+def click_key(canvas, key, modifiers=Qt.NoModifier):
+    QTest.mouseClick(canvas, Qt.LeftButton, modifiers, canvas.view_point(key).toPoint())
+
+
+def test_selection_modifiers_and_selected_drag_preserve_group(canvas):
+    click_key(canvas, 1)
+    click_key(canvas, 3, Qt.ShiftModifier)
+    assert canvas.selection == {1, 2, 3}
+    click_key(canvas, 2, Qt.ControlModifier)
+    assert canvas.selection == {1, 3}
+    started, finished = QSignalSpy(canvas.editStarted), QSignalSpy(canvas.editFinished)
+    before = canvas.calibration.point(1)
+    position = canvas.view_point(1).toPoint()
+    QTest.mousePress(canvas, Qt.LeftButton, Qt.NoModifier, position)
+    QTest.mouseMove(canvas, position + QPoint(40, 0))
+    QTest.mouseRelease(canvas, Qt.LeftButton, Qt.NoModifier, position + QPoint(40, 0))
+    assert canvas.selection == {1, 3}
+    assert canvas.calibration.point(1)[0] == pytest.approx(before[0] + 10)
+    assert canvas.calibration.point(3)[0] == pytest.approx(90)
+    assert started.count() == finished.count() == 1
+
+
+def test_escape_restores_drag_and_emits_cancel(canvas):
+    click_key(canvas, 1)
+    before = [list(p) for p in canvas.calibration.settings.keys_pos]
+    cancelled = QSignalSpy(canvas.editCancelled)
+    position = canvas.view_point(1).toPoint()
+    QTest.mousePress(canvas, Qt.LeftButton, Qt.NoModifier, position)
+    QTest.mouseMove(canvas, position + QPoint(40, 0))
+    QTest.keyClick(canvas, Qt.Key_Escape)
+    QTest.mouseRelease(canvas, Qt.LeftButton, Qt.NoModifier, position + QPoint(40, 0))
+    assert canvas.calibration.settings.keys_pos == before
+    assert cancelled.count() == 1
+
+
+def test_cancel_editing_is_safe_when_cancel_handler_replaces_calibration(canvas):
+    click_key(canvas, 1)
+    before = [list(p) for p in canvas.calibration.settings.keys_pos]
+    cancelled = QSignalSpy(canvas.editCancelled)
+    canvas.editCancelled.connect(lambda: canvas.set_calibration(canvas.calibration))
+    position = canvas.view_point(1).toPoint()
+    QTest.mousePress(canvas, Qt.LeftButton, Qt.NoModifier, position)
+    QTest.mouseMove(canvas, position + QPoint(40, 0))
+    canvas.cancel_editing()
+    canvas.cancel_editing()
+    QTest.mouseRelease(canvas, Qt.LeftButton, Qt.NoModifier, position + QPoint(40, 0))
+    assert canvas.calibration.settings.keys_pos == before
+    assert cancelled.count() == 1
+
+
+def test_frame_is_owned_and_eyedropper_uses_rgb_once(canvas):
+    frame = np.zeros((50, 100, 3), np.uint8)
+    frame[20, 50] = [5, 25, 100]
+    canvas.set_frame(7, frame)
+    frame[:] = 0
+    picked = QSignalSpy(canvas.colorPicked)
+    canvas.eyedropper = True
+    position = canvas.map_from_source(QPointF(50, 20)).toPoint()
+    QTest.mouseClick(canvas, Qt.LeftButton, Qt.NoModifier, position)
+    assert picked.count() == 1
+    assert picked.at(0)[0] == (100, 25, 5)
+    assert canvas.eyedropper is False
+
+
+def test_clear_frame_prevents_eyedropper_from_reading_previous_video(canvas):
+    frame = np.full((50, 100, 3), [5, 25, 100], np.uint8)
+    canvas.set_frame(7, frame)
+    position = canvas.map_from_source(QPointF(50, 20)).toPoint()
+    picked = QSignalSpy(canvas.colorPicked)
+    canvas.clear_frame()
+    canvas.eyedropper = True
+    QTest.mouseClick(canvas, Qt.LeftButton, Qt.NoModifier, position)
+    assert picked.count() == 0
+
+
+def test_keyboard_nudges_and_frame_shortcuts_are_canvas_scoped(canvas):
+    click_key(canvas, 0)
+    canvas.step_size = 5
+    QTest.keyClick(canvas, Qt.Key_Right, Qt.ShiftModifier)
+    assert canvas.calibration.point(0)[0] == pytest.approx(20.5)
+    QTest.keyClick(canvas, Qt.Key_Down, Qt.ControlModifier)
+    assert canvas.calibration.point(0)[1] == pytest.approx(90)
+    frames, undo = QSignalSpy(canvas.stepRequested), QSignalSpy(canvas.undoRequested)
+    QTest.keyClick(canvas, Qt.Key_Comma)
+    QTest.keyClick(canvas, Qt.Key_Period)
+    QTest.keyClick(canvas, Qt.Key_PageDown)
+    QTest.keyClick(canvas, Qt.Key_PageUp)
+    QTest.keyClick(canvas, Qt.Key_Z, Qt.ControlModifier)
+    assert [frames.at(i)[0] for i in range(frames.count())] == [-1, 1, -100, 100]
+    assert undo.count() == 1
+
+
+def test_mapping_roundtrip_and_fit_tracks_resize(canvas):
+    point = QPointF(31.25, 19.5)
+    assert canvas.map_to_source(canvas.map_from_source(point)) == point
+    canvas.set_zoom(2)
+    assert canvas.zoom == 2
+    canvas.fit_video()
+    canvas.resize(832, 432)
+    mapped = canvas.map_from_source(QPointF(0, 0))
+    assert mapped.x() == pytest.approx(16)
+    assert mapped.y() == pytest.approx(16)
+
+
+def test_read_only_canvas_cannot_change_calibration(canvas):
+    canvas.select_all()
+    before = [list(p) for p in canvas.calibration.settings.keys_pos]
+    canvas.editing_enabled = False
+    undo, redo = QSignalSpy(canvas.undoRequested), QSignalSpy(canvas.redoRequested)
+    QTest.keyClick(canvas, Qt.Key_Left)
+    QTest.keyClick(canvas, Qt.Key_Z, Qt.ControlModifier)
+    QTest.keyClick(canvas, Qt.Key_Y, Qt.ControlModifier)
+    canvas.transform_selection('scale_x', 1.1)
+    assert canvas.calibration.settings.keys_pos == before
+    assert undo.count() == redo.count() == 0
+
+
+def test_drag_includes_small_motion_before_threshold(canvas):
+    click_key(canvas, 0)
+    position = canvas.view_point(0).toPoint()
+    QTest.mousePress(canvas, Qt.LeftButton, Qt.NoModifier, position)
+    QTest.mouseMove(canvas, position + QPoint(2, 0))
+    QTest.mouseMove(canvas, position + QPoint(8, 0))
+    QTest.mouseRelease(canvas, Qt.LeftButton, Qt.NoModifier, position + QPoint(8, 0))
+    assert canvas.calibration.point(0)[0] == pytest.approx(22)
+
+
+def test_control_rectangle_adds_keys_and_transforms_only_selection(canvas):
+    click_key(canvas, 3)
+    start = canvas.map_from_source(QPointF(10, 30)).toPoint()
+    end = canvas.map_from_source(QPointF(50, 45)).toPoint()
+    QTest.mousePress(canvas, Qt.LeftButton, Qt.ControlModifier, start)
+    QTest.mouseMove(canvas, end)
+    QTest.mouseRelease(canvas, Qt.LeftButton, Qt.ControlModifier, end)
+    assert canvas.selection == {0, 1, 3}
+    canvas.transform_selection('scale_x', 2, anchor=(0, 0))
+    assert [canvas.calibration.point(i)[0] for i in range(4)] == [40, 80, 60, 160]
+
+
+def test_native_zoom_and_first_last_transform_anchors(canvas):
+    canvas.set_zoom_native(1)
+    start = canvas.map_from_source(QPointF(20, 20))
+    end = canvas.map_from_source(QPointF(21, 20))
+    assert (end - start).x() == pytest.approx(1)
+    click_key(canvas, 0)
+    click_key(canvas, 1, Qt.ControlModifier)
+    changed = QSignalSpy(canvas.geometryChanged)
+    canvas.transform_selection('scale_x', 2, anchor='first')
+    assert [canvas.calibration.point(i)[0] for i in range(2)] == [20, 60]
+    canvas.transform_selection('scale_x', .5, anchor='last')
+    assert [canvas.calibration.point(i)[0] for i in range(2)] == [40, 60]
+    assert changed.count() == 2
+
+
+def test_spark_and_pin_guides_are_painted_from_calibration(canvas):
+    settings = canvas.calibration.settings
+    settings.line_height = 0
+    settings.use_sparks = False
+    pin = canvas.map_from_source(QPointF(20, 30)).toPoint()
+    spark = canvas.map_from_source(QPointF(20, 8)).toPoint()
+    canvas.update()
+    before = canvas.grab().toImage()
+    assert before.pixelColor(pin).red() == 0
+    assert before.pixelColor(spark).red() == 0
+    settings.line_height = 10
+    settings.use_sparks = True
+    settings.keyp_spark_y_pos = 10
+    settings.spark_height = 5
+    canvas.update()
+    after = canvas.grab().toImage()
+    assert after.pixelColor(pin).red() > 0
+    assert after.pixelColor(spark).red() > 0

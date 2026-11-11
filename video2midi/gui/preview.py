@@ -1,0 +1,402 @@
+"""A single painted video surface with calibration editing in source coordinates."""
+
+from __future__ import annotations
+
+import copy
+import math
+
+import numpy as np
+from PySide6.QtCore import QPointF, QRectF, Qt, Signal
+from PySide6.QtGui import QColor, QImage, QPainter, QPen
+from PySide6.QtWidgets import QWidget
+
+
+class VideoPreview(QWidget):
+    selectionChanged = Signal()
+    geometryChanged = Signal()
+    editStarted = Signal()
+    editFinished = Signal(str)
+    editCancelled = Signal()
+    colorPicked = Signal(object)
+    stepRequested = Signal(int)
+    playRequested = Signal()
+    startRequested = Signal()
+    setStartRequested = Signal()
+    setEndRequested = Signal()
+    partialRequested = Signal()
+    cancelRequested = Signal()
+    undoRequested = Signal()
+    redoRequested = Signal()
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setFocusPolicy(Qt.StrongFocus)
+        self.setMinimumSize(160, 100)
+        self.setMouseTracking(True)
+        self.calibration = None
+        self.selection = set()
+        self.eyedropper = False
+        self.editing_enabled = True
+        self.step_size = 1
+        self.anchor = 'center'
+        self.frame_index = 0
+        self._frame = None
+        self._image = QImage()
+        self._detections = ()
+        self._zoom = 1.
+        self._native_scale = None
+        self._pan = QPointF()
+        self._selection_anchor = None
+        self._press = None
+        self._last = None
+        self._gesture = None
+        self._original_positions = None
+        self._dragging = False
+        self._click_single = False
+        self._rectangle = None
+        self._rectangle_base = set()
+
+    @property
+    def zoom(self):
+        return self._native_scale / self._fit_scale() if self._native_scale is not None else self._zoom
+
+    def set_calibration(self, calibration):
+        self._cancel_gesture()
+        self.calibration = calibration
+        valid = set(range(len(calibration.settings.keys_pos))) if calibration else set()
+        self._set_selection(self.selection & valid)
+        self._detections = ()
+        self.update()
+
+    def set_frame(self, index, array):
+        frame = np.asarray(array)
+        if frame.ndim != 3 or frame.shape[2] != 3 or frame.dtype != np.uint8:
+            raise ValueError('Preview frames must be uint8 BGR images')
+        self._frame = np.array(frame, copy=True, order='C')
+        height, width = self._frame.shape[:2]
+        self._image = QImage(self._frame.data, width, height, self._frame.strides[0],
+                             QImage.Format_BGR888).copy()
+        self.frame_index = int(index)
+        self._detections = ()
+        self.update()
+
+    def clear_frame(self):
+        """Discard the displayed video before another source becomes editable."""
+        self._frame = None
+        self._image = QImage()
+        self._detections = ()
+        self.update()
+
+    def set_detections(self, detections):
+        self._detections = tuple(detections)
+        self.update()
+
+    def fit_video(self):
+        self._zoom = 1.
+        self._native_scale = None
+        self._pan = QPointF()
+        self.update()
+
+    def set_zoom(self, value):
+        value = float(value)
+        if not math.isfinite(value) or value <= 0:
+            raise ValueError('Zoom must be finite and positive')
+        self._zoom = min(32., max(.05, value))
+        self._native_scale = None
+        self.update()
+
+    def set_zoom_native(self, value=1.):
+        """Display each source pixel at the requested number of device-independent pixels."""
+        value = float(value)
+        if not math.isfinite(value) or value <= 0:
+            raise ValueError('Zoom must be finite and positive')
+        self._native_scale = value
+        self.update()
+
+    def _fit_scale(self):
+        if self._image.isNull():
+            return 1.
+        return min(max(1, self.width() - 32) / self._image.width(),
+                   max(1, self.height() - 32) / self._image.height())
+
+    def _geometry(self):
+        if self._image.isNull():
+            return 1., QPointF(self.width() / 2, self.height() / 2)
+        width, height = self._image.width(), self._image.height()
+        scale = self._native_scale if self._native_scale is not None else self._fit_scale() * self._zoom
+        origin = QPointF((self.width() - width * scale) / 2,
+                         (self.height() - height * scale) / 2) + self._pan
+        return scale, origin
+
+    def map_from_source(self, point):
+        scale, origin = self._geometry()
+        return origin + QPointF(point) * scale
+
+    def map_to_source(self, point):
+        scale, origin = self._geometry()
+        return (QPointF(point) - origin) / scale
+
+    def view_point(self, index):
+        return self.map_from_source(QPointF(*self.calibration.source_point(index)))
+
+    def select_all(self):
+        if self.calibration:
+            self._set_selection(set(range(len(self.calibration.settings.keys_pos))))
+
+    def _set_selection(self, selection):
+        selection = set(selection)
+        if self.selection != selection:
+            self.selection = selection
+            self.selectionChanged.emit()
+            self.update()
+
+    def _hit(self, point):
+        if self.calibration is None:
+            return None
+        nearest, distance = None, 10. ** 2
+        for index in range(len(self.calibration.settings.keys_pos)):
+            delta = self.view_point(index) - point
+            squared = delta.x() ** 2 + delta.y() ** 2
+            if squared < distance:
+                nearest, distance = index, squared
+        return nearest
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.fillRect(self.rect(), QColor('#151b22'))
+        if self._image.isNull():
+            painter.setPen(QColor('#aeb8c4'))
+            painter.drawText(self.rect(), Qt.AlignCenter, 'Open a video to calibrate its keys')
+            return
+        scale, origin = self._geometry()
+        painter.drawImage(QRectF(origin, self._image.size().toSizeF() * scale), self._image)
+        painter.setRenderHint(QPainter.Antialiasing)
+        if self.calibration:
+            self._paint_guides(painter)
+            points = []
+            for index in range(len(self.calibration.settings.keys_pos)):
+                point = self.view_point(index)
+                selected = index in self.selection
+                valid = self.calibration.pixel(index) != (-1, -1)
+                color = QColor('#e7eef5') if valid else QColor('#ff5964')
+                if valid and index < len(self._detections):
+                    detection = self._detections[index]
+                    if detection.state:
+                        color = QColor(*[max(0, min(255, int(c))) for c in detection.color])
+                painter.setPen(QPen(QColor('#111820'), 1.5))
+                painter.setBrush(color)
+                painter.drawEllipse(point, 3.5, 3.5)
+                if selected:
+                    points.append(point)
+                    painter.setBrush(Qt.NoBrush)
+                    painter.setPen(QPen(QColor('#62cbff'), 2))
+                    painter.drawEllipse(point, 6.5, 6.5)
+                    painter.drawText(point + QPointF(8, -8), str(index + 1))
+            if len(points) > 1:
+                bounds = QRectF(points[0], points[0])
+                for point in points[1:]:
+                    bounds = bounds.united(QRectF(point, point).adjusted(-.01, -.01, .01, .01))
+                painter.setPen(QPen(QColor('#62cbff'), 1, Qt.DashLine))
+                painter.setBrush(Qt.NoBrush)
+                painter.drawRect(bounds.adjusted(-10, -10, 10, 10))
+            split = getattr(self.calibration.settings, 'split_key', None)
+            if split is not None and 0 <= split < len(self.calibration.settings.keys_pos):
+                point = self.view_point(split)
+                painter.setPen(QPen(QColor('#ffbf69'), 2, Qt.DashLine))
+                painter.drawLine(point + QPointF(0, -24), point + QPointF(0, 24))
+                painter.drawText(point + QPointF(8, 24), 'Split')
+        if self._rectangle:
+            painter.setPen(QPen(QColor('#62cbff'), 1, Qt.DashLine))
+            painter.setBrush(QColor(98, 203, 255, 30))
+            painter.drawRect(self._rectangle)
+
+    def _paint_guides(self, painter):
+        settings = self.calibration.settings
+        factor_x = self.calibration.source_width / self.calibration.reference_width
+        factor_y = self.calibration.source_height / self.calibration.reference_height
+        scale, _ = self._geometry()
+        half_height = max(0., float(settings.line_height)) * factor_y * scale
+        for index in range(len(settings.keys_pos)):
+            point = self.view_point(index)
+            painter.setPen(QPen(QColor(180, 198, 214, 115), 1))
+            if half_height:
+                painter.drawLine(point + QPointF(0, -half_height), point + QPointF(0, half_height))
+                for direction in (-1, 1):
+                    endpoint = point + QPointF(0, direction * half_height)
+                    painter.drawLine(endpoint + QPointF(-3, 0), endpoint + QPointF(3, 0))
+            if settings.use_sparks:
+                x = self.calibration.point(index)[0] * factor_x
+                y = settings.yoffset_whitekeys + settings.keyp_spark_y_pos
+                first = self.map_from_source(QPointF(x, y * factor_y))
+                last = self.map_from_source(QPointF(x, (y - max(1, int(settings.spark_height)) + 1) * factor_y))
+                painter.setPen(QPen(QColor('#dfadff'), 1.5))
+                painter.drawLine(first, last)
+                painter.drawLine(first + QPointF(-3, 0), first + QPointF(3, 0))
+                painter.drawLine(last + QPointF(-3, 0), last + QPointF(3, 0))
+
+    def mousePressEvent(self, event):
+        self.setFocus(Qt.MouseFocusReason)
+        position = event.position()
+        if event.button() == Qt.MiddleButton:
+            self._gesture, self._last = 'pan', position
+            event.accept()
+            return
+        if event.button() != Qt.LeftButton:
+            return super().mousePressEvent(event)
+        if self.eyedropper and self._frame is not None and self.editing_enabled:
+            point = self.map_to_source(position)
+            x, y = math.floor(point.x()), math.floor(point.y())
+            if 0 <= y < self._frame.shape[0] and 0 <= x < self._frame.shape[1]:
+                self.colorPicked.emit(tuple(int(c) for c in self._frame[y, x, ::-1]))
+                self.eyedropper = False
+            event.accept()
+            return
+        key = self._hit(position)
+        modifiers = event.modifiers()
+        self._press = self._last = position
+        self._dragging = False
+        self._click_single = False
+        if key is None:
+            self._gesture = 'rectangle'
+            self._rectangle_base = set(self.selection) if modifiers & Qt.ControlModifier else set()
+            self._set_selection(self._rectangle_base)
+            self._rectangle = QRectF(position, position)
+        else:
+            if modifiers & Qt.ShiftModifier:
+                anchor = self._selection_anchor if self._selection_anchor is not None else key
+                self._set_selection(set(range(min(anchor, key), max(anchor, key) + 1)))
+            elif modifiers & Qt.ControlModifier:
+                self._set_selection(self.selection ^ {key})
+                self._selection_anchor = key
+            else:
+                if key not in self.selection:
+                    self._set_selection({key})
+                self._click_single = True
+                self._selection_anchor = key
+            if key in self.selection and self.editing_enabled:
+                self._gesture = 'move'
+                self._original_positions = copy.deepcopy(self.calibration.settings.keys_pos)
+        event.accept()
+
+    def mouseMoveEvent(self, event):
+        position = event.position()
+        if self._gesture == 'pan':
+            self._pan += position - self._last
+        elif self._gesture == 'rectangle':
+            self._rectangle = QRectF(self._press, position).normalized()
+            contained = {i for i in range(len(self.calibration.settings.keys_pos))
+                         if self._rectangle.contains(self.view_point(i))} if self.calibration else set()
+            self._set_selection(self._rectangle_base | contained)
+        elif self._gesture == 'move' and self.editing_enabled:
+            previous = self._last if self._dragging else self._press
+            if not self._dragging and (position - self._press).manhattanLength() >= 3:
+                self._dragging = True
+                self.editStarted.emit()
+            if self._dragging:
+                old = self.map_to_source(previous)
+                new = self.map_to_source(position)
+                x1, y1 = self.calibration.from_source(old.x(), old.y())
+                x2, y2 = self.calibration.from_source(new.x(), new.y())
+                self.calibration.move(self.selection, x2 - x1, y2 - y1)
+                self.geometryChanged.emit()
+        self._last = position
+        self.update()
+        event.accept()
+
+    def mouseReleaseEvent(self, event):
+        if self._gesture == 'pan' and event.button() == Qt.MiddleButton:
+            self._gesture = None
+        elif event.button() == Qt.LeftButton:
+            if self._gesture == 'move':
+                if self._dragging:
+                    self.editFinished.emit('Move selected keys')
+                elif self._click_single:
+                    key = self._hit(event.position())
+                    if key is not None:
+                        self._set_selection({key})
+            self._gesture = self._rectangle = self._original_positions = None
+            self._dragging = False
+        self.update()
+        event.accept()
+
+    def _cancel_gesture(self):
+        edited = self._gesture == 'move' and self._dragging
+        if edited:
+            if self.calibration and self._original_positions is not None:
+                self.calibration.settings.keys_pos = self._original_positions
+        self._gesture = self._rectangle = self._original_positions = None
+        self._dragging = False
+        if edited:
+            self.editCancelled.emit()
+            self.geometryChanged.emit()
+        self.update()
+
+    def cancel_editing(self):
+        """End an active gesture before a session owner replaces its settings."""
+        self._cancel_gesture()
+
+    def transform_selection(self, action, value=None, anchor='center'):
+        if not self.editing_enabled or not self.calibration or not self.selection:
+            return
+        if action not in ('scale_x', 'rotate', 'align', 'move'):
+            raise ValueError(f'Unknown calibration transform: {action}')
+        self.editStarted.emit()
+        if action in ('scale_x', 'rotate'):
+            getattr(self.calibration, action)(self.selection, value, anchor=anchor)
+        elif action == 'align':
+            self.calibration.align(self.selection, axis=value or 'y')
+        else:
+            self.calibration.move(self.selection, *value)
+        self.update()
+        self.geometryChanged.emit()
+        self.editFinished.emit({'scale_x': 'Adjust key spacing', 'rotate': 'Rotate selected keys',
+                                'align': 'Align selected keys', 'move': 'Move selected keys'}[action])
+
+    def wheelEvent(self, event):
+        steps = event.angleDelta().y() / 120
+        if event.modifiers() & Qt.ControlModifier:
+            source = self.map_to_source(event.position())
+            self.set_zoom(self.zoom * 1.15 ** steps)
+            self._pan += event.position() - self.map_from_source(source)
+            self.update()
+        elif event.modifiers() & Qt.AltModifier:
+            amount = .001 if event.modifiers() & Qt.ShiftModifier else .01
+            self.transform_selection('scale_x', (1 + amount) ** steps, self.anchor)
+        else:
+            self.stepRequested.emit(int(steps))
+        event.accept()
+
+    def keyPressEvent(self, event):
+        key, modifiers = event.key(), event.modifiers()
+        control = bool(modifiers & Qt.ControlModifier)
+        if key == Qt.Key_Escape:
+            if self._gesture:
+                self._cancel_gesture()
+            else:
+                self.eyedropper = False
+                self._set_selection(set())
+        elif control and key == Qt.Key_A:
+            self.select_all()
+        elif control and key == Qt.Key_Z:
+            if self.editing_enabled:
+                (self.redoRequested if modifiers & Qt.ShiftModifier else self.undoRequested).emit()
+        elif control and key == Qt.Key_Y:
+            if self.editing_enabled:
+                self.redoRequested.emit()
+        elif key in (Qt.Key_Left, Qt.Key_Right, Qt.Key_Up, Qt.Key_Down):
+            distance = self.step_size * (10. if control else (.1 if modifiers & Qt.ShiftModifier else 1.))
+            dx = distance * ((key == Qt.Key_Right) - (key == Qt.Key_Left))
+            dy = distance * ((key == Qt.Key_Down) - (key == Qt.Key_Up))
+            self.transform_selection('move', (dx, dy))
+        elif key in (Qt.Key_Comma, Qt.Key_PageDown, Qt.Key_Period, Qt.Key_PageUp):
+            direction = -1 if key in (Qt.Key_Comma, Qt.Key_PageDown) else 1
+            frames = 100 if key in (Qt.Key_PageDown, Qt.Key_PageUp) else 1
+            self.stepRequested.emit(direction * frames)
+        elif key in (Qt.Key_Home, Qt.Key_End):
+            self.stepRequested.emit(-(2 ** 31) if key == Qt.Key_Home else 2 ** 31 - 1)
+        elif key in (Qt.Key_Space, Qt.Key_Q, Qt.Key_S, Qt.Key_E):
+            {Qt.Key_Space: self.playRequested, Qt.Key_Q: self.startRequested,
+             Qt.Key_S: self.setStartRequested, Qt.Key_E: self.setEndRequested}[key].emit()
+        else:
+            return super().keyPressEvent(event)
+        event.accept()

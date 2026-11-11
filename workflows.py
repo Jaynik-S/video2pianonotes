@@ -144,7 +144,7 @@ def _convert_video(source, output, config, root, confirm):
     if not config.is_file():
         raise FileNotFoundError(f'Video configuration file not found: {config}')
     output.parent.mkdir(parents=True, exist_ok=True)
-    print('\nVideo -> MIDI: calibrate in the existing GUI, then press Q to convert.')
+    print('\nVideo -> MIDI: calibrate in the Qt workspace, then choose Export MIDI (Q).')
     with tempfile.TemporaryDirectory(prefix='.v2m-', dir=output.parent) as temporary:
         staged = Path(temporary)/output.name
         try:
@@ -180,7 +180,7 @@ def run_workflow(kind: str, source: str | Path, options: WorkflowOptions | None 
     if kind == 'json' and not options.formats:
         raise ValueError('JSON rendering requires ASCII and/or HTML output')
     if kind in {'video', 'full'}:
-        require_dependencies('cv2', 'pygame', 'OpenGL', 'midiutil')
+        require_dependencies('cv2', 'PySide6', 'midiutil')
     if kind in {'midi', 'full'}:
         require_dependencies('pretty_midi')
     input_kind = 'video' if kind == 'full' else kind
