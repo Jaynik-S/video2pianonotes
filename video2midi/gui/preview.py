@@ -33,6 +33,8 @@ class VideoPreview(QWidget):
         self.setFocusPolicy(Qt.StrongFocus)
         self.setMinimumSize(160, 100)
         self.setMouseTracking(True)
+        self.setToolTip('Filled color: active detection. Hollow dashed color: filtered by the spark check. '
+                        'Blue ring: selected. Red: outside the sampling area.')
         self.calibration = None
         self.selection = set()
         self.eyedropper = False
@@ -179,12 +181,14 @@ class VideoPreview(QWidget):
                 selected = index in self.selection
                 valid = self.calibration.pixel(index) != (-1, -1)
                 color = QColor('#e7eef5') if valid else QColor('#ff5964')
+                spark_filtered = False
                 if valid and index < len(self._detections):
                     detection = self._detections[index]
+                    spark_filtered = detection.state == 2
                     if detection.state:
                         color = QColor(*[max(0, min(255, int(c))) for c in detection.color])
-                painter.setPen(QPen(QColor('#111820'), 1.5))
-                painter.setBrush(color)
+                painter.setPen(QPen(color, 2, Qt.DashLine) if spark_filtered else QPen(QColor('#111820'), 1.5))
+                painter.setBrush(Qt.NoBrush if spark_filtered else color)
                 painter.drawEllipse(point, 3.5, 3.5)
                 if selected:
                     points.append(point)

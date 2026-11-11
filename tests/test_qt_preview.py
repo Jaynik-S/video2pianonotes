@@ -14,6 +14,17 @@ from PySide6.QtWidgets import QApplication
 from video2midi.gui.preview import VideoPreview
 
 
+def test_spark_filtered_match_is_visually_distinct_from_active_note(canvas):
+    from video2midi.transcription import KeyDetection
+    point = canvas.view_point(0).toPoint()
+    canvas.set_detections([KeyDetection(1, 0, (255, 0, 0))])
+    active = canvas.grab().toImage().pixelColor(point)
+    assert active.red() > 240 and active.green() < 10
+    canvas.set_detections([KeyDetection(2, 0, (255, 0, 0))])
+    filtered = canvas.grab().toImage().pixelColor(point)
+    assert filtered != active
+
+
 @pytest.fixture(scope='session')
 def app():
     return QApplication.instance() or QApplication([])
