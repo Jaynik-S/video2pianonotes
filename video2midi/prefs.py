@@ -82,6 +82,10 @@ class VideoSettings:
 	calibration_width: int = 0
 	calibration_height: int = 0
 	line_height: float = 20
+	strike_y: float = -1
+	analysis_top: float = -1
+	analysis_bottom: float = -1
+	adaptive_sensitivity: float = 1.0
 	_ini_data: dict = field(default_factory=dict, repr=False, compare=False)
 
 	def __post_init__(self):

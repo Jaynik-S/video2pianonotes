@@ -53,6 +53,10 @@ _SCALARS = {
 	'calibration_width': ('calibration_width', int),
 	'calibration_height': ('calibration_height', int),
 	'line_height': ('line_height', float),
+	'strike_y': ('strike_y', float),
+	'analysis_top': ('analysis_top', float),
+	'analysis_bottom': ('analysis_bottom', float),
+	'adaptive_sensitivity': ('adaptive_sensitivity', float),
 }
 _ARRAYS = {
 	'color_channel_accordance': ('keyp_colors_channel', int, 1),
@@ -178,6 +182,12 @@ def validate_settings(options=None) -> None:
 	for name in ('tempo', 'whitekey_width'):
 		if _finite(getattr(options, name), name) <= 0:
 			raise ValueError(f'{name} must be greater than zero')
+	if _finite(options.adaptive_sensitivity, 'adaptive_sensitivity') <= 0:
+		raise ValueError('adaptive_sensitivity must be greater than zero')
+	for name in ('strike_y', 'analysis_top', 'analysis_bottom'):
+		value = _finite(getattr(options, name), name)
+		if value != -1 and value < 0:
+			raise ValueError(f'{name} must be -1 (unset) or non-negative')
 	for name in ('minimal_duration', 'keyp_delta', 'sync_notes_start_pos_time_delta', 'line_height'):
 		if _finite(getattr(options, name), name) < 0:
 			raise ValueError(f'{name} must be non-negative')

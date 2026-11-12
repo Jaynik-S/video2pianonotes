@@ -1,0 +1,262 @@
+"""Palette-independent spatial falling-bar proposals, without temporal/MIDI state."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+import math
+
+import cv2
+import numpy as np
+
+from .regions import DetectionRegion
+
+
+@dataclass(frozen=True)
+class BarObservation:
+	"""One visible bar bound in source pixels; bottom leads, top trails downward.
+
+	Clipped edges are censored measurements: a tracker must not treat an ROI edge
+	as a stationary attack/release edge. RGB appearance summarizes foreground only.
+	"""
+
+	key_index: int
+	x: int
+	y: int
+	width: int
+	height: int
+	rgb: tuple[int, int, int]
+	confidence: float
+	top_clipped: bool
+	bottom_clipped: bool
+
+
+@dataclass(frozen=True)
+class ObservationResult:
+	"""Immutable candidates and optional read-only ROI-sized union mask."""
+
+	candidates: tuple[BarObservation, ...]
+	timestamp: float | None = None
+	mask: np.ndarray | None = field(default=None, repr=False, compare=False)
+
+
+@dataclass(frozen=True)
+class _ShapeEvidence:
+	fill: float
+	parallel_edges: float
+
+
+class SpatialBarDetector:
+	"""Observe independent BGR uint8 source frames in a frozen calibrated region.
+
+	There is no frame history or palette learning. Multiple upcoming bars in a lane
+	are retained. Motion-based particle rejection and event timing belong to tracking.
+	"""
+
+	def __init__(self, region: DetectionRegion, sensitivity: float = 1.0):
+		if not isinstance(sensitivity, (float, int)) or not math.isfinite(sensitivity) or sensitivity <= 0:
+			raise ValueError('adaptive_sensitivity must be finite and greater than zero')
+		self.region, self.sensitivity = region, float(sensitivity)
+
+	def observe(self, frame: np.ndarray, timestamp: float | None = None, *, diagnostics: bool = False) -> ObservationResult:
+		"""Return spatial candidates only; never emit MIDI or mutate the frame."""
+		region = self.region
+		if not isinstance(frame, np.ndarray) or frame.dtype != np.uint8 or frame.shape != (region.source_height, region.source_width, 3):
+			raise ValueError('Expected BGR uint8 frame matching calibrated source dimensions')
+		if timestamp is not None and (not isinstance(timestamp, (int, float)) or not math.isfinite(timestamp)):
+			raise ValueError('timestamp must be finite or None')
+		crop = frame[region.top:region.bottom, region.left:region.right]
+		spacing = float(np.median(region.local_spacings))
+		# Horizontal morphology removes smooth backgrounds but preserves neutral and
+		# colored narrow objects of either polarity. No chord-joining binary closing.
+		kernel = np.ones((1, max(3, int(round(2.5 * spacing)) | 1)), np.uint8)
+		bright = cv2.subtract(crop, cv2.morphologyEx(crop, cv2.MORPH_OPEN, kernel))
+		dark = cv2.subtract(cv2.morphologyEx(crop, cv2.MORPH_CLOSE, kernel), crop)
+		contrast = np.maximum(bright, dark)
+		noise = float(np.median(np.abs(crop.astype(np.float32) - cv2.medianBlur(crop, 3).astype(np.float32))))
+		base_threshold = max(14., 5 * noise)
+		threshold = base_threshold / self.sensitivity
+		union = np.zeros(crop.shape[:2], np.uint8)
+		proposals = []
+		shape_support = {}
+		# Per-channel, multilevel regions retain distinct color boundaries hidden by
+		# low-threshold halos. The union also closes rims with differently colored sides.
+		# Keep polarities separate: taking abs contrast first fills the dark valley
+		# between two bright notes (and the bright valley between two dark notes).
+		planes = []
+		for polarity in (bright, dark):
+			for plane in (polarity.max(axis=2), *[polarity[:, :, channel] for channel in range(3)]):
+				if plane.max() >= threshold and not any(np.array_equal(plane, other) for other in planes):
+					planes.append(plane)
+		# Continue through the available contrast range: stopping after a few weak
+		# levels can leave a strong hollow rim hidden inside an oversized bloom.
+		levels = sorted({threshold, *(base_threshold * 2**power for power in range(5)
+										 if threshold <= base_threshold * 2**power <= 255)})
+		for plane in planes:
+			for level in levels:
+				mask = (plane >= level).astype(np.uint8) * 255
+				union |= mask
+				contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+				for contour in contours:
+					evidence = self._candidate(crop, contrast, mask, contour, threshold)
+					if evidence is not None:
+						candidate, shape = evidence
+						proposals.append(candidate)
+						shape_support[candidate] = shape
+		# Different channels/levels frequently propose the exact same geometry.
+		# Keep its strongest evidence before the geometric containment comparison.
+		unique = {}
+		for candidate in proposals:
+			bounds = (candidate.key_index, candidate.x, candidate.y, candidate.width, candidate.height)
+			if bounds not in unique or candidate.confidence > unique[bounds].confidence:
+				unique[bounds] = candidate
+		proposals = list(unique.values())
+		maximum_width = dict(zip(region.key_indices, (1.3 * value for value in region.local_spacings)))
+		# A connected neighbor may move an integer envelope just over the fractional
+		# width cap. Admit that rounding margin only with a separately resolved lane;
+		# an unsupported oversized bloom must still satisfy the ordinary cap.
+		proposals = [item for item in proposals if item.width <= maximum_width[item.key_index] or any(
+			other.width <= maximum_width[other.key_index] and _overlap(item, other) > .5
+			and _independent_neighbor(item, other, shape_support, threshold) for other in proposals)]
+		selected = []
+		# A low-threshold halo/union must not suppress two separately visible colors.
+		proposals = [item for item in proposals if not _contains_distinct_bars(item, proposals)]
+		# Once an enclosing bar is resolved, its hollow center is not another note.
+		proposals = [item for item in proposals if not any(
+			other.key_index == item.key_index and other.width > item.width * 1.15
+			and other.height >= item.height and _overlap(other, item) > .95
+			for other in proposals)]
+		for candidate in sorted(proposals, key=lambda item: item.confidence, reverse=True):
+			if not any(_duplicates(candidate, other, shape_support, threshold) for other in selected):
+				selected.append(candidate)
+		selected.sort(key=lambda item: (item.key_index, item.y, item.x))
+		if diagnostics:
+			union.flags.writeable = False
+		return ObservationResult(tuple(selected), timestamp, union if diagnostics else None)
+
+	def _candidate(self, crop, contrast, mask, contour, threshold):
+		region = self.region
+		x, y, width, height = cv2.boundingRect(contour)
+		minimum_spacing = min(region.local_spacings)
+		if width < max(3, .24 * minimum_spacing) or height < max(4, .18 * minimum_spacing):
+			return None
+		# Side labels can protrude from a narrow note. Use the recurring vertical
+		# envelope rather than a single text stroke's extreme horizontal coordinate.
+		component = np.zeros((height, width), np.uint8)
+		cv2.drawContours(component, [contour - (x, y)], -1, 255, cv2.FILLED)
+		rows = component > 0
+		valid_rows = rows.any(axis=1)
+		lefts = rows.argmax(axis=1)[valid_rows]
+		rights = width - rows[:, ::-1].argmax(axis=1)[valid_rows]
+		parallel_edges = min(_envelope_recurrence(lefts), _envelope_recurrence(rights))
+		left, right = int(np.percentile(lefts, 25)), int(np.percentile(rights, 75))
+		x, width = x + left, right - left
+		center = x + width / 2 + region.left
+		position = min(range(len(region.pin_x)), key=lambda index: abs(region.pin_x[index] - center))
+		spacing = region.local_spacings[position]
+		if not max(3, .24 * spacing) <= width <= math.ceil(1.3 * spacing) or height < max(4, .18 * spacing):
+			return None
+		# Short notes still have a measurable box; duration is a temporal decision.
+		if height / width < .2 or abs(region.pin_x[position] - center) > .48 * spacing:
+			return None
+		patch = mask[y:y+height, x:x+width] > 0
+		# Continuous vertical sides are evidence even when a hollow center or text is
+		# background. Sparse particles and thin grid lines do not span a key-width box.
+		row_support = float(np.mean(np.sum(patch, axis=1) >= max(2, width * .12)))
+		fill = float(cv2.contourArea(contour)) / (width * height)
+		if row_support < .72 or fill < .35:
+			return None
+		# A smooth light field may leave a narrow top-hat residual, but unlike a bar
+		# it has no abrupt, coherent vertical sides. The threshold perimeter can lie
+		# in a soft halo; seek a consistent side inside a key-scaled neighborhood.
+		edge_distance = max(1, int(round(.06 * spacing)))
+		if x < edge_distance or x + width + edge_distance > crop.shape[1]:
+			return None
+		edge_band = max(2, int(round(.22 * spacing)))
+		edge_strength = min(_side_edge_strength(crop, y, height, side, edge_band, edge_distance)
+							for side in (x, x + width))
+		if edge_strength < threshold * .45:
+			return None
+		strength = contrast[y:y+height, x:x+width].max(axis=2)
+		foreground = patch & (strength >= threshold)
+		appearance = np.median(crop[y:y+height, x:x+width][foreground], axis=0)
+		# Morphological closing also marks empty valleys between neighboring bars.
+		# Require appearance contrast against a wider local backdrop, not just the
+		# two immediate neighboring surfaces that happen to enclose that valley.
+		radius = max(2, int(round(1.5 * spacing)))
+		context = np.concatenate((crop[y:y+height, max(0, x-radius):max(0, x-radius//2)].reshape(-1, 3),
+								  crop[y:y+height, min(crop.shape[1], x+width+radius//2):min(crop.shape[1], x+width+radius)].reshape(-1, 3)))
+		if context.size and np.max(np.abs(appearance - np.median(context, axis=0))) < threshold * .65:
+			return None
+		if width > height:
+			# Short wide bars can resolve through horizontal caps while rounded corners
+			# occupy much of their vertical sides. Keep the cap tolerance source-scaled.
+			valid_columns = rows.any(axis=0)
+			tops = rows.argmax(axis=0)[valid_columns]
+			bottoms = height - rows[::-1].argmax(axis=0)[valid_columns]
+			parallel_edges = max(parallel_edges, min(_envelope_recurrence(edge, edge_distance) for edge in (tops, bottoms)))
+		confidence = min(1., .35 * row_support + .25 * min(1., fill) + .4 * min(1., float(np.median(strength[foreground])) / (4 * threshold)))
+		return (BarObservation(region.key_indices[position], x + region.left, y + region.top,
+							  width, height, tuple(int(round(v)) for v in appearance[::-1]), confidence,
+							  y == 0, y + height == crop.shape[0]), _ShapeEvidence(fill, parallel_edges))
+
+
+def _envelope_recurrence(positions, tolerance=0):
+	counts = np.bincount(positions)
+	return float(np.convolve(counts, np.ones(2*tolerance+1), mode='full').max() / len(positions))
+
+
+def _side_edge_strength(crop, y, height, side, band, distance):
+	strip = crop[y:y+height, max(0, side-band-distance):min(crop.shape[1], side+band+distance)].astype(np.float32)
+	if distance > 1:
+		strip = cv2.blur(strip, (distance, 1))
+	gradient = np.max(np.abs(strip[:, 2*distance:] - strip[:, :-2*distance]), axis=2)
+	# Median first: isolated particles cannot choose a different edge on every row.
+	return float(np.max(np.median(gradient, axis=0)))
+
+
+def _overlap(first, second):
+	left, top = max(first.x, second.x), max(first.y, second.y)
+	right = min(first.x + first.width, second.x + second.width)
+	bottom = min(first.y + first.height, second.y + second.height)
+	intersection = max(0, right - left) * max(0, bottom - top)
+	return intersection / min(first.width * first.height, second.width * second.height)
+
+
+def _duplicates(first, second, shape_support, threshold):
+	if _overlap(first, second) <= .5:
+		return False
+	return not _independent_neighbor(first, second, shape_support, threshold)
+
+
+def _independent_neighbor(first, second, shape_support, threshold):
+	# The smaller overlapping object needs independently resolved parallel edges;
+	# a label's filled outer silhouette alone can look deceptively rectangular.
+	# Its occluding neighbor can legitimately interrupt the larger bar's envelope.
+	smaller = min((first, second), key=lambda item: (item.width * item.height, shape_support[item].parallel_edges))
+	independent_shapes = (min(shape_support[first].fill, shape_support[second].fill) >= .65
+						  and shape_support[smaller].parallel_edges >= .75)
+	distinct_appearance = max(abs(a-b) for a, b in zip(first.rgb, second.rgb)) >= threshold
+	return first.key_index != second.key_index and independent_shapes and distinct_appearance
+
+
+def _contains_distinct_bars(parent, proposals):
+	children = [item for item in proposals if item.width < parent.width * .8
+				and _overlap(parent, item) > .9 and abs(item.y - parent.y) < parent.height * .2
+				and abs(item.height - parent.height) < parent.height * .2]
+	# Sweep disjoint horizontal children instead of comparing every child pair for
+	# every parent. Keep the two widest completed lanes so a same-key repeat cannot
+	# count as the second chord tone.
+	completed = sorted(children, key=lambda item: item.x + item.width)
+	best = []
+	index = 0
+	for second in sorted(children, key=lambda item: item.x):
+		while index < len(completed) and completed[index].x + completed[index].width <= second.x:
+			first = completed[index]
+			if not any(item.key_index == first.key_index and item.width >= first.width for item in best):
+				best = sorted([item for item in best if item.key_index != first.key_index] + [first],
+							  key=lambda item: item.width, reverse=True)[:2]
+			index += 1
+		if any(first.key_index != second.key_index and first.width + second.width >= parent.width * .8
+			   for first in best):
+			return True
+	return False

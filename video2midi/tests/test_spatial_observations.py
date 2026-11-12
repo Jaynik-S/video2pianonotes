@@ -1,0 +1,294 @@
+"""Spatial candidates are checked against independently rendered bar geometry."""
+
+import importlib
+import importlib.util
+
+import cv2
+import numpy as np
+import pytest
+
+from video2midi.calibration import Calibration
+from video2midi.prefs import VideoSettings
+
+
+def detector(sensitivity=1, size=(240, 220)):
+    assert importlib.util.find_spec('video2midi.detection') is not None, 'Spatial observation API is missing'
+    module = importlib.import_module('video2midi.detection')
+    xs = [24, 36, 48, 60, 72, 96, 108, 120, 132, 144, 156, 168, 192]
+    options = VideoSettings(xoffset_whitekeys=0, yoffset_whitekeys=0,
+                            keys_pos=[[x, 210] for x in xs], calibration_width=240, calibration_height=220)
+    options.strike_y, options.analysis_top, options.analysis_bottom = 190, 10, 170
+    return module.SpatialBarDetector(module.DetectionRegion.from_calibration(Calibration(options, *size)),
+                                     sensitivity=sensitivity)
+
+
+def background(base=30, texture=False):
+    image = np.full((220, 240, 3), base, dtype=np.uint8)
+    if texture:
+        gradient = np.linspace(0, 30, 240)[None, :, None]
+        rng = np.random.default_rng(502)
+        image = np.clip(image.astype(float) + gradient + rng.normal(0, 1.5, image.shape), 0, 255).astype(np.uint8)
+    return image
+
+
+def bar(image, bounds, rgb, alpha=1, hollow=False):
+    x, y, width, height = bounds
+    color = np.array(rgb[::-1])
+    if hollow:
+        cv2.rectangle(image, (x, y), (x + width - 1, y + height - 1), tuple(int(v) for v in color), 2)
+    else:
+        patch = image[y:y+height, x:x+width]
+        patch[:] = np.round(patch * (1-alpha) + color * alpha).astype(np.uint8)
+
+
+def rounded_bar(image, bounds, rgb, hollow=False):
+    x, y, width, height = bounds
+    mask = np.zeros((height, width), np.uint8)
+    cv2.rectangle(mask, (2, 0), (width-3, height-1), 255, -1)
+    cv2.rectangle(mask, (0, 2), (width-1, height-3), 255, -1)
+    for center in [(2, 2), (width-3, 2), (2, height-3), (width-3, height-3)]:
+        cv2.circle(mask, center, 2, 255, -1)
+    if hollow:
+        mask -= cv2.erode(mask, np.ones((3, 3), np.uint8), borderType=cv2.BORDER_CONSTANT, borderValue=0)
+    image[y:y+height, x:x+width][mask > 0] = rgb[::-1]
+
+
+def at(result, key, point):
+    x, y = point
+    return [item for item in result.candidates if item.key_index == key
+            and item.x <= x < item.x + item.width and item.y <= y < item.y + item.height]
+
+
+@pytest.mark.parametrize('rgb', [(220, 50, 80), (60, 200, 120), (80, 100, 230), (180, 180, 180), (10, 10, 10)])
+def test_filled_arbitrary_hues_and_neutral_bright_or_dark_bars(rgb):
+    image = background(base=100)
+    bar(image, (87, 35, 18, 75), rgb)
+    result = detector().observe(image, timestamp=1.25)
+    found = at(result, 5, (96, 70))
+    assert len(found) == 1
+    value = found[0]
+    assert (value.x, value.y, value.width, value.height) == pytest.approx((87, 35, 18, 75), abs=2)
+    assert value.rgb == pytest.approx(rgb, abs=3)
+    assert 0 < value.confidence <= 1
+    assert result.timestamp == 1.25
+    assert isinstance(result.candidates, tuple)
+    assert not value.top_clipped and not value.bottom_clipped
+
+
+def test_transparent_bar_over_textured_gradient_and_vertical_brightness_gradient():
+    image = background(texture=True)
+    bar(image, (87, 30, 18, 100), (100, 175, 220), alpha=.28)
+    image[30:130, 87:105] = np.clip(image[30:130, 87:105].astype(float)
+                                   + np.linspace(0, 25, 100)[:, None, None], 0, 255).astype(np.uint8)
+    found = at(detector().observe(image), 5, (96, 75))
+    assert len(found) == 1
+    assert found[0].height >= 94
+
+
+def test_hollow_bar_center_and_text_holes_preserve_complete_bounds():
+    image = background()
+    bar(image, (87, 25, 18, 65), (200, 70, 90), hollow=True)
+    bar(image, (135, 100, 18, 60), (70, 180, 150))
+    cv2.putText(image, 'A', (137, 138), cv2.FONT_HERSHEY_SIMPLEX, .4, (30, 30, 30), 1)
+    result = detector().observe(image)
+    assert len(at(result, 5, (96, 55))) == 1  # Center is background, not a foreground pixel.
+    assert len(at(result, 9, (144, 130))) == 1
+
+
+@pytest.mark.parametrize('hollow', [False, True])
+def test_short_wide_bars_are_candidates_without_an_arbitrary_duration_filter(hollow):
+    image = background()
+    bar(image, (87, 55, 18, 8), (200, 70, 90), hollow=hollow)
+    found = at(detector().observe(image), 5, (96, 59))
+    assert len(found) == 1
+    assert (found[0].x, found[0].y, found[0].width, found[0].height) == pytest.approx((87, 55, 18, 8), abs=2)
+
+
+def test_soft_bloom_keeps_coherent_bar_sides_and_separate_upcoming_notes():
+    image = background()
+    bar(image, (87, 25, 18, 45), (90, 185, 220))
+    bar(image, (87, 105, 18, 45), (90, 185, 220))
+    image = cv2.GaussianBlur(image, (0, 0), 2.2)
+    result = detector().observe(image)
+    assert len(at(result, 5, (96, 45))) == len(at(result, 5, (96, 125))) == 1
+    assert len(result.candidates) == 2
+
+
+def test_soft_hollow_rim_uses_coherent_inner_edges_instead_of_its_halo_perimeter():
+    image = background(base=0)
+    rim = np.zeros_like(image, dtype=np.float32)
+    cv2.rectangle(rim, (87, 35), (102, 60), (0, 0, 255), 2)
+    rim = cv2.GaussianBlur(rim, (0, 0), 5)
+    image[:] = np.uint8(rim * (60 / rim.max()))
+    image[38:58, 90:100] = 0  # A coherent dark interior, surrounded by a diffuse rim.
+    found = at(detector().observe(image), 5, (95, 50))
+    assert len(found) == 1
+    assert found[0].width >= 16 and found[0].height >= 26
+
+
+def test_high_contrast_hollow_rim_is_resolved_inside_a_wider_bloom():
+    image = background(base=0)
+    rim = np.zeros_like(image, dtype=np.float32)
+    cv2.rectangle(rim, (87, 35), (102, 60), (0, 0, 255), 2)
+    rim = cv2.GaussianBlur(rim, (0, 0), 6)
+    image[:] = np.uint8(rim * (180 / rim.max()))
+    image[38:58, 90:100] = 0
+    found = at(detector().observe(image), 5, (95, 50))
+    assert len(found) == 1
+    assert 16 <= found[0].width <= 28
+    assert found[0].height >= 26
+
+
+def test_dark_center_of_a_resolved_hollow_bar_is_not_a_second_or_preferred_bar():
+    image = background(base=0)
+    rim = np.zeros_like(image, dtype=np.float32)
+    cv2.rectangle(rim, (87, 35), (102, 60), (0, 0, 255), 2)
+    glow = cv2.GaussianBlur(rim, (0, 0), 12)
+    image[:] = np.uint8(np.clip(rim * (50 / 255) + glow * (180 / glow.max()), 0, 255))
+    image[38:58, 90:100] = 0
+    result = detector().observe(image)
+    found = at(result, 5, (95, 50))
+    assert len(found) == 1
+    assert found[0].width >= 16 and found[0].height >= 26
+    assert found[0].rgb[0] >= 80
+
+
+@pytest.mark.parametrize(('text', 'origin', 'scale'), [('Db', (82, 116), .5), ('Ab', (87, 116), .6)])
+def test_text_protruding_beyond_bar_sides_does_not_hide_or_duplicate_the_bar(text, origin, scale):
+    image = background()
+    bar(image, (87, 25, 18, 100), (70, 180, 150))
+    cv2.putText(image, text, origin, cv2.FONT_HERSHEY_SIMPLEX, scale, (240, 240, 240), 2)
+    result = detector().observe(image)
+    found = at(result, 5, (96, 60))
+    assert len(found) == 1
+    assert found[0].x == pytest.approx(87, abs=2)
+    assert found[0].width == pytest.approx(18, abs=2)
+    assert len(result.candidates) == 1
+
+
+@pytest.mark.parametrize(('text', 'origin', 'scale'), [('Db', (99, 80), .5), ('D', (100, 80), .6), ('O', (100, 80), .6)])
+def test_label_with_a_regular_outer_contour_does_not_become_a_neighboring_bar(text, origin, scale):
+    image = background()
+    bar(image, (82, 25, 29, 110), (50, 170, 220))
+    cv2.putText(image, text, origin, cv2.FONT_HERSHEY_SIMPLEX, scale, (240, 240, 240), 2)
+    result = detector().observe(image)
+    found = at(result, 5, (96, 35))
+    assert len(found) == 1
+    assert found[0].rgb == (50, 170, 220)
+    assert len(result.candidates) == 1
+
+
+def test_dark_background_between_close_bright_bars_does_not_bridge_their_masks():
+    image = background(base=15)
+    bar(image, (87, 25, 18, 100), (90, 200, 220))
+    bar(image, (115, 55, 12, 100), (90, 200, 220))
+    result = detector().observe(image)
+    assert len(at(result, 5, (96, 60))) == len(at(result, 7, (120, 80))) == 1
+    assert len(result.candidates) == 2
+
+
+def test_multiple_upcoming_bars_in_one_lane_and_touching_adjacent_colors_stay_distinct():
+    image = background()
+    bar(image, (87, 20, 18, 40), (50, 170, 220))
+    bar(image, (87, 100, 18, 55), (50, 170, 220))
+    bar(image, (103, 62, 11, 32), (230, 80, 40))
+    bar(image, (114, 62, 14, 32), (40, 180, 210))
+    result = detector().observe(image)
+    assert len(at(result, 5, (96, 40))) == len(at(result, 5, (96, 125))) == 1
+    assert len(at(result, 6, (108, 78))) == len(at(result, 7, (120, 78))) == 1
+    assert len(result.candidates) == 4
+
+
+@pytest.mark.parametrize('height', [8, 65])
+@pytest.mark.parametrize('rgb', [(230, 80, 40), (230, 230, 230)])
+def test_distinct_overlapping_neighbor_keeps_the_visible_enclosing_bar(height, rgb):
+    image = background()
+    bar(image, (82, 25, 29, 110), (50, 170, 220))
+    bar(image, (103, 48, 11, height), rgb)
+    result = detector().observe(image)
+    first, second = at(result, 5, (96, 35)), at(result, 6, (108, 51))
+    assert len(first) == len(second) == 1
+    assert (first[0].x, first[0].y, first[0].width, first[0].height) == pytest.approx((82, 25, 29, 110), abs=3)
+    assert first[0].rgb == (50, 170, 220)
+    assert (second[0].x, second[0].y, second[0].width, second[0].height) == (103, 48, 11, height)
+    assert second[0].rgb == rgb
+    assert len(result.candidates) == 2
+
+
+@pytest.mark.parametrize('hollow', [False, True])
+def test_short_rounded_filled_or_outline_bar_keeps_its_bounds(hollow):
+    image = background()
+    rounded_bar(image, (103, 48, 11, 8), (230, 230, 230), hollow=hollow)
+    found = at(detector().observe(image), 6, (108, 51))
+    assert len(found) == 1
+    assert (found[0].x, found[0].y, found[0].width, found[0].height) == (103, 48, 11, 8)
+
+
+@pytest.mark.parametrize('hollow', [False, True])
+@pytest.mark.parametrize('height', [8, 65])
+def test_rounded_neighbor_with_coherent_parallel_sides_is_independent(hollow, height):
+    image = background()
+    bar(image, (82, 25, 29, 110), (50, 170, 220))
+    rounded_bar(image, (103, 48, 11, height), (230, 230, 230), hollow=hollow)
+    result = detector().observe(image)
+    assert len(at(result, 5, (96, 35))) == 1
+    found = at(result, 6, (108, 51))
+    assert len(found) == 1
+    assert (found[0].x, found[0].y, found[0].width, found[0].height) == (103, 48, 11, height)
+    assert len(result.candidates) == 2
+
+
+def test_grid_lines_broad_glow_diffuse_light_and_small_particles_are_rejected():
+    image = background(texture=True)
+    image[:, 48:49] = 180
+    image[48:50, :] = 200
+    glow = 100 * np.exp(-((np.arange(240) - 110) / 65)**2)
+    image[100:140] = np.clip(image[100:140].astype(float) + glow[None, :, None], 0, 255).astype(np.uint8)
+    for x, y in [(36, 35), (80, 80), (140, 60), (160, 150)]:
+        cv2.circle(image, (x, y), 2, (20, 20, 240), -1)
+    assert detector().observe(image).candidates == ()
+
+
+def test_clipped_edges_are_marked_and_image_outside_analysis_band_is_ignored():
+    image = background()
+    bar(image, (87, 0, 18, 60), (120, 220, 80))
+    bar(image, (135, 130, 18, 80), (180, 80, 220))
+    bar(image, (180, 191, 25, 29), (255, 255, 255))
+    result = detector().observe(image, diagnostics=True)
+    first, second = at(result, 5, (96, 30))[0], at(result, 9, (144, 150))[0]
+    assert (first.top_clipped, first.bottom_clipped) == (True, False)
+    assert (second.top_clipped, second.bottom_clipped) == (False, True)
+    assert (first.y, second.y + second.height) == (10, 170)
+    assert len(result.candidates) == 2
+    assert result.mask is not None and not result.mask.flags.writeable
+
+
+def test_sensitivity_admits_weak_contrast_without_using_legacy_delta():
+    image = background(base=100)
+    bar(image, (87, 35, 18, 75), (110, 110, 110))
+    assert detector(sensitivity=.5).observe(image).candidates == ()
+    assert len(at(detector(sensitivity=2).observe(image), 5, (96, 70))) == 1
+
+
+def test_sessions_are_independent_and_observation_does_not_mutate_input():
+    first, second = detector(), detector()
+    image = background()
+    bar(image, (87, 35, 18, 75), (200, 60, 90))
+    original = image.copy()
+    assert len(first.observe(image).candidates) == 1
+    assert second.observe(background()).candidates == ()
+    assert first.observe(background()).candidates == ()
+    np.testing.assert_array_equal(image, original)
+
+
+@pytest.mark.parametrize('image', [np.zeros((220, 240), np.uint8), np.zeros((220, 240, 3), float),
+                                  np.zeros((221, 240, 3), np.uint8)])
+def test_observation_rejects_incompatible_frame_contract(image):
+    with pytest.raises(ValueError, match='frame|BGR'):
+        detector().observe(image)
+
+
+@pytest.mark.parametrize('timestamp', [float('nan'), float('inf')])
+def test_observation_rejects_nonfinite_optional_timestamp(timestamp):
+    with pytest.raises(ValueError, match='timestamp'):
+        detector().observe(background(), timestamp=timestamp)
