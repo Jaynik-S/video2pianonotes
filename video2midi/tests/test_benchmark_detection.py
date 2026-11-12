@@ -276,6 +276,23 @@ def test_lala_phrase_has_independent_bounded_events_and_keeps_snapshots():
     assert labels['provenance']['phrase_reference']['review'] == 'Single-reviewer manual frame-by-frame inspection'
 
 
+def test_black_key_chord_reference_preserves_independent_release_disagreement():
+    labels = json.loads((ROOT / 'video2midi/tests/fixtures/detection/agra_reference.json').read_text())
+    events = {row['pitch']: row for row in labels['events']}
+    assert set(events) == {65, 73, 82}
+    assert events[73]['onset_frame_interval'] == events[82]['onset_frame_interval'] == [180, 181]
+    assert events[73]['offset_frame_interval'] == [184, 187]
+    assert events[82]['offset_frame_interval'] == [186, 188]
+    assert events[73]['offset'] == pytest.approx([6.119446856837464, 6.219653951499767])
+    evidence = labels['provenance']['black_key_chord']
+    assert evidence['reviewers'] == 2
+    assert evidence['db5_release_review_frames'] == [[184, 186], [186, 187]]
+    assert evidence['release_resolution'] == 'Conservative union; no exact release frame is claimed.'
+    assert len(evidence['review_report']['sha256']) == 64
+    assert len(labels['snapshots']) == 5
+    assert {row['pitch'] for row in labels['event_selection']['windows']} == set(events)
+
+
 @pytest.mark.parametrize('change', [
     {'fps': '30'}, {'fps': -1}, {'fps': float('nan')},
     {'events': [{'pitch': 60, 'onset': [1., 2.], 'offset': [.5, 1.]}]},

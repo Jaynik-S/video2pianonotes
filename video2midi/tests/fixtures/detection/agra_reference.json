@@ -8,7 +8,7 @@
     "settings_octave": 2,
     "formula": "pitch = octave * 12 + pin_index"
   },
-  "coverage": "Selected sustained-activity snapshots plus one target-only F4 onset/offset reference; other events are unlabelled.",
+  "coverage": "Five selected sustained-activity snapshots and three targeted events: one F4 plus simultaneous Db5/Bb5 black keys. Only declared pitch/onset windows are annotated; other events are unlabelled.",
   "clock": {
     "kind": "Actual sequential decoded-frame presentation timestamps (OpenCV CAP_PROP_POS_MSEC / 1000), absolute source origin. FPS remains the onset-tolerance frame-rate parameter; engine legacy timestamps use frame/FPS.",
     "presentation_timestamp_audit": {
@@ -62,6 +62,70 @@
       "fn": 1,
       "f1": 0.8,
       "status": "Root diagnostic measurement at matching sequential frame indexes; uses explicit C1=MIDI24 pitch mapping, not benchmark event ground truth."
+    },
+    "reviewer_scope": "Original snapshots/F4: one reviewer. Added Db5/Bb5 chord targets: two independent model visual review passes, with disputed release retained as a conservative interval.",
+    "black_key_chord": {
+      "reviewers": 2,
+      "basis": "Separate visual review of original sequential source frames and contact sheet; no MIDI/detector used as truth. Lane identities follow the manually calibrated keyboard and visible bar pitch labels.",
+      "contact_sheet": {
+        "file": "agra_black_chord_boundaries.jpg",
+        "bytes": 178134,
+        "sha256": "9a63d10f467f4f8fa204005af82f9cf91911eaf28ff3c0e8212ebe2ac722db8d"
+      },
+      "presentation_times": {
+        "file": "agra_black_chord_pts.json",
+        "bytes": 788,
+        "sha256": "e9b050deae59f949d16fc25f9d40259915987a739326d5866175bc1da0b36231"
+      },
+      "review_report": {
+        "file": "agra_black_chord_independent_review.md",
+        "bytes": 5949,
+        "sha256": "ebb8be78ccb1537d0b67c7cbfef688a2dce8d726db502415a0f48547eddb19e8"
+      },
+      "boundary_frames": [
+        {
+          "decoded_frame": 180,
+          "time": 5.985837397287728,
+          "decoded_frame_bgr_sha256": "19ecb331df1b1480b9761d172d926913c20ddbbb570d51c518b806e67d4c778e"
+        },
+        {
+          "decoded_frame": 181,
+          "time": 6.019239762175163,
+          "decoded_frame_bgr_sha256": "7fafdd84484b4ab69049e6b8c4fbf2471812b21971845d043593564717c1584e"
+        },
+        {
+          "decoded_frame": 184,
+          "time": 6.119446856837464,
+          "decoded_frame_bgr_sha256": "bfaaaa61a7f691d60e713535e3318d5697a009c581cc5a061d92ca0d12bff540"
+        },
+        {
+          "decoded_frame": 186,
+          "time": 6.186251586612332,
+          "decoded_frame_bgr_sha256": "6285f8c11fb8e81a03ac18959a2c09645b0bf5debc697ef865c13f80ee22c455"
+        },
+        {
+          "decoded_frame": 187,
+          "time": 6.219653951499766,
+          "decoded_frame_bgr_sha256": "a73e5f076c762e4555da1e8356c02b79b32468fff8a8e4e40dc24fc32aec86da"
+        },
+        {
+          "decoded_frame": 188,
+          "time": 6.253056316387201,
+          "decoded_frame_bgr_sha256": "0c384a6be6f4d4a7dd73200a6dfe3cf238f1a4dea6d8e9bc02853cc6db24d9be"
+        }
+      ],
+      "db5_release_review_frames": [
+        [
+          184,
+          186
+        ],
+        [
+          186,
+          187
+        ]
+      ],
+      "release_resolution": "Conservative union; no exact release frame is claimed.",
+      "confidence": "High attack confidence; moderate release confidence because strike bloom overlaps final caps."
     }
   },
   "snapshots": [
@@ -223,11 +287,53 @@
           ]
         }
       ]
+    },
+    {
+      "pitch": 73,
+      "onset": [
+        5.985837397287728,
+        6.019239762175163
+      ],
+      "offset": [
+        6.119446856837464,
+        6.219653951499766
+      ],
+      "onset_frame_interval": [
+        180,
+        181
+      ],
+      "offset_frame_interval": [
+        184,
+        187
+      ],
+      "review_scope": "Two visual review passes; Db5 release uses the union of differing reviewer intervals.",
+      "uncertainty": "Visual strike crossing only; no acoustic/sustain ground truth."
+    },
+    {
+      "pitch": 82,
+      "onset": [
+        5.985837397287728,
+        6.019239762175163
+      ],
+      "offset": [
+        6.186251586612332,
+        6.253056316387201
+      ],
+      "onset_frame_interval": [
+        180,
+        181
+      ],
+      "offset_frame_interval": [
+        186,
+        188
+      ],
+      "review_scope": "Two independent visual review passes agree on attack and conservative release bounds.",
+      "uncertainty": "Visual strike crossing only; no acoustic/sustain ground truth."
     }
   ],
   "limits": [
-    "Selected single-reviewer diagnostic seed; not a complete transcription.",
-    "No independent second review, extensive event annotations, held-out intervals, or unseen-video/style release validation.",
+    "Selected visual diagnostic seed; not a complete transcription. Original snapshots/F4 have one reviewer; added chord targets have two independent visual review passes.",
+    "No extensive event annotations, held-out intervals, or unseen-video/style release validation. Chord release intervals retain strike-glow uncertainty; the Db5 interval preserves reviewer disagreement.",
     "Snapshot scores are sustained pitch presence, never note-event F1.",
     "Reference timestamps are corrected image PTS; legacy output retains nominal source-frame/FPS timing. Clock deviations remain part of measured error."
   ],
@@ -240,8 +346,22 @@
           2.562265348386666,
           2.729070078161534
         ]
+      },
+      {
+        "pitch": 73,
+        "onset_window": [
+          5.85,
+          6.3
+        ]
+      },
+      {
+        "pitch": 82,
+        "onset_window": [
+          5.85,
+          6.3
+        ]
       }
     ],
-    "policy": "Only exact MIDI65 predictions with onset in the labeled onset interval expanded by onset tolerance are scored. Recovery of one target only; other pitches/onsets are excluded. This is not full precision. Wrong-octave predictions cannot recover the target, so recall fails."
+    "policy": "Only the declared exact pitch/onset target windows are scored: one F4 and two simultaneous black-key targets. Other attacks are explicitly excluded. This measures target recovery, not full-transcription precision; wrong-octave predictions cannot recover a target."
   }
 }
