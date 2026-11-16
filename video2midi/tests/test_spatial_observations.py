@@ -292,3 +292,30 @@ def test_observation_rejects_incompatible_frame_contract(image):
 def test_observation_rejects_nonfinite_optional_timestamp(timestamp):
     with pytest.raises(ValueError, match='timestamp'):
         detector().observe(background(), timestamp=timestamp)
+
+
+@pytest.mark.parametrize('hollow', [False, True])
+@pytest.mark.parametrize('bounds,clipped,point', [
+    ((87, 0, 18, 90), (True, False), (96, 50)),
+    ((87, 75, 18, 145), (False, True), (96, 110)),
+    ((87, 0, 18, 220), (True, True), (96, 90)),
+])
+def test_roi_censoring_preserves_filled_and_paired_outline_sides(bounds, clipped, point, hollow):
+    image = background()
+    bar(image, bounds, (200, 70, 90), hollow=hollow)
+    result = detector().observe(image)
+    found = at(result, 5, point)
+    assert len(found) == 1
+    assert (found[0].top_clipped, found[0].bottom_clipped) == clipped
+    assert found[0].width == pytest.approx(18, abs=2)
+    assert found[0].rgb == (200, 70, 90)
+
+
+def test_boundary_rim_support_does_not_join_neighboring_outline_chord():
+    image = background()
+    bar(image, (87, 0, 18, 220), (200, 70, 90), hollow=True)
+    bar(image, (115, 0, 12, 220), (70, 190, 210), hollow=True)
+    result = detector().observe(image)
+    assert len(at(result, 5, (96, 90))) == 1
+    assert len(at(result, 7, (120, 90))) == 1
+    assert len(result.candidates) == 2

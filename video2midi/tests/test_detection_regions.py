@@ -32,7 +32,8 @@ def test_old_profile_keeps_spatial_defaults_and_does_not_activate_an_engine(tmp_
     assert getattr(options, 'strike_y', None) == -1
     assert options.analysis_top == options.analysis_bottom == -1
     assert options.adaptive_sensitivity == 1
-    assert not hasattr(options, 'detection_mode')
+    assert options.detection_mode == 'legacy'
+    assert options.detection_version == 1
     validate_settings(options)  # No pins/ROI are required to use legacy settings.
 
 

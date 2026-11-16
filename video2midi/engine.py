@@ -13,6 +13,7 @@ from typing import Callable
 import cv2
 
 from video2midi.calibration import Calibration
+from video2midi.detection.session import AdaptiveSession, output_notes
 from video2midi.midi import midinotes
 from video2midi.prefs import VideoSettings
 from video2midi.settings import validate_settings
@@ -111,6 +112,70 @@ def _unused_output(path, channels=()):
     return selected
 
 
+def _adaptive_frames(capture, info, options, session, end, report_progress, stop_requested):
+    """Sequential content identity plus actual presentation timestamps.
+
+    Stage 2 deliberately fails on unavailable/nonmonotonic PTS instead of silently
+    falling back to frame/FPS. A one-frame lookahead supplies the exclusive end.
+    Only EOF has no next PTS: use the last positive measured interval (nominal FPS
+    for a one-frame source). Legacy seek and frame/FPS arithmetic stay unchanged.
+    Spatial warm-up is bounded to two nominal seconds; earlier frames are only
+    decoded to preserve ordinal selection on backends with inaccurate seeks.
+    """
+    total, processed = end-options.startframe+1, 0
+    warmup = max(0, options.startframe-math.ceil(2*info.fps))
+    previous, interval = None, 1/info.fps
+    last_reported, last_report_time = 0, time.monotonic()
+    if report_progress is not None:
+        report_progress(0, total)
+
+    def read():
+        nonlocal previous, interval
+        success, image = capture.read()
+        if not success or image is None:
+            return None, None
+        timestamp = capture.get(cv2.CAP_PROP_POS_MSEC)/1000.
+        if not math.isfinite(timestamp) or timestamp < 0 or previous is not None and timestamp <= previous:
+            raise ValueError('Adaptive source timestamp must be finite and strictly increasing; this decoder has no usable presentation clock')
+        if previous is not None:
+            interval = timestamp-previous
+        previous = timestamp
+        return image, timestamp
+
+    partial, boundary = False, 0.
+    for frame in range(end+1):
+        image, timestamp = read()
+        if image is None:
+            if processed == 0:
+                raise OSError(f'Cannot read video at start frame {options.startframe}')
+            boundary = previous+interval
+            break
+        if frame == options.startframe:
+            session.select_start(timestamp)
+        if frame >= warmup:
+            session.process(image, timestamp)
+        if frame >= options.startframe:
+            processed += 1
+            now = time.monotonic()
+            if report_progress is not None and now-last_report_time >= .1:
+                report_progress(processed, total)
+                last_report_time, last_reported = now, processed
+        stop = stop_requested() if stop_requested is not None else None
+        if stop == 'cancel':
+            if report_progress is not None and last_reported != processed:
+                report_progress(processed, total)
+            return (), False, True
+        if stop == 'partial' or frame == end:
+            partial = stop == 'partial'
+            _, next_time = read()
+            boundary = next_time if next_time is not None else timestamp+interval
+            break
+    raw = session.finish(boundary)
+    if report_progress is not None and last_reported != processed:
+        report_progress(processed, total)
+    return raw, partial, False
+
+
 def convert_video(
     request: ConversionRequest,
     report_progress: Callable[[int, int], None] | None = None,
@@ -151,42 +216,50 @@ def convert_video(
                 midi.addNote(0, note.channel, pitch, note.start_sec * options.tempo / 60.0,
                              note.duration_sec * options.tempo / 60.0, 100)
 
-        frame = options.startframe
-        total, processed, last_reported = end - frame + 1, 0, -1
-        last_report_time = time.monotonic()
-        if report_progress is not None:
-            report_progress(0, total)
-            last_reported = 0
-        capture.set(cv2.CAP_PROP_POS_FRAMES, frame)
-        success, image = capture.read()
-        if not success or image is None:
-            raise OSError(f'Cannot read video at start frame {frame}')
-        partial = False
-        while success and image is not None and frame <= end:
-            detections = classify_frame(image, options, calibration, debug=bool(options.debug))
-            emit(tracker.update(frame, [item.channel if item.state else None for item in detections]))
-            if options.debug:
-                cv2.imwrite(str(Path(tempfile.gettempdir()) / f'frame{frame}.jpg'), image)
-            frame += 1
-            processed += 1
-            now = time.monotonic()
-            if report_progress is not None and now - last_report_time >= .1:
-                report_progress(processed, total)
-                last_report_time, last_reported = now, processed
-            stop = stop_requested() if stop_requested is not None else None
-            if stop == 'cancel':
-                if report_progress is not None and last_reported != processed:
-                    report_progress(processed, total)
+        if options.detection_mode == 'adaptive':
+            session = AdaptiveSession(options, info.width, info.height)
+            raw, partial, cancelled = _adaptive_frames(capture, info, options, session, end,
+                                                       report_progress, stop_requested)
+            if cancelled:
                 return ConversionResult('cancelled', (), 0, 'Conversion cancelled')
-            if stop == 'partial':
-                partial = True
-                break
-            if frame > end:
-                break
+            emit(output_notes(raw, options))
+        else:
+            frame = options.startframe
+            total, processed, last_reported = end - frame + 1, 0, -1
+            last_report_time = time.monotonic()
+            if report_progress is not None:
+                report_progress(0, total)
+                last_reported = 0
+            capture.set(cv2.CAP_PROP_POS_FRAMES, frame)
             success, image = capture.read()
-        emit(tracker.finish(frame))
-        if report_progress is not None and last_reported != processed:
-            report_progress(processed, total)
+            if not success or image is None:
+                raise OSError(f'Cannot read video at start frame {frame}')
+            partial = False
+            while success and image is not None and frame <= end:
+                detections = classify_frame(image, options, calibration, debug=bool(options.debug))
+                emit(tracker.update(frame, [item.channel if item.state else None for item in detections]))
+                if options.debug:
+                    cv2.imwrite(str(Path(tempfile.gettempdir()) / f'frame{frame}.jpg'), image)
+                frame += 1
+                processed += 1
+                now = time.monotonic()
+                if report_progress is not None and now - last_report_time >= .1:
+                    report_progress(processed, total)
+                    last_report_time, last_reported = now, processed
+                stop = stop_requested() if stop_requested is not None else None
+                if stop == 'cancel':
+                    if report_progress is not None and last_reported != processed:
+                        report_progress(processed, total)
+                    return ConversionResult('cancelled', (), 0, 'Conversion cancelled')
+                if stop == 'partial':
+                    partial = True
+                    break
+                if frame > end:
+                    break
+                success, image = capture.read()
+            emit(tracker.finish(frame))
+            if report_progress is not None and last_reported != processed:
+                report_progress(processed, total)
     finally:
         capture.release()
 

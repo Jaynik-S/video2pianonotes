@@ -95,7 +95,10 @@ class SpatialBarDetector:
 			for level in levels:
 				mask = (plane >= level).astype(np.uint8) * 255
 				union |= mask
-				contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+				# Closing only censored contour ends restores a hollow bar's envelope.
+				# Interior pixels/edges are never filled or joined across real gaps.
+				contour_mask = self._censored_rims(mask)
+				contours, _ = cv2.findContours(contour_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
 				for contour in contours:
 					evidence = self._candidate(crop, contrast, mask, contour, threshold)
 					if evidence is not None:
@@ -132,6 +135,51 @@ class SpatialBarDetector:
 		if diagnostics:
 			union.flags.writeable = False
 		return ObservationResult(tuple(selected), timestamp, union if diagnostics else None)
+
+	def _censored_rims(self, mask):
+		"""Cap supported paired sides at the ROI border for contour geometry only.
+
+		The original mask still supplies row support and appearance; artificial caps
+		never become measured edges. A wholly band-spanning pair is spatially
+		ambiguous with stationary rails, so temporal motion remains required.
+		"""
+		contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+		closed = mask.copy()
+		height = mask.shape[0]
+		rails = []
+		for contour in contours:
+			x, y, width, span = cv2.boundingRect(contour)
+			position = min(range(len(self.region.pin_x)),
+						   key=lambda i: abs(self.region.pin_x[i]-(x+width/2+self.region.left)))
+			spacing = self.region.local_spacings[position]
+			if width <= max(2., spacing*.22) and y == 0 and span == height:
+				rails.append((x, width))
+			if not .24*spacing <= width <= 1.3*spacing:
+				continue
+			for row in (0, height-1):
+				if y <= row < y+span:
+					edge = mask[row, x:x+width] > 0
+					# Both sides belong to this same connected U-shaped contour.
+					if edge[0] and edge[-1] and not edge.all():
+						closed[row, x:x+width] = 255
+		pairs = []
+		for i, (left, left_width) in enumerate(rails):
+			for j, (right, right_width) in enumerate(rails):
+				if right <= left+left_width:
+					continue
+				width = right+right_width-left
+				center = left+width/2+self.region.left
+				position = min(range(len(self.region.pin_x)), key=lambda k: abs(self.region.pin_x[k]-center))
+				spacing = self.region.local_spacings[position]
+				distance = abs(self.region.pin_x[position]-center)
+				if .24*spacing <= width <= 1.3*spacing and distance <= .2*spacing:
+					pairs.append((distance/spacing, i, j, left, right+right_width))
+		used = set()
+		for _, i, j, left, right in sorted(pairs):
+			if i not in used and j not in used:
+				closed[0, left:right] = closed[-1, left:right] = 255
+				used.update((i, j))
+		return closed
 
 	def _candidate(self, crop, contrast, mask, contour, threshold):
 		region = self.region

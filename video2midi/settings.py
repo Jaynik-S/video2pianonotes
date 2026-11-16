@@ -57,6 +57,8 @@ _SCALARS = {
 	'analysis_top': ('analysis_top', float),
 	'analysis_bottom': ('analysis_bottom', float),
 	'adaptive_sensitivity': ('adaptive_sensitivity', float),
+	'detection_mode': ('detection_mode', str),
+	'detection_version': ('detection_version', int),
 }
 _ARRAYS = {
 	'color_channel_accordance': ('keyp_colors_channel', int, 1),
@@ -87,6 +89,9 @@ def _read_config(path, config):
 def load_settings(path, base=None) -> VideoSettings:
 	"""Return a validated copy; failures never mutate the caller's settings."""
 	options = copy.deepcopy(base) if base is not None else VideoSettings()
+	# Detector selection belongs to the loaded profile, never the previous video.
+	# Retain historical base inheritance for all unrelated preferences.
+	options.detection_mode, options.detection_version = 'legacy', 1
 	path = Path(path)
 	try:
 		config = _new_config()
@@ -166,6 +171,9 @@ def _integer(value, name, minimum, maximum=None):
 def validate_settings(options=None) -> None:
 	"""Validate values independently of the GUI and the legacy singleton."""
 	options = prefs if options is None else options
+	if options.detection_mode not in ('legacy', 'adaptive'):
+		raise ValueError('detection_mode must be legacy or adaptive')
+	_integer(options.detection_version, 'detection_version', 1, 1)
 	palette_count = len(options.keyp_colors)
 	required_lengths = [
 		('keyp_colors_channel', max(palette_count, int(options.use_alternate_keys and bool(options.keys_pos)))),
