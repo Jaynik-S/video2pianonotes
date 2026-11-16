@@ -1,0 +1,796 @@
+{
+  "schema_version": 1,
+  "source": "agra",
+  "fps": 29.97280992045517,
+  "source_identity": {
+    "path": "data/videos/agra.mp4",
+    "sha256": "c5b4d1f81932f1ff66d2bfe09a4f303ecef9b1e220d3956d331b0236eb53aed0",
+    "width": 2040,
+    "height": 1004,
+    "decoded_frame_count": 694
+  },
+  "pitch_origin": {
+    "first_pin_midi": 24,
+    "first_pin_name": "C1",
+    "settings_octave": 2,
+    "formula": "pitch = octave * 12 + pin_index"
+  },
+  "coverage": "Complete all-pitch onset window [2.30,4.35], 13 visually reviewed attacks across seven pitches in a two-voice phrase; retain full release bounds outside the window. Not whole-video or held-out style coverage.",
+  "event_selection": {
+    "kind": "complete_windows",
+    "windows": [
+      {
+        "onset_window": [
+          2.3,
+          4.35
+        ]
+      }
+    ]
+  },
+  "clock": {
+    "kind": "sequential OpenCV read from first frame; zero-based ordinal; CAP_PROP_POS_MSEC after successful read; no index seeking and no frame/FPS timestamp formula",
+    "boundary_definition": "closed interval between source samples bracketing visible bar-body lower-edge attack or upper-edge release at strike line; excludes glow/spark tails. Wider bounds retained where glow masks a crossing; F4 release retains the conservative union of differing visual reviewer intervals under root adjudication. No metric/output-driven widening. Not exact point times."
+  },
+  "provenance": {
+    "review_passes": [
+      "Initial model visual inventory and proposed frame-bounded transitions, interrupted before data integration.",
+      "Second model corroborating visual review of every lane/full-width sheet; read proposed labels first, not blind annotation.",
+      "Root separately inventoried source-grid attacks, checked selected detailed lane bounds and conservatively adjudicated F4 release disagreement."
+    ],
+    "source_profile": {
+      "path": "C:\\Users\\jay03\\AppData\\Local\\Temp\\video2pianonotes-audit-20261111\\agra_saved.ini",
+      "sha256": "b0c733f68c2e2acd1de7679eb67ba2ad585b5717ce87860593161d91c6028cf6",
+      "role": "lane geometry guide only; numeric octave=3 not used as truth and profile unmodified"
+    },
+    "source_method": {
+      "decode": "sequential OpenCV read from first frame; zero-based ordinal; CAP_PROP_POS_MSEC after successful read; no index seeking and no frame/FPS timestamp formula",
+      "strike_y_source": 754,
+      "boundary_definition": "closed interval between source samples bracketing visible bar-body lower-edge attack or upper-edge release at strike line; excludes glow/spark tails. Wider bounds retained where glow masks a crossing; F4 release retains the conservative union of differing visual reviewer intervals under root adjudication. No metric/output-driven widening. Not exact point times.",
+      "visual_review": "13 lane sheets at nearest-neighbor 2x with y754 ticks outside unchanged source crop; every frame64..147 full-width strike-region sheets; original full-resolution source frames 69,105,129; supplied phrase sheet",
+      "forbidden_inputs": "No detector/tracker predictions, generated MIDI, or threshold-derived annotations used as truth. Historical metric fields in the committed reference were incidental to F4 provenance inspection and were not used to choose or widen any boundary."
+    },
+    "verified_provenance": {
+      "python_executable": "C:\\Users\\jay03\\Jaynik\\Projects\\video2pianonotes\\.venv\\Scripts\\python.exe",
+      "opencv_version": "5.0.0",
+      "sequential_decoded_frames": 694,
+      "source_size": [
+        2040,
+        1004
+      ],
+      "manifest_frames_matching_exact_pts_and_bgr_sha256": 101,
+      "lossless_full_frame_png_matches": 16,
+      "lane_sheets_matching_exact_source_crops": 13,
+      "supplied_grid_frame_matches": 23,
+      "source_sha256": "c5b4d1f81932f1ff66d2bfe09a4f303ecef9b1e220d3956d331b0236eb53aed0",
+      "profile_sha256": "b0c733f68c2e2acd1de7679eb67ba2ad585b5717ce87860593161d91c6028cf6",
+      "profile_pin_guide": {
+        "60": {
+          "pin_index": 36,
+          "saved_profile_x_source": 927.6668192058024
+        },
+        "65": {
+          "pin_index": 41,
+          "saved_profile_x_source": 1044.121265656055
+        },
+        "68": {
+          "pin_index": 44,
+          "saved_profile_x_source": 1106.3917571658315
+        },
+        "72": {
+          "pin_index": 48,
+          "saved_profile_x_source": 1201.9698808402852
+        },
+        "77": {
+          "pin_index": 53,
+          "saved_profile_x_source": 1320.4728861295089
+        },
+        "84": {
+          "pin_index": 60,
+          "saved_profile_x_source": 1479.787676917942
+        },
+        "85": {
+          "pin_index": 61,
+          "saved_profile_x_source": 1496.3029965753112
+        }
+      },
+      "checks": "source/profile hashes, sequential exact PTS/BGR hashes, full PNG equality, all lane crop pixels including outermost columns, supplied metadata"
+    },
+    "inspection_artifacts": [
+      {
+        "file": "agra-phrase-review/reference.json",
+        "bytes": 36731,
+        "sha256": "bf76cc581494f10a1fff269f26c79a369f218a3b84c91c87dc1625501106f73e"
+      },
+      {
+        "file": "agra-phrase-review/review.md",
+        "bytes": 9827,
+        "sha256": "96f7e5fc403328996c4ddd24da948ce86d9411eddb304188b5fb66450aebf808"
+      },
+      {
+        "file": "agra-phrase-review/source_manifest.json",
+        "bytes": 22614,
+        "sha256": "03a13474509e6f5c5e2b96ceeab87226a74958bbca21b41cd5f45b40edc16df9"
+      },
+      {
+        "file": "agra-phrase-review/provenance_validation.json",
+        "bytes": 1461,
+        "sha256": "b05c951e3e6dba20837f49adac58c4ae147e105f302fe19dadf02f8b97264793"
+      },
+      {
+        "file": "agra-phrase-review/final_artifact_hashes.json",
+        "bytes": 5341,
+        "sha256": "5c11b914e3c1766c570bea5f59400f5abb9bf5938efca8da7659f132d55f6cc3"
+      }
+    ],
+    "duplicate_event_warning": {
+      "pitch": 65,
+      "event_id": "green-F4",
+      "same_physical_event_as": {
+        "reference": "video2midi\\tests\\fixtures\\detection\\agra_reference.json",
+        "sha256": "5df669f5256877d7f5838c863a2c5b4469139c632ac401e88a30804ee7d13513",
+        "event_pitch": 65,
+        "onset_frame_interval": [
+          79,
+          81
+        ]
+      },
+      "policy": "The F4 attack is duplicated across the targeted and phrase fixtures. Report each fixture separately; do not naively aggregate reports or sum event counts/metrics as independent samples."
+    },
+    "limits": [
+      "Video visual timing only, not audio or MIDI performance ground truth.",
+      "Conservative intervals up to 0.100207s preserve strike-glow uncertainty; no interpolation asserted.",
+      "Single2.05-second phrase with 13 attacks across 7 pitches; no broad song or released accuracy claim.",
+      "Recovered original candidate labels were read before the second visual pass; this is a corroborating review, not blind independent annotation. Root acceptance still required.",
+      "The F4 attack is duplicated across the targeted and phrase fixtures. Report each fixture separately; do not naively aggregate reports or sum event counts/metrics as independent samples."
+    ]
+  },
+  "excluded_context": [
+    {
+      "pitch": 53,
+      "pitch_label": "F3",
+      "reason": "Already active by frame 69 PTS 2.278242; attack before2.30, visible in full-width context64..69."
+    },
+    {
+      "pitch": 84,
+      "pitch_label": "C6",
+      "reason": "Initial long blue C6 active by frame 69 PTS 2.278242; attack before2.30."
+    },
+    {
+      "pitch": 82,
+      "pitch_label": "Bb5",
+      "reason": "Upcoming bar still above strike at frame 131 PTS 4.349155; attack after 4.35, visible crossing later134..135."
+    }
+  ],
+  "events": [
+    {
+      "id": "green-C4",
+      "pitch": 60,
+      "name": "C4",
+      "onset": [
+        2.3784487941746275,
+        2.4118511590620617
+      ],
+      "offset": [
+        2.578862983499232,
+        2.612265348386666
+      ],
+      "boundary_frames": {
+        "onset": [
+          {
+            "ordinal": 72,
+            "pts": 2.3784487941746275,
+            "source_bgr_sha256": "030fdef9dea800e236dc6797e012d23dc32a8be8ebdb605d26f422109961fb49"
+          },
+          {
+            "ordinal": 73,
+            "pts": 2.4118511590620617,
+            "source_bgr_sha256": "64e7a6d7bc7709da22f03f19b26c1e3738ac6a3050d6f695efd3236449db44d2"
+          }
+        ],
+        "offset": [
+          {
+            "ordinal": 78,
+            "pts": 2.578862983499232,
+            "source_bgr_sha256": "bd3538e4228a1049cb7d5e67359dd8803fe7be0e781dab8cb5dd83b8b04354d4"
+          },
+          {
+            "ordinal": 79,
+            "pts": 2.612265348386666,
+            "source_bgr_sha256": "fa510c96dbd0b1d11cddf5981b189e1fd08a85f3a9be92956070f46cdec3dbf1"
+          }
+        ]
+      },
+      "confidence": {
+        "onset": "high",
+        "offset": "moderate"
+      },
+      "pitch_confidence": "high",
+      "reason": "C label above source C4 white key; first note at this lane in window.",
+      "inspection_artifact": "lane_C4_71_80.png",
+      "inspection_artifact_sha256": "421668c4b99576d0033dbb77ee8228a2b0b8dbd6d9515363bc32272f8526d51c"
+    },
+    {
+      "id": "green-F4",
+      "pitch": 65,
+      "name": "F4",
+      "onset": [
+        2.612265348386666,
+        2.6456677132740998
+      ],
+      "offset": [
+        2.779277172823836,
+        2.8794842674861383
+      ],
+      "boundary_frames": {
+        "onset": [
+          {
+            "ordinal": 79,
+            "pts": 2.612265348386666,
+            "source_bgr_sha256": "fa510c96dbd0b1d11cddf5981b189e1fd08a85f3a9be92956070f46cdec3dbf1"
+          },
+          {
+            "ordinal": 80,
+            "pts": 2.6456677132740998,
+            "source_bgr_sha256": "243265f92adf7ac438d486b3be3e32d29290c8ef6a300ba577b3164e2dd72de8"
+          }
+        ],
+        "offset": [
+          {
+            "ordinal": 84,
+            "pts": 2.779277172823836,
+            "source_bgr_sha256": "733d6e3c7134e9ef5a03bea690cbaf8eff59f2161f696e4e55441ac401e62afc"
+          },
+          {
+            "ordinal": 87,
+            "pts": 2.8794842674861383,
+            "source_bgr_sha256": "912876723a7667046b6bb8597ed06e043dd678e3f5c9891d9849a085efda3036"
+          }
+        ]
+      },
+      "confidence": {
+        "onset": "high",
+        "offset": "moderate"
+      },
+      "pitch_confidence": "high",
+      "reason": "F label over F white key five semitones above C4. Second visual pass proposed release84..86 (solid cap84, spark outline85, no separate body86); root retained conservative union84..87 with earlier reviewer85..87 due strike-glow uncertainty.",
+      "inspection_artifact": "lane_F4_78_87.png",
+      "inspection_artifact_sha256": "205a2c4e5390de308c2d3d6caad559128ab4799dce1af62d9ca6fce1a6ec92c1",
+      "review_adjudication": {
+        "prior_offset_frames": [
+          85,
+          87
+        ],
+        "phrase_offset_frames": [
+          84,
+          86
+        ],
+        "selected_offset_frames": [
+          84,
+          87
+        ],
+        "prior_reference_file": "agra_reference.json",
+        "prior_reference_sha256": "5df669f5256877d7f5838c863a2c5b4469139c632ac401e88a30804ee7d13513",
+        "reason": "conservative union of earlier85..87 and phrase84..86 due strike-glow uncertainty",
+        "basis": "visual reviewer disagreement only; no metrics or detector/output-driven widening"
+      }
+    },
+    {
+      "id": "blue-Db6-a",
+      "pitch": 85,
+      "name": "Db6",
+      "onset": [
+        2.612265348386666,
+        2.679070078161534
+      ],
+      "offset": [
+        2.779277172823836,
+        2.8126795377112703
+      ],
+      "boundary_frames": {
+        "onset": [
+          {
+            "ordinal": 79,
+            "pts": 2.612265348386666,
+            "source_bgr_sha256": "fa510c96dbd0b1d11cddf5981b189e1fd08a85f3a9be92956070f46cdec3dbf1"
+          },
+          {
+            "ordinal": 81,
+            "pts": 2.679070078161534,
+            "source_bgr_sha256": "e7f5368cefce86f2ca282225cfb02eff146a118bd8022542e9bc2ddaa82d3127"
+          }
+        ],
+        "offset": [
+          {
+            "ordinal": 84,
+            "pts": 2.779277172823836,
+            "source_bgr_sha256": "733d6e3c7134e9ef5a03bea690cbaf8eff59f2161f696e4e55441ac401e62afc"
+          },
+          {
+            "ordinal": 85,
+            "pts": 2.8126795377112703,
+            "source_bgr_sha256": "01536e3dfd36d6118591bd93d4e256d4125dd9c72f3d179e0a89514d857185da"
+          }
+        ]
+      },
+      "confidence": {
+        "onset": "moderate",
+        "offset": "moderate"
+      },
+      "pitch_confidence": "high",
+      "reason": "Db label over black key immediately right of source C6. Onset edge hidden by existing neighboring C6 glow at frame80.",
+      "inspection_artifact": "lane_Db6a_78_88.png",
+      "inspection_artifact_sha256": "fb0f7bc71ed486ec78a38f6bc8e54d2fd38963c76c8c57a8842c153d893c28f1"
+    },
+    {
+      "id": "green-Ab4-a",
+      "pitch": 68,
+      "name": "Ab4",
+      "onset": [
+        2.8794842674861383,
+        2.912886632373572
+      ],
+      "offset": [
+        3.0464960919233084,
+        3.0798984568107426
+      ],
+      "boundary_frames": {
+        "onset": [
+          {
+            "ordinal": 87,
+            "pts": 2.8794842674861383,
+            "source_bgr_sha256": "912876723a7667046b6bb8597ed06e043dd678e3f5c9891d9849a085efda3036"
+          },
+          {
+            "ordinal": 88,
+            "pts": 2.912886632373572,
+            "source_bgr_sha256": "0c591f246b77f9f321bcfd3105fb30191a25aea1d78f8498c63a3a4ab2f389dc"
+          }
+        ],
+        "offset": [
+          {
+            "ordinal": 92,
+            "pts": 3.0464960919233084,
+            "source_bgr_sha256": "a9d3124c31a583052857467618e2e83e7b768c3e9acf8bd3b98c5a61a04bc60a"
+          },
+          {
+            "ordinal": 93,
+            "pts": 3.0798984568107426,
+            "source_bgr_sha256": "ee8e91408dc99f187fc19516460421f5c7f1b68912ecfce0a63c2ba57d5a7499"
+          }
+        ]
+      },
+      "confidence": {
+        "onset": "high",
+        "offset": "moderate"
+      },
+      "pitch_confidence": "high",
+      "reason": "Ab label and G/A black-key lane; distinct green bar.",
+      "inspection_artifact": "lane_Ab4a_85_95.png",
+      "inspection_artifact_sha256": "479c52431a7da275fb5f9f95acdc21e76a67dc79f387acf2b54696202aa44589"
+    },
+    {
+      "id": "blue-C6-a",
+      "pitch": 84,
+      "name": "C6",
+      "onset": [
+        2.8794842674861383,
+        2.912886632373572
+      ],
+      "offset": [
+        3.246876878883025,
+        3.280279243770459
+      ],
+      "boundary_frames": {
+        "onset": [
+          {
+            "ordinal": 87,
+            "pts": 2.8794842674861383,
+            "source_bgr_sha256": "912876723a7667046b6bb8597ed06e043dd678e3f5c9891d9849a085efda3036"
+          },
+          {
+            "ordinal": 88,
+            "pts": 2.912886632373572,
+            "source_bgr_sha256": "0c591f246b77f9f321bcfd3105fb30191a25aea1d78f8498c63a3a4ab2f389dc"
+          }
+        ],
+        "offset": [
+          {
+            "ordinal": 98,
+            "pts": 3.246876878883025,
+            "source_bgr_sha256": "998891f7ccdea834517aec3a65ebd8569bbf7b763d9fbc4a6a0738ec34d15b7c"
+          },
+          {
+            "ordinal": 99,
+            "pts": 3.280279243770459,
+            "source_bgr_sha256": "98bbf65b9ebc609af2e70689dd9462ae0f61748d320b21a22d101e892e35b148"
+          }
+        ]
+      },
+      "confidence": {
+        "onset": "high",
+        "offset": "moderate"
+      },
+      "pitch_confidence": "high",
+      "reason": "C label directly over visible source C6 white key; separate bar after initial excluded C6.",
+      "inspection_artifact": "lane_C6a_85_102.png",
+      "inspection_artifact_sha256": "9c9c6591507c53fb5ba15f9f672ef386198a73e8f3c8798fc956c2bdbb8ff4ed"
+    },
+    {
+      "id": "green-C5-a",
+      "pitch": 72,
+      "name": "C5",
+      "onset": [
+        3.0798984568107426,
+        3.1133008216981763
+      ],
+      "offset": [
+        3.246876878883025,
+        3.280279243770459
+      ],
+      "boundary_frames": {
+        "onset": [
+          {
+            "ordinal": 93,
+            "pts": 3.0798984568107426,
+            "source_bgr_sha256": "ee8e91408dc99f187fc19516460421f5c7f1b68912ecfce0a63c2ba57d5a7499"
+          },
+          {
+            "ordinal": 94,
+            "pts": 3.1133008216981763,
+            "source_bgr_sha256": "72f64461e349b4787c88bd18f9f0418526015fa4473026d0fe5d734e8f25ee26"
+          }
+        ],
+        "offset": [
+          {
+            "ordinal": 98,
+            "pts": 3.246876878883025,
+            "source_bgr_sha256": "998891f7ccdea834517aec3a65ebd8569bbf7b763d9fbc4a6a0738ec34d15b7c"
+          },
+          {
+            "ordinal": 99,
+            "pts": 3.280279243770459,
+            "source_bgr_sha256": "98bbf65b9ebc609af2e70689dd9462ae0f61748d320b21a22d101e892e35b148"
+          }
+        ]
+      },
+      "confidence": {
+        "onset": "high",
+        "offset": "moderate"
+      },
+      "pitch_confidence": "high",
+      "reason": "C label over source C5 white key; short bar, separated vertically from following long C5.",
+      "inspection_artifact": "lane_C5a_91_102.png",
+      "inspection_artifact_sha256": "2fe1f12f0eb88cfb9f8b13d0dcefebfef30f4b25310edde0ea8ec090649c64ea"
+    },
+    {
+      "id": "green-Ab4-b",
+      "pitch": 68,
+      "name": "Ab4",
+      "onset": [
+        3.280279243770459,
+        3.347083973545327
+      ],
+      "offset": [
+        3.447291068207629,
+        3.4806934330950634
+      ],
+      "boundary_frames": {
+        "onset": [
+          {
+            "ordinal": 99,
+            "pts": 3.280279243770459,
+            "source_bgr_sha256": "98bbf65b9ebc609af2e70689dd9462ae0f61748d320b21a22d101e892e35b148"
+          },
+          {
+            "ordinal": 101,
+            "pts": 3.347083973545327,
+            "source_bgr_sha256": "c4398b269c838b6523518641ac860a70d8cad552343c853cd8fdf3014bbc64a8"
+          }
+        ],
+        "offset": [
+          {
+            "ordinal": 104,
+            "pts": 3.447291068207629,
+            "source_bgr_sha256": "8c39c4072c9b67fad9584144372387bf3bba600d1ce80451d937f580ebe51a33"
+          },
+          {
+            "ordinal": 105,
+            "pts": 3.4806934330950634,
+            "source_bgr_sha256": "11a6ecebe5de117b9d13d86808a3ea8460568120a07b14ba45894a31cb353879"
+          }
+        ]
+      },
+      "confidence": {
+        "onset": "moderate",
+        "offset": "moderate"
+      },
+      "pitch_confidence": "high",
+      "reason": "Second Ab label at same black-key lane; physical gap from prior bar. Bottom edge intersects strong green flare at frame100.",
+      "inspection_artifact": "lane_Ab4b_97_108.png",
+      "inspection_artifact_sha256": "cbe4d3b9e51dad8014b248cf9eab38d7bc412de3f943666942250fd236534e5a"
+    },
+    {
+      "id": "blue-Db6-b",
+      "pitch": 85,
+      "name": "Db6",
+      "onset": [
+        3.280279243770459,
+        3.347083973545327
+      ],
+      "offset": [
+        3.447291068207629,
+        3.4806934330950634
+      ],
+      "boundary_frames": {
+        "onset": [
+          {
+            "ordinal": 99,
+            "pts": 3.280279243770459,
+            "source_bgr_sha256": "98bbf65b9ebc609af2e70689dd9462ae0f61748d320b21a22d101e892e35b148"
+          },
+          {
+            "ordinal": 101,
+            "pts": 3.347083973545327,
+            "source_bgr_sha256": "c4398b269c838b6523518641ac860a70d8cad552343c853cd8fdf3014bbc64a8"
+          }
+        ],
+        "offset": [
+          {
+            "ordinal": 104,
+            "pts": 3.447291068207629,
+            "source_bgr_sha256": "8c39c4072c9b67fad9584144372387bf3bba600d1ce80451d937f580ebe51a33"
+          },
+          {
+            "ordinal": 105,
+            "pts": 3.4806934330950634,
+            "source_bgr_sha256": "11a6ecebe5de117b9d13d86808a3ea8460568120a07b14ba45894a31cb353879"
+          }
+        ]
+      },
+      "confidence": {
+        "onset": "moderate",
+        "offset": "moderate"
+      },
+      "pitch_confidence": "high",
+      "reason": "Second in-window Db label and same black-key lane; flare hides exact bottom crossing at frame100.",
+      "inspection_artifact": "lane_Db6b_97_109.png",
+      "inspection_artifact_sha256": "d39065a359f49c6fbca224ff38c3b426c712dfea523cf8b557c59b233f255186"
+    },
+    {
+      "id": "green-C5-b",
+      "pitch": 72,
+      "name": "C5",
+      "onset": [
+        3.514095797982497,
+        3.5474981628699314
+      ],
+      "offset": [
+        3.9817289064065737,
+        4.048533636181442
+      ],
+      "boundary_frames": {
+        "onset": [
+          {
+            "ordinal": 106,
+            "pts": 3.514095797982497,
+            "source_bgr_sha256": "c123880245a3bf9128c1f390c968d9a33e3328f942fc8210c3efd0b26c320ab7"
+          },
+          {
+            "ordinal": 107,
+            "pts": 3.5474981628699314,
+            "source_bgr_sha256": "25a54dcbeb43020587cdd158a909121fc85853a496e62d0521594198556d776e"
+          }
+        ],
+        "offset": [
+          {
+            "ordinal": 120,
+            "pts": 3.9817289064065737,
+            "source_bgr_sha256": "2fc9002241e4a076cbeb38f294534caacb4094a3e433ed8d17ee183dbc556c4e"
+          },
+          {
+            "ordinal": 122,
+            "pts": 4.048533636181442,
+            "source_bgr_sha256": "5358bd8dd338fa02067d2c9e756c62fd09206c3ff77a96aba890fa2ee78d97c6"
+          }
+        ]
+      },
+      "confidence": {
+        "onset": "high",
+        "offset": "moderate"
+      },
+      "pitch_confidence": "high",
+      "reason": "Long C label bar at C5; top cap visible at120, only spark outline at121, absent by122.",
+      "inspection_artifact": "lane_C5b_104_124.png",
+      "inspection_artifact_sha256": "b76f9ef6cc0ec061455a1837c7d845ef05d336a3154b847ba128f7a7e887b868"
+    },
+    {
+      "id": "blue-C6-b",
+      "pitch": 84,
+      "name": "C6",
+      "onset": [
+        3.514095797982497,
+        3.5474981628699314
+      ],
+      "offset": [
+        3.6477052575322335,
+        3.7145099873071015
+      ],
+      "boundary_frames": {
+        "onset": [
+          {
+            "ordinal": 106,
+            "pts": 3.514095797982497,
+            "source_bgr_sha256": "c123880245a3bf9128c1f390c968d9a33e3328f942fc8210c3efd0b26c320ab7"
+          },
+          {
+            "ordinal": 107,
+            "pts": 3.5474981628699314,
+            "source_bgr_sha256": "25a54dcbeb43020587cdd158a909121fc85853a496e62d0521594198556d776e"
+          }
+        ],
+        "offset": [
+          {
+            "ordinal": 110,
+            "pts": 3.6477052575322335,
+            "source_bgr_sha256": "1955479d09827e181aead13ef1a1143b3ed516c2fd049e43708f359f4babd482"
+          },
+          {
+            "ordinal": 112,
+            "pts": 3.7145099873071015,
+            "source_bgr_sha256": "84373cfe7bed4adad797c15369f77f3abcb87b5afcbca424a38420b815b2fd7b"
+          }
+        ]
+      },
+      "confidence": {
+        "onset": "high",
+        "offset": "moderate"
+      },
+      "pitch_confidence": "high",
+      "reason": "Short C label at C6; glow masks upper cap around111; absent by112.",
+      "inspection_artifact": "lane_C6b_104_117.png",
+      "inspection_artifact_sha256": "09d4c3de34737413dc2164b85c1bec6d19310cfcf90aae7bf417ea15f1006146"
+    },
+    {
+      "id": "blue-F5",
+      "pitch": 77,
+      "name": "F5",
+      "onset": [
+        3.7813147170819694,
+        3.8147170819694036
+      ],
+      "offset": [
+        3.9149241766317058,
+        3.9817289064065737
+      ],
+      "boundary_frames": {
+        "onset": [
+          {
+            "ordinal": 114,
+            "pts": 3.7813147170819694,
+            "source_bgr_sha256": "ca4a760fba58d7e859195ef99062436508cd499f95d685c0fe9a9aeda2764982"
+          },
+          {
+            "ordinal": 115,
+            "pts": 3.8147170819694036,
+            "source_bgr_sha256": "5f708a05c4422874004a8e202216c3924d2ce8a4eb31b1d75cb2a2c71ce7a631"
+          }
+        ],
+        "offset": [
+          {
+            "ordinal": 118,
+            "pts": 3.9149241766317058,
+            "source_bgr_sha256": "b153e0350e55c7e42bf2663c14240dd71edbc2c8131ce6c94d2b4b55bf98cd83"
+          },
+          {
+            "ordinal": 120,
+            "pts": 3.9817289064065737,
+            "source_bgr_sha256": "2fc9002241e4a076cbeb38f294534caacb4094a3e433ed8d17ee183dbc556c4e"
+          }
+        ]
+      },
+      "confidence": {
+        "onset": "high",
+        "offset": "moderate"
+      },
+      "pitch_confidence": "high",
+      "reason": "F label at F white key above visible source C5; top at118, spark outline119, no body120.",
+      "inspection_artifact": "lane_F5_111_122.png",
+      "inspection_artifact_sha256": "507df50a12a8f7b70a6c7b96fba70bee543680d7991b7dcf7ebf02cfab581f05"
+    },
+    {
+      "id": "blue-Db6-c",
+      "pitch": 85,
+      "name": "Db6",
+      "onset": [
+        3.9817289064065737,
+        4.015131271294008
+      ],
+      "offset": [
+        4.11533836595631,
+        4.182143095731178
+      ],
+      "boundary_frames": {
+        "onset": [
+          {
+            "ordinal": 120,
+            "pts": 3.9817289064065737,
+            "source_bgr_sha256": "2fc9002241e4a076cbeb38f294534caacb4094a3e433ed8d17ee183dbc556c4e"
+          },
+          {
+            "ordinal": 121,
+            "pts": 4.015131271294008,
+            "source_bgr_sha256": "eedb16d0c9a9a040b58e4921536897dcbb13cd33a1e960bf7c708dc866049404"
+          }
+        ],
+        "offset": [
+          {
+            "ordinal": 124,
+            "pts": 4.11533836595631,
+            "source_bgr_sha256": "eaeb9c47b2f309c0e2b81e70af6f17b7ad347c06c16b22a52a3f067048c6ee8f"
+          },
+          {
+            "ordinal": 126,
+            "pts": 4.182143095731178,
+            "source_bgr_sha256": "b7078edf69e61eda86de24b1f074060e8884ee09abdaabcd0b7bdad13de114c1"
+          }
+        ]
+      },
+      "confidence": {
+        "onset": "high",
+        "offset": "moderate"
+      },
+      "pitch_confidence": "high",
+      "reason": "Third in-window Db at black key right of C6; cap124, only spark outline125, absent126.",
+      "inspection_artifact": "lane_Db6c_118_129.png",
+      "inspection_artifact_sha256": "3b090863fd24a8448917f229e379b07a6f74749da2be33e060ac874b28a4975d"
+    },
+    {
+      "id": "blue-C6-c",
+      "pitch": 84,
+      "name": "C6",
+      "onset": [
+        4.215545460618612,
+        4.248947825506046
+      ],
+      "offset": [
+        4.382557285055782,
+        4.4159596499432165
+      ],
+      "boundary_frames": {
+        "onset": [
+          {
+            "ordinal": 127,
+            "pts": 4.215545460618612,
+            "source_bgr_sha256": "846770923ae52e0ebdbc35f78d8b067d749fc1dddaa8c6d90d03357b7442f7fd"
+          },
+          {
+            "ordinal": 128,
+            "pts": 4.248947825506046,
+            "source_bgr_sha256": "cc5e7abbea2ab9d072d8077304cb671404343d9519e7c42581d411d469bcd428"
+          }
+        ],
+        "offset": [
+          {
+            "ordinal": 132,
+            "pts": 4.382557285055782,
+            "source_bgr_sha256": "18fa7e0d906421ff79b960cfe9b3c157b40269cd63e05d7fa70568ed5163d3b2"
+          },
+          {
+            "ordinal": 133,
+            "pts": 4.4159596499432165,
+            "source_bgr_sha256": "7d7c9681edbd62ddd2c0c77e193bb5f8e97cdb862303e5b47fa56513b6556e2f"
+          }
+        ]
+      },
+      "confidence": {
+        "onset": "high",
+        "offset": "moderate"
+      },
+      "pitch_confidence": "high",
+      "reason": "Final in-window C6 attack; still active near4.35; release deliberately retained outside selection window.",
+      "inspection_artifact": "lane_C6c_124_135.png",
+      "inspection_artifact_sha256": "2c84d38a98c2ed75b8281c6aef0f2904a9a1d83e1ecf0c27492c342c62d747c2"
+    }
+  ],
+  "snapshots": []
+}
