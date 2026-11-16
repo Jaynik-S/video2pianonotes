@@ -237,3 +237,56 @@ def test_spark_and_pin_guides_are_painted_from_calibration(canvas):
     after = canvas.grab().toImage()
     assert after.pixelColor(pin).red() > 0
     assert after.pixelColor(spark).red() > 0
+
+
+def test_spatial_overlay_draws_source_bounds_without_active_legacy_pins(canvas):
+    from video2midi.detection.regions import DetectionRegion
+    from video2midi.detection.observations import BarObservation, ObservationResult
+    from video2midi.gui.workers import AdaptivePreview
+    from video2midi.transcription import KeyDetection
+    settings = canvas.calibration.settings
+    settings.detection_mode = 'adaptive'
+    settings.line_height = 0
+    settings.strike_y, settings.analysis_top, settings.analysis_bottom = 35, 5, 30
+    region = DetectionRegion.from_calibration(canvas.calibration)
+    observation = BarObservation(2, 57, 10, 6, 12, (255, 0, 0), .9, False, False)
+    payload = AdaptivePreview(region, ObservationResult((observation,)))
+    pin = canvas.view_point(2).toPoint()
+    baseline = canvas.grab().toImage().pixelColor(pin)
+    canvas.set_adaptive(payload)
+    canvas.set_detections([KeyDetection(1, 0, (255, 0, 0))]*4)
+    painted = canvas.grab().toImage()
+    assert painted.pixelColor(pin) == baseline
+    assert canvas._detections == ()
+    edge = canvas.map_from_source(QPointF(57, 18)).toPoint()
+    assert painted.pixelColor(edge).red() > 100
+    strike = canvas.map_from_source(QPointF(50, 35)).toPoint()
+    assert painted.pixelColor(strike).red() > 100
+    canvas.set_frame(1, np.zeros((50, 100, 3), np.uint8))
+    assert canvas._adaptive is None
+
+
+def test_auto_adaptive_guides_follow_reference_scale_zoom_and_resize(canvas):
+    from video2midi.calibration import Calibration
+    from video2midi.detection.regions import DetectionRegion
+    from video2midi.detection.observations import ObservationResult
+    from video2midi.gui.workers import AdaptivePreview
+    settings = canvas.calibration.settings
+    settings.detection_mode = 'adaptive'
+    settings.keys_pos = [[40, 80], [60, 70], [80, 80], [100, 70]]
+    settings.calibration_width, settings.calibration_height = 200, 100
+    settings.strike_y = settings.analysis_top = settings.analysis_bottom = -1
+    settings.line_height = 0
+    canvas.set_calibration(Calibration(settings, 100, 50))
+    region = DetectionRegion.from_calibration(canvas.calibration)
+    assert region.strike_y == 30 and region.top == 0 and region.bottom == 15
+    canvas.set_adaptive(AdaptivePreview(region, ObservationResult(())))
+    for size, zoom in [((432, 232), 1), ((832, 432), 1.5)]:
+        canvas.resize(*size)
+        canvas.set_zoom(zoom)
+        point = canvas.map_from_source(QPointF(35, 30)).toPoint()
+        image = canvas.grab().toImage()
+        assert image.pixelColor(point).red() > 100
+    assert (settings.strike_y, settings.analysis_top, settings.analysis_bottom) == (-1, -1, -1)
+    canvas.set_calibration(canvas.calibration)
+    assert canvas._adaptive is None

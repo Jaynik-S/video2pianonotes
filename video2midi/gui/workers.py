@@ -3,10 +3,21 @@
 from __future__ import annotations
 
 from collections import OrderedDict
+from dataclasses import dataclass
 import copy
 import threading
 
 from PySide6.QtCore import QObject, QThread, QTimer, Qt, Signal, Slot
+
+from video2midi.detection.regions import DetectionRegion
+from video2midi.detection.observations import ObservationResult, SpatialBarDetector
+
+
+@dataclass(frozen=True)
+class AdaptivePreview:
+    """Source-pixel spatial diagnostics, never sounding notes or tracker state."""
+    region: DetectionRegion
+    observations: ObservationResult
 
 
 class _PreviewWorker(QObject):
@@ -49,6 +60,9 @@ class _PreviewWorker(QObject):
         return image.copy()
 
     def _remember(self, index, image):
+        previous = self.cache.pop(index, None)
+        if previous is not None:
+            self.cache_bytes -= previous.nbytes
         if image.nbytes <= 64 * 1024 * 1024:
             self.cache[index] = image
             self.cache_bytes += image.nbytes
@@ -98,7 +112,12 @@ class _PreviewWorker(QObject):
                 from video2midi.engine import classify_frame
                 calibration = command['calibration']
                 image = self._read(command['index'])
-                response['detections'] = classify_frame(image, calibration.settings, calibration, preview=True)
+                if calibration.settings.detection_mode == 'adaptive':
+                    region = DetectionRegion.from_calibration(calibration)
+                    observations = SpatialBarDetector(region, calibration.settings.adaptive_sensitivity).observe(image)
+                    response['adaptive'] = AdaptivePreview(region, observations)
+                else:
+                    response['detections'] = classify_frame(image, calibration.settings, calibration, preview=True)
         except Exception as exc:
             response['error'] = str(exc)
         self.completed.emit(response)
@@ -108,6 +127,9 @@ class PreviewController(QObject):
     loaded = Signal(object)
     frameReady = Signal(int, object)
     detectionReady = Signal(object)
+    adaptiveReady = Signal(object)
+    diagnosticsCleared = Signal()
+    diagnosticError = Signal(str)
     error = Signal(str)
     idle = Signal()
     _command = Signal(object)
@@ -148,7 +170,7 @@ class PreviewController(QObject):
             return
         self._generation += 1
         self._frame_revision += 1
-        self._detection_revision += 1
+        self.invalidate_diagnostics()
         self._path, self._target = str(path), 0
         self._calibration = None
         self._delivered_index = None
@@ -161,15 +183,20 @@ class PreviewController(QObject):
             return
         self._target = max(0, int(index))
         self._frame_revision += 1
+        self.invalidate_diagnostics()
+        self._dispatch()
+
+    def invalidate_diagnostics(self):
+        """Reject in-flight classifications immediately, including before debounce."""
         self._detection_revision += 1
         self._calibration = None
-        self._dispatch()
+        self.diagnosticsCleared.emit()
 
     def classify(self, calibration):
         if self._closing or self._path is None:
             return
+        self.invalidate_diagnostics()
         self._calibration = copy.deepcopy(calibration)
-        self._detection_revision += 1
         self._dispatch()
 
     def _dispatch(self):
@@ -223,7 +250,12 @@ class PreviewController(QObject):
                 self._restoring = False
             if response['kind'] == 'seek':
                 self._delivered_index = self._target
-            self.error.emit(response['error'])
+            self.diagnosticsCleared.emit()
+            if (response['kind'] == 'classify'
+                    and response['calibration'].settings.detection_mode == 'adaptive'):
+                self.diagnosticError.emit(response['error'])
+            else:
+                self.error.emit(response['error'])
             self._dispatch()
             return
         if response['kind'] == 'open':
@@ -243,6 +275,8 @@ class PreviewController(QObject):
             self.frameReady.emit(response['index'], response['image'])
         if 'detections' in response and response['detection_revision'] == self._detection_revision:
             self.detectionReady.emit(response['detections'])
+        if 'adaptive' in response and response['detection_revision'] == self._detection_revision:
+            self.adaptiveReady.emit(response['adaptive'])
         self._dispatch()
 
     def shutdown(self):

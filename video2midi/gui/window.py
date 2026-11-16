@@ -323,7 +323,7 @@ class MainWindow(QMainWindow):
         self.canvas.undoRequested.connect(self.undo_stack.undo)
         self.canvas.redoRequested.connect(self.undo_stack.redo)
         if hasattr(self.canvas, 'geometryChanged'):
-            self.canvas.geometryChanged.connect(lambda: self.classify_timer.start())
+            self.canvas.geometryChanged.connect(self.invalidate_preview)
         self.partial_action = self.action('Stop and save partial', lambda: self.conversion_controller.stop('partial'), 'Space')
         self.cancel_action = self.action('Cancel conversion', lambda: self.conversion_controller.stop('cancel'), 'Esc')
 
@@ -332,6 +332,9 @@ class MainWindow(QMainWindow):
         p.loaded.connect(self.video_loaded)
         p.frameReady.connect(self.frame_ready)
         p.detectionReady.connect(self.canvas.set_detections)
+        p.adaptiveReady.connect(self.adaptive_preview_ready)
+        p.diagnosticsCleared.connect(self.clear_preview_diagnostics)
+        p.diagnosticError.connect(self.adaptive_preview_error)
         p.error.connect(self.preview_error)
         p.idle.connect(self.finish_close)
         c = self.conversion_controller
@@ -342,6 +345,7 @@ class MainWindow(QMainWindow):
 
     def refresh(self):
         self.sidebar.refresh(self.settings, self.canvas.selection)
+        self.sidebar.set_coordinate_context(self.calibration)
         enabled = self.info is not None and not self._converting and not self._loading
         self.export_action.setEnabled(enabled)
         self.sidebar.setEnabled(not self._converting and not self._loading)
@@ -371,6 +375,7 @@ class MainWindow(QMainWindow):
         # snapshot recursively while the new model is being attached.
         self._before_edit = None
         self.canvas.cancel_editing()
+        self.preview_controller.invalidate_diagnostics()
         self.settings = copy.deepcopy(settings)
         selected = set(self.canvas.selection)
         if self.info:
@@ -380,6 +385,26 @@ class MainWindow(QMainWindow):
             self.canvas.update()
         self.refresh()
         self.classify_timer.start()
+
+    def invalidate_preview(self):
+        self.preview_controller.invalidate_diagnostics()
+        self.classify_timer.start()
+
+    def clear_preview_diagnostics(self):
+        self.canvas.clear_diagnostics()
+        self.sidebar.adaptive_status.clear()
+
+    def adaptive_preview_ready(self, diagnostics):
+        if self._closing or self._converting or self.settings.detection_mode != 'adaptive':
+            return
+        self.canvas.set_adaptive(diagnostics)
+        count = len(diagnostics.observations.candidates)
+        self.sidebar.adaptive_status.setText(f'Spatial preview: {count} upcoming bar candidates. Export uses temporal tracking.')
+
+    def adaptive_preview_error(self, message):
+        self.canvas.clear_diagnostics()
+        if not self._closing and self.settings.detection_mode == 'adaptive':
+            self.sidebar.adaptive_status.setText('Adaptive preview: '+message)
 
     def apply_changes(self, updates, label='Change settings'):
         if self._converting:
@@ -400,6 +425,7 @@ class MainWindow(QMainWindow):
     def begin_edit(self):
         self.pause()
         self._before_edit = copy.deepcopy(self.settings)
+        self.preview_controller.invalidate_diagnostics()
 
     def finish_edit(self, label='Adjust pins'):
         if self._before_edit is None:
@@ -724,6 +750,7 @@ class MainWindow(QMainWindow):
             self.exit_code = 1
             self._pending_result = self._pending_error = None
             self._converting = True
+            self.preview_controller.invalidate_diagnostics()
             self.progress.setValue(0)
             self.folder_button.hide()
             self.refresh()

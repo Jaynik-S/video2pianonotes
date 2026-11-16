@@ -45,6 +45,7 @@ class VideoPreview(QWidget):
         self._frame = None
         self._image = QImage()
         self._detections = ()
+        self._adaptive = None
         self._zoom = 1.
         self._native_scale = None
         self._pan = QPointF()
@@ -69,8 +70,7 @@ class VideoPreview(QWidget):
         if self._selection_anchor not in valid:
             self._selection_anchor = None
         self._set_selection(self.selection & valid)
-        self._detections = ()
-        self.update()
+        self.clear_diagnostics()
 
     def set_frame(self, index, array):
         frame = np.asarray(array)
@@ -81,18 +81,31 @@ class VideoPreview(QWidget):
         self._image = QImage(self._frame.data, width, height, self._frame.strides[0],
                              QImage.Format_BGR888).copy()
         self.frame_index = int(index)
-        self._detections = ()
-        self.update()
+        self.clear_diagnostics()
 
     def clear_frame(self):
         """Discard the displayed video before another source becomes editable."""
         self._frame = None
         self._image = QImage()
+        self.clear_diagnostics()
+
+    def clear_diagnostics(self):
         self._detections = ()
+        self._adaptive = None
         self.update()
 
     def set_detections(self, detections):
+        if self.calibration and self.calibration.settings.detection_mode != 'legacy':
+            return
+        self._adaptive = None
         self._detections = tuple(detections)
+        self.update()
+
+    def set_adaptive(self, diagnostics):
+        if self.calibration is None or self.calibration.settings.detection_mode != 'adaptive':
+            return
+        self._detections = ()
+        self._adaptive = diagnostics
         self.update()
 
     def fit_video(self):
@@ -176,6 +189,8 @@ class VideoPreview(QWidget):
         painter.drawImage(QRectF(origin, self._image.size().toSizeF() * scale), self._image)
         painter.setRenderHint(QPainter.Antialiasing)
         if self.calibration:
+            if self.calibration.settings.detection_mode == 'adaptive':
+                self._paint_adaptive(painter)
             self._paint_guides(painter)
             points = []
             for index in range(len(self.calibration.settings.keys_pos)):
@@ -184,7 +199,7 @@ class VideoPreview(QWidget):
                 valid = self.calibration.pixel(index) != (-1, -1)
                 color = QColor('#e7eef5') if valid else QColor('#ff5964')
                 spark_filtered = False
-                if valid and index < len(self._detections):
+                if self.calibration.settings.detection_mode == 'legacy' and valid and index < len(self._detections):
                     detection = self._detections[index]
                     spark_filtered = detection.state == 2
                     if detection.state:
@@ -216,6 +231,31 @@ class VideoPreview(QWidget):
             painter.setBrush(QColor(98, 203, 255, 30))
             painter.drawRect(self._rectangle)
 
+    def _paint_adaptive(self, painter):
+        # Spatial proposals are upcoming candidates, never active legacy pins.
+        if self._adaptive is not None:
+            region = self._adaptive.region
+            first = self.map_from_source(QPointF(region.left, region.top))
+            last = self.map_from_source(QPointF(region.right, region.bottom))
+            painter.setBrush(Qt.NoBrush)
+            painter.setPen(QPen(QColor('#62cbff'), 1, Qt.DashLine))
+            painter.drawRect(QRectF(first, last))
+            painter.setPen(QPen(QColor('#ffbf69'), 2))
+            strike = self.map_from_source(QPointF(region.left, region.strike_y))
+            painter.drawLine(strike, self.map_from_source(QPointF(region.right, region.strike_y)))
+            painter.drawText(strike + QPointF(4, -5), 'Strike / field end')
+            for bar in self._adaptive.observations.candidates:
+                first = self.map_from_source(QPointF(bar.x, bar.y))
+                last = self.map_from_source(QPointF(bar.x + bar.width, bar.y + bar.height))
+                painter.setPen(QPen(QColor(*bar.rgb), 2, Qt.DashLine))
+                painter.drawRect(QRectF(first, last))
+                painter.setPen(QColor('#e7eef5'))
+                pitch = self.calibration.settings.octave * 12 + bar.key_index
+                painter.drawText(first + QPointF(2, -4), f'Pin {bar.key_index+1} · MIDI {pitch} · {bar.confidence:.0%}')
+        painter.setPen(QColor('#e7eef5'))
+        painter.fillRect(QRectF(16, 16, min(self.width()-32, 450), 25), QColor(21, 27, 34, 220))
+        painter.drawText(QPointF(22, 34), 'Spatial preview · upcoming bar candidates (not sounding notes)')
+
     def _paint_guides(self, painter):
         settings = self.calibration.settings
         factor_x = self.calibration.source_width / self.calibration.reference_width
@@ -230,7 +270,7 @@ class VideoPreview(QWidget):
                 for direction in (-1, 1):
                     endpoint = point + QPointF(0, direction * half_height)
                     painter.drawLine(endpoint + QPointF(-3, 0), endpoint + QPointF(3, 0))
-            if settings.use_sparks:
+            if settings.detection_mode == 'legacy' and settings.use_sparks:
                 x = self.calibration.point(index)[0] * factor_x
                 y = settings.yoffset_whitekeys + settings.keyp_spark_y_pos
                 first = self.map_from_source(QPointF(x, y * factor_y))

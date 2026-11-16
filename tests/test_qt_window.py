@@ -4,6 +4,7 @@ os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
 import copy
 import subprocess
 import sys
+import time
 
 import pytest
 
@@ -27,6 +28,8 @@ def window(app):
     QTest.qWait(20)
     yield instance
     instance.commit_focused_edit()
+    instance.conversion_controller.stop('cancel')
+    wait_until(lambda: not instance.conversion_controller.is_running and not instance._converting)
     instance.undo_stack.setClean()
     instance.close()
     for _ in range(100):
@@ -49,6 +52,151 @@ def test_empty_workspace_exposes_settings_and_disabled_export(window):
     assert window.sidebar.findChild(QtWidgets.QWidget, 'tempo') is not None
     assert window.sidebar.findChild(QtWidgets.QWidget, 'keyp_delta') is not None
     assert window.canvas.selection == set()
+
+
+def test_engine_and_auto_region_edits_use_undo_and_saved_profile(window, tmp_path):
+    from video2midi.settings import load_settings
+    w = window
+    engine = w.sidebar.findChild(QtWidgets.QComboBox, 'detection_mode')
+    assert engine is not None
+    assert engine.currentData() == 'legacy'
+    assert not w.sidebar.controls['adaptive_sensitivity'][0].isEnabled()
+    engine.setCurrentIndex(engine.findData('adaptive'))
+    assert w.settings.detection_mode == 'adaptive'
+    assert w.sidebar.controls['adaptive_sensitivity'][0].isEnabled()
+    assert not w.sidebar.controls['use_sparks'][0].isEnabled()
+    assert w.sidebar.controls['keyp_delta'][0].isEnabled()
+    assert w.sidebar.channel.isEnabled()
+    strike = w.sidebar.controls['strike_y'][0]
+    assert strike.value() == -1 and strike.specialValueText() == 'Auto'
+    strike.setValue(1138.125)
+    strike.editingFinished.emit()
+    assert w.settings.strike_y == 1138.125
+    w.undo_stack.undo()
+    assert w.settings.strike_y == -1
+    w.undo_stack.undo()
+    assert w.settings.detection_mode == 'legacy'
+    w.undo_stack.redo()
+    w.undo_stack.redo()
+    w.calibration_path = tmp_path/'adaptive.ini'
+    assert w.save_calibration()
+    saved = load_settings(w.calibration_path)
+    assert (saved.detection_mode, saved.strike_y, saved.analysis_top) == ('adaptive', 1138.125, -1)
+
+
+def test_adaptive_render_preserves_saved_precision_and_large_values(window):
+    w = window
+    w.settings.strike_y = 100000.123456789
+    w.settings.adaptive_sensitivity = 123.123456789
+    w.restore_settings(w.settings)
+    before = copy.deepcopy(w.settings)
+    for name in ('strike_y', 'analysis_top', 'adaptive_sensitivity'):
+        w.sidebar.controls[name][0].editingFinished.emit()
+    assert w.settings == before
+    assert w.undo_stack.isClean()
+    assert w.sidebar.controls['strike_y'][0].value() == pytest.approx(100000.123456789, abs=.001)
+
+
+def test_invalid_adaptive_roi_is_inline_and_recovers_without_modal(loaded_window, monkeypatch):
+    w = loaded_window
+    modals = []
+    monkeypatch.setattr(QtWidgets.QMessageBox, 'warning', lambda *args: modals.append(args))
+    w.apply_changes({'detection_mode': 'adaptive', 'keys_pos_cnt': 3,
+        'keys_pos': [[8, 50], [16, 45], [24, 50]], 'strike_y': 40,
+        'analysis_top': 35, 'analysis_bottom': 30}, 'Set invalid analysis band')
+    wait_until(lambda: 'analysis_top' in w.sidebar.adaptive_status.text())
+    assert w.canvas._adaptive is None and not w.canvas._detections
+    for index in (3, 4, 5):
+        w.seek(index)
+        assert 'analysis_top' not in w.sidebar.adaptive_status.text()
+        wait_until(lambda: w.frame_index == index)
+        w.classify_preview()
+        wait_until(lambda: not w.preview_controller._inflight)
+    assert modals == []
+    w.apply_changes({'analysis_top': 5}, 'Correct analysis band')
+    wait_until(lambda: w.canvas._adaptive is not None)
+    assert 'spatial' in w.sidebar.adaptive_status.text().lower()
+    assert modals == []
+    w.apply_changes({'detection_mode': 'legacy'}, 'Use legacy')
+    assert w.canvas._adaptive is None
+    assert not w.sidebar.adaptive_status.isVisible()
+
+
+def test_invalid_adaptive_export_reports_geometry_without_legacy_fallback(loaded_window, monkeypatch):
+    w = loaded_window
+    errors = []
+    monkeypatch.setattr(w, 'show_error', errors.append)
+    w.apply_changes({'detection_mode': 'adaptive', 'keys_pos_cnt': 3,
+        'keys_pos': [[8, 50], [16, 45], [24, 50]], 'strike_y': 40,
+        'analysis_top': 35, 'analysis_bottom': 30}, 'Set invalid analysis band')
+    w.start_conversion()
+    wait_until(lambda: not w._converting)
+    assert len(errors) == 1 and 'analysis_top' in errors[0]
+    assert not w.output_path.exists()
+
+
+@pytest.mark.parametrize('edit', ['settings', 'pins'])
+def test_window_invalidates_adaptive_results_before_debounced_reclassification(loaded_window, monkeypatch, edit):
+    import threading
+    from video2midi.detection.observations import SpatialBarDetector
+    w = loaded_window
+    entered, release = threading.Event(), threading.Event()
+    observe = SpatialBarDetector.observe
+    def slow_observe(self, *args, **kwargs):
+        entered.set()
+        assert release.wait(3)
+        return observe(self, *args, **kwargs)
+    monkeypatch.setattr(SpatialBarDetector, 'observe', slow_observe)
+    try:
+        w.apply_changes({'detection_mode': 'adaptive', 'keys_pos_cnt': 3,
+            'keys_pos': [[8, 50], [16, 45], [24, 50]], 'strike_y': 40,
+            'analysis_top': 5, 'analysis_bottom': 30}, 'Use adaptive')
+        wait_until(entered.is_set)
+        revision = w.preview_controller._detection_revision
+        w.sidebar.adaptive_status.setText('Obsolete spatial result')
+        if edit == 'settings':
+            w.apply_changes({'adaptive_sensitivity': 2.}, 'Change adaptive sensitivity')
+        else:
+            w.canvas.geometryChanged.emit()
+        assert w.preview_controller._detection_revision > revision
+        assert w.canvas._adaptive is None and not w.sidebar.adaptive_status.text()
+        w.classify_timer.stop()
+        release.set()
+        wait_until(lambda: not w.preview_controller._inflight)
+        assert w.canvas._adaptive is None and not w.sidebar.adaptive_status.text()
+    finally:
+        release.set()
+
+
+def test_gui_engine_selection_exports_actual_adaptive_midi(app, monkeypatch, tmp_path):
+    import pretty_midi
+    from video2midi.gui.window import MainWindow
+    from video2midi.tests.test_adaptive_conversion import options, source
+    path = tmp_path/'falling.avi'
+    source(path, [(0, 1., .4)])
+    settings = options()
+    settings.detection_mode, settings.autoclose = 'legacy', False
+    w = MainWindow(path, settings=settings, output_path=tmp_path/'adaptive.mid')
+    w.show()
+    errors = []
+    monkeypatch.setattr(w, 'show_error', errors.append)
+    try:
+        wait_until(lambda: w.image is not None)
+        engine = w.sidebar.controls['detection_mode'][0]
+        engine.setCurrentIndex(engine.findData('adaptive'))
+        w.start_conversion()
+        assert not engine.isEnabled()
+        wait_until(lambda: not w._converting, timeout=10000)
+        assert errors == []
+        notes = [note for instrument in pretty_midi.PrettyMIDI(str(w.output_path)).instruments for note in instrument.notes]
+        assert len(notes) == 1 and notes[0].pitch == 48
+        assert (notes[0].start, notes[0].end) == pytest.approx((1., 1.4), abs=.045)
+    finally:
+        w.conversion_controller.stop('cancel')
+        wait_until(lambda: not w.conversion_controller.is_running and not w._converting)
+        w.undo_stack.setClean()
+        w.close()
+        wait_until(lambda: not w.isVisible())
 
 
 def test_settings_edits_are_undoable_and_instances_are_independent(window):
@@ -106,10 +254,13 @@ def clip(tmp_path):
 
 
 def wait_until(predicate, timeout=5000):
-    for _ in range(timeout//10):
+    deadline = time.monotonic() + timeout/1000
+    while time.monotonic() < deadline:
         if predicate():
             return
-        QTest.qWait(10)
+        QtWidgets.QApplication.processEvents()
+        # Let Python conversion workers acquire the GIL while Qt events drain.
+        time.sleep(.001)
     assert predicate(), 'Qt operation did not finish'
 
 
@@ -122,6 +273,8 @@ def loaded_window(app, clip, tmp_path):
     wait_until(lambda: instance.image is not None)
     yield instance
     instance.commit_focused_edit()
+    instance.conversion_controller.stop('cancel')
+    wait_until(lambda: not instance.conversion_controller.is_running and not instance._converting)
     instance.undo_stack.setClean()
     instance.close()
     wait_until(lambda: not instance.isVisible())

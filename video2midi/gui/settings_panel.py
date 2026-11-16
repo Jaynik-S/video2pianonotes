@@ -9,7 +9,7 @@ from PySide6.QtGui import QColor, QIcon, QPixmap
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QFormLayout, QGroupBox, QSpinBox, QDoubleSpinBox,
     QCheckBox, QComboBox, QPushButton, QLineEdit, QToolButton, QColorDialog,
-    QHBoxLayout,
+    QHBoxLayout, QLabel,
 )
 
 
@@ -48,7 +48,15 @@ class SettingsPanel(QWidget):
         keyboard.addRow(rebuild)
 
         detection = self.group('Detection')
+        self.combo(detection, 'detection_mode', 'Engine',
+                   ['Legacy (Synthesia)', 'Adaptive (falling bars)'], values=['legacy', 'adaptive'])
         self.spin(detection, 'keyp_delta', 'Sensitivity', 0, 255)
+        self.palette_tolerance_label = detection.labelForField(self.controls['keyp_delta'][0])
+        sensitivity = self.spin(detection, 'adaptive_sensitivity', 'Adaptive sensitivity', .000001, 10000, 6)
+        sensitivity.setToolTip('Greater values admit weaker contrast. Detects bar presence independently of the color map.')
+        self.adaptive_status = QLabel()
+        self.adaptive_status.setWordWrap(True)
+        detection.addRow(self.adaptive_status)
         self.palette = QComboBox()
         self.palette.setMinimumContentsLength(12)
         self.palette.currentIndexChanged.connect(self.select_color)
@@ -68,6 +76,12 @@ class SettingsPanel(QWidget):
         disable = QPushButton('Disable selected color')
         disable.clicked.connect(lambda: self.color_value('keyp_colors', [0, 0, 0]))
         detection.addRow(disable)
+
+        adaptive = self.group('Adaptive analysis', collapsed=True)
+        for name, label in [('strike_y', 'Strike / field end (px)'),
+                            ('analysis_top', 'Analysis top (px)'), ('analysis_bottom', 'Analysis bottom (px)')]:
+            control = self.spin(adaptive, name, label, -1, 1000000, 3)
+            control.setSpecialValueText('Auto')
 
         output = self.group('Output')
         self.spin(output, 'tempo', 'Tempo (BPM)', 1, 10000)
@@ -94,6 +108,7 @@ class SettingsPanel(QWidget):
         capture.clicked.connect(lambda: self.captureRequested.emit(False))
         capture_all = QPushButton('Capture all reference colors')
         capture_all.clicked.connect(lambda: self.captureRequested.emit(True))
+        self.reference_buttons = (capture, capture_all)
         advanced.addRow(capture)
         advanced.addRow(capture_all)
         self.reference_delta = QDoubleSpinBox()
@@ -182,6 +197,7 @@ class SettingsPanel(QWidget):
 
     def combo(self, form, name, label, entries, values=None):
         widget = QComboBox()
+        widget.setObjectName(name)
         values = values or list(range(len(entries)))
         for text, value in zip(entries, values):
             widget.addItem(text, value)
@@ -200,7 +216,10 @@ class SettingsPanel(QWidget):
             elif isinstance(widget, QComboBox):
                 widget.setCurrentIndex(value)
             else:
+                if widget.objectName() in ('strike_y', 'analysis_top', 'analysis_bottom', 'adaptive_sensitivity'):
+                    widget.setRange(min(widget.minimum(), value), max(widget.maximum(), value))
                 widget.setValue(value)
+                widget.setProperty('pendingEdit', False)
             widget.blockSignals(False)
         self.track.blockSignals(True)
         self.track.setText(settings.miditrackname)
@@ -217,13 +236,39 @@ class SettingsPanel(QWidget):
         self.palette.setCurrentIndex(self.palette_index)
         self.palette.blockSignals(False)
         self.refresh_color()
+        adaptive = settings.detection_mode == 'adaptive'
+        self.adaptive_status.setVisible(adaptive)
+        if not adaptive:
+            self.adaptive_status.clear()
+        for name in ('adaptive_sensitivity', 'strike_y', 'analysis_top', 'analysis_bottom'):
+            self.controls[name][0].setEnabled(adaptive)
+        for name in ('use_alternate_keys', 'use_sparks', 'rollcheck', 'notes_overlap'):
+            self.controls[name][0].setEnabled(not adaptive)
+        for control in self.reference_buttons:
+            control.setEnabled(not adaptive)
         for name in ('keyp_spark_y_pos', 'spark_height'):
-            self.controls[name][0].setEnabled(settings.use_sparks)
-        self.spark_delta.setEnabled(settings.use_sparks)
+            self.controls[name][0].setEnabled(not adaptive and settings.use_sparks)
+        self.spark_delta.setEnabled(not adaptive and settings.use_sparks)
         self.color_delta.setEnabled(settings.use_percolor_delta)
-        self.controls['rollcheck_priority'][0].setEnabled(settings.rollcheck)
+        self.controls['rollcheck_priority'][0].setEnabled(not adaptive and settings.rollcheck)
         self.controls['sync_notes_start_pos_time_delta'][0].setEnabled(settings.sync_notes_start_pos)
-        self.reference_delta.setEnabled(settings.use_alternate_keys and bool(selection))
+        self.reference_delta.setEnabled(not adaptive and settings.use_alternate_keys and bool(selection))
+        self.palette_tolerance_label.setText('Channel color tolerance' if adaptive else 'Sensitivity')
+        tolerance_tip = ('Optional color matching for stable MIDI channel assignment; bar presence uses Adaptive sensitivity.'
+                         if adaptive else 'RGB color tolerance for legacy note detection.')
+        for name in ('keyp_delta', 'use_percolor_delta'):
+            self.controls[name][0].setToolTip(tolerance_tip)
+        self.color_delta.setToolTip(tolerance_tip)
+
+    def set_coordinate_context(self, calibration):
+        size = (f'{calibration.reference_width} × {calibration.reference_height}' if calibration
+                else 'the saved calibration reference size (source size when unset)')
+        tip = (f'Coordinates use reference-image pixels: {size}. Manual key alignment is required. '
+               'Auto is a suggestion from the manual pin geometry, not automatic keyboard detection or exact calibration. ')
+        for name in ('strike_y', 'analysis_top', 'analysis_bottom'):
+            self.controls[name][0].setToolTip(tip + (
+                'Strike is the physical impact / end of the falling field; it may be above a keyboard bezel or white-key tops.'
+                if name == 'strike_y' else 'The analysis band must be above the strike line.'))
 
     def select_color(self, index):
         if index >= 0:
@@ -246,7 +291,7 @@ class SettingsPanel(QWidget):
         values = s.keyp_colors_alternate_sensitivity
         self.reference_delta.setValue(values[index] if index < len(values) else 0)
         self.reference_delta.blockSignals(False)
-        self.reference_delta.setEnabled(s.use_alternate_keys and bool(self.selection))
+        self.reference_delta.setEnabled(s.detection_mode == 'legacy' and s.use_alternate_keys and bool(self.selection))
 
     def color_value(self, name, value):
         if self.settings is None:
