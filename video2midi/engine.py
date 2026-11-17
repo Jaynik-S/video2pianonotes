@@ -18,6 +18,7 @@ from video2midi.midi import midinotes
 from video2midi.prefs import VideoSettings
 from video2midi.settings import validate_settings
 from video2midi.transcription import KeyDetection, NoteTracker, classify_key, sample_colors
+from video2midi.video_clock import PresentationClock
 
 
 @dataclass(frozen=True)
@@ -45,14 +46,16 @@ class ConversionResult:
     message: str
 
 
-def _video_info(capture, path):
+def _video_info(capture, path, *, allow_unknown_count=False):
     if not capture.isOpened():
         raise OSError(f'Cannot open video: {path}')
     width = capture.get(cv2.CAP_PROP_FRAME_WIDTH)
     height = capture.get(cv2.CAP_PROP_FRAME_HEIGHT)
     fps = capture.get(cv2.CAP_PROP_FPS)
     count = capture.get(cv2.CAP_PROP_FRAME_COUNT)
-    if not all(math.isfinite(value) and value > 0 for value in (width, height, fps, count)):
+    if not all(math.isfinite(value) and value > 0 for value in (width, height, fps)) or not (
+        math.isfinite(count) and (count >= 0 if allow_unknown_count else count > 0)
+    ):
         raise ValueError('Video must have a valid frame rate and frame count')
     return VideoInfo(Path(path), int(width), int(height), float(fps), int(count))
 
@@ -115,40 +118,30 @@ def _unused_output(path, channels=()):
 def _adaptive_frames(capture, info, options, session, end, report_progress, stop_requested):
     """Sequential content identity plus actual presentation timestamps.
 
-    Stage 2 deliberately fails on unavailable/nonmonotonic PTS instead of silently
+    Deliberately fails on unavailable/nonmonotonic PTS instead of silently
     falling back to frame/FPS. A one-frame lookahead supplies the exclusive end.
     Only EOF has no next PTS: use the last positive measured interval (nominal FPS
     for a one-frame source). Legacy seek and frame/FPS arithmetic stay unchanged.
     Spatial warm-up is bounded to two nominal seconds; earlier frames are only
     decoded to preserve ordinal selection on backends with inaccurate seeks.
     """
-    total, processed = end-options.startframe+1, 0
+    total = max(1, info.frame_count-options.startframe) if end is None else end-options.startframe+1
+    processed = 0
     warmup = max(0, options.startframe-math.ceil(2*info.fps))
-    previous, interval = None, 1/info.fps
+    clock = PresentationClock(info.fps)
     last_reported, last_report_time = 0, time.monotonic()
     if report_progress is not None:
         report_progress(0, total)
 
-    def read():
-        nonlocal previous, interval
-        success, image = capture.read()
-        if not success or image is None:
-            return None, None
-        timestamp = capture.get(cv2.CAP_PROP_POS_MSEC)/1000.
-        if not math.isfinite(timestamp) or timestamp < 0 or previous is not None and timestamp <= previous:
-            raise ValueError('Adaptive source timestamp must be finite and strictly increasing; this decoder has no usable presentation clock')
-        if previous is not None:
-            interval = timestamp-previous
-        previous = timestamp
-        return image, timestamp
-
-    partial, boundary = False, 0.
-    for frame in range(end+1):
-        image, timestamp = read()
+    partial, boundary, frame = False, 0., 0
+    while True:
+        image, timestamp = clock.read(capture)
         if image is None:
             if processed == 0:
                 raise OSError(f'Cannot read video at start frame {options.startframe}')
-            boundary = previous+interval
+            boundary = clock.eof_boundary()
+            if end is None:
+                total = processed
             break
         if frame == options.startframe:
             session.select_start(timestamp)
@@ -156,6 +149,9 @@ def _adaptive_frames(capture, info, options, session, end, report_progress, stop
             session.process(image, timestamp)
         if frame >= options.startframe:
             processed += 1
+            # An unknown EOF must not announce completion at a metadata estimate.
+            if end is None:
+                total = max(total, processed+1)
             now = time.monotonic()
             if report_progress is not None and now-last_report_time >= .1:
                 report_progress(processed, total)
@@ -167,11 +163,12 @@ def _adaptive_frames(capture, info, options, session, end, report_progress, stop
             return (), False, True
         if stop == 'partial' or frame == end:
             partial = stop == 'partial'
-            _, next_time = read()
-            boundary = next_time if next_time is not None else timestamp+interval
+            _, next_time = clock.read(capture)
+            boundary = next_time if next_time is not None else clock.eof_boundary()
             break
+        frame += 1
     raw = session.finish(boundary)
-    if report_progress is not None and last_reported != processed:
+    if report_progress is not None and (last_reported != processed or end is None and not partial):
         report_progress(processed, total)
     return raw, partial, False
 
@@ -195,15 +192,21 @@ def convert_video(
     validate_settings(options)
     capture = cv2.VideoCapture(str(request.source))
     try:
-        info = _video_info(capture, request.source)
-        end = info.frame_count - 1 if options.endframe < 0 else min(options.endframe, info.frame_count - 1)
-        if not 0 <= options.startframe < info.frame_count or end < options.startframe:
+        adaptive = options.detection_mode == 'adaptive'
+        info = _video_info(capture, request.source, allow_unknown_count=adaptive)
+        if adaptive:
+            end = None if options.endframe < 0 else options.endframe
+            valid_range = options.startframe >= 0 and (end is None or end >= options.startframe)
+        else:
+            end = info.frame_count - 1 if options.endframe < 0 else min(options.endframe, info.frame_count - 1)
+            valid_range = 0 <= options.startframe < info.frame_count and end >= options.startframe
+        if not valid_range:
             raise ValueError('Selected start/end frames are outside the video range')
         calibration = Calibration(options, info.width, info.height)
         tracker = NoteTracker(len(options.keys_pos), info.fps, options.minimal_duration,
                               options.ignore_minimal_duration, options.notes_overlap,
                               options.snap_grid or None)
-        midi = midinotes(int(options.midi_file_format))
+        midi = midinotes(int(options.midi_file_format), normalize_note_overlaps=adaptive)
         midi.setup_track(0, options.miditrackname, options.tempo)
         for index, channel in enumerate(options.keyp_colors_channel):
             midi.addProgramChange(0, channel, options.keyp_colors_channel_prog[index])
@@ -270,13 +273,16 @@ def convert_video(
     partial = partial or final_stop == 'partial'
     if not midi.notes:
         return ConversionResult('empty', (), 0, 'No notes to save..')
+    if options.sync_notes_start_pos:
+        midi.sync_start_pos(options.sync_notes_start_pos_time_delta * options.tempo / 60.0, False)
+    note_count = midi.serialized_note_count
+    if not note_count:
+        return ConversionResult('empty', (), 0, 'No notes to save..')
     output = Path(request.output)
-    channels = sorted({note['channel'] for note in midi.notes}) if options.save_to_disk_per_channel else ()
+    channels = midi.serialized_channels if options.save_to_disk_per_channel else ()
     if not request.explicit_output:
         output = _unused_output(output, channels)
     output.parent.mkdir(parents=True, exist_ok=True)
-    if options.sync_notes_start_pos:
-        midi.sync_start_pos(options.sync_notes_start_pos_time_delta * options.tempo / 60.0, False)
     outputs = []
     if request.explicit_output or not options.save_to_disk_per_channel:
         status, message = midi.save_to_disk(str(output))
@@ -290,5 +296,5 @@ def convert_video(
         outputs.extend(output.with_name(f'{output.stem}_channel_{channel+1}{output.suffix}')
                        for channel in channels)
     destination = str(outputs[0]) if len(outputs) == 1 else f'{len(outputs)} MIDI files in {output.parent}'
-    message = f'Saved {len(midi.notes)} notes to {destination}'
-    return ConversionResult('partial' if partial else 'saved', tuple(outputs), len(midi.notes), message)
+    message = f'Saved {note_count} notes to {destination}'
+    return ConversionResult('partial' if partial else 'saved', tuple(outputs), note_count, message)

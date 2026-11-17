@@ -530,3 +530,9 @@ def test_repeated_default_exports_keep_original_filename_stem(loaded_window, tmp
     suffix = '_channel_1' if per_channel else ''
     for stem in ['repeated', 'repeated_0', 'repeated_1']:
         assert (tmp_path/f'{stem}{suffix}.mid').is_file()
+
+@pytest.mark.parametrize('done,total,value', [(1000, 1001, 99), (1001, 1001, 100), (0, 0, 0), (50, 100, 50)])
+def test_progress_display_reserves_completion_for_processed_total(window, done, total, value):
+    window.update_progress(done, total)
+    assert window.progress.value() == value
+    assert window.progress.format() == f'{done} / {total} frames · %p%'

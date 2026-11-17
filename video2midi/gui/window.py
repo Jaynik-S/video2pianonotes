@@ -767,7 +767,8 @@ class MainWindow(QMainWindow):
             widget.clearFocus()
 
     def update_progress(self, done, total):
-        self.progress.setValue(round(done*100/max(total, 1)))
+        percentage = round(done*100/max(total, 1))
+        self.progress.setValue(min(99, percentage) if done < total else percentage)
         self.progress.setFormat(f'{done} / {total} frames · %p%')
 
     def conversion_finished(self, result):
