@@ -1,0 +1,2949 @@
+{
+  "schema_version": 1,
+  "source": "agra",
+  "fps": 29.97280992045517,
+  "source_identity": {
+    "path": "data/videos/agra.mp4",
+    "sha256": "c5b4d1f81932f1ff66d2bfe09a4f303ecef9b1e220d3956d331b0236eb53aed0",
+    "bytes": 16093168
+  },
+  "pitch_origin": {
+    "first_pin_midi": 24,
+    "first_pin_name": "C1",
+    "settings_octave": 2
+  },
+  "coverage": "Complete all-pitch onset window[8.05,15.90],50visually reviewed attacks across20pitches, full releases through16.006413; source-only first inventory then independent all-panel corroborating review and root selected-panel review before predictions. Separate within-video heldout passage, not unseen-style or whole-video ground truth.",
+  "event_selection": {
+    "kind": "complete_windows",
+    "windows": [
+      {
+        "onset_window": [
+          8.05,
+          15.9
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "status": "accepted bounded source-only visual reference before heldout predictions",
+    "candidate_reference": {
+      "path": ".superpowers\\sdd\\falling-note-detection\\agra-heldout-review\\provisional_reference.json",
+      "sha256": "669210c384726a174ada6c719fc29888304da5edbb5f5361d762a000a17973f8"
+    },
+    "original_coverage": {
+      "scope": "All source pitches across full width 0..2039; all sequential frames226..489 reviewed in fullwidth contact sheets; all included attack/release lanes magnified",
+      "completeness": "provisional-complete inventory for declared 7.85-second onset window; second reviewer required before benchmark adoption",
+      "start_guard": "Eb4/MIDI63 and G5/MIDI79 have attacks before8; glow from earlier notes is not new attacks. First included G4/F5 begins after8.15.",
+      "end_guard": "F3/MIDI53 plus Bb4/MIDI70 and Bb5/MIDI82 approach strike in479..481 (15.973..16.039), outside15.90; not included. Their membership in exact[8,16] is visually ambiguous.",
+      "releases": "Full releases retained through480 even beyond declared window; no offset censored."
+    },
+    "independent_review_snapshot": {
+      "path": ".superpowers\\sdd\\falling-note-detection\\stage4-reference\\agra-independent-review-snapshot.md",
+      "sha256": "599ebb7c6421fbe9166c7807d1b9689ec155be9699239e07cf4a72185e8605d6"
+    },
+    "independent_source_check": {
+      "path": ".superpowers\\sdd\\falling-note-detection\\heldout-independent-review\\agra_provenance_check.json",
+      "sha256": "782ffd46dbf216266f9b3d7cdde1f492ceffbd174ac4ed5f6963cf6b494d7cda"
+    },
+    "root_review": {
+      "path": ".superpowers\\sdd\\falling-note-detection\\stage4-reference\\agra-root-review.md",
+      "sha256": "f154880da97fdedb20eacc9e3be12ef1b246d0e947e80670e88f15223ba0b089"
+    },
+    "source_method": "sequential actual PTS/raw BGR hashes; direct source crops at physical strike754; no detector/MIDI predictions or metric-driven labels",
+    "timing_limit": "Most bounds span2 source intervals; selected3-interval bounds retain glow obscuration and repeated sprite positions. No interpolation, recognition output, MIDI or audio used."
+  },
+  "events": [
+    {
+      "id": "green-G4",
+      "pitch": 67,
+      "onset": [
+        8.156957712606053,
+        8.223762442380922
+      ],
+      "offset": [
+        8.357371901930657,
+        8.424176631705524
+      ],
+      "provenance": {
+        "id": "green-G4",
+        "pitch": 67,
+        "onset_seconds": [
+          8.156957712606053,
+          8.223762442380922
+        ],
+        "offset_seconds": [
+          8.357371901930657,
+          8.424176631705524
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 245,
+            "pts_seconds": 8.156957712606053,
+            "raw_bgr_sha256": "5cca778f1efb2f7fcc271029e78c30d7d2381bbd30c3ac0c60e3a34f6b7e08c3"
+          },
+          {
+            "ordinal": 247,
+            "pts_seconds": 8.223762442380922,
+            "raw_bgr_sha256": "959ca50b2bad7caefdd275b8061153bc13a6296348c6fb3c7a88998c92081e23"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 251,
+            "pts_seconds": 8.357371901930657,
+            "raw_bgr_sha256": "0d43265464430d548af4f4f1ed7992c37afc312f0acbcc4c113590eae820a3f1"
+          },
+          {
+            "ordinal": 253,
+            "pts_seconds": 8.424176631705524,
+            "raw_bgr_sha256": "54d177e65fe7549fed904e4b073f67e9d7ab4aa277a05388268ed228425dea13"
+          }
+        ],
+        "visual_lane_x": 1084,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_green-G4.png",
+        "boundary_artifact_sha256": "cfb7bc301250967a9c3682a8f7d4c133dfe43e98d033767bac9956ad8aafb981",
+        "fullwidth_sheets": [
+          "full_238_249.jpg",
+          "full_250_261.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-F5-a",
+      "pitch": 77,
+      "onset": [
+        8.156957712606053,
+        8.223762442380922
+      ],
+      "offset": [
+        8.591188456142696,
+        8.657993185917563
+      ],
+      "provenance": {
+        "id": "blue-F5-a",
+        "pitch": 77,
+        "onset_seconds": [
+          8.156957712606053,
+          8.223762442380922
+        ],
+        "offset_seconds": [
+          8.591188456142696,
+          8.657993185917563
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 245,
+            "pts_seconds": 8.156957712606053,
+            "raw_bgr_sha256": "5cca778f1efb2f7fcc271029e78c30d7d2381bbd30c3ac0c60e3a34f6b7e08c3"
+          },
+          {
+            "ordinal": 247,
+            "pts_seconds": 8.223762442380922,
+            "raw_bgr_sha256": "959ca50b2bad7caefdd275b8061153bc13a6296348c6fb3c7a88998c92081e23"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 258,
+            "pts_seconds": 8.591188456142696,
+            "raw_bgr_sha256": "d7c0eb3dd9ee01ddc1327ca7ccb31f3f3c247d34f02096e6ad680a2848cc0fb7"
+          },
+          {
+            "ordinal": 260,
+            "pts_seconds": 8.657993185917563,
+            "raw_bgr_sha256": "50078172b94a5a3b597193c5c7dcd4f7a403666049d220c4f04d9200a5a99d21"
+          }
+        ],
+        "visual_lane_x": 1322,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-F5-a.png",
+        "boundary_artifact_sha256": "594158b233198a2fa44a8c165c6d9001018a1e039876a259754aa89c3e84cd84",
+        "fullwidth_sheets": [
+          "full_238_249.jpg",
+          "full_250_261.jpg"
+        ]
+      }
+    },
+    {
+      "id": "green-Bb4-a",
+      "pitch": 70,
+      "onset": [
+        8.390774266818092,
+        8.457578996592959
+      ],
+      "offset": [
+        8.758200280579866,
+        8.825005010354733
+      ],
+      "provenance": {
+        "id": "green-Bb4-a",
+        "pitch": 70,
+        "onset_seconds": [
+          8.390774266818092,
+          8.457578996592959
+        ],
+        "offset_seconds": [
+          8.758200280579866,
+          8.825005010354733
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 252,
+            "pts_seconds": 8.390774266818092,
+            "raw_bgr_sha256": "859126914077b6e8333b76a08ffb673dcf3f9132c108cb3a5ef0fb6465c14d54"
+          },
+          {
+            "ordinal": 254,
+            "pts_seconds": 8.457578996592959,
+            "raw_bgr_sha256": "675818ef7f6856ffbe60b8056af0753b3783a97587dca7c66cc8d597362f37f6"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 263,
+            "pts_seconds": 8.758200280579866,
+            "raw_bgr_sha256": "4d75e3f729a6b46322779a710e7b18184d5a4717856e3e16655cb90970736426"
+          },
+          {
+            "ordinal": 265,
+            "pts_seconds": 8.825005010354733,
+            "raw_bgr_sha256": "bf3700739a470ad566dd2306d00f237caba7341e1fdaf377995bed15ba6909fa"
+          }
+        ],
+        "visual_lane_x": 1145,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_green-Bb4-a.png",
+        "boundary_artifact_sha256": "c7e3a866b90d0747eee3ee84e5949a6e4e4f9dbbe80d4400f4e2694e1ae17cfa",
+        "fullwidth_sheets": [
+          "full_250_261.jpg",
+          "full_262_273.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-Eb5-a",
+      "pitch": 75,
+      "onset": [
+        8.624590821030129,
+        8.691395550804998
+      ],
+      "offset": [
+        8.758200280579866,
+        8.825005010354733
+      ],
+      "provenance": {
+        "id": "blue-Eb5-a",
+        "pitch": 75,
+        "onset_seconds": [
+          8.624590821030129,
+          8.691395550804998
+        ],
+        "offset_seconds": [
+          8.758200280579866,
+          8.825005010354733
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 259,
+            "pts_seconds": 8.624590821030129,
+            "raw_bgr_sha256": "d2f249eb4318228d9d90b14d3d1844e453f6a56413ac93d0d8b5b0ea62654462"
+          },
+          {
+            "ordinal": 261,
+            "pts_seconds": 8.691395550804998,
+            "raw_bgr_sha256": "918f03dfb47f1404d58c497548d906070a7dfa298a9a01f53c1bc886fbea9b36"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 263,
+            "pts_seconds": 8.758200280579866,
+            "raw_bgr_sha256": "4d75e3f729a6b46322779a710e7b18184d5a4717856e3e16655cb90970736426"
+          },
+          {
+            "ordinal": 265,
+            "pts_seconds": 8.825005010354733,
+            "raw_bgr_sha256": "bf3700739a470ad566dd2306d00f237caba7341e1fdaf377995bed15ba6909fa"
+          }
+        ],
+        "visual_lane_x": 1263,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-Eb5-a.png",
+        "boundary_artifact_sha256": "579b381c4e6cbeef78929a087d17ac2f883d8f7452704c7b7cfaaa05a88a7f89",
+        "fullwidth_sheets": [
+          "full_250_261.jpg",
+          "full_262_273.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-G5-a",
+      "pitch": 79,
+      "onset": [
+        8.624590821030129,
+        8.691395550804998
+      ],
+      "offset": [
+        8.758200280579866,
+        8.825005010354733
+      ],
+      "provenance": {
+        "id": "blue-G5-a",
+        "pitch": 79,
+        "onset_seconds": [
+          8.624590821030129,
+          8.691395550804998
+        ],
+        "offset_seconds": [
+          8.758200280579866,
+          8.825005010354733
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 259,
+            "pts_seconds": 8.624590821030129,
+            "raw_bgr_sha256": "d2f249eb4318228d9d90b14d3d1844e453f6a56413ac93d0d8b5b0ea62654462"
+          },
+          {
+            "ordinal": 261,
+            "pts_seconds": 8.691395550804998,
+            "raw_bgr_sha256": "918f03dfb47f1404d58c497548d906070a7dfa298a9a01f53c1bc886fbea9b36"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 263,
+            "pts_seconds": 8.758200280579866,
+            "raw_bgr_sha256": "4d75e3f729a6b46322779a710e7b18184d5a4717856e3e16655cb90970736426"
+          },
+          {
+            "ordinal": 265,
+            "pts_seconds": 8.825005010354733,
+            "raw_bgr_sha256": "bf3700739a470ad566dd2306d00f237caba7341e1fdaf377995bed15ba6909fa"
+          }
+        ],
+        "visual_lane_x": 1360,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-G5-a.png",
+        "boundary_artifact_sha256": "39fcdf72fb1316fec139053d7b78903515b3a4d4e7320faac9d973b0b5fd18bf",
+        "fullwidth_sheets": [
+          "full_250_261.jpg",
+          "full_262_273.jpg"
+        ]
+      }
+    },
+    {
+      "id": "green-Bb4-b",
+      "pitch": 70,
+      "onset": [
+        8.858407375242168,
+        8.925212105017035
+      ],
+      "offset": [
+        9.326040483666244,
+        9.392845213441111
+      ],
+      "provenance": {
+        "id": "green-Bb4-b",
+        "pitch": 70,
+        "onset_seconds": [
+          8.858407375242168,
+          8.925212105017035
+        ],
+        "offset_seconds": [
+          9.326040483666244,
+          9.392845213441111
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 266,
+            "pts_seconds": 8.858407375242168,
+            "raw_bgr_sha256": "59c0ef233f7a366f2063d3fe440fb356f9c6a0bae733ea324a60dcb235622b72"
+          },
+          {
+            "ordinal": 268,
+            "pts_seconds": 8.925212105017035,
+            "raw_bgr_sha256": "54712fe09ae0712c55eeb049e1be1f060fe6661206d73766cf36324d879ae7cd"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 280,
+            "pts_seconds": 9.326040483666244,
+            "raw_bgr_sha256": "c2fd470fe820a62fce9e340d2fcb31f7ba0c631808006a21064e96bb7103180f"
+          },
+          {
+            "ordinal": 282,
+            "pts_seconds": 9.392845213441111,
+            "raw_bgr_sha256": "d64a1c634895efa5b2b503a66e867572d5f60abe4e613e97bb59ce8e3cb4ba9e"
+          }
+        ],
+        "visual_lane_x": 1145,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_green-Bb4-b.png",
+        "boundary_artifact_sha256": "c9dd3fef2e5e7d1cc7f11ca53de043d522f1e84f255a9133e77a939713c33852",
+        "fullwidth_sheets": [
+          "full_262_273.jpg",
+          "full_274_285.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-F5-b",
+      "pitch": 77,
+      "onset": [
+        8.858407375242168,
+        8.925212105017035
+      ],
+      "offset": [
+        9.292638118778811,
+        9.359442848553678
+      ],
+      "provenance": {
+        "id": "blue-F5-b",
+        "pitch": 77,
+        "onset_seconds": [
+          8.858407375242168,
+          8.925212105017035
+        ],
+        "offset_seconds": [
+          9.292638118778811,
+          9.359442848553678
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 266,
+            "pts_seconds": 8.858407375242168,
+            "raw_bgr_sha256": "59c0ef233f7a366f2063d3fe440fb356f9c6a0bae733ea324a60dcb235622b72"
+          },
+          {
+            "ordinal": 268,
+            "pts_seconds": 8.925212105017035,
+            "raw_bgr_sha256": "54712fe09ae0712c55eeb049e1be1f060fe6661206d73766cf36324d879ae7cd"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 279,
+            "pts_seconds": 9.292638118778811,
+            "raw_bgr_sha256": "0d0225f26061b5033e8c4940babf4afabcf52cf22661a72c0538d0409109f197"
+          },
+          {
+            "ordinal": 281,
+            "pts_seconds": 9.359442848553678,
+            "raw_bgr_sha256": "35f6a8437faa4ef72d0b70226ed007818fbd33e5f675ed8d23dc4eca2b355c6d"
+          }
+        ],
+        "visual_lane_x": 1322,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-F5-b.png",
+        "boundary_artifact_sha256": "e283fd739f9bb3e2a1f8ba853a6f37fab8a8440830c20eff68abaf0b19388ddc",
+        "fullwidth_sheets": [
+          "full_262_273.jpg",
+          "full_274_285.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-G5-b",
+      "pitch": 79,
+      "onset": [
+        9.292638118778811,
+        9.359442848553678
+      ],
+      "offset": [
+        9.45964994321598,
+        9.526454672990848
+      ],
+      "provenance": {
+        "id": "blue-G5-b",
+        "pitch": 79,
+        "onset_seconds": [
+          9.292638118778811,
+          9.359442848553678
+        ],
+        "offset_seconds": [
+          9.45964994321598,
+          9.526454672990848
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 279,
+            "pts_seconds": 9.292638118778811,
+            "raw_bgr_sha256": "0d0225f26061b5033e8c4940babf4afabcf52cf22661a72c0538d0409109f197"
+          },
+          {
+            "ordinal": 281,
+            "pts_seconds": 9.359442848553678,
+            "raw_bgr_sha256": "35f6a8437faa4ef72d0b70226ed007818fbd33e5f675ed8d23dc4eca2b355c6d"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 284,
+            "pts_seconds": 9.45964994321598,
+            "raw_bgr_sha256": "ec8cb13bf06bfd0f392789d3b9e3cf2f939576dc7133df1b79c385836f024a3f"
+          },
+          {
+            "ordinal": 286,
+            "pts_seconds": 9.526454672990848,
+            "raw_bgr_sha256": "5ae8157dc3b0986b754a899a79d1b15187459a7c29a8c84239fcf65a77ec23b7"
+          }
+        ],
+        "visual_lane_x": 1360,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-G5-b.png",
+        "boundary_artifact_sha256": "3ba0f0ec68229886c56c1c9bb5be53706ba611b315c746a38bf8b2a73366b2c4",
+        "fullwidth_sheets": [
+          "full_274_285.jpg",
+          "full_286_297.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-F5-c",
+      "pitch": 77,
+      "onset": [
+        9.526454672990848,
+        9.593259402765716
+      ],
+      "offset": [
+        9.693466497428018,
+        9.760271227202887
+      ],
+      "provenance": {
+        "id": "blue-F5-c",
+        "pitch": 77,
+        "onset_seconds": [
+          9.526454672990848,
+          9.593259402765716
+        ],
+        "offset_seconds": [
+          9.693466497428018,
+          9.760271227202887
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 286,
+            "pts_seconds": 9.526454672990848,
+            "raw_bgr_sha256": "5ae8157dc3b0986b754a899a79d1b15187459a7c29a8c84239fcf65a77ec23b7"
+          },
+          {
+            "ordinal": 288,
+            "pts_seconds": 9.593259402765716,
+            "raw_bgr_sha256": "a345300241acf9553b97a37deb09fec3f9e503c998fa398e3a78ef44c7d43214"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 291,
+            "pts_seconds": 9.693466497428018,
+            "raw_bgr_sha256": "2272023b7ccd57243de64a8ea407b67711e7018838d6b6f2a22821c9213426d1"
+          },
+          {
+            "ordinal": 293,
+            "pts_seconds": 9.760271227202887,
+            "raw_bgr_sha256": "355f643ed60c455e71a0d1d513dc79beafcef90a99e7328fc7d0074999253dd6"
+          }
+        ],
+        "visual_lane_x": 1322,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-F5-c.png",
+        "boundary_artifact_sha256": "caafc368ec90a65bd9143dd86b92d66cb1bbecb1978ab1fa6500241e93f999a4",
+        "fullwidth_sheets": [
+          "full_286_297.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-Eb5-b",
+      "pitch": 75,
+      "onset": [
+        9.726868862315452,
+        9.79367359209032
+      ],
+      "offset": [
+        9.893880686752622,
+        9.960685416527491
+      ],
+      "provenance": {
+        "id": "blue-Eb5-b",
+        "pitch": 75,
+        "onset_seconds": [
+          9.726868862315452,
+          9.79367359209032
+        ],
+        "offset_seconds": [
+          9.893880686752622,
+          9.960685416527491
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 292,
+            "pts_seconds": 9.726868862315452,
+            "raw_bgr_sha256": "eb34388c66d4dd8a661fbd2b6bcc3ba909f8944c16d831a6f98e6a291f694766"
+          },
+          {
+            "ordinal": 294,
+            "pts_seconds": 9.79367359209032,
+            "raw_bgr_sha256": "6afa11c9c022b28c8d6a78f8547de6b37ce6b6cce1b30bda0aa83d9574aa1586"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 297,
+            "pts_seconds": 9.893880686752622,
+            "raw_bgr_sha256": "7392f4320e7f617a7b3d2960abccb93a5f0c2c3dccd8c3c139d37fef064e23c4"
+          },
+          {
+            "ordinal": 299,
+            "pts_seconds": 9.960685416527491,
+            "raw_bgr_sha256": "74b81e819974c01cd3853fe1a8380847f6b1e3734e230b65e6f4f15e219e700b"
+          }
+        ],
+        "visual_lane_x": 1263,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-Eb5-b.png",
+        "boundary_artifact_sha256": "2c90728a834d2b95640f2a8fb7d7ee3bbc797f1b64feb87f5f8dcf59079924a3",
+        "fullwidth_sheets": [
+          "full_286_297.jpg",
+          "full_298_309.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-Db5-a",
+      "pitch": 73,
+      "onset": [
+        9.960685416527491,
+        10.027490146302359
+      ],
+      "offset": [
+        10.528492217248983,
+        10.59529694702385
+      ],
+      "provenance": {
+        "id": "blue-Db5-a",
+        "pitch": 73,
+        "onset_seconds": [
+          9.960685416527491,
+          10.027490146302359
+        ],
+        "offset_seconds": [
+          10.528492217248983,
+          10.59529694702385
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 299,
+            "pts_seconds": 9.960685416527491,
+            "raw_bgr_sha256": "74b81e819974c01cd3853fe1a8380847f6b1e3734e230b65e6f4f15e219e700b"
+          },
+          {
+            "ordinal": 301,
+            "pts_seconds": 10.027490146302359,
+            "raw_bgr_sha256": "a56eced5000daa7d6aa7fad99b7d6eb8f91d6c26682bd1bd6783edee55d9851d"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 316,
+            "pts_seconds": 10.528492217248983,
+            "raw_bgr_sha256": "3291042e6a06c65acd67f9d1d23f8e6fb3f8791a8f365f1066c8309ac717853d"
+          },
+          {
+            "ordinal": 318,
+            "pts_seconds": 10.59529694702385,
+            "raw_bgr_sha256": "b14444e6cf66815a9f7ef6a811def66d1d20681fd1e04b6b4a1efc942f1d8376"
+          }
+        ],
+        "visual_lane_x": 1223,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-Db5-a.png",
+        "boundary_artifact_sha256": "5b554e2beb4d132df40ab7fc52989b34243ea97fd4b98e86799088b95af0bd8f",
+        "fullwidth_sheets": [
+          "full_298_309.jpg",
+          "full_310_321.jpg"
+        ]
+      }
+    },
+    {
+      "id": "green-F3-a",
+      "pitch": 53,
+      "onset": [
+        10.194501970739527,
+        10.261306700514398
+      ],
+      "offset": [
+        10.394882757699246,
+        10.461687487474114
+      ],
+      "provenance": {
+        "id": "green-F3-a",
+        "pitch": 53,
+        "onset_seconds": [
+          10.194501970739527,
+          10.261306700514398
+        ],
+        "offset_seconds": [
+          10.394882757699246,
+          10.461687487474114
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 306,
+            "pts_seconds": 10.194501970739527,
+            "raw_bgr_sha256": "d128729826e4735c0612883ceeb026264a4ca3e59cdf27372d49cec1092829bc"
+          },
+          {
+            "ordinal": 308,
+            "pts_seconds": 10.261306700514398,
+            "raw_bgr_sha256": "e480a9a711d84ae3d75a0dacff7d2fb9c49e5ca2be9aecce91a174ea4e68a75f"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 312,
+            "pts_seconds": 10.394882757699246,
+            "raw_bgr_sha256": "304842f4fc77ac283c896917eebd748d9aab568cf3e37b703cc97334ebb3cc49"
+          },
+          {
+            "ordinal": 314,
+            "pts_seconds": 10.461687487474114,
+            "raw_bgr_sha256": "0b3bc4ddf6dce8caba5aaf18d32954022ca85f7aba7ec0d7a7ee242c52ec49ed"
+          }
+        ],
+        "visual_lane_x": 770,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_green-F3-a.png",
+        "boundary_artifact_sha256": "5440b1c52ecb40e5baebe0b52ccaf308e59f0dc0b801b9b260f60cae1d14d7d8",
+        "fullwidth_sheets": [
+          "full_298_309.jpg",
+          "full_310_321.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-C5-a",
+      "pitch": 72,
+      "onset": [
+        10.194501970739527,
+        10.261306700514398
+      ],
+      "offset": [
+        10.628699311911284,
+        10.695504041686153
+      ],
+      "provenance": {
+        "id": "blue-C5-a",
+        "pitch": 72,
+        "onset_seconds": [
+          10.194501970739527,
+          10.261306700514398
+        ],
+        "offset_seconds": [
+          10.628699311911284,
+          10.695504041686153
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 306,
+            "pts_seconds": 10.194501970739527,
+            "raw_bgr_sha256": "d128729826e4735c0612883ceeb026264a4ca3e59cdf27372d49cec1092829bc"
+          },
+          {
+            "ordinal": 308,
+            "pts_seconds": 10.261306700514398,
+            "raw_bgr_sha256": "e480a9a711d84ae3d75a0dacff7d2fb9c49e5ca2be9aecce91a174ea4e68a75f"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 319,
+            "pts_seconds": 10.628699311911284,
+            "raw_bgr_sha256": "f1067262dbb9b3856c88548cf31d6904ad30f607f2796c14e8000a1dee805816"
+          },
+          {
+            "ordinal": 321,
+            "pts_seconds": 10.695504041686153,
+            "raw_bgr_sha256": "a85b7077302db74701cde8ec740877826adb032221bb3bd1267ad4c0b6bc1bbf"
+          }
+        ],
+        "visual_lane_x": 1204,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-C5-a.png",
+        "boundary_artifact_sha256": "8c8e3cbfe66c325e165b9cc5bc7b3770d860a2a749790c651ea8babb7ae6be1c",
+        "fullwidth_sheets": [
+          "full_298_309.jpg",
+          "full_310_321.jpg"
+        ]
+      }
+    },
+    {
+      "id": "green-C4-a",
+      "pitch": 60,
+      "onset": [
+        10.394882757699246,
+        10.461687487474114
+      ],
+      "offset": [
+        10.561894582136416,
+        10.628699311911284
+      ],
+      "provenance": {
+        "id": "green-C4-a",
+        "pitch": 60,
+        "onset_seconds": [
+          10.394882757699246,
+          10.461687487474114
+        ],
+        "offset_seconds": [
+          10.561894582136416,
+          10.628699311911284
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 312,
+            "pts_seconds": 10.394882757699246,
+            "raw_bgr_sha256": "304842f4fc77ac283c896917eebd748d9aab568cf3e37b703cc97334ebb3cc49"
+          },
+          {
+            "ordinal": 314,
+            "pts_seconds": 10.461687487474114,
+            "raw_bgr_sha256": "0b3bc4ddf6dce8caba5aaf18d32954022ca85f7aba7ec0d7a7ee242c52ec49ed"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 317,
+            "pts_seconds": 10.561894582136416,
+            "raw_bgr_sha256": "41d71457092e4ae95ca4bdd47f657e0f97fe6ac1667c41a33fdad14d48c02747"
+          },
+          {
+            "ordinal": 319,
+            "pts_seconds": 10.628699311911284,
+            "raw_bgr_sha256": "f1067262dbb9b3856c88548cf31d6904ad30f607f2796c14e8000a1dee805816"
+          }
+        ],
+        "visual_lane_x": 928,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_green-C4-a.png",
+        "boundary_artifact_sha256": "e083d207d817d5a3c10d8f4f3c3befa9f4db88b4bb53b090c62b758614637213",
+        "fullwidth_sheets": [
+          "full_310_321.jpg"
+        ]
+      }
+    },
+    {
+      "id": "green-F4-a",
+      "pitch": 65,
+      "onset": [
+        10.628699311911284,
+        10.695504041686153
+      ],
+      "offset": [
+        11.09633242033536,
+        11.163137150110229
+      ],
+      "provenance": {
+        "id": "green-F4-a",
+        "pitch": 65,
+        "onset_seconds": [
+          10.628699311911284,
+          10.695504041686153
+        ],
+        "offset_seconds": [
+          11.09633242033536,
+          11.163137150110229
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 319,
+            "pts_seconds": 10.628699311911284,
+            "raw_bgr_sha256": "f1067262dbb9b3856c88548cf31d6904ad30f607f2796c14e8000a1dee805816"
+          },
+          {
+            "ordinal": 321,
+            "pts_seconds": 10.695504041686153,
+            "raw_bgr_sha256": "a85b7077302db74701cde8ec740877826adb032221bb3bd1267ad4c0b6bc1bbf"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 333,
+            "pts_seconds": 11.09633242033536,
+            "raw_bgr_sha256": "38ef0d3c1467e6300b06f04f955f780bdbd4bf2c69c22000586c3fb218ccbbad"
+          },
+          {
+            "ordinal": 335,
+            "pts_seconds": 11.163137150110229,
+            "raw_bgr_sha256": "bc286115c2630f61716e1c792dea8c5ac250634a450eab88b3127f16927e00f5"
+          }
+        ],
+        "visual_lane_x": 1046,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_green-F4-a.png",
+        "boundary_artifact_sha256": "397b7408dd56dbc908f3f6a2a6dc8e34ee1063fced62c9f4c9f58b0efb3437d1",
+        "fullwidth_sheets": [
+          "full_310_321.jpg",
+          "full_322_333.jpg",
+          "full_334_345.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-Ab4-a",
+      "pitch": 68,
+      "onset": [
+        10.862515866123323,
+        10.92932059589819
+      ],
+      "offset": [
+        10.996125325673058,
+        11.062930055447927
+      ],
+      "provenance": {
+        "id": "blue-Ab4-a",
+        "pitch": 68,
+        "onset_seconds": [
+          10.862515866123323,
+          10.92932059589819
+        ],
+        "offset_seconds": [
+          10.996125325673058,
+          11.062930055447927
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 326,
+            "pts_seconds": 10.862515866123323,
+            "raw_bgr_sha256": "dd43cd61f1773def86ab7de9c761a67d05b29298cc35d4d8564954d6d013af4a"
+          },
+          {
+            "ordinal": 328,
+            "pts_seconds": 10.92932059589819,
+            "raw_bgr_sha256": "d30e6777c271349e7243ff107297344a5f2e7b117fb814af744f888088e3aa0a"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 330,
+            "pts_seconds": 10.996125325673058,
+            "raw_bgr_sha256": "bb54966ff3acc8b72015c94379eb5e654b2fd00354543ed4add27416f6169058"
+          },
+          {
+            "ordinal": 332,
+            "pts_seconds": 11.062930055447927,
+            "raw_bgr_sha256": "6d357aa83c665987a2501e7046b029fe942405d11b5771a0847585f06fa24e14"
+          }
+        ],
+        "visual_lane_x": 1105,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-Ab4-a.png",
+        "boundary_artifact_sha256": "247085ea6960ebe6c059215b2461d640b3ce167782843ee42e28b4a2e21fa19b",
+        "fullwidth_sheets": [
+          "full_322_333.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-C5-b",
+      "pitch": 72,
+      "onset": [
+        11.062930055447927,
+        11.129734785222794
+      ],
+      "offset": [
+        11.229941879885097,
+        11.296746609659964
+      ],
+      "provenance": {
+        "id": "blue-C5-b",
+        "pitch": 72,
+        "onset_seconds": [
+          11.062930055447927,
+          11.129734785222794
+        ],
+        "offset_seconds": [
+          11.229941879885097,
+          11.296746609659964
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 332,
+            "pts_seconds": 11.062930055447927,
+            "raw_bgr_sha256": "6d357aa83c665987a2501e7046b029fe942405d11b5771a0847585f06fa24e14"
+          },
+          {
+            "ordinal": 334,
+            "pts_seconds": 11.129734785222794,
+            "raw_bgr_sha256": "33743d2ddf520ad1ca08f8197ddce140a7716fcbffc5b6bcacfa236bfbefb3c1"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 337,
+            "pts_seconds": 11.229941879885097,
+            "raw_bgr_sha256": "97015edf01d882b40d7b8f45f2b80a46271a5bf37b2a132502d60599cc199000"
+          },
+          {
+            "ordinal": 339,
+            "pts_seconds": 11.296746609659964,
+            "raw_bgr_sha256": "a57393b8bf0a73d3bfc7f47b1ceed13e164fb61558e9bc1ec4d441d61a1ba18d"
+          }
+        ],
+        "visual_lane_x": 1204,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-C5-b.png",
+        "boundary_artifact_sha256": "34c337eafe6b2a7250e8c79b1f88b2077f7107ed8ea8ebfd75f53592f5fc3f71",
+        "fullwidth_sheets": [
+          "full_322_333.jpg",
+          "full_334_345.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-F5-d",
+      "pitch": 77,
+      "onset": [
+        11.296746609659964,
+        11.363551339434833
+      ],
+      "offset": [
+        11.497160798984568,
+        11.563965528759438
+      ],
+      "provenance": {
+        "id": "blue-F5-d",
+        "pitch": 77,
+        "onset_seconds": [
+          11.296746609659964,
+          11.363551339434833
+        ],
+        "offset_seconds": [
+          11.497160798984568,
+          11.563965528759438
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 339,
+            "pts_seconds": 11.296746609659964,
+            "raw_bgr_sha256": "a57393b8bf0a73d3bfc7f47b1ceed13e164fb61558e9bc1ec4d441d61a1ba18d"
+          },
+          {
+            "ordinal": 341,
+            "pts_seconds": 11.363551339434833,
+            "raw_bgr_sha256": "3c31a79c517747681acc1f69a2f51b676280acca8229e5461b190e4d8be04110"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 345,
+            "pts_seconds": 11.497160798984568,
+            "raw_bgr_sha256": "c05d638899ca110ed9176068078f42bd97a0d6ba2a032f278a206f246d2c576a"
+          },
+          {
+            "ordinal": 347,
+            "pts_seconds": 11.563965528759438,
+            "raw_bgr_sha256": "ec4d1749a3cfed034e25b271f5970c7b61869c81f32ca06c5754d91a2f27fb1a"
+          }
+        ],
+        "visual_lane_x": 1322,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-F5-d.png",
+        "boundary_artifact_sha256": "b6fc18a01e1e19820042aad290ef01702f8a27b66f94fae3cfe137829d9f54c0",
+        "fullwidth_sheets": [
+          "full_334_345.jpg",
+          "full_346_357.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-Ab5-a",
+      "pitch": 80,
+      "onset": [
+        11.497160798984568,
+        11.563965528759438
+      ],
+      "offset": [
+        11.931391542521212,
+        11.998196272296079
+      ],
+      "provenance": {
+        "id": "blue-Ab5-a",
+        "pitch": 80,
+        "onset_seconds": [
+          11.497160798984568,
+          11.563965528759438
+        ],
+        "offset_seconds": [
+          11.931391542521212,
+          11.998196272296079
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 345,
+            "pts_seconds": 11.497160798984568,
+            "raw_bgr_sha256": "c05d638899ca110ed9176068078f42bd97a0d6ba2a032f278a206f246d2c576a"
+          },
+          {
+            "ordinal": 347,
+            "pts_seconds": 11.563965528759438,
+            "raw_bgr_sha256": "ec4d1749a3cfed034e25b271f5970c7b61869c81f32ca06c5754d91a2f27fb1a"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 358,
+            "pts_seconds": 11.931391542521212,
+            "raw_bgr_sha256": "eab44a7d53c1aea34a3d2f06b5f21d98a9a6bc0eae31f688f01d216c8df0d975"
+          },
+          {
+            "ordinal": 360,
+            "pts_seconds": 11.998196272296079,
+            "raw_bgr_sha256": "e60cae8c99fef2eed1fc437b2306850adeffc2210159a827d13316f4ee661869"
+          }
+        ],
+        "visual_lane_x": 1382,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-Ab5-a.png",
+        "boundary_artifact_sha256": "5039344c906f1c5f1ff9b4ab07336353d500aea40105bb23ca67dc3819eb4b60",
+        "fullwidth_sheets": [
+          "full_334_345.jpg",
+          "full_346_357.jpg",
+          "full_358_369.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-G5-c",
+      "pitch": 79,
+      "onset": [
+        11.931391542521212,
+        11.998196272296079
+      ],
+      "offset": [
+        12.833221992117043,
+        12.90002672189191
+      ],
+      "provenance": {
+        "id": "blue-G5-c",
+        "pitch": 79,
+        "onset_seconds": [
+          11.931391542521212,
+          11.998196272296079
+        ],
+        "offset_seconds": [
+          12.833221992117043,
+          12.90002672189191
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 358,
+            "pts_seconds": 11.931391542521212,
+            "raw_bgr_sha256": "eab44a7d53c1aea34a3d2f06b5f21d98a9a6bc0eae31f688f01d216c8df0d975"
+          },
+          {
+            "ordinal": 360,
+            "pts_seconds": 11.998196272296079,
+            "raw_bgr_sha256": "e60cae8c99fef2eed1fc437b2306850adeffc2210159a827d13316f4ee661869"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 385,
+            "pts_seconds": 12.833221992117043,
+            "raw_bgr_sha256": "82e1bade7d0c4007147d9a334f122e2ad9500f28871e617268254115728d4ce5"
+          },
+          {
+            "ordinal": 387,
+            "pts_seconds": 12.90002672189191,
+            "raw_bgr_sha256": "f09dc99e38aef1ec5dddbbb18bee062f5df36a05461071e1263771ba09a3b3e7"
+          }
+        ],
+        "visual_lane_x": 1360,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-G5-c.png",
+        "boundary_artifact_sha256": "e4f4b7ebeeed3b83776c9fe55d315abe82730139ddd8403803523d041cb9851f",
+        "fullwidth_sheets": [
+          "full_358_369.jpg",
+          "full_382_393.jpg"
+        ]
+      }
+    },
+    {
+      "id": "green-F2",
+      "pitch": 41,
+      "onset": [
+        12.833221992117043,
+        12.90002672189191
+      ],
+      "offset": [
+        13.200648005878817,
+        13.267452735653684
+      ],
+      "provenance": {
+        "id": "green-F2",
+        "pitch": 41,
+        "onset_seconds": [
+          12.833221992117043,
+          12.90002672189191
+        ],
+        "offset_seconds": [
+          13.200648005878817,
+          13.267452735653684
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 385,
+            "pts_seconds": 12.833221992117043,
+            "raw_bgr_sha256": "82e1bade7d0c4007147d9a334f122e2ad9500f28871e617268254115728d4ce5"
+          },
+          {
+            "ordinal": 387,
+            "pts_seconds": 12.90002672189191,
+            "raw_bgr_sha256": "f09dc99e38aef1ec5dddbbb18bee062f5df36a05461071e1263771ba09a3b3e7"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 396,
+            "pts_seconds": 13.200648005878817,
+            "raw_bgr_sha256": "245332313b34b6460b8e4bceab87fcb46397c0d28ea23135aeeecc139545c385"
+          },
+          {
+            "ordinal": 398,
+            "pts_seconds": 13.267452735653684,
+            "raw_bgr_sha256": "4f52bef2c82a6ce0a62c5ceb5236af55664274d7271b83815f49159d65a7c00e"
+          }
+        ],
+        "visual_lane_x": 493,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_green-F2.png",
+        "boundary_artifact_sha256": "2a8ab3cb6e8f71580c1c4e4379a05cadddbb096d54b1d6963f07aaf2747a614a",
+        "fullwidth_sheets": [
+          "full_382_393.jpg",
+          "full_394_405.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-C5-c",
+      "pitch": 72,
+      "onset": [
+        12.833221992117043,
+        12.90002672189191
+      ],
+      "offset": [
+        13.234050370766251,
+        13.300855100541119
+      ],
+      "provenance": {
+        "id": "blue-C5-c",
+        "pitch": 72,
+        "onset_seconds": [
+          12.833221992117043,
+          12.90002672189191
+        ],
+        "offset_seconds": [
+          13.234050370766251,
+          13.300855100541119
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 385,
+            "pts_seconds": 12.833221992117043,
+            "raw_bgr_sha256": "82e1bade7d0c4007147d9a334f122e2ad9500f28871e617268254115728d4ce5"
+          },
+          {
+            "ordinal": 387,
+            "pts_seconds": 12.90002672189191,
+            "raw_bgr_sha256": "f09dc99e38aef1ec5dddbbb18bee062f5df36a05461071e1263771ba09a3b3e7"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 397,
+            "pts_seconds": 13.234050370766251,
+            "raw_bgr_sha256": "0290b1710cc67a92cbb1fa5d1b0edaa0817d1f08fe3cef35edb54cdc949212d5"
+          },
+          {
+            "ordinal": 399,
+            "pts_seconds": 13.300855100541119,
+            "raw_bgr_sha256": "999a7c2544cb1ccbee73ff6262ae0ba8a8f750b670aa7045174309401535216b"
+          }
+        ],
+        "visual_lane_x": 1204,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-C5-c.png",
+        "boundary_artifact_sha256": "1c11a3b40b0b0466223714059d228f70e93fc17d7c710cd7b42925c0fb0fe02b",
+        "fullwidth_sheets": [
+          "full_382_393.jpg",
+          "full_394_405.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-C6-a",
+      "pitch": 84,
+      "onset": [
+        12.833221992117043,
+        12.90002672189191
+      ],
+      "offset": [
+        13.267452735653684,
+        13.334257465428554
+      ],
+      "provenance": {
+        "id": "blue-C6-a",
+        "pitch": 84,
+        "onset_seconds": [
+          12.833221992117043,
+          12.90002672189191
+        ],
+        "offset_seconds": [
+          13.267452735653684,
+          13.334257465428554
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 385,
+            "pts_seconds": 12.833221992117043,
+            "raw_bgr_sha256": "82e1bade7d0c4007147d9a334f122e2ad9500f28871e617268254115728d4ce5"
+          },
+          {
+            "ordinal": 387,
+            "pts_seconds": 12.90002672189191,
+            "raw_bgr_sha256": "f09dc99e38aef1ec5dddbbb18bee062f5df36a05461071e1263771ba09a3b3e7"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 398,
+            "pts_seconds": 13.267452735653684,
+            "raw_bgr_sha256": "4f52bef2c82a6ce0a62c5ceb5236af55664274d7271b83815f49159d65a7c00e"
+          },
+          {
+            "ordinal": 400,
+            "pts_seconds": 13.334257465428554,
+            "raw_bgr_sha256": "9a91cc1c4ecb7202ed24310e6665e8c31aec81ef3ade8018c3de1358722cbbf5"
+          }
+        ],
+        "visual_lane_x": 1480,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-C6-a.png",
+        "boundary_artifact_sha256": "f51863b5a6a38c144d585d8e24f8a89c9d71084a1c9567dabb453fab101d2285",
+        "fullwidth_sheets": [
+          "full_382_393.jpg",
+          "full_394_405.jpg"
+        ]
+      }
+    },
+    {
+      "id": "green-C3",
+      "pitch": 48,
+      "onset": [
+        13.067038546329082,
+        13.13384327610395
+      ],
+      "offset": [
+        13.234050370766251,
+        13.300855100541119
+      ],
+      "provenance": {
+        "id": "green-C3",
+        "pitch": 48,
+        "onset_seconds": [
+          13.067038546329082,
+          13.13384327610395
+        ],
+        "offset_seconds": [
+          13.234050370766251,
+          13.300855100541119
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 392,
+            "pts_seconds": 13.067038546329082,
+            "raw_bgr_sha256": "b8eb3e45f2d8c3828a72d67785e43f7a9efeecfa88e1764562e33b43c087b3a4"
+          },
+          {
+            "ordinal": 394,
+            "pts_seconds": 13.13384327610395,
+            "raw_bgr_sha256": "d532637cfdb05e8d398724c29c3b772e9b544cbaacd7832d832400b324538210"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 397,
+            "pts_seconds": 13.234050370766251,
+            "raw_bgr_sha256": "0290b1710cc67a92cbb1fa5d1b0edaa0817d1f08fe3cef35edb54cdc949212d5"
+          },
+          {
+            "ordinal": 399,
+            "pts_seconds": 13.300855100541119,
+            "raw_bgr_sha256": "999a7c2544cb1ccbee73ff6262ae0ba8a8f750b670aa7045174309401535216b"
+          }
+        ],
+        "visual_lane_x": 651,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_green-C3.png",
+        "boundary_artifact_sha256": "9bfb6ab412f09dbf83b091ea1da4d49896b6157ccfa081acb0a7de6e07fa5679",
+        "fullwidth_sheets": [
+          "full_382_393.jpg",
+          "full_394_405.jpg"
+        ]
+      }
+    },
+    {
+      "id": "green-F3-b",
+      "pitch": 53,
+      "onset": [
+        13.300855100541119,
+        13.367659830315986
+      ],
+      "offset": [
+        13.467866924978289,
+        13.534671654753158
+      ],
+      "provenance": {
+        "id": "green-F3-b",
+        "pitch": 53,
+        "onset_seconds": [
+          13.300855100541119,
+          13.367659830315986
+        ],
+        "offset_seconds": [
+          13.467866924978289,
+          13.534671654753158
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 399,
+            "pts_seconds": 13.300855100541119,
+            "raw_bgr_sha256": "999a7c2544cb1ccbee73ff6262ae0ba8a8f750b670aa7045174309401535216b"
+          },
+          {
+            "ordinal": 401,
+            "pts_seconds": 13.367659830315986,
+            "raw_bgr_sha256": "93c931b2d62b56f063aaf76d509d8746f7fba0101ca7c76041119cb35b14ef44"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 404,
+            "pts_seconds": 13.467866924978289,
+            "raw_bgr_sha256": "a1093e8bd0f56d86244235ff51ed89517ec59db0cb6a62bad9fce36b430f0151"
+          },
+          {
+            "ordinal": 406,
+            "pts_seconds": 13.534671654753158,
+            "raw_bgr_sha256": "c5af4a5a156d5dc7f4b32a12f21981cff3b0c564908879113ee7e0176664ba95"
+          }
+        ],
+        "visual_lane_x": 770,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_green-F3-b.png",
+        "boundary_artifact_sha256": "ac537ae7160ad36c4b0708babfeecf0ef62846be8e790c0deedfa5a752d8c3cc",
+        "fullwidth_sheets": [
+          "full_394_405.jpg",
+          "full_406_417.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-Db5-b",
+      "pitch": 73,
+      "onset": [
+        13.300855100541119,
+        13.367659830315986
+      ],
+      "offset": [
+        13.467866924978289,
+        13.534671654753158
+      ],
+      "provenance": {
+        "id": "blue-Db5-b",
+        "pitch": 73,
+        "onset_seconds": [
+          13.300855100541119,
+          13.367659830315986
+        ],
+        "offset_seconds": [
+          13.467866924978289,
+          13.534671654753158
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 399,
+            "pts_seconds": 13.300855100541119,
+            "raw_bgr_sha256": "999a7c2544cb1ccbee73ff6262ae0ba8a8f750b670aa7045174309401535216b"
+          },
+          {
+            "ordinal": 401,
+            "pts_seconds": 13.367659830315986,
+            "raw_bgr_sha256": "93c931b2d62b56f063aaf76d509d8746f7fba0101ca7c76041119cb35b14ef44"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 404,
+            "pts_seconds": 13.467866924978289,
+            "raw_bgr_sha256": "a1093e8bd0f56d86244235ff51ed89517ec59db0cb6a62bad9fce36b430f0151"
+          },
+          {
+            "ordinal": 406,
+            "pts_seconds": 13.534671654753158,
+            "raw_bgr_sha256": "c5af4a5a156d5dc7f4b32a12f21981cff3b0c564908879113ee7e0176664ba95"
+          }
+        ],
+        "visual_lane_x": 1223,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-Db5-b.png",
+        "boundary_artifact_sha256": "b5144659b9fec298230b17964007ced8cb48e607420724015f20f71d565fe48a",
+        "fullwidth_sheets": [
+          "full_394_405.jpg",
+          "full_406_417.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-Db6-a",
+      "pitch": 85,
+      "onset": [
+        13.300855100541119,
+        13.367659830315986
+      ],
+      "offset": [
+        13.467866924978289,
+        13.534671654753158
+      ],
+      "provenance": {
+        "id": "blue-Db6-a",
+        "pitch": 85,
+        "onset_seconds": [
+          13.300855100541119,
+          13.367659830315986
+        ],
+        "offset_seconds": [
+          13.467866924978289,
+          13.534671654753158
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 399,
+            "pts_seconds": 13.300855100541119,
+            "raw_bgr_sha256": "999a7c2544cb1ccbee73ff6262ae0ba8a8f750b670aa7045174309401535216b"
+          },
+          {
+            "ordinal": 401,
+            "pts_seconds": 13.367659830315986,
+            "raw_bgr_sha256": "93c931b2d62b56f063aaf76d509d8746f7fba0101ca7c76041119cb35b14ef44"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 404,
+            "pts_seconds": 13.467866924978289,
+            "raw_bgr_sha256": "a1093e8bd0f56d86244235ff51ed89517ec59db0cb6a62bad9fce36b430f0151"
+          },
+          {
+            "ordinal": 406,
+            "pts_seconds": 13.534671654753158,
+            "raw_bgr_sha256": "c5af4a5a156d5dc7f4b32a12f21981cff3b0c564908879113ee7e0176664ba95"
+          }
+        ],
+        "visual_lane_x": 1500,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-Db6-a.png",
+        "boundary_artifact_sha256": "4f74b19f7f2118fd6ec0b6b07565c745f7be204d4e3221ac21c0670536bf012c",
+        "fullwidth_sheets": [
+          "full_394_405.jpg",
+          "full_406_417.jpg"
+        ]
+      }
+    },
+    {
+      "id": "green-Ab3-a",
+      "pitch": 56,
+      "onset": [
+        13.534671654753158,
+        13.601476384528025
+      ],
+      "offset": [
+        14.670352060925914,
+        14.737156790700782
+      ],
+      "provenance": {
+        "id": "green-Ab3-a",
+        "pitch": 56,
+        "onset_seconds": [
+          13.534671654753158,
+          13.601476384528025
+        ],
+        "offset_seconds": [
+          14.670352060925914,
+          14.737156790700782
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 406,
+            "pts_seconds": 13.534671654753158,
+            "raw_bgr_sha256": "c5af4a5a156d5dc7f4b32a12f21981cff3b0c564908879113ee7e0176664ba95"
+          },
+          {
+            "ordinal": 408,
+            "pts_seconds": 13.601476384528025,
+            "raw_bgr_sha256": "ea7242aa85852bd30f60e41776a81452e55c1a5eb2a360e41296c295b5347f32"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 440,
+            "pts_seconds": 14.670352060925914,
+            "raw_bgr_sha256": "3fb79b87d49e28fca89a2d634039274fd14b23519a64e965d745814c8b02c912"
+          },
+          {
+            "ordinal": 442,
+            "pts_seconds": 14.737156790700782,
+            "raw_bgr_sha256": "6cd8d8ec53d4964ce835d69112e27c0c4597903bc0cbe7c4127017aa3bad0293"
+          }
+        ],
+        "visual_lane_x": 829,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_green-Ab3-a.png",
+        "boundary_artifact_sha256": "1e0b12a550bacddeece23542876aa4e858a01340300d1d8cc31fd2f4d9ed66f2",
+        "fullwidth_sheets": [
+          "full_406_417.jpg",
+          "full_430_441.jpg",
+          "full_442_453.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-C5-d",
+      "pitch": 72,
+      "onset": [
+        13.534671654753158,
+        13.601476384528025
+      ],
+      "offset": [
+        13.902097668514932,
+        13.9689023982898
+      ],
+      "provenance": {
+        "id": "blue-C5-d",
+        "pitch": 72,
+        "onset_seconds": [
+          13.534671654753158,
+          13.601476384528025
+        ],
+        "offset_seconds": [
+          13.902097668514932,
+          13.9689023982898
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 406,
+            "pts_seconds": 13.534671654753158,
+            "raw_bgr_sha256": "c5af4a5a156d5dc7f4b32a12f21981cff3b0c564908879113ee7e0176664ba95"
+          },
+          {
+            "ordinal": 408,
+            "pts_seconds": 13.601476384528025,
+            "raw_bgr_sha256": "ea7242aa85852bd30f60e41776a81452e55c1a5eb2a360e41296c295b5347f32"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 417,
+            "pts_seconds": 13.902097668514932,
+            "raw_bgr_sha256": "e0739875e13add904ebdae893e8617287f1c07d0cff5e1b498e2599c842fca5a"
+          },
+          {
+            "ordinal": 419,
+            "pts_seconds": 13.9689023982898,
+            "raw_bgr_sha256": "bc992c65251fcabed3350ca40d2c723501cc146abcd3a3841e2876df39111d07"
+          }
+        ],
+        "visual_lane_x": 1204,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-C5-d.png",
+        "boundary_artifact_sha256": "40028dc32127e8c65e8b385b8eecc155dda1b50232033fd94fafb0db6263762d",
+        "fullwidth_sheets": [
+          "full_406_417.jpg",
+          "full_418_429.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-C6-b",
+      "pitch": 84,
+      "onset": [
+        13.534671654753158,
+        13.601476384528025
+      ],
+      "offset": [
+        13.9689023982898,
+        14.035707128064669
+      ],
+      "provenance": {
+        "id": "blue-C6-b",
+        "pitch": 84,
+        "onset_seconds": [
+          13.534671654753158,
+          13.601476384528025
+        ],
+        "offset_seconds": [
+          13.9689023982898,
+          14.035707128064669
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 406,
+            "pts_seconds": 13.534671654753158,
+            "raw_bgr_sha256": "c5af4a5a156d5dc7f4b32a12f21981cff3b0c564908879113ee7e0176664ba95"
+          },
+          {
+            "ordinal": 408,
+            "pts_seconds": 13.601476384528025,
+            "raw_bgr_sha256": "ea7242aa85852bd30f60e41776a81452e55c1a5eb2a360e41296c295b5347f32"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 419,
+            "pts_seconds": 13.9689023982898,
+            "raw_bgr_sha256": "bc992c65251fcabed3350ca40d2c723501cc146abcd3a3841e2876df39111d07"
+          },
+          {
+            "ordinal": 421,
+            "pts_seconds": 14.035707128064669,
+            "raw_bgr_sha256": "4fca2874b02a7ed5cd4afaad9fbad3aa0a12111c983cbba49b89a53a8e601ab8"
+          }
+        ],
+        "visual_lane_x": 1480,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-C6-b.png",
+        "boundary_artifact_sha256": "58b4a9e60f2db23719131f81124ce39efbdff2fbb4167eb64bd62c58dcf41b3d",
+        "fullwidth_sheets": [
+          "full_406_417.jpg",
+          "full_418_429.jpg"
+        ]
+      }
+    },
+    {
+      "id": "green-C4-b",
+      "pitch": 60,
+      "onset": [
+        13.735085844077762,
+        13.80189057385263
+      ],
+      "offset": [
+        14.169316587614404,
+        14.236121317389273
+      ],
+      "provenance": {
+        "id": "green-C4-b",
+        "pitch": 60,
+        "onset_seconds": [
+          13.735085844077762,
+          13.80189057385263
+        ],
+        "offset_seconds": [
+          14.169316587614404,
+          14.236121317389273
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 412,
+            "pts_seconds": 13.735085844077762,
+            "raw_bgr_sha256": "bc894f97fe3c47638e29b3b2b27b5b4fa63db1f33f6bf19d656984a84e84208e"
+          },
+          {
+            "ordinal": 414,
+            "pts_seconds": 13.80189057385263,
+            "raw_bgr_sha256": "02b83629fdb3a5f883bfd9f5577e44603dba09fa387bcf0a17762bdb6d2ffa63"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 425,
+            "pts_seconds": 14.169316587614404,
+            "raw_bgr_sha256": "07e2aee6adc4f76bf88fdaef5402681e707ac25cae654f2186055efe06b4fa00"
+          },
+          {
+            "ordinal": 427,
+            "pts_seconds": 14.236121317389273,
+            "raw_bgr_sha256": "b28dcae88350497e2d5a116b7424df60aaa540fd372d806f8b09bce941ddc346"
+          }
+        ],
+        "visual_lane_x": 928,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_green-C4-b.png",
+        "boundary_artifact_sha256": "0d4e8c96aa19767e7ffd2ccb8a267f44fcc6232e83d83e49a506a5eee9000429",
+        "fullwidth_sheets": [
+          "full_406_417.jpg",
+          "full_418_429.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-Db5-c",
+      "pitch": 73,
+      "onset": [
+        13.9689023982898,
+        14.035707128064669
+      ],
+      "offset": [
+        14.102511857839536,
+        14.169316587614404
+      ],
+      "provenance": {
+        "id": "blue-Db5-c",
+        "pitch": 73,
+        "onset_seconds": [
+          13.9689023982898,
+          14.035707128064669
+        ],
+        "offset_seconds": [
+          14.102511857839536,
+          14.169316587614404
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 419,
+            "pts_seconds": 13.9689023982898,
+            "raw_bgr_sha256": "bc992c65251fcabed3350ca40d2c723501cc146abcd3a3841e2876df39111d07"
+          },
+          {
+            "ordinal": 421,
+            "pts_seconds": 14.035707128064669,
+            "raw_bgr_sha256": "4fca2874b02a7ed5cd4afaad9fbad3aa0a12111c983cbba49b89a53a8e601ab8"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 423,
+            "pts_seconds": 14.102511857839536,
+            "raw_bgr_sha256": "5ba575c68565f471920e850ef9fd4b286469e65fb7140d23c893d2213a3a36d8"
+          },
+          {
+            "ordinal": 425,
+            "pts_seconds": 14.169316587614404,
+            "raw_bgr_sha256": "07e2aee6adc4f76bf88fdaef5402681e707ac25cae654f2186055efe06b4fa00"
+          }
+        ],
+        "visual_lane_x": 1223,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-Db5-c.png",
+        "boundary_artifact_sha256": "f19e10eb6c16788dd7d939979a0ca0eda6b6b86855189cf64bded65862b45382",
+        "fullwidth_sheets": [
+          "full_418_429.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-Db6-b",
+      "pitch": 85,
+      "onset": [
+        13.9689023982898,
+        14.035707128064669
+      ],
+      "offset": [
+        14.102511857839536,
+        14.202718952501838
+      ],
+      "provenance": {
+        "id": "blue-Db6-b",
+        "pitch": 85,
+        "onset_seconds": [
+          13.9689023982898,
+          14.035707128064669
+        ],
+        "offset_seconds": [
+          14.102511857839536,
+          14.202718952501838
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 419,
+            "pts_seconds": 13.9689023982898,
+            "raw_bgr_sha256": "bc992c65251fcabed3350ca40d2c723501cc146abcd3a3841e2876df39111d07"
+          },
+          {
+            "ordinal": 421,
+            "pts_seconds": 14.035707128064669,
+            "raw_bgr_sha256": "4fca2874b02a7ed5cd4afaad9fbad3aa0a12111c983cbba49b89a53a8e601ab8"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 423,
+            "pts_seconds": 14.102511857839536,
+            "raw_bgr_sha256": "5ba575c68565f471920e850ef9fd4b286469e65fb7140d23c893d2213a3a36d8"
+          },
+          {
+            "ordinal": 426,
+            "pts_seconds": 14.202718952501838,
+            "raw_bgr_sha256": "e14bdb34437097c3eba3a64fb707929a756e874e0e9d2bb4c78afa9101af3457"
+          }
+        ],
+        "visual_lane_x": 1500,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-Db6-b.png",
+        "boundary_artifact_sha256": "f3c4f508a33e69dd2e9353472efa0e13a73c033eb8b04a5e28527199dd46bcfb",
+        "fullwidth_sheets": [
+          "full_418_429.jpg"
+        ]
+      }
+    },
+    {
+      "id": "green-F4-b",
+      "pitch": 65,
+      "onset": [
+        14.169316587614404,
+        14.269523682276706
+      ],
+      "offset": [
+        14.63694969603848,
+        14.703754425813349
+      ],
+      "provenance": {
+        "id": "green-F4-b",
+        "pitch": 65,
+        "onset_seconds": [
+          14.169316587614404,
+          14.269523682276706
+        ],
+        "offset_seconds": [
+          14.63694969603848,
+          14.703754425813349
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 425,
+            "pts_seconds": 14.169316587614404,
+            "raw_bgr_sha256": "07e2aee6adc4f76bf88fdaef5402681e707ac25cae654f2186055efe06b4fa00"
+          },
+          {
+            "ordinal": 428,
+            "pts_seconds": 14.269523682276706,
+            "raw_bgr_sha256": "c1f34003ac2d98532016dd17fd131f81acb274d7262e3f01f48660a9b520f10a"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 439,
+            "pts_seconds": 14.63694969603848,
+            "raw_bgr_sha256": "b9a0935264a44435f8c468e3ea6ac52447dc4f577bc9f9e1dc78c348b2a92393"
+          },
+          {
+            "ordinal": 441,
+            "pts_seconds": 14.703754425813349,
+            "raw_bgr_sha256": "7bb2442cd3b3ab30da03476683c799112825a4cffcdc9948ee7fb306a3313037"
+          }
+        ],
+        "visual_lane_x": 1046,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_green-F4-b.png",
+        "boundary_artifact_sha256": "01d5b810eca2d2e10c1277792a48e14994b4cde7b9efd08072f30798d816393a",
+        "fullwidth_sheets": [
+          "full_418_429.jpg",
+          "full_430_441.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-C5-e",
+      "pitch": 72,
+      "onset": [
+        14.169316587614404,
+        14.269523682276706
+      ],
+      "offset": [
+        14.570144966263612,
+        14.63694969603848
+      ],
+      "provenance": {
+        "id": "blue-C5-e",
+        "pitch": 72,
+        "onset_seconds": [
+          14.169316587614404,
+          14.269523682276706
+        ],
+        "offset_seconds": [
+          14.570144966263612,
+          14.63694969603848
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 425,
+            "pts_seconds": 14.169316587614404,
+            "raw_bgr_sha256": "07e2aee6adc4f76bf88fdaef5402681e707ac25cae654f2186055efe06b4fa00"
+          },
+          {
+            "ordinal": 428,
+            "pts_seconds": 14.269523682276706,
+            "raw_bgr_sha256": "c1f34003ac2d98532016dd17fd131f81acb274d7262e3f01f48660a9b520f10a"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 437,
+            "pts_seconds": 14.570144966263612,
+            "raw_bgr_sha256": "55a94d40edb013df6572a16a757647b20fdf960d338bf7e875ca5cca542d5578"
+          },
+          {
+            "ordinal": 439,
+            "pts_seconds": 14.63694969603848,
+            "raw_bgr_sha256": "b9a0935264a44435f8c468e3ea6ac52447dc4f577bc9f9e1dc78c348b2a92393"
+          }
+        ],
+        "visual_lane_x": 1204,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-C5-e.png",
+        "boundary_artifact_sha256": "0fde4db88e1b01b60efe3c24b9cc7f4b14088017878261b246ed6c45364a144a",
+        "fullwidth_sheets": [
+          "full_418_429.jpg",
+          "full_430_441.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-C6-c",
+      "pitch": 84,
+      "onset": [
+        14.169316587614404,
+        14.269523682276706
+      ],
+      "offset": [
+        14.63694969603848,
+        14.703754425813349
+      ],
+      "provenance": {
+        "id": "blue-C6-c",
+        "pitch": 84,
+        "onset_seconds": [
+          14.169316587614404,
+          14.269523682276706
+        ],
+        "offset_seconds": [
+          14.63694969603848,
+          14.703754425813349
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 425,
+            "pts_seconds": 14.169316587614404,
+            "raw_bgr_sha256": "07e2aee6adc4f76bf88fdaef5402681e707ac25cae654f2186055efe06b4fa00"
+          },
+          {
+            "ordinal": 428,
+            "pts_seconds": 14.269523682276706,
+            "raw_bgr_sha256": "c1f34003ac2d98532016dd17fd131f81acb274d7262e3f01f48660a9b520f10a"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 439,
+            "pts_seconds": 14.63694969603848,
+            "raw_bgr_sha256": "b9a0935264a44435f8c468e3ea6ac52447dc4f577bc9f9e1dc78c348b2a92393"
+          },
+          {
+            "ordinal": 441,
+            "pts_seconds": 14.703754425813349,
+            "raw_bgr_sha256": "7bb2442cd3b3ab30da03476683c799112825a4cffcdc9948ee7fb306a3313037"
+          }
+        ],
+        "visual_lane_x": 1480,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-C6-c.png",
+        "boundary_artifact_sha256": "6688c07cb101a02917812157390fe03697fd0a6e675e926a473d96f3f575e58f",
+        "fullwidth_sheets": [
+          "full_418_429.jpg",
+          "full_430_441.jpg"
+        ]
+      }
+    },
+    {
+      "id": "green-C4-c",
+      "pitch": 60,
+      "onset": [
+        14.670352060925914,
+        14.737156790700782
+      ],
+      "offset": [
+        14.837363885363084,
+        14.904168615137953
+      ],
+      "provenance": {
+        "id": "green-C4-c",
+        "pitch": 60,
+        "onset_seconds": [
+          14.670352060925914,
+          14.737156790700782
+        ],
+        "offset_seconds": [
+          14.837363885363084,
+          14.904168615137953
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 440,
+            "pts_seconds": 14.670352060925914,
+            "raw_bgr_sha256": "3fb79b87d49e28fca89a2d634039274fd14b23519a64e965d745814c8b02c912"
+          },
+          {
+            "ordinal": 442,
+            "pts_seconds": 14.737156790700782,
+            "raw_bgr_sha256": "6cd8d8ec53d4964ce835d69112e27c0c4597903bc0cbe7c4127017aa3bad0293"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 445,
+            "pts_seconds": 14.837363885363084,
+            "raw_bgr_sha256": "f41ed5c61439b8627af16ce4d7de19773c2d6c2fe56552513d94f4bd6feff94c"
+          },
+          {
+            "ordinal": 447,
+            "pts_seconds": 14.904168615137953,
+            "raw_bgr_sha256": "b0e3fe101b740d2530453fe2c6ac2a0c4722b25f162e45ec1aca2418ccdbcc0e"
+          }
+        ],
+        "visual_lane_x": 928,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_green-C4-c.png",
+        "boundary_artifact_sha256": "ad17fc753f5a7c658b8e3b7bf97d09e87a412da07c256a61b1df1fdd394fde25",
+        "fullwidth_sheets": [
+          "full_430_441.jpg",
+          "full_442_453.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-Db5-d",
+      "pitch": 73,
+      "onset": [
+        14.670352060925914,
+        14.737156790700782
+      ],
+      "offset": [
+        14.803961520475651,
+        14.870766250250519
+      ],
+      "provenance": {
+        "id": "blue-Db5-d",
+        "pitch": 73,
+        "onset_seconds": [
+          14.670352060925914,
+          14.737156790700782
+        ],
+        "offset_seconds": [
+          14.803961520475651,
+          14.870766250250519
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 440,
+            "pts_seconds": 14.670352060925914,
+            "raw_bgr_sha256": "3fb79b87d49e28fca89a2d634039274fd14b23519a64e965d745814c8b02c912"
+          },
+          {
+            "ordinal": 442,
+            "pts_seconds": 14.737156790700782,
+            "raw_bgr_sha256": "6cd8d8ec53d4964ce835d69112e27c0c4597903bc0cbe7c4127017aa3bad0293"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 444,
+            "pts_seconds": 14.803961520475651,
+            "raw_bgr_sha256": "8bba326539cc6f5f76f8448204c5f471b43259353b463d602ea84b573df0053e"
+          },
+          {
+            "ordinal": 446,
+            "pts_seconds": 14.870766250250519,
+            "raw_bgr_sha256": "0ddc429b86c7dcd01b91e6c55a9e40ef08eda3d62f98b39bd64f00d754102975"
+          }
+        ],
+        "visual_lane_x": 1223,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-Db5-d.png",
+        "boundary_artifact_sha256": "10e8001a7d2a7c8d205240d35b5dc381eeea3ca309d24c2629ffcef5f1c44a97",
+        "fullwidth_sheets": [
+          "full_430_441.jpg",
+          "full_442_453.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-Db6-c",
+      "pitch": 85,
+      "onset": [
+        14.670352060925914,
+        14.737156790700782
+      ],
+      "offset": [
+        14.803961520475651,
+        14.870766250250519
+      ],
+      "provenance": {
+        "id": "blue-Db6-c",
+        "pitch": 85,
+        "onset_seconds": [
+          14.670352060925914,
+          14.737156790700782
+        ],
+        "offset_seconds": [
+          14.803961520475651,
+          14.870766250250519
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 440,
+            "pts_seconds": 14.670352060925914,
+            "raw_bgr_sha256": "3fb79b87d49e28fca89a2d634039274fd14b23519a64e965d745814c8b02c912"
+          },
+          {
+            "ordinal": 442,
+            "pts_seconds": 14.737156790700782,
+            "raw_bgr_sha256": "6cd8d8ec53d4964ce835d69112e27c0c4597903bc0cbe7c4127017aa3bad0293"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 444,
+            "pts_seconds": 14.803961520475651,
+            "raw_bgr_sha256": "8bba326539cc6f5f76f8448204c5f471b43259353b463d602ea84b573df0053e"
+          },
+          {
+            "ordinal": 446,
+            "pts_seconds": 14.870766250250519,
+            "raw_bgr_sha256": "0ddc429b86c7dcd01b91e6c55a9e40ef08eda3d62f98b39bd64f00d754102975"
+          }
+        ],
+        "visual_lane_x": 1500,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-Db6-c.png",
+        "boundary_artifact_sha256": "96dc112b06ba8a784ad8ed7f2a7b0a97e72741692053682731c9b8f6b2900dec",
+        "fullwidth_sheets": [
+          "full_430_441.jpg",
+          "full_442_453.jpg"
+        ]
+      }
+    },
+    {
+      "id": "green-Ab3-b",
+      "pitch": 56,
+      "onset": [
+        14.870766250250519,
+        14.937570980025386
+      ],
+      "offset": [
+        15.371768321197141,
+        15.43857305097201
+      ],
+      "provenance": {
+        "id": "green-Ab3-b",
+        "pitch": 56,
+        "onset_seconds": [
+          14.870766250250519,
+          14.937570980025386
+        ],
+        "offset_seconds": [
+          15.371768321197141,
+          15.43857305097201
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 446,
+            "pts_seconds": 14.870766250250519,
+            "raw_bgr_sha256": "0ddc429b86c7dcd01b91e6c55a9e40ef08eda3d62f98b39bd64f00d754102975"
+          },
+          {
+            "ordinal": 448,
+            "pts_seconds": 14.937570980025386,
+            "raw_bgr_sha256": "613c2ef2161575730d0a831503f1227ec71d245cf340c35f0243ab46d7c81175"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 461,
+            "pts_seconds": 15.371768321197141,
+            "raw_bgr_sha256": "5d375fe0675753505e50d9f8d4a63681d66ddb2d60d1cc65019e297e697aaefe"
+          },
+          {
+            "ordinal": 463,
+            "pts_seconds": 15.43857305097201,
+            "raw_bgr_sha256": "3e0d0ebc783800ec11607af59f5f9e642de279a2d82103a1d4520a8915054254"
+          }
+        ],
+        "visual_lane_x": 829,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_green-Ab3-b.png",
+        "boundary_artifact_sha256": "d653e3bab59cffce97d21dd0e79a40bc4c2884c15ef6c64436806dc5a8564859",
+        "fullwidth_sheets": [
+          "full_442_453.jpg",
+          "full_454_465.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-C5-f",
+      "pitch": 72,
+      "onset": [
+        14.870766250250519,
+        14.937570980025386
+      ],
+      "offset": [
+        15.037778074687688,
+        15.104582804462558
+      ],
+      "provenance": {
+        "id": "blue-C5-f",
+        "pitch": 72,
+        "onset_seconds": [
+          14.870766250250519,
+          14.937570980025386
+        ],
+        "offset_seconds": [
+          15.037778074687688,
+          15.104582804462558
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 446,
+            "pts_seconds": 14.870766250250519,
+            "raw_bgr_sha256": "0ddc429b86c7dcd01b91e6c55a9e40ef08eda3d62f98b39bd64f00d754102975"
+          },
+          {
+            "ordinal": 448,
+            "pts_seconds": 14.937570980025386,
+            "raw_bgr_sha256": "613c2ef2161575730d0a831503f1227ec71d245cf340c35f0243ab46d7c81175"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 451,
+            "pts_seconds": 15.037778074687688,
+            "raw_bgr_sha256": "345d1ec12e40e6a64b510d567694e6ce296a65711733126d62668814b70bb781"
+          },
+          {
+            "ordinal": 453,
+            "pts_seconds": 15.104582804462558,
+            "raw_bgr_sha256": "24e0f27ccb8f01e6c633f1cc4417550d631feeabfc1bff3f6b129f24e8c5874c"
+          }
+        ],
+        "visual_lane_x": 1204,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-C5-f.png",
+        "boundary_artifact_sha256": "3a141061c63632b7dab0075407e1c4200c0c356334156dccca9de1cc3b9332b0",
+        "fullwidth_sheets": [
+          "full_442_453.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-C6-d",
+      "pitch": 84,
+      "onset": [
+        14.870766250250519,
+        14.937570980025386
+      ],
+      "offset": [
+        15.037778074687688,
+        15.104582804462558
+      ],
+      "provenance": {
+        "id": "blue-C6-d",
+        "pitch": 84,
+        "onset_seconds": [
+          14.870766250250519,
+          14.937570980025386
+        ],
+        "offset_seconds": [
+          15.037778074687688,
+          15.104582804462558
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 446,
+            "pts_seconds": 14.870766250250519,
+            "raw_bgr_sha256": "0ddc429b86c7dcd01b91e6c55a9e40ef08eda3d62f98b39bd64f00d754102975"
+          },
+          {
+            "ordinal": 448,
+            "pts_seconds": 14.937570980025386,
+            "raw_bgr_sha256": "613c2ef2161575730d0a831503f1227ec71d245cf340c35f0243ab46d7c81175"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 451,
+            "pts_seconds": 15.037778074687688,
+            "raw_bgr_sha256": "345d1ec12e40e6a64b510d567694e6ce296a65711733126d62668814b70bb781"
+          },
+          {
+            "ordinal": 453,
+            "pts_seconds": 15.104582804462558,
+            "raw_bgr_sha256": "24e0f27ccb8f01e6c633f1cc4417550d631feeabfc1bff3f6b129f24e8c5874c"
+          }
+        ],
+        "visual_lane_x": 1480,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-C6-d.png",
+        "boundary_artifact_sha256": "ba19894864bdcd28e0cc59cc3b49e838734a9a05fc9f691730c4b26b2a65747b",
+        "fullwidth_sheets": [
+          "full_442_453.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-Bb4-a",
+      "pitch": 70,
+      "onset": [
+        15.13798516934999,
+        15.204756496759972
+      ],
+      "offset": [
+        15.238158861647406,
+        15.304963591422274
+      ],
+      "provenance": {
+        "id": "blue-Bb4-a",
+        "pitch": 70,
+        "onset_seconds": [
+          15.13798516934999,
+          15.204756496759972
+        ],
+        "offset_seconds": [
+          15.238158861647406,
+          15.304963591422274
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 454,
+            "pts_seconds": 15.13798516934999,
+            "raw_bgr_sha256": "0759281843cd97339d367641674182a2e25258ffbcc60dfb00a98c2b01d757fa"
+          },
+          {
+            "ordinal": 456,
+            "pts_seconds": 15.204756496759972,
+            "raw_bgr_sha256": "cab51e8597ceb3074dfb3419d0fcf9453cba0cdae691f7f02a747ecc4d3a1f73"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 457,
+            "pts_seconds": 15.238158861647406,
+            "raw_bgr_sha256": "b09cfee0fa49ac618cc5c236eb8db47559cf39d1fa2f5f6e8df7337d2eab29bb"
+          },
+          {
+            "ordinal": 459,
+            "pts_seconds": 15.304963591422274,
+            "raw_bgr_sha256": "d43df079d1285478dce903e2ca17b8410d02da8512ab9ce26b6964652d73a952"
+          }
+        ],
+        "visual_lane_x": 1145,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-Bb4-a.png",
+        "boundary_artifact_sha256": "342294c83ffcc5f5339111944a6c7eac8024433578262fe46eb2dbe442cf8d4d",
+        "fullwidth_sheets": [
+          "full_454_465.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-Bb5-a",
+      "pitch": 82,
+      "onset": [
+        15.13798516934999,
+        15.204756496759972
+      ],
+      "offset": [
+        15.238158861647406,
+        15.304963591422274
+      ],
+      "provenance": {
+        "id": "blue-Bb5-a",
+        "pitch": 82,
+        "onset_seconds": [
+          15.13798516934999,
+          15.204756496759972
+        ],
+        "offset_seconds": [
+          15.238158861647406,
+          15.304963591422274
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 454,
+            "pts_seconds": 15.13798516934999,
+            "raw_bgr_sha256": "0759281843cd97339d367641674182a2e25258ffbcc60dfb00a98c2b01d757fa"
+          },
+          {
+            "ordinal": 456,
+            "pts_seconds": 15.204756496759972,
+            "raw_bgr_sha256": "cab51e8597ceb3074dfb3419d0fcf9453cba0cdae691f7f02a747ecc4d3a1f73"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 457,
+            "pts_seconds": 15.238158861647406,
+            "raw_bgr_sha256": "b09cfee0fa49ac618cc5c236eb8db47559cf39d1fa2f5f6e8df7337d2eab29bb"
+          },
+          {
+            "ordinal": 459,
+            "pts_seconds": 15.304963591422274,
+            "raw_bgr_sha256": "d43df079d1285478dce903e2ca17b8410d02da8512ab9ce26b6964652d73a952"
+          }
+        ],
+        "visual_lane_x": 1421,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-Bb5-a.png",
+        "boundary_artifact_sha256": "08930998b1843537e447094259dfdcfcfac1d2de59f46fe3f4a6b5c31f52ebf1",
+        "fullwidth_sheets": [
+          "full_454_465.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-Ab4-b",
+      "pitch": 68,
+      "onset": [
+        15.338365956309708,
+        15.405170686084576
+      ],
+      "offset": [
+        15.43857305097201,
+        15.505377780746878
+      ],
+      "provenance": {
+        "id": "blue-Ab4-b",
+        "pitch": 68,
+        "onset_seconds": [
+          15.338365956309708,
+          15.405170686084576
+        ],
+        "offset_seconds": [
+          15.43857305097201,
+          15.505377780746878
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 460,
+            "pts_seconds": 15.338365956309708,
+            "raw_bgr_sha256": "cc078e39bbe8dc6f3c723e1bd61808decc2953481e2b2d3a68a22d3f666e3ebd"
+          },
+          {
+            "ordinal": 462,
+            "pts_seconds": 15.405170686084576,
+            "raw_bgr_sha256": "4e468d1444aa058b7ddd27834a16ef0ce7091ee390875f7aa9b8becba290e686"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 463,
+            "pts_seconds": 15.43857305097201,
+            "raw_bgr_sha256": "3e0d0ebc783800ec11607af59f5f9e642de279a2d82103a1d4520a8915054254"
+          },
+          {
+            "ordinal": 465,
+            "pts_seconds": 15.505377780746878,
+            "raw_bgr_sha256": "2af7f64822cf7ad50e44ad98370355254a0147ca9df13139e76bf5788c820984"
+          }
+        ],
+        "visual_lane_x": 1105,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-Ab4-b.png",
+        "boundary_artifact_sha256": "3504381302ee00aa8b8baee70ceeb8a64410a610bc38b05615d1694150016701",
+        "fullwidth_sheets": [
+          "full_454_465.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-Ab5-b",
+      "pitch": 80,
+      "onset": [
+        15.338365956309708,
+        15.405170686084576
+      ],
+      "offset": [
+        15.43857305097201,
+        15.505377780746878
+      ],
+      "provenance": {
+        "id": "blue-Ab5-b",
+        "pitch": 80,
+        "onset_seconds": [
+          15.338365956309708,
+          15.405170686084576
+        ],
+        "offset_seconds": [
+          15.43857305097201,
+          15.505377780746878
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 460,
+            "pts_seconds": 15.338365956309708,
+            "raw_bgr_sha256": "cc078e39bbe8dc6f3c723e1bd61808decc2953481e2b2d3a68a22d3f666e3ebd"
+          },
+          {
+            "ordinal": 462,
+            "pts_seconds": 15.405170686084576,
+            "raw_bgr_sha256": "4e468d1444aa058b7ddd27834a16ef0ce7091ee390875f7aa9b8becba290e686"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 463,
+            "pts_seconds": 15.43857305097201,
+            "raw_bgr_sha256": "3e0d0ebc783800ec11607af59f5f9e642de279a2d82103a1d4520a8915054254"
+          },
+          {
+            "ordinal": 465,
+            "pts_seconds": 15.505377780746878,
+            "raw_bgr_sha256": "2af7f64822cf7ad50e44ad98370355254a0147ca9df13139e76bf5788c820984"
+          }
+        ],
+        "visual_lane_x": 1382,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-Ab5-b.png",
+        "boundary_artifact_sha256": "1f2b42669b79ee02062553ff117271d0bb828d54c4c10ae49c8ecd6f7efac25f",
+        "fullwidth_sheets": [
+          "full_454_465.jpg"
+        ]
+      }
+    },
+    {
+      "id": "green-Db2",
+      "pitch": 37,
+      "onset": [
+        15.538780145634313,
+        15.60558487540918
+      ],
+      "offset": [
+        15.77259669984635,
+        15.839401429621217
+      ],
+      "provenance": {
+        "id": "green-Db2",
+        "pitch": 37,
+        "onset_seconds": [
+          15.538780145634313,
+          15.60558487540918
+        ],
+        "offset_seconds": [
+          15.77259669984635,
+          15.839401429621217
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 466,
+            "pts_seconds": 15.538780145634313,
+            "raw_bgr_sha256": "84e977eead5d625b0f951de5e25ac1b94778f80c22776218ffcee9ecc4cefdfe"
+          },
+          {
+            "ordinal": 468,
+            "pts_seconds": 15.60558487540918,
+            "raw_bgr_sha256": "50d68e05043fc4a2aa2517a498e8363bc2fd64bc30e495ee817aea2e3e46453b"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 473,
+            "pts_seconds": 15.77259669984635,
+            "raw_bgr_sha256": "c7efc6094d8a9cd0321d2d8d6450ff7c0ac02e1cccfcad3fd99717296aa97158"
+          },
+          {
+            "ordinal": 475,
+            "pts_seconds": 15.839401429621217,
+            "raw_bgr_sha256": "a0ef4cf2bb5af9e9c030008ccbbf3b260e65f875213a5b5e3c8fd50e7d8a7e3c"
+          }
+        ],
+        "visual_lane_x": 395,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_green-Db2.png",
+        "boundary_artifact_sha256": "0565662a7b004f8d115890ff0cf292d5e45f5227003211a74dca7f365aaaa9d6",
+        "fullwidth_sheets": [
+          "full_466_477.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-Ab4-c",
+      "pitch": 68,
+      "onset": [
+        15.538780145634313,
+        15.60558487540918
+      ],
+      "offset": [
+        15.93960852428352,
+        16.006413254058387
+      ],
+      "provenance": {
+        "id": "blue-Ab4-c",
+        "pitch": 68,
+        "onset_seconds": [
+          15.538780145634313,
+          15.60558487540918
+        ],
+        "offset_seconds": [
+          15.93960852428352,
+          16.006413254058387
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 466,
+            "pts_seconds": 15.538780145634313,
+            "raw_bgr_sha256": "84e977eead5d625b0f951de5e25ac1b94778f80c22776218ffcee9ecc4cefdfe"
+          },
+          {
+            "ordinal": 468,
+            "pts_seconds": 15.60558487540918,
+            "raw_bgr_sha256": "50d68e05043fc4a2aa2517a498e8363bc2fd64bc30e495ee817aea2e3e46453b"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 478,
+            "pts_seconds": 15.93960852428352,
+            "raw_bgr_sha256": "1004a3b4b290e8a056b45a5d2021974316dde24dddcec10a5571933bd30f0069"
+          },
+          {
+            "ordinal": 480,
+            "pts_seconds": 16.006413254058387,
+            "raw_bgr_sha256": "e31ef6946b604bc1c87136269782924fdf2327434113f815913b4b6e7a8ac1cb"
+          }
+        ],
+        "visual_lane_x": 1105,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-Ab4-c.png",
+        "boundary_artifact_sha256": "bc89c9577a6b565ead5b9f5e9444ea52e5a1fdcd75a030f0b2a71c33e9b07e37",
+        "fullwidth_sheets": [
+          "full_466_477.jpg",
+          "full_478_489.jpg"
+        ]
+      }
+    },
+    {
+      "id": "blue-Ab5-c",
+      "pitch": 80,
+      "onset": [
+        15.538780145634313,
+        15.60558487540918
+      ],
+      "offset": [
+        15.93960852428352,
+        16.006413254058387
+      ],
+      "provenance": {
+        "id": "blue-Ab5-c",
+        "pitch": 80,
+        "onset_seconds": [
+          15.538780145634313,
+          15.60558487540918
+        ],
+        "offset_seconds": [
+          15.93960852428352,
+          16.006413254058387
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 466,
+            "pts_seconds": 15.538780145634313,
+            "raw_bgr_sha256": "84e977eead5d625b0f951de5e25ac1b94778f80c22776218ffcee9ecc4cefdfe"
+          },
+          {
+            "ordinal": 468,
+            "pts_seconds": 15.60558487540918,
+            "raw_bgr_sha256": "50d68e05043fc4a2aa2517a498e8363bc2fd64bc30e495ee817aea2e3e46453b"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 478,
+            "pts_seconds": 15.93960852428352,
+            "raw_bgr_sha256": "1004a3b4b290e8a056b45a5d2021974316dde24dddcec10a5571933bd30f0069"
+          },
+          {
+            "ordinal": 480,
+            "pts_seconds": 16.006413254058387,
+            "raw_bgr_sha256": "e31ef6946b604bc1c87136269782924fdf2327434113f815913b4b6e7a8ac1cb"
+          }
+        ],
+        "visual_lane_x": 1382,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_blue-Ab5-c.png",
+        "boundary_artifact_sha256": "f46b23a9996a8581978cc6db6c686d3a5a56ed5f1402a7ba6b4e63c1956c53f8",
+        "fullwidth_sheets": [
+          "full_466_477.jpg",
+          "full_478_489.jpg"
+        ]
+      }
+    },
+    {
+      "id": "green-Db3",
+      "pitch": 49,
+      "onset": [
+        15.77259669984635,
+        15.839401429621217
+      ],
+      "offset": [
+        15.93960852428352,
+        16.006413254058387
+      ],
+      "provenance": {
+        "id": "green-Db3",
+        "pitch": 49,
+        "onset_seconds": [
+          15.77259669984635,
+          15.839401429621217
+        ],
+        "offset_seconds": [
+          15.93960852428352,
+          16.006413254058387
+        ],
+        "onset_interval": [
+          {
+            "ordinal": 473,
+            "pts_seconds": 15.77259669984635,
+            "raw_bgr_sha256": "c7efc6094d8a9cd0321d2d8d6450ff7c0ac02e1cccfcad3fd99717296aa97158"
+          },
+          {
+            "ordinal": 475,
+            "pts_seconds": 15.839401429621217,
+            "raw_bgr_sha256": "a0ef4cf2bb5af9e9c030008ccbbf3b260e65f875213a5b5e3c8fd50e7d8a7e3c"
+          }
+        ],
+        "offset_interval": [
+          {
+            "ordinal": 478,
+            "pts_seconds": 15.93960852428352,
+            "raw_bgr_sha256": "1004a3b4b290e8a056b45a5d2021974316dde24dddcec10a5571933bd30f0069"
+          },
+          {
+            "ordinal": 480,
+            "pts_seconds": 16.006413254058387,
+            "raw_bgr_sha256": "e31ef6946b604bc1c87136269782924fdf2327434113f815913b4b6e7a8ac1cb"
+          }
+        ],
+        "visual_lane_x": 670,
+        "pitch_confidence": "high",
+        "timing_confidence": "moderate",
+        "reason": "Labeled bar and keyboard lane identify pitch; lower/body edge and upper/body edge bracket strike y754. Conservative glow and repeated-sprite uncertainty retained. Keyboard light and sparks excluded from duration.",
+        "boundary_artifact": "boundary_green-Db3.png",
+        "boundary_artifact_sha256": "485f0cdad1c1ca26c36d8e09a0e7bed04c4810e54ac7643041d4bf282a9504c0",
+        "fullwidth_sheets": [
+          "full_466_477.jpg",
+          "full_478_489.jpg"
+        ]
+      }
+    }
+  ],
+  "snapshots": []
+}

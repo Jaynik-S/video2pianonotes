@@ -1,0 +1,3554 @@
+{
+  "schema_version": 1,
+  "source": "lala",
+  "fps": 29.97002997002997,
+  "source_identity": {
+    "path": "data/videos/lala.mkv",
+    "sha256": "9e7396e0dfc44270e6e88f8a9bfb213c00fd222dc8b37d85391779ed6e7a0dc2",
+    "bytes": 7789262
+  },
+  "pitch_origin": {
+    "first_pin_midi": 24,
+    "first_pin_name": "C1",
+    "settings_octave": 2
+  },
+  "coverage": "Complete all-pitch onset window[39.98,48.0],56visually reviewed pitch events at23attacktimes, full releases after48; source-only first inventory then independent all-panel/cadence corroborating review and root selecteddetail review before predictions. Separate within-video heldout passage, not unseen-video or whole-video ground truth. Release uncertainty100-134ms; stronger onset precision.",
+  "event_selection": {
+    "kind": "complete_windows",
+    "windows": [
+      {
+        "onset_window": [
+          39.98,
+          48.0
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "status": "accepted bounded source-only visual reference before heldout predictions",
+    "candidate_reference": {
+      "path": ".superpowers\\sdd\\falling-note-detection\\lala-heldout-review\\provisional_reference.json",
+      "sha256": "703d078e8f575109035bedb5ca92309c9e71882f3201de8f8ee4d59fc914c438"
+    },
+    "original_coverage": {
+      "requested_attack_window_seconds": [
+        40.0,
+        48.0
+      ],
+      "complete_windows": [
+        {
+          "start": 39.98,
+          "end": 48.0,
+          "pitch_min": 21,
+          "pitch_max": 108,
+          "kind": "all_visible_pitches",
+          "reason": "Extends requested start by 20 ms into a source-verified attack gap so the first 40.040..40.073 onset bracket has at least 50 ms start margin. Same attack inventory as [40,48]. Last onset 47.881..47.915 has 85 ms end margin."
+        }
+      ],
+      "all_pitch_event_count": 56,
+      "reviewed_context_seconds": [
+        38.005,
+        50.05
+      ],
+      "full_width_screening": "All 60 full-width six-frame-cadence source snapshots (15 contact strips) from 1140 through1494 plus overviews were manually inspected; all candidate bodies seen in the 300px approach band were followed to contact using sequential every-frame detail strips. No attacks visible outside source x~689..1738 in target window. Lower A0/B0 and all unused lanes retained as negatives.",
+      "fine_detail_range": {
+        "ordinals": [
+          1194,
+          1500
+        ],
+        "source_x": [
+          650,
+          1800
+        ],
+        "source_y": [
+          1030,
+          1145
+        ],
+        "cadence_frames": 1
+      },
+      "attack_free_gaps_seconds": [
+        [
+          39.973,
+          40.04
+        ],
+        [
+          42.543,
+          42.676
+        ],
+        [
+          45.979,
+          46.113
+        ],
+        [
+          47.748,
+          47.881
+        ]
+      ],
+      "guard_evidence_ordinals": [
+        1198,
+        1199,
+        1438,
+        1439,
+        1440
+      ],
+      "carry_in_events_excluded": [
+        {
+          "midi_pitch": 52,
+          "pitch_name": "E3",
+          "approx_source_x": 910,
+          "reason": "Body already active before 40s; preceding contact strips show attack before range. Tail/glow around boundary must not be counted as a new attack."
+        },
+        {
+          "midi_pitch": 64,
+          "pitch_name": "E4",
+          "approx_source_x": 1255,
+          "reason": "Same pre-range contact sequence as E3, excluded from attack inventory."
+        }
+      ],
+      "releases_after_window": "Final in-window attacks retain release brackets through 49.716s; subsequent after-48 attacks are context only and excluded."
+    },
+    "independent_review_snapshot": {
+      "path": ".superpowers\\sdd\\falling-note-detection\\stage4-reference\\lala-independent-review-snapshot.md",
+      "sha256": "1c924a5b77fcdd791b9f7158e91aec3f591d468dc69717bffc36e5af72d3496a"
+    },
+    "independent_source_check": {
+      "path": ".superpowers\\sdd\\falling-note-detection\\heldout-independent-review\\lala_provenance_check.json",
+      "sha256": "489ef61d147d1898bff6f92be7167e287e051a21d45a5a39868f1a6f11a6ea63"
+    },
+    "root_review": {
+      "path": ".superpowers\\sdd\\falling-note-detection\\stage4-reference\\lala-root-review.md",
+      "sha256": "f56328323aa985919dbfcc41c108d047dabc56e7aec6ad9f2377dc679c6c8fb5"
+    },
+    "source_method": "sequential actual PTS/raw BGR hashes; direct source body at physical field end1138,notbezel1150; no detector/MIDI predictions or metric-driven labels",
+    "timing_limit": {
+      "pitch": "Visible lane/keyboard mapping gives unambiguous pitches for these bodies. Final G#4/A4 foreground overlap is explicitly preserved as two pitches.",
+      "onsets": "Adjacent-frame body-contact brackets, usually about33ms. Exact subframe crossings are not asserted.",
+      "offsets": "Release brackets deliberately span approximately100..134ms where strike glow can hide the final rounded body cap. They are conservative manual bounds, not exact note-off points.",
+      "limits": [
+        "Single annotator candidate; independent root image review required before fixture adoption.",
+        "All-pitch completeness is a visual inventory claim for this bounded passage, not full-video accuracy.",
+        "Source colors were not converted to MIDI channel truth.",
+        "No acoustic, pedal or performance-intention duration assertion."
+      ]
+    }
+  },
+  "events": [
+    {
+      "id": "lala_holdout_001",
+      "pitch": 53,
+      "onset": [
+        40.04,
+        40.073
+      ],
+      "offset": [
+        40.541,
+        40.641
+      ],
+      "provenance": {
+        "id": "lala_holdout_001",
+        "manual_group": 1,
+        "midi_pitch": 53,
+        "pitch_name": "F3",
+        "source_x_center_approx": 959,
+        "onset": {
+          "seconds": [
+            40.04,
+            40.073
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1200,
+              "pts": 40.04,
+              "bgr_sha256": "e4566a550db9a6dab77ef3490a030d66b26f0cd48c9065a3d3795744456097e6"
+            },
+            {
+              "ordinal": 1201,
+              "pts": 40.073,
+              "bgr_sha256": "ec784c0e0d335005086c505eb818e118df075ec9deb909c86ab63da1254a85df"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            40.541,
+            40.641
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1215,
+              "pts": 40.541000000000004,
+              "bgr_sha256": "8870e5f6114115909fa30b93e98b5e7b856f7948a027d15d39271f18bda83f81"
+            },
+            {
+              "ordinal": 1218,
+              "pts": 40.641,
+              "bgr_sha256": "814db61b1dd64411b433825686fc100ec02087207015ffcc9f29700a0c480293"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Opening F octave; rounded leading edges clear, trailing caps blend into strike glow.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_002",
+      "pitch": 65,
+      "onset": [
+        40.04,
+        40.073
+      ],
+      "offset": [
+        40.541,
+        40.641
+      ],
+      "provenance": {
+        "id": "lala_holdout_002",
+        "manual_group": 1,
+        "midi_pitch": 65,
+        "pitch_name": "F4",
+        "source_x_center_approx": 1304,
+        "onset": {
+          "seconds": [
+            40.04,
+            40.073
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1200,
+              "pts": 40.04,
+              "bgr_sha256": "e4566a550db9a6dab77ef3490a030d66b26f0cd48c9065a3d3795744456097e6"
+            },
+            {
+              "ordinal": 1201,
+              "pts": 40.073,
+              "bgr_sha256": "ec784c0e0d335005086c505eb818e118df075ec9deb909c86ab63da1254a85df"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            40.541,
+            40.641
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1215,
+              "pts": 40.541000000000004,
+              "bgr_sha256": "8870e5f6114115909fa30b93e98b5e7b856f7948a027d15d39271f18bda83f81"
+            },
+            {
+              "ordinal": 1218,
+              "pts": 40.641,
+              "bgr_sha256": "814db61b1dd64411b433825686fc100ec02087207015ffcc9f29700a0c480293"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Opening F octave; rounded leading edges clear, trailing caps blend into strike glow.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_003",
+      "pitch": 45,
+      "onset": [
+        40.607,
+        40.641
+      ],
+      "offset": [
+        42.442,
+        42.543
+      ],
+      "provenance": {
+        "id": "lala_holdout_003",
+        "manual_group": 2,
+        "midi_pitch": 45,
+        "pitch_name": "A2",
+        "source_x_center_approx": 714,
+        "onset": {
+          "seconds": [
+            40.607,
+            40.641
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1217,
+              "pts": 40.607,
+              "bgr_sha256": "8e3937f350875158cb45ea9e21354d05bc1d1e1e68644597303d220339593105"
+            },
+            {
+              "ordinal": 1218,
+              "pts": 40.641,
+              "bgr_sha256": "814db61b1dd64411b433825686fc100ec02087207015ffcc9f29700a0c480293"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            42.442,
+            42.543
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1272,
+              "pts": 42.442,
+              "bgr_sha256": "bb39930d839e77d408322651ba709a0eb3c3da2e5cd68a9fcc0c57306451a615"
+            },
+            {
+              "ordinal": 1275,
+              "pts": 42.543,
+              "bgr_sha256": "26013c4b8d782fa7dfb895f482c12e3f892079e7a7fb865a69f70ee30f7fd47a"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Long A2 and F#3 bodies; continuous through intervening chords.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_004",
+      "pitch": 54,
+      "onset": [
+        40.607,
+        40.641
+      ],
+      "offset": [
+        42.442,
+        42.543
+      ],
+      "provenance": {
+        "id": "lala_holdout_004",
+        "manual_group": 2,
+        "midi_pitch": 54,
+        "pitch_name": "F#3",
+        "source_x_center_approx": 978,
+        "onset": {
+          "seconds": [
+            40.607,
+            40.641
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1217,
+              "pts": 40.607,
+              "bgr_sha256": "8e3937f350875158cb45ea9e21354d05bc1d1e1e68644597303d220339593105"
+            },
+            {
+              "ordinal": 1218,
+              "pts": 40.641,
+              "bgr_sha256": "814db61b1dd64411b433825686fc100ec02087207015ffcc9f29700a0c480293"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            42.442,
+            42.543
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1272,
+              "pts": 42.442,
+              "bgr_sha256": "bb39930d839e77d408322651ba709a0eb3c3da2e5cd68a9fcc0c57306451a615"
+            },
+            {
+              "ordinal": 1275,
+              "pts": 42.543,
+              "bgr_sha256": "26013c4b8d782fa7dfb895f482c12e3f892079e7a7fb865a69f70ee30f7fd47a"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Long A2 and F#3 bodies; continuous through intervening chords.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_005",
+      "pitch": 61,
+      "onset": [
+        40.607,
+        40.641
+      ],
+      "offset": [
+        41.141,
+        41.241
+      ],
+      "provenance": {
+        "id": "lala_holdout_005",
+        "manual_group": 3,
+        "midi_pitch": 61,
+        "pitch_name": "C#4",
+        "source_x_center_approx": 1177,
+        "onset": {
+          "seconds": [
+            40.607,
+            40.641
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1217,
+              "pts": 40.607,
+              "bgr_sha256": "8e3937f350875158cb45ea9e21354d05bc1d1e1e68644597303d220339593105"
+            },
+            {
+              "ordinal": 1218,
+              "pts": 40.641,
+              "bgr_sha256": "814db61b1dd64411b433825686fc100ec02087207015ffcc9f29700a0c480293"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            41.141,
+            41.241
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1233,
+              "pts": 41.141,
+              "bgr_sha256": "4c174d45a2e32305fae9be4116c8ffb9e50939f01dbdf32cccfd68d1aa6011b4"
+            },
+            {
+              "ordinal": 1236,
+              "pts": 41.241,
+              "bgr_sha256": "3179e96f34100b4f95504606b90cdba96a50dbb0a5d28c925f511fba99c411d1"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Short C#4 and F#4 pair; white glow obscures last rounded caps.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_006",
+      "pitch": 66,
+      "onset": [
+        40.607,
+        40.641
+      ],
+      "offset": [
+        41.141,
+        41.241
+      ],
+      "provenance": {
+        "id": "lala_holdout_006",
+        "manual_group": 3,
+        "midi_pitch": 66,
+        "pitch_name": "F#4",
+        "source_x_center_approx": 1322,
+        "onset": {
+          "seconds": [
+            40.607,
+            40.641
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1217,
+              "pts": 40.607,
+              "bgr_sha256": "8e3937f350875158cb45ea9e21354d05bc1d1e1e68644597303d220339593105"
+            },
+            {
+              "ordinal": 1218,
+              "pts": 40.641,
+              "bgr_sha256": "814db61b1dd64411b433825686fc100ec02087207015ffcc9f29700a0c480293"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            41.141,
+            41.241
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1233,
+              "pts": 41.141,
+              "bgr_sha256": "4c174d45a2e32305fae9be4116c8ffb9e50939f01dbdf32cccfd68d1aa6011b4"
+            },
+            {
+              "ordinal": 1236,
+              "pts": 41.241,
+              "bgr_sha256": "3179e96f34100b4f95504606b90cdba96a50dbb0a5d28c925f511fba99c411d1"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Short C#4 and F#4 pair; white glow obscures last rounded caps.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_007",
+      "pitch": 57,
+      "onset": [
+        41.208,
+        41.241
+      ],
+      "offset": [
+        42.442,
+        42.543
+      ],
+      "provenance": {
+        "id": "lala_holdout_007",
+        "manual_group": 4,
+        "midi_pitch": 57,
+        "pitch_name": "A3",
+        "source_x_center_approx": 1057,
+        "onset": {
+          "seconds": [
+            41.208,
+            41.241
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1235,
+              "pts": 41.208,
+              "bgr_sha256": "d1f1a99818df1b7b86464c59e93b8f531ddf07fed40f7cdf6749834387e0f95f"
+            },
+            {
+              "ordinal": 1236,
+              "pts": 41.241,
+              "bgr_sha256": "3179e96f34100b4f95504606b90cdba96a50dbb0a5d28c925f511fba99c411d1"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            42.442,
+            42.543
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1272,
+              "pts": 42.442,
+              "bgr_sha256": "bb39930d839e77d408322651ba709a0eb3c3da2e5cd68a9fcc0c57306451a615"
+            },
+            {
+              "ordinal": 1275,
+              "pts": 42.543,
+              "bgr_sha256": "26013c4b8d782fa7dfb895f482c12e3f892079e7a7fb865a69f70ee30f7fd47a"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "A3 and A4 long pair enters while lower bodies continue.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_008",
+      "pitch": 69,
+      "onset": [
+        41.208,
+        41.241
+      ],
+      "offset": [
+        42.442,
+        42.543
+      ],
+      "provenance": {
+        "id": "lala_holdout_008",
+        "manual_group": 4,
+        "midi_pitch": 69,
+        "pitch_name": "A4",
+        "source_x_center_approx": 1403,
+        "onset": {
+          "seconds": [
+            41.208,
+            41.241
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1235,
+              "pts": 41.208,
+              "bgr_sha256": "d1f1a99818df1b7b86464c59e93b8f531ddf07fed40f7cdf6749834387e0f95f"
+            },
+            {
+              "ordinal": 1236,
+              "pts": 41.241,
+              "bgr_sha256": "3179e96f34100b4f95504606b90cdba96a50dbb0a5d28c925f511fba99c411d1"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            42.442,
+            42.543
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1272,
+              "pts": 42.442,
+              "bgr_sha256": "bb39930d839e77d408322651ba709a0eb3c3da2e5cd68a9fcc0c57306451a615"
+            },
+            {
+              "ordinal": 1275,
+              "pts": 42.543,
+              "bgr_sha256": "26013c4b8d782fa7dfb895f482c12e3f892079e7a7fb865a69f70ee30f7fd47a"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "A3 and A4 long pair enters while lower bodies continue.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_009",
+      "pitch": 61,
+      "onset": [
+        41.909,
+        41.942
+      ],
+      "offset": [
+        42.442,
+        42.543
+      ],
+      "provenance": {
+        "id": "lala_holdout_009",
+        "manual_group": 5,
+        "midi_pitch": 61,
+        "pitch_name": "C#4",
+        "source_x_center_approx": 1177,
+        "onset": {
+          "seconds": [
+            41.909,
+            41.942
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1256,
+              "pts": 41.909,
+              "bgr_sha256": "16543ef4be6734c6a592ed399eb75297be70fc6cee8c9372198d0ebaf61b338d"
+            },
+            {
+              "ordinal": 1257,
+              "pts": 41.942,
+              "bgr_sha256": "5abdde693b90ef29ba1391c35e1f5744f2deee2f4ed7bf0389f5da6140ece43c"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            42.442,
+            42.543
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1272,
+              "pts": 42.442,
+              "bgr_sha256": "bb39930d839e77d408322651ba709a0eb3c3da2e5cd68a9fcc0c57306451a615"
+            },
+            {
+              "ordinal": 1275,
+              "pts": 42.543,
+              "bgr_sha256": "26013c4b8d782fa7dfb895f482c12e3f892079e7a7fb865a69f70ee30f7fd47a"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Separate C#4 repeat and C#5, with a visible gap after previous C#4 body.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_010",
+      "pitch": 73,
+      "onset": [
+        41.909,
+        41.942
+      ],
+      "offset": [
+        42.442,
+        42.543
+      ],
+      "provenance": {
+        "id": "lala_holdout_010",
+        "manual_group": 5,
+        "midi_pitch": 73,
+        "pitch_name": "C#5",
+        "source_x_center_approx": 1522,
+        "onset": {
+          "seconds": [
+            41.909,
+            41.942
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1256,
+              "pts": 41.909,
+              "bgr_sha256": "16543ef4be6734c6a592ed399eb75297be70fc6cee8c9372198d0ebaf61b338d"
+            },
+            {
+              "ordinal": 1257,
+              "pts": 41.942,
+              "bgr_sha256": "5abdde693b90ef29ba1391c35e1f5744f2deee2f4ed7bf0389f5da6140ece43c"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            42.442,
+            42.543
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1272,
+              "pts": 42.442,
+              "bgr_sha256": "bb39930d839e77d408322651ba709a0eb3c3da2e5cd68a9fcc0c57306451a615"
+            },
+            {
+              "ordinal": 1275,
+              "pts": 42.543,
+              "bgr_sha256": "26013c4b8d782fa7dfb895f482c12e3f892079e7a7fb865a69f70ee30f7fd47a"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Separate C#4 repeat and C#5, with a visible gap after previous C#4 body.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_011",
+      "pitch": 47,
+      "onset": [
+        42.709,
+        42.743
+      ],
+      "offset": [
+        43.176,
+        43.31
+      ],
+      "provenance": {
+        "id": "lala_holdout_011",
+        "manual_group": 6,
+        "midi_pitch": 47,
+        "pitch_name": "B2",
+        "source_x_center_approx": 763,
+        "onset": {
+          "seconds": [
+            42.709,
+            42.743
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1280,
+              "pts": 42.709,
+              "bgr_sha256": "f71145f545d0624d251839b6083bdf5a522dbdb1d6a1d520527d3bbe5ff6e0b5"
+            },
+            {
+              "ordinal": 1281,
+              "pts": 42.743,
+              "bgr_sha256": "fcbae3e7e64bc2d32056fa82478eff719b55322a41c320a8b2d5538309c77feb"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            43.176,
+            43.31
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1294,
+              "pts": 43.176,
+              "bgr_sha256": "e0b3f4be15d2b4103da74569fdc6a3371864d8cec39fa75e442e46e9b83b8e81"
+            },
+            {
+              "ordinal": 1298,
+              "pts": 43.31,
+              "bgr_sha256": "2dad2a3ad270c5cdf772acb15aece14ba15e7febcc358f41255adedc69a6853b"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "B2 longer than the accompanying upper pair; release is glow-censored.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_012",
+      "pitch": 74,
+      "onset": [
+        42.709,
+        42.743
+      ],
+      "offset": [
+        43.043,
+        43.176
+      ],
+      "provenance": {
+        "id": "lala_holdout_012",
+        "manual_group": 7,
+        "midi_pitch": 74,
+        "pitch_name": "D5",
+        "source_x_center_approx": 1551,
+        "onset": {
+          "seconds": [
+            42.709,
+            42.743
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1280,
+              "pts": 42.709,
+              "bgr_sha256": "f71145f545d0624d251839b6083bdf5a522dbdb1d6a1d520527d3bbe5ff6e0b5"
+            },
+            {
+              "ordinal": 1281,
+              "pts": 42.743,
+              "bgr_sha256": "fcbae3e7e64bc2d32056fa82478eff719b55322a41c320a8b2d5538309c77feb"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            43.043,
+            43.176
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1290,
+              "pts": 43.043,
+              "bgr_sha256": "e3420818e01cf5213fefa9e1fcdd31e90cb5182cf6e8fff2d584d40bf4712caf"
+            },
+            {
+              "ordinal": 1294,
+              "pts": 43.176,
+              "bgr_sha256": "e0b3f4be15d2b4103da74569fdc6a3371864d8cec39fa75e442e46e9b83b8e81"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "D5 and F#5 first short upper pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_013",
+      "pitch": 78,
+      "onset": [
+        42.709,
+        42.743
+      ],
+      "offset": [
+        43.043,
+        43.176
+      ],
+      "provenance": {
+        "id": "lala_holdout_013",
+        "manual_group": 7,
+        "midi_pitch": 78,
+        "pitch_name": "F#5",
+        "source_x_center_approx": 1666,
+        "onset": {
+          "seconds": [
+            42.709,
+            42.743
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1280,
+              "pts": 42.709,
+              "bgr_sha256": "f71145f545d0624d251839b6083bdf5a522dbdb1d6a1d520527d3bbe5ff6e0b5"
+            },
+            {
+              "ordinal": 1281,
+              "pts": 42.743,
+              "bgr_sha256": "fcbae3e7e64bc2d32056fa82478eff719b55322a41c320a8b2d5538309c77feb"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            43.043,
+            43.176
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1290,
+              "pts": 43.043,
+              "bgr_sha256": "e3420818e01cf5213fefa9e1fcdd31e90cb5182cf6e8fff2d584d40bf4712caf"
+            },
+            {
+              "ordinal": 1294,
+              "pts": 43.176,
+              "bgr_sha256": "e0b3f4be15d2b4103da74569fdc6a3371864d8cec39fa75e442e46e9b83b8e81"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "D5 and F#5 first short upper pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_014",
+      "pitch": 73,
+      "onset": [
+        43.11,
+        43.143
+      ],
+      "offset": [
+        43.343,
+        43.443
+      ],
+      "provenance": {
+        "id": "lala_holdout_014",
+        "manual_group": 8,
+        "midi_pitch": 73,
+        "pitch_name": "C#5",
+        "source_x_center_approx": 1522,
+        "onset": {
+          "seconds": [
+            43.11,
+            43.143
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1292,
+              "pts": 43.11,
+              "bgr_sha256": "1875438e61703da78a51b7775d60734ea7bfb30ba7c717d826a36ac346c7654b"
+            },
+            {
+              "ordinal": 1293,
+              "pts": 43.143,
+              "bgr_sha256": "1d9c1c465abd959f8b04de139c478530acbf31534a00adba69063035bbfd7a43"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            43.343,
+            43.443
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1299,
+              "pts": 43.343,
+              "bgr_sha256": "8992ffe7c771276ff100d72713aa2dd007bb4761769e5823111e045492c4f0bd"
+            },
+            {
+              "ordinal": 1302,
+              "pts": 43.443,
+              "bgr_sha256": "abf3e8e319cf02ca952ecdf5ec67ac39122e1b984957e4facc6149a99e88600a"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "C#5 and E5 alternate pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_015",
+      "pitch": 76,
+      "onset": [
+        43.11,
+        43.143
+      ],
+      "offset": [
+        43.343,
+        43.443
+      ],
+      "provenance": {
+        "id": "lala_holdout_015",
+        "manual_group": 8,
+        "midi_pitch": 76,
+        "pitch_name": "E5",
+        "source_x_center_approx": 1600,
+        "onset": {
+          "seconds": [
+            43.11,
+            43.143
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1292,
+              "pts": 43.11,
+              "bgr_sha256": "1875438e61703da78a51b7775d60734ea7bfb30ba7c717d826a36ac346c7654b"
+            },
+            {
+              "ordinal": 1293,
+              "pts": 43.143,
+              "bgr_sha256": "1d9c1c465abd959f8b04de139c478530acbf31534a00adba69063035bbfd7a43"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            43.343,
+            43.443
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1299,
+              "pts": 43.343,
+              "bgr_sha256": "8992ffe7c771276ff100d72713aa2dd007bb4761769e5823111e045492c4f0bd"
+            },
+            {
+              "ordinal": 1302,
+              "pts": 43.443,
+              "bgr_sha256": "abf3e8e319cf02ca952ecdf5ec67ac39122e1b984957e4facc6149a99e88600a"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "C#5 and E5 alternate pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_016",
+      "pitch": 54,
+      "onset": [
+        43.41,
+        43.443
+      ],
+      "offset": [
+        43.744,
+        43.844
+      ],
+      "provenance": {
+        "id": "lala_holdout_016",
+        "manual_group": 9,
+        "midi_pitch": 54,
+        "pitch_name": "F#3",
+        "source_x_center_approx": 978,
+        "onset": {
+          "seconds": [
+            43.41,
+            43.443
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1301,
+              "pts": 43.41000000000001,
+              "bgr_sha256": "2e790c07eafdd379a1ad60ff21f601ddab21cfec687b00d972298a68e87707f9"
+            },
+            {
+              "ordinal": 1302,
+              "pts": 43.443,
+              "bgr_sha256": "abf3e8e319cf02ca952ecdf5ec67ac39122e1b984957e4facc6149a99e88600a"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            43.744,
+            43.844
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1311,
+              "pts": 43.744,
+              "bgr_sha256": "3d72f12b3a21f97c476027c0a46afba5a533ca66504d77e36a0f441c72f268d1"
+            },
+            {
+              "ordinal": 1314,
+              "pts": 43.844,
+              "bgr_sha256": "0747695ae8e9285db74057bcaa2f8205531f172da4e41d3bedf7908160d0af69"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "First F#3/D4 pair; separate from the next pair by a visible dark body gap.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_017",
+      "pitch": 62,
+      "onset": [
+        43.41,
+        43.443
+      ],
+      "offset": [
+        43.744,
+        43.844
+      ],
+      "provenance": {
+        "id": "lala_holdout_017",
+        "manual_group": 9,
+        "midi_pitch": 62,
+        "pitch_name": "D4",
+        "source_x_center_approx": 1206,
+        "onset": {
+          "seconds": [
+            43.41,
+            43.443
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1301,
+              "pts": 43.41000000000001,
+              "bgr_sha256": "2e790c07eafdd379a1ad60ff21f601ddab21cfec687b00d972298a68e87707f9"
+            },
+            {
+              "ordinal": 1302,
+              "pts": 43.443,
+              "bgr_sha256": "abf3e8e319cf02ca952ecdf5ec67ac39122e1b984957e4facc6149a99e88600a"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            43.744,
+            43.844
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1311,
+              "pts": 43.744,
+              "bgr_sha256": "3d72f12b3a21f97c476027c0a46afba5a533ca66504d77e36a0f441c72f268d1"
+            },
+            {
+              "ordinal": 1314,
+              "pts": 43.844,
+              "bgr_sha256": "0747695ae8e9285db74057bcaa2f8205531f172da4e41d3bedf7908160d0af69"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "First F#3/D4 pair; separate from the next pair by a visible dark body gap.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_018",
+      "pitch": 71,
+      "onset": [
+        43.41,
+        43.443
+      ],
+      "offset": [
+        43.61,
+        43.71
+      ],
+      "provenance": {
+        "id": "lala_holdout_018",
+        "manual_group": 10,
+        "midi_pitch": 71,
+        "pitch_name": "B4",
+        "source_x_center_approx": 1452,
+        "onset": {
+          "seconds": [
+            43.41,
+            43.443
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1301,
+              "pts": 43.41000000000001,
+              "bgr_sha256": "2e790c07eafdd379a1ad60ff21f601ddab21cfec687b00d972298a68e87707f9"
+            },
+            {
+              "ordinal": 1302,
+              "pts": 43.443,
+              "bgr_sha256": "abf3e8e319cf02ca952ecdf5ec67ac39122e1b984957e4facc6149a99e88600a"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            43.61,
+            43.71
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1307,
+              "pts": 43.61,
+              "bgr_sha256": "167afa551990eb97db1d06db8d4949d3d69d81fbad589b3b2614adf37ee1b994"
+            },
+            {
+              "ordinal": 1310,
+              "pts": 43.71,
+              "bgr_sha256": "3661c075d9dcfe069423655cc2b79a8b6b28d78943a29b22b9f3832b8d33feb7"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "First B4/D5 pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_019",
+      "pitch": 74,
+      "onset": [
+        43.41,
+        43.443
+      ],
+      "offset": [
+        43.61,
+        43.71
+      ],
+      "provenance": {
+        "id": "lala_holdout_019",
+        "manual_group": 10,
+        "midi_pitch": 74,
+        "pitch_name": "D5",
+        "source_x_center_approx": 1551,
+        "onset": {
+          "seconds": [
+            43.41,
+            43.443
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1301,
+              "pts": 43.41000000000001,
+              "bgr_sha256": "2e790c07eafdd379a1ad60ff21f601ddab21cfec687b00d972298a68e87707f9"
+            },
+            {
+              "ordinal": 1302,
+              "pts": 43.443,
+              "bgr_sha256": "abf3e8e319cf02ca952ecdf5ec67ac39122e1b984957e4facc6149a99e88600a"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            43.61,
+            43.71
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1307,
+              "pts": 43.61,
+              "bgr_sha256": "167afa551990eb97db1d06db8d4949d3d69d81fbad589b3b2614adf37ee1b994"
+            },
+            {
+              "ordinal": 1310,
+              "pts": 43.71,
+              "bgr_sha256": "3661c075d9dcfe069423655cc2b79a8b6b28d78943a29b22b9f3832b8d33feb7"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "First B4/D5 pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_020",
+      "pitch": 73,
+      "onset": [
+        43.677,
+        43.71
+      ],
+      "offset": [
+        43.844,
+        43.977
+      ],
+      "provenance": {
+        "id": "lala_holdout_020",
+        "manual_group": 11,
+        "midi_pitch": 73,
+        "pitch_name": "C#5",
+        "source_x_center_approx": 1522,
+        "onset": {
+          "seconds": [
+            43.677,
+            43.71
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1309,
+              "pts": 43.677,
+              "bgr_sha256": "d28e48f61411175cbc1de7f1b3d311914528e84745df3a971fa3a3411fa7d3bd"
+            },
+            {
+              "ordinal": 1310,
+              "pts": 43.71,
+              "bgr_sha256": "3661c075d9dcfe069423655cc2b79a8b6b28d78943a29b22b9f3832b8d33feb7"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            43.844,
+            43.977
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1314,
+              "pts": 43.844,
+              "bgr_sha256": "0747695ae8e9285db74057bcaa2f8205531f172da4e41d3bedf7908160d0af69"
+            },
+            {
+              "ordinal": 1318,
+              "pts": 43.977000000000004,
+              "bgr_sha256": "037132abd35bb2ca418241de475b34bd78483991d023ad3c7c57eaad2ee732fb"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Second C#5/E5 pair, individually rounded heads and tails.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_021",
+      "pitch": 76,
+      "onset": [
+        43.677,
+        43.71
+      ],
+      "offset": [
+        43.844,
+        43.977
+      ],
+      "provenance": {
+        "id": "lala_holdout_021",
+        "manual_group": 11,
+        "midi_pitch": 76,
+        "pitch_name": "E5",
+        "source_x_center_approx": 1600,
+        "onset": {
+          "seconds": [
+            43.677,
+            43.71
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1309,
+              "pts": 43.677,
+              "bgr_sha256": "d28e48f61411175cbc1de7f1b3d311914528e84745df3a971fa3a3411fa7d3bd"
+            },
+            {
+              "ordinal": 1310,
+              "pts": 43.71,
+              "bgr_sha256": "3661c075d9dcfe069423655cc2b79a8b6b28d78943a29b22b9f3832b8d33feb7"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            43.844,
+            43.977
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1314,
+              "pts": 43.844,
+              "bgr_sha256": "0747695ae8e9285db74057bcaa2f8205531f172da4e41d3bedf7908160d0af69"
+            },
+            {
+              "ordinal": 1318,
+              "pts": 43.977000000000004,
+              "bgr_sha256": "037132abd35bb2ca418241de475b34bd78483991d023ad3c7c57eaad2ee732fb"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Second C#5/E5 pair, individually rounded heads and tails.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_022",
+      "pitch": 54,
+      "onset": [
+        43.944,
+        43.977
+      ],
+      "offset": [
+        44.244,
+        44.378
+      ],
+      "provenance": {
+        "id": "lala_holdout_022",
+        "manual_group": 12,
+        "midi_pitch": 54,
+        "pitch_name": "F#3",
+        "source_x_center_approx": 978,
+        "onset": {
+          "seconds": [
+            43.944,
+            43.977
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1317,
+              "pts": 43.944,
+              "bgr_sha256": "115a7d06ab32ab02963e50167b83636ec9da096b70680f73cec336c0f397bdfe"
+            },
+            {
+              "ordinal": 1318,
+              "pts": 43.977000000000004,
+              "bgr_sha256": "037132abd35bb2ca418241de475b34bd78483991d023ad3c7c57eaad2ee732fb"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            44.244,
+            44.378
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1326,
+              "pts": 44.244,
+              "bgr_sha256": "d906e873d847e9610358c85d5630ca671d965845174d040aa354980dac0a4e24"
+            },
+            {
+              "ordinal": 1330,
+              "pts": 44.378,
+              "bgr_sha256": "76f7ef5f69c1779d161ea4acc5319709b523d634bcb822cfa88035ecdf9733e6"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Second F#3/D4 pair; lower-register release partly hidden by white glow.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_023",
+      "pitch": 62,
+      "onset": [
+        43.944,
+        43.977
+      ],
+      "offset": [
+        44.244,
+        44.378
+      ],
+      "provenance": {
+        "id": "lala_holdout_023",
+        "manual_group": 12,
+        "midi_pitch": 62,
+        "pitch_name": "D4",
+        "source_x_center_approx": 1206,
+        "onset": {
+          "seconds": [
+            43.944,
+            43.977
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1317,
+              "pts": 43.944,
+              "bgr_sha256": "115a7d06ab32ab02963e50167b83636ec9da096b70680f73cec336c0f397bdfe"
+            },
+            {
+              "ordinal": 1318,
+              "pts": 43.977000000000004,
+              "bgr_sha256": "037132abd35bb2ca418241de475b34bd78483991d023ad3c7c57eaad2ee732fb"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            44.244,
+            44.378
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1326,
+              "pts": 44.244,
+              "bgr_sha256": "d906e873d847e9610358c85d5630ca671d965845174d040aa354980dac0a4e24"
+            },
+            {
+              "ordinal": 1330,
+              "pts": 44.378,
+              "bgr_sha256": "76f7ef5f69c1779d161ea4acc5319709b523d634bcb822cfa88035ecdf9733e6"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Second F#3/D4 pair; lower-register release partly hidden by white glow.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_024",
+      "pitch": 71,
+      "onset": [
+        43.944,
+        43.977
+      ],
+      "offset": [
+        44.111,
+        44.244
+      ],
+      "provenance": {
+        "id": "lala_holdout_024",
+        "manual_group": 13,
+        "midi_pitch": 71,
+        "pitch_name": "B4",
+        "source_x_center_approx": 1452,
+        "onset": {
+          "seconds": [
+            43.944,
+            43.977
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1317,
+              "pts": 43.944,
+              "bgr_sha256": "115a7d06ab32ab02963e50167b83636ec9da096b70680f73cec336c0f397bdfe"
+            },
+            {
+              "ordinal": 1318,
+              "pts": 43.977000000000004,
+              "bgr_sha256": "037132abd35bb2ca418241de475b34bd78483991d023ad3c7c57eaad2ee732fb"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            44.111,
+            44.244
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1322,
+              "pts": 44.111000000000004,
+              "bgr_sha256": "988681a40be4972a8a5b81d773d6d75f9a48f9001430b7e5065d5d6032908deb"
+            },
+            {
+              "ordinal": 1326,
+              "pts": 44.244,
+              "bgr_sha256": "d906e873d847e9610358c85d5630ca671d965845174d040aa354980dac0a4e24"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Second B4/D5 pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_025",
+      "pitch": 74,
+      "onset": [
+        43.944,
+        43.977
+      ],
+      "offset": [
+        44.111,
+        44.244
+      ],
+      "provenance": {
+        "id": "lala_holdout_025",
+        "manual_group": 13,
+        "midi_pitch": 74,
+        "pitch_name": "D5",
+        "source_x_center_approx": 1551,
+        "onset": {
+          "seconds": [
+            43.944,
+            43.977
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1317,
+              "pts": 43.944,
+              "bgr_sha256": "115a7d06ab32ab02963e50167b83636ec9da096b70680f73cec336c0f397bdfe"
+            },
+            {
+              "ordinal": 1318,
+              "pts": 43.977000000000004,
+              "bgr_sha256": "037132abd35bb2ca418241de475b34bd78483991d023ad3c7c57eaad2ee732fb"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            44.111,
+            44.244
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1322,
+              "pts": 44.111000000000004,
+              "bgr_sha256": "988681a40be4972a8a5b81d773d6d75f9a48f9001430b7e5065d5d6032908deb"
+            },
+            {
+              "ordinal": 1326,
+              "pts": 44.244,
+              "bgr_sha256": "d906e873d847e9610358c85d5630ca671d965845174d040aa354980dac0a4e24"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Second B4/D5 pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_026",
+      "pitch": 69,
+      "onset": [
+        44.177,
+        44.211
+      ],
+      "offset": [
+        44.411,
+        44.545
+      ],
+      "provenance": {
+        "id": "lala_holdout_026",
+        "manual_group": 14,
+        "midi_pitch": 69,
+        "pitch_name": "A4",
+        "source_x_center_approx": 1403,
+        "onset": {
+          "seconds": [
+            44.177,
+            44.211
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1324,
+              "pts": 44.177,
+              "bgr_sha256": "5f838b10ee4643d24d39ac815f251c1321d66afc185ecec660c511c59aafbd7e"
+            },
+            {
+              "ordinal": 1325,
+              "pts": 44.211,
+              "bgr_sha256": "b72d70fdce51a949522220a82a6f5ce76a90b01c2bf19716fccf9e03fd2017e4"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            44.411,
+            44.545
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1331,
+              "pts": 44.411,
+              "bgr_sha256": "d7acf6e5f9db421efcc7a9f2c0be1f4df59ddca13087b50785646eba3f4b691b"
+            },
+            {
+              "ordinal": 1335,
+              "pts": 44.545,
+              "bgr_sha256": "60847719112fd143c54f38a5f0ae680b4aabcd5c1f4cdd8ad3b2a687949abc80"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "A4/C#5 descending pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_027",
+      "pitch": 73,
+      "onset": [
+        44.177,
+        44.211
+      ],
+      "offset": [
+        44.411,
+        44.545
+      ],
+      "provenance": {
+        "id": "lala_holdout_027",
+        "manual_group": 14,
+        "midi_pitch": 73,
+        "pitch_name": "C#5",
+        "source_x_center_approx": 1522,
+        "onset": {
+          "seconds": [
+            44.177,
+            44.211
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1324,
+              "pts": 44.177,
+              "bgr_sha256": "5f838b10ee4643d24d39ac815f251c1321d66afc185ecec660c511c59aafbd7e"
+            },
+            {
+              "ordinal": 1325,
+              "pts": 44.211,
+              "bgr_sha256": "b72d70fdce51a949522220a82a6f5ce76a90b01c2bf19716fccf9e03fd2017e4"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            44.411,
+            44.545
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1331,
+              "pts": 44.411,
+              "bgr_sha256": "d7acf6e5f9db421efcc7a9f2c0be1f4df59ddca13087b50785646eba3f4b691b"
+            },
+            {
+              "ordinal": 1335,
+              "pts": 44.545,
+              "bgr_sha256": "60847719112fd143c54f38a5f0ae680b4aabcd5c1f4cdd8ad3b2a687949abc80"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "A4/C#5 descending pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_028",
+      "pitch": 52,
+      "onset": [
+        44.478,
+        44.511
+      ],
+      "offset": [
+        44.578,
+        44.678
+      ],
+      "provenance": {
+        "id": "lala_holdout_028",
+        "manual_group": 15,
+        "midi_pitch": 52,
+        "pitch_name": "E3",
+        "source_x_center_approx": 910,
+        "onset": {
+          "seconds": [
+            44.478,
+            44.511
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1333,
+              "pts": 44.478,
+              "bgr_sha256": "068050ad0686e46a7d0716a6fdbe36bbbaad38c2fc1f2ffd3d58ecf8129ee3af"
+            },
+            {
+              "ordinal": 1334,
+              "pts": 44.511,
+              "bgr_sha256": "637186dd18682230f195a563d651b5653089036f400ecd745c449b08f6de054d"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            44.578,
+            44.678
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1336,
+              "pts": 44.578,
+              "bgr_sha256": "d8bb06dec487e7473c8ef4108ceea818cfbf773e2e5cc9f84122f4f165d70357"
+            },
+            {
+              "ordinal": 1339,
+              "pts": 44.678000000000004,
+              "bgr_sha256": "a04b03d356e8fe1e27d3b3e536a1bfc1a46d630469bf8b3367b28855632aba66"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "First very short E3 step; distinct short body and subsequent gap.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_029",
+      "pitch": 68,
+      "onset": [
+        44.478,
+        44.511
+      ],
+      "offset": [
+        45.913,
+        46.046
+      ],
+      "provenance": {
+        "id": "lala_holdout_029",
+        "manual_group": 16,
+        "midi_pitch": 68,
+        "pitch_name": "G#4",
+        "source_x_center_approx": 1379,
+        "onset": {
+          "seconds": [
+            44.478,
+            44.511
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1333,
+              "pts": 44.478,
+              "bgr_sha256": "068050ad0686e46a7d0716a6fdbe36bbbaad38c2fc1f2ffd3d58ecf8129ee3af"
+            },
+            {
+              "ordinal": 1334,
+              "pts": 44.511,
+              "bgr_sha256": "637186dd18682230f195a563d651b5653089036f400ecd745c449b08f6de054d"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            45.913,
+            46.046
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1376,
+              "pts": 45.913000000000004,
+              "bgr_sha256": "a8ff0f62f5c2c3f7e581808c04e981714aa8c9c9da1b133fdb1462f870ff26b2"
+            },
+            {
+              "ordinal": 1380,
+              "pts": 46.046,
+              "bgr_sha256": "e1a81622ce09de54ebff9150bb97b4f39364bf9b22f6573758ac333e7445cbd5"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Long G#4/B4 pair; no attack inferred from changing glow during the hold.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_030",
+      "pitch": 71,
+      "onset": [
+        44.478,
+        44.511
+      ],
+      "offset": [
+        45.913,
+        46.046
+      ],
+      "provenance": {
+        "id": "lala_holdout_030",
+        "manual_group": 16,
+        "midi_pitch": 71,
+        "pitch_name": "B4",
+        "source_x_center_approx": 1452,
+        "onset": {
+          "seconds": [
+            44.478,
+            44.511
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1333,
+              "pts": 44.478,
+              "bgr_sha256": "068050ad0686e46a7d0716a6fdbe36bbbaad38c2fc1f2ffd3d58ecf8129ee3af"
+            },
+            {
+              "ordinal": 1334,
+              "pts": 44.511,
+              "bgr_sha256": "637186dd18682230f195a563d651b5653089036f400ecd745c449b08f6de054d"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            45.913,
+            46.046
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1376,
+              "pts": 45.913000000000004,
+              "bgr_sha256": "a8ff0f62f5c2c3f7e581808c04e981714aa8c9c9da1b133fdb1462f870ff26b2"
+            },
+            {
+              "ordinal": 1380,
+              "pts": 46.046,
+              "bgr_sha256": "e1a81622ce09de54ebff9150bb97b4f39364bf9b22f6573758ac333e7445cbd5"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Long G#4/B4 pair; no attack inferred from changing glow during the hold.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_031",
+      "pitch": 52,
+      "onset": [
+        44.778,
+        44.811
+      ],
+      "offset": [
+        44.978,
+        45.078
+      ],
+      "provenance": {
+        "id": "lala_holdout_031",
+        "manual_group": 17,
+        "midi_pitch": 52,
+        "pitch_name": "E3",
+        "source_x_center_approx": 910,
+        "onset": {
+          "seconds": [
+            44.778,
+            44.811
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1342,
+              "pts": 44.778,
+              "bgr_sha256": "af09bff546da5959cbccb1d6d6137490e7c3f3d979249b426477ee3802c89ba9"
+            },
+            {
+              "ordinal": 1343,
+              "pts": 44.811,
+              "bgr_sha256": "14c6b27520a4bfb34a3f2ec8b5c01adc5cdc1ec543108e69bd80b5bb0d97773a"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            44.978,
+            45.078
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1348,
+              "pts": 44.978,
+              "bgr_sha256": "9664d805301867c05d0b47349023b568611cba5a4e57710c74ff56d07a5c532e"
+            },
+            {
+              "ordinal": 1351,
+              "pts": 45.078,
+              "bgr_sha256": "eb68c2467caf976ed1082415b451ae739de900ac17ffecdf0506fa92f91e9648"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Second E3 body, visually separated from the short preceding E3.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_032",
+      "pitch": 54,
+      "onset": [
+        45.012,
+        45.045
+      ],
+      "offset": [
+        45.212,
+        45.312
+      ],
+      "provenance": {
+        "id": "lala_holdout_032",
+        "manual_group": 18,
+        "midi_pitch": 54,
+        "pitch_name": "F#3",
+        "source_x_center_approx": 978,
+        "onset": {
+          "seconds": [
+            45.012,
+            45.045
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1349,
+              "pts": 45.012,
+              "bgr_sha256": "e4269f8ad03ae61933bd0192aa22908f333de50bdf1aa0699b9f1524c2b3a60b"
+            },
+            {
+              "ordinal": 1350,
+              "pts": 45.045,
+              "bgr_sha256": "eb0f546d60c932d22c93fc05e90a114de4bcb77a458d00f9a788b29785aaaca3"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            45.212,
+            45.312
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1355,
+              "pts": 45.212,
+              "bgr_sha256": "6a6f390b1544f25f11adbe421147d8b03a4d5992312ed931999cefd604042bda"
+            },
+            {
+              "ordinal": 1358,
+              "pts": 45.312,
+              "bgr_sha256": "081aa00917a0dc5dd088ebaa4786ed46e2a2550ef8a7f30d16854b2fd725269d"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "F#3 step.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_033",
+      "pitch": 56,
+      "onset": [
+        45.279,
+        45.312
+      ],
+      "offset": [
+        45.445,
+        45.579
+      ],
+      "provenance": {
+        "id": "lala_holdout_033",
+        "manual_group": 19,
+        "midi_pitch": 56,
+        "pitch_name": "G#3",
+        "source_x_center_approx": 1034,
+        "onset": {
+          "seconds": [
+            45.279,
+            45.312
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1357,
+              "pts": 45.279,
+              "bgr_sha256": "4c429a00aedf54318c760f178da3c88f882afcfaf7fd59ddcbd2f1d0695f0571"
+            },
+            {
+              "ordinal": 1358,
+              "pts": 45.312,
+              "bgr_sha256": "081aa00917a0dc5dd088ebaa4786ed46e2a2550ef8a7f30d16854b2fd725269d"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            45.445,
+            45.579
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1362,
+              "pts": 45.445,
+              "bgr_sha256": "ba7eaf02254b9d559d510902ed67fc5028f371e4f469ad7c6eedf7b70efee193"
+            },
+            {
+              "ordinal": 1366,
+              "pts": 45.579,
+              "bgr_sha256": "dc87a432e769f8afbbace2215db4f130a5e224c04f811942f8d43a64624b4c07"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "G#3 step; upper part of the release cap is visibly colored before glow takes over.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_034",
+      "pitch": 57,
+      "onset": [
+        45.579,
+        45.612
+      ],
+      "offset": [
+        45.779,
+        45.879
+      ],
+      "provenance": {
+        "id": "lala_holdout_034",
+        "manual_group": 20,
+        "midi_pitch": 57,
+        "pitch_name": "A3",
+        "source_x_center_approx": 1057,
+        "onset": {
+          "seconds": [
+            45.579,
+            45.612
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1366,
+              "pts": 45.579,
+              "bgr_sha256": "dc87a432e769f8afbbace2215db4f130a5e224c04f811942f8d43a64624b4c07"
+            },
+            {
+              "ordinal": 1367,
+              "pts": 45.612,
+              "bgr_sha256": "82ca980faf5d534e01b6b4e282de1de21928279d0aa2497a47758b2d10dfe4f0"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            45.779,
+            45.879
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1372,
+              "pts": 45.779,
+              "bgr_sha256": "73af2a021c25371b68c2ed32cc14297ca6248fb69a753f80b98aa289407de090"
+            },
+            {
+              "ordinal": 1375,
+              "pts": 45.879,
+              "bgr_sha256": "5610f28668e1ef5a4223de91e204b12093db6be6349125e1d8802b8e0765e98c"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "A3 step.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_035",
+      "pitch": 59,
+      "onset": [
+        45.846,
+        45.879
+      ],
+      "offset": [
+        45.913,
+        46.046
+      ],
+      "provenance": {
+        "id": "lala_holdout_035",
+        "manual_group": 21,
+        "midi_pitch": 59,
+        "pitch_name": "B3",
+        "source_x_center_approx": 1107,
+        "onset": {
+          "seconds": [
+            45.846,
+            45.879
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1374,
+              "pts": 45.846,
+              "bgr_sha256": "1aaf64c183a21746c37fe53da062b3ccd1e1129a1700cbc99f0bd22152e18b28"
+            },
+            {
+              "ordinal": 1375,
+              "pts": 45.879,
+              "bgr_sha256": "5610f28668e1ef5a4223de91e204b12093db6be6349125e1d8802b8e0765e98c"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            45.913,
+            46.046
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1376,
+              "pts": 45.913000000000004,
+              "bgr_sha256": "a8ff0f62f5c2c3f7e581808c04e981714aa8c9c9da1b133fdb1462f870ff26b2"
+            },
+            {
+              "ordinal": 1380,
+              "pts": 46.046,
+              "bgr_sha256": "e1a81622ce09de54ebff9150bb97b4f39364bf9b22f6573758ac333e7445cbd5"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Short B3 step.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_036",
+      "pitch": 49,
+      "onset": [
+        46.146,
+        46.179
+      ],
+      "offset": [
+        46.547,
+        46.68
+      ],
+      "provenance": {
+        "id": "lala_holdout_036",
+        "manual_group": 22,
+        "midi_pitch": 49,
+        "pitch_name": "C#3",
+        "source_x_center_approx": 833,
+        "onset": {
+          "seconds": [
+            46.146,
+            46.179
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1383,
+              "pts": 46.146,
+              "bgr_sha256": "263b7709ca18f45e41af987606e9e2f4f2332ec3157cee6b8b7b7540da67e071"
+            },
+            {
+              "ordinal": 1384,
+              "pts": 46.179,
+              "bgr_sha256": "1f7b8c1e15f95748e2a0fceabd39f6e5d29ad7d0252da87f940d5c66ed020ab2"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            46.547,
+            46.68
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1395,
+              "pts": 46.547000000000004,
+              "bgr_sha256": "828bf366515a02e3ee77aacd5cef815eed8ef3d7ad06950e11adcbf0426ea0ed"
+            },
+            {
+              "ordinal": 1399,
+              "pts": 46.68,
+              "bgr_sha256": "78600d97ebed27ba6b48d08cb40c4091f0a08ea1a51b12fc256a2fa14e936ecc"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "C#3 long lower body; later release than the upper pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_037",
+      "pitch": 77,
+      "onset": [
+        46.146,
+        46.179
+      ],
+      "offset": [
+        46.413,
+        46.547
+      ],
+      "provenance": {
+        "id": "lala_holdout_037",
+        "manual_group": 23,
+        "midi_pitch": 77,
+        "pitch_name": "F5",
+        "source_x_center_approx": 1649,
+        "onset": {
+          "seconds": [
+            46.146,
+            46.179
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1383,
+              "pts": 46.146,
+              "bgr_sha256": "263b7709ca18f45e41af987606e9e2f4f2332ec3157cee6b8b7b7540da67e071"
+            },
+            {
+              "ordinal": 1384,
+              "pts": 46.179,
+              "bgr_sha256": "1f7b8c1e15f95748e2a0fceabd39f6e5d29ad7d0252da87f940d5c66ed020ab2"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            46.413,
+            46.547
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1391,
+              "pts": 46.413000000000004,
+              "bgr_sha256": "ce26796b522d1f6ff3cfde5d201ba0857b424f7197722cb8d0d3adf305194558"
+            },
+            {
+              "ordinal": 1395,
+              "pts": 46.547000000000004,
+              "bgr_sha256": "828bf366515a02e3ee77aacd5cef815eed8ef3d7ad06950e11adcbf0426ea0ed"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "F5/G#5 high pair; black lane is G#5, distinct from earlier F#5.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_038",
+      "pitch": 80,
+      "onset": [
+        46.146,
+        46.179
+      ],
+      "offset": [
+        46.413,
+        46.547
+      ],
+      "provenance": {
+        "id": "lala_holdout_038",
+        "manual_group": 23,
+        "midi_pitch": 80,
+        "pitch_name": "G#5",
+        "source_x_center_approx": 1723,
+        "onset": {
+          "seconds": [
+            46.146,
+            46.179
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1383,
+              "pts": 46.146,
+              "bgr_sha256": "263b7709ca18f45e41af987606e9e2f4f2332ec3157cee6b8b7b7540da67e071"
+            },
+            {
+              "ordinal": 1384,
+              "pts": 46.179,
+              "bgr_sha256": "1f7b8c1e15f95748e2a0fceabd39f6e5d29ad7d0252da87f940d5c66ed020ab2"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            46.413,
+            46.547
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1391,
+              "pts": 46.413000000000004,
+              "bgr_sha256": "ce26796b522d1f6ff3cfde5d201ba0857b424f7197722cb8d0d3adf305194558"
+            },
+            {
+              "ordinal": 1395,
+              "pts": 46.547000000000004,
+              "bgr_sha256": "828bf366515a02e3ee77aacd5cef815eed8ef3d7ad06950e11adcbf0426ea0ed"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "F5/G#5 high pair; black lane is G#5, distinct from earlier F#5.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_039",
+      "pitch": 74,
+      "onset": [
+        46.48,
+        46.513
+      ],
+      "offset": [
+        46.68,
+        46.813
+      ],
+      "provenance": {
+        "id": "lala_holdout_039",
+        "manual_group": 24,
+        "midi_pitch": 74,
+        "pitch_name": "D5",
+        "source_x_center_approx": 1551,
+        "onset": {
+          "seconds": [
+            46.48,
+            46.513
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1393,
+              "pts": 46.480000000000004,
+              "bgr_sha256": "af63e6fb89c9f49769e509dc3c8f3a3647194f5565a11497d9bc60c9de420617"
+            },
+            {
+              "ordinal": 1394,
+              "pts": 46.513,
+              "bgr_sha256": "ab4533b1b120885ca9a8a6e9a4670f21889a1925ce657596c8099467918cc53a"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            46.68,
+            46.813
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1399,
+              "pts": 46.68,
+              "bgr_sha256": "78600d97ebed27ba6b48d08cb40c4091f0a08ea1a51b12fc256a2fa14e936ecc"
+            },
+            {
+              "ordinal": 1403,
+              "pts": 46.813,
+              "bgr_sha256": "7f2354a1457defb7c675bf456c22cf16c1e23463f66190dcd8ec698871229694"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "D5/F#5 descending pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_040",
+      "pitch": 78,
+      "onset": [
+        46.48,
+        46.513
+      ],
+      "offset": [
+        46.68,
+        46.813
+      ],
+      "provenance": {
+        "id": "lala_holdout_040",
+        "manual_group": 24,
+        "midi_pitch": 78,
+        "pitch_name": "F#5",
+        "source_x_center_approx": 1666,
+        "onset": {
+          "seconds": [
+            46.48,
+            46.513
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1393,
+              "pts": 46.480000000000004,
+              "bgr_sha256": "af63e6fb89c9f49769e509dc3c8f3a3647194f5565a11497d9bc60c9de420617"
+            },
+            {
+              "ordinal": 1394,
+              "pts": 46.513,
+              "bgr_sha256": "ab4533b1b120885ca9a8a6e9a4670f21889a1925ce657596c8099467918cc53a"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            46.68,
+            46.813
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1399,
+              "pts": 46.68,
+              "bgr_sha256": "78600d97ebed27ba6b48d08cb40c4091f0a08ea1a51b12fc256a2fa14e936ecc"
+            },
+            {
+              "ordinal": 1403,
+              "pts": 46.813,
+              "bgr_sha256": "7f2354a1457defb7c675bf456c22cf16c1e23463f66190dcd8ec698871229694"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "D5/F#5 descending pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_041",
+      "pitch": 56,
+      "onset": [
+        46.747,
+        46.78
+      ],
+      "offset": [
+        47.08,
+        47.214
+      ],
+      "provenance": {
+        "id": "lala_holdout_041",
+        "manual_group": 25,
+        "midi_pitch": 56,
+        "pitch_name": "G#3",
+        "source_x_center_approx": 1034,
+        "onset": {
+          "seconds": [
+            46.747,
+            46.78
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1401,
+              "pts": 46.747,
+              "bgr_sha256": "d22d64ddc4d8bfab3bae9c273622b973d9dd69167ef13739c7f1614684e9fe22"
+            },
+            {
+              "ordinal": 1402,
+              "pts": 46.78,
+              "bgr_sha256": "a527f86e2ab796480a08939195adb41b0f51759b3a3e39f599210f05ea10a7be"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            47.08,
+            47.214
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1411,
+              "pts": 47.08,
+              "bgr_sha256": "f903a90e6f4ee6e81651a56e19609d5272e65245f570bdfa4d29cf8928b31d80"
+            },
+            {
+              "ordinal": 1415,
+              "pts": 47.214,
+              "bgr_sha256": "65cd59683810204fec3f9b4fe4b2302af5777f6d0223442d65c6b35b9fd74232"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "First G#3/B3 pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_042",
+      "pitch": 59,
+      "onset": [
+        46.747,
+        46.78
+      ],
+      "offset": [
+        47.08,
+        47.214
+      ],
+      "provenance": {
+        "id": "lala_holdout_042",
+        "manual_group": 25,
+        "midi_pitch": 59,
+        "pitch_name": "B3",
+        "source_x_center_approx": 1107,
+        "onset": {
+          "seconds": [
+            46.747,
+            46.78
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1401,
+              "pts": 46.747,
+              "bgr_sha256": "d22d64ddc4d8bfab3bae9c273622b973d9dd69167ef13739c7f1614684e9fe22"
+            },
+            {
+              "ordinal": 1402,
+              "pts": 46.78,
+              "bgr_sha256": "a527f86e2ab796480a08939195adb41b0f51759b3a3e39f599210f05ea10a7be"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            47.08,
+            47.214
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1411,
+              "pts": 47.08,
+              "bgr_sha256": "f903a90e6f4ee6e81651a56e19609d5272e65245f570bdfa4d29cf8928b31d80"
+            },
+            {
+              "ordinal": 1415,
+              "pts": 47.214,
+              "bgr_sha256": "65cd59683810204fec3f9b4fe4b2302af5777f6d0223442d65c6b35b9fd74232"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "First G#3/B3 pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_043",
+      "pitch": 73,
+      "onset": [
+        46.747,
+        46.78
+      ],
+      "offset": [
+        46.947,
+        47.08
+      ],
+      "provenance": {
+        "id": "lala_holdout_043",
+        "manual_group": 26,
+        "midi_pitch": 73,
+        "pitch_name": "C#5",
+        "source_x_center_approx": 1522,
+        "onset": {
+          "seconds": [
+            46.747,
+            46.78
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1401,
+              "pts": 46.747,
+              "bgr_sha256": "d22d64ddc4d8bfab3bae9c273622b973d9dd69167ef13739c7f1614684e9fe22"
+            },
+            {
+              "ordinal": 1402,
+              "pts": 46.78,
+              "bgr_sha256": "a527f86e2ab796480a08939195adb41b0f51759b3a3e39f599210f05ea10a7be"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            46.947,
+            47.08
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1407,
+              "pts": 46.947,
+              "bgr_sha256": "b3c995fe5696a9c518ac759bdac3337e46d4b73ac0b048a8cf45795313791fdc"
+            },
+            {
+              "ordinal": 1411,
+              "pts": 47.08,
+              "bgr_sha256": "f903a90e6f4ee6e81651a56e19609d5272e65245f570bdfa4d29cf8928b31d80"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "C#5/F5 pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_044",
+      "pitch": 77,
+      "onset": [
+        46.747,
+        46.78
+      ],
+      "offset": [
+        46.947,
+        47.08
+      ],
+      "provenance": {
+        "id": "lala_holdout_044",
+        "manual_group": 26,
+        "midi_pitch": 77,
+        "pitch_name": "F5",
+        "source_x_center_approx": 1649,
+        "onset": {
+          "seconds": [
+            46.747,
+            46.78
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1401,
+              "pts": 46.747,
+              "bgr_sha256": "d22d64ddc4d8bfab3bae9c273622b973d9dd69167ef13739c7f1614684e9fe22"
+            },
+            {
+              "ordinal": 1402,
+              "pts": 46.78,
+              "bgr_sha256": "a527f86e2ab796480a08939195adb41b0f51759b3a3e39f599210f05ea10a7be"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            46.947,
+            47.08
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1407,
+              "pts": 46.947,
+              "bgr_sha256": "b3c995fe5696a9c518ac759bdac3337e46d4b73ac0b048a8cf45795313791fdc"
+            },
+            {
+              "ordinal": 1411,
+              "pts": 47.08,
+              "bgr_sha256": "f903a90e6f4ee6e81651a56e19609d5272e65245f570bdfa4d29cf8928b31d80"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "C#5/F5 pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_045",
+      "pitch": 71,
+      "onset": [
+        47.014,
+        47.047
+      ],
+      "offset": [
+        47.18,
+        47.314
+      ],
+      "provenance": {
+        "id": "lala_holdout_045",
+        "manual_group": 27,
+        "midi_pitch": 71,
+        "pitch_name": "B4",
+        "source_x_center_approx": 1452,
+        "onset": {
+          "seconds": [
+            47.014,
+            47.047
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1409,
+              "pts": 47.014,
+              "bgr_sha256": "1d7a741f499d52d01e2083373d7b913b00119b4a34d799d63a3ef686d9ae17a9"
+            },
+            {
+              "ordinal": 1410,
+              "pts": 47.047000000000004,
+              "bgr_sha256": "26875ab20700f8f29b446285276149ba8597920abf929a4a1e2cee52a52c9828"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            47.18,
+            47.314
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1414,
+              "pts": 47.18,
+              "bgr_sha256": "8a41ac4643e97d23839d171358ec241e45b3f32845de13421d29ae49d73f5bf1"
+            },
+            {
+              "ordinal": 1418,
+              "pts": 47.314,
+              "bgr_sha256": "a6cea982fe751207bb7148c36a609227f6d9acca590b880c953123be85489535"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "B4/D5 descending pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_046",
+      "pitch": 74,
+      "onset": [
+        47.014,
+        47.047
+      ],
+      "offset": [
+        47.18,
+        47.314
+      ],
+      "provenance": {
+        "id": "lala_holdout_046",
+        "manual_group": 27,
+        "midi_pitch": 74,
+        "pitch_name": "D5",
+        "source_x_center_approx": 1551,
+        "onset": {
+          "seconds": [
+            47.014,
+            47.047
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1409,
+              "pts": 47.014,
+              "bgr_sha256": "1d7a741f499d52d01e2083373d7b913b00119b4a34d799d63a3ef686d9ae17a9"
+            },
+            {
+              "ordinal": 1410,
+              "pts": 47.047000000000004,
+              "bgr_sha256": "26875ab20700f8f29b446285276149ba8597920abf929a4a1e2cee52a52c9828"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            47.18,
+            47.314
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1414,
+              "pts": 47.18,
+              "bgr_sha256": "8a41ac4643e97d23839d171358ec241e45b3f32845de13421d29ae49d73f5bf1"
+            },
+            {
+              "ordinal": 1418,
+              "pts": 47.314,
+              "bgr_sha256": "a6cea982fe751207bb7148c36a609227f6d9acca590b880c953123be85489535"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "B4/D5 descending pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_047",
+      "pitch": 56,
+      "onset": [
+        47.281,
+        47.314
+      ],
+      "offset": [
+        47.648,
+        47.781
+      ],
+      "provenance": {
+        "id": "lala_holdout_047",
+        "manual_group": 28,
+        "midi_pitch": 56,
+        "pitch_name": "G#3",
+        "source_x_center_approx": 1034,
+        "onset": {
+          "seconds": [
+            47.281,
+            47.314
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1417,
+              "pts": 47.281,
+              "bgr_sha256": "d3ab64e0f6b5e2069a666a952becc2cc940570106adbd68337166f1edfe6d827"
+            },
+            {
+              "ordinal": 1418,
+              "pts": 47.314,
+              "bgr_sha256": "a6cea982fe751207bb7148c36a609227f6d9acca590b880c953123be85489535"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            47.648,
+            47.781
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1428,
+              "pts": 47.648,
+              "bgr_sha256": "fa26329ff09f57b992619848b9f9030df05f490d9fde93a76f7ac63335481897"
+            },
+            {
+              "ordinal": 1432,
+              "pts": 47.781,
+              "bgr_sha256": "7b427a91aed8b5d85ef9182044fa5b4dfae9426a5cbb277ad16825d21b85b018"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Second G#3/B3 pair; visible gap separates the lower bodies.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_048",
+      "pitch": 59,
+      "onset": [
+        47.281,
+        47.314
+      ],
+      "offset": [
+        47.648,
+        47.781
+      ],
+      "provenance": {
+        "id": "lala_holdout_048",
+        "manual_group": 28,
+        "midi_pitch": 59,
+        "pitch_name": "B3",
+        "source_x_center_approx": 1107,
+        "onset": {
+          "seconds": [
+            47.281,
+            47.314
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1417,
+              "pts": 47.281,
+              "bgr_sha256": "d3ab64e0f6b5e2069a666a952becc2cc940570106adbd68337166f1edfe6d827"
+            },
+            {
+              "ordinal": 1418,
+              "pts": 47.314,
+              "bgr_sha256": "a6cea982fe751207bb7148c36a609227f6d9acca590b880c953123be85489535"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            47.648,
+            47.781
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1428,
+              "pts": 47.648,
+              "bgr_sha256": "fa26329ff09f57b992619848b9f9030df05f490d9fde93a76f7ac63335481897"
+            },
+            {
+              "ordinal": 1432,
+              "pts": 47.781,
+              "bgr_sha256": "7b427a91aed8b5d85ef9182044fa5b4dfae9426a5cbb277ad16825d21b85b018"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Second G#3/B3 pair; visible gap separates the lower bodies.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_049",
+      "pitch": 69,
+      "onset": [
+        47.281,
+        47.314
+      ],
+      "offset": [
+        47.481,
+        47.614
+      ],
+      "provenance": {
+        "id": "lala_holdout_049",
+        "manual_group": 29,
+        "midi_pitch": 69,
+        "pitch_name": "A4",
+        "source_x_center_approx": 1403,
+        "onset": {
+          "seconds": [
+            47.281,
+            47.314
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1417,
+              "pts": 47.281,
+              "bgr_sha256": "d3ab64e0f6b5e2069a666a952becc2cc940570106adbd68337166f1edfe6d827"
+            },
+            {
+              "ordinal": 1418,
+              "pts": 47.314,
+              "bgr_sha256": "a6cea982fe751207bb7148c36a609227f6d9acca590b880c953123be85489535"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            47.481,
+            47.614
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1423,
+              "pts": 47.481,
+              "bgr_sha256": "3c29e767133775f8345bfd0bb43fdc6991555b13f3c32eaa0bc938623b4f021d"
+            },
+            {
+              "ordinal": 1427,
+              "pts": 47.614000000000004,
+              "bgr_sha256": "d7f984dedda6d299e03ccaf85d0bbfb647e91a9754889809078f2195e7274cd3"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "A4/C#5 descending pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_050",
+      "pitch": 73,
+      "onset": [
+        47.281,
+        47.314
+      ],
+      "offset": [
+        47.481,
+        47.614
+      ],
+      "provenance": {
+        "id": "lala_holdout_050",
+        "manual_group": 29,
+        "midi_pitch": 73,
+        "pitch_name": "C#5",
+        "source_x_center_approx": 1522,
+        "onset": {
+          "seconds": [
+            47.281,
+            47.314
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1417,
+              "pts": 47.281,
+              "bgr_sha256": "d3ab64e0f6b5e2069a666a952becc2cc940570106adbd68337166f1edfe6d827"
+            },
+            {
+              "ordinal": 1418,
+              "pts": 47.314,
+              "bgr_sha256": "a6cea982fe751207bb7148c36a609227f6d9acca590b880c953123be85489535"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            47.481,
+            47.614
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1423,
+              "pts": 47.481,
+              "bgr_sha256": "3c29e767133775f8345bfd0bb43fdc6991555b13f3c32eaa0bc938623b4f021d"
+            },
+            {
+              "ordinal": 1427,
+              "pts": 47.614000000000004,
+              "bgr_sha256": "d7f984dedda6d299e03ccaf85d0bbfb647e91a9754889809078f2195e7274cd3"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "A4/C#5 descending pair.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_051",
+      "pitch": 68,
+      "onset": [
+        47.548,
+        47.581
+      ],
+      "offset": [
+        47.648,
+        47.781
+      ],
+      "provenance": {
+        "id": "lala_holdout_051",
+        "manual_group": 30,
+        "midi_pitch": 68,
+        "pitch_name": "G#4",
+        "source_x_center_approx": 1379,
+        "onset": {
+          "seconds": [
+            47.548,
+            47.581
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1425,
+              "pts": 47.548,
+              "bgr_sha256": "48380398d326e1461e7cdc1a853f1a6496b37c04210efea7e95c0e741e8bdb91"
+            },
+            {
+              "ordinal": 1426,
+              "pts": 47.581,
+              "bgr_sha256": "294cd389ab2f0bff6ae4714d99d0d58a79a7333e23dbdff44eba8a489537315c"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            47.648,
+            47.781
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1428,
+              "pts": 47.648,
+              "bgr_sha256": "fa26329ff09f57b992619848b9f9030df05f490d9fde93a76f7ac63335481897"
+            },
+            {
+              "ordinal": 1432,
+              "pts": 47.781,
+              "bgr_sha256": "7b427a91aed8b5d85ef9182044fa5b4dfae9426a5cbb277ad16825d21b85b018"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Short G#4/B4 pair; both bodies end before the final chord.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_052",
+      "pitch": 71,
+      "onset": [
+        47.548,
+        47.581
+      ],
+      "offset": [
+        47.648,
+        47.781
+      ],
+      "provenance": {
+        "id": "lala_holdout_052",
+        "manual_group": 30,
+        "midi_pitch": 71,
+        "pitch_name": "B4",
+        "source_x_center_approx": 1452,
+        "onset": {
+          "seconds": [
+            47.548,
+            47.581
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1425,
+              "pts": 47.548,
+              "bgr_sha256": "48380398d326e1461e7cdc1a853f1a6496b37c04210efea7e95c0e741e8bdb91"
+            },
+            {
+              "ordinal": 1426,
+              "pts": 47.581,
+              "bgr_sha256": "294cd389ab2f0bff6ae4714d99d0d58a79a7333e23dbdff44eba8a489537315c"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            47.648,
+            47.781
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1428,
+              "pts": 47.648,
+              "bgr_sha256": "fa26329ff09f57b992619848b9f9030df05f490d9fde93a76f7ac63335481897"
+            },
+            {
+              "ordinal": 1432,
+              "pts": 47.781,
+              "bgr_sha256": "7b427a91aed8b5d85ef9182044fa5b4dfae9426a5cbb277ad16825d21b85b018"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Short G#4/B4 pair; both bodies end before the final chord.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_053",
+      "pitch": 54,
+      "onset": [
+        47.881,
+        47.915
+      ],
+      "offset": [
+        49.583,
+        49.716
+      ],
+      "provenance": {
+        "id": "lala_holdout_053",
+        "manual_group": 31,
+        "midi_pitch": 54,
+        "pitch_name": "F#3",
+        "source_x_center_approx": 978,
+        "onset": {
+          "seconds": [
+            47.881,
+            47.915
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1435,
+              "pts": 47.881,
+              "bgr_sha256": "a61056daf4713887ed8f4621479be885f2db84954b4a695749dd6778287be653"
+            },
+            {
+              "ordinal": 1436,
+              "pts": 47.915,
+              "bgr_sha256": "9bb86d1c36787406b068f6bd58818a7ea7d0956ea35bd4d704b38c4df80ef4f6"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            49.583,
+            49.716
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1486,
+              "pts": 49.583,
+              "bgr_sha256": "64aab4dbe1ae5c680339871273a29c44fd6ba42981138da94f76b2b8a51bc66e"
+            },
+            {
+              "ordinal": 1490,
+              "pts": 49.716,
+              "bgr_sha256": "3cd844d3ff5a8a13d8db725ce756d655ab9e769ced493662872198f88bf2045d"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Final sustained F#3/C#4/A4 bodies extend after the attack coverage endpoint.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_054",
+      "pitch": 61,
+      "onset": [
+        47.881,
+        47.915
+      ],
+      "offset": [
+        49.583,
+        49.716
+      ],
+      "provenance": {
+        "id": "lala_holdout_054",
+        "manual_group": 31,
+        "midi_pitch": 61,
+        "pitch_name": "C#4",
+        "source_x_center_approx": 1177,
+        "onset": {
+          "seconds": [
+            47.881,
+            47.915
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1435,
+              "pts": 47.881,
+              "bgr_sha256": "a61056daf4713887ed8f4621479be885f2db84954b4a695749dd6778287be653"
+            },
+            {
+              "ordinal": 1436,
+              "pts": 47.915,
+              "bgr_sha256": "9bb86d1c36787406b068f6bd58818a7ea7d0956ea35bd4d704b38c4df80ef4f6"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            49.583,
+            49.716
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1486,
+              "pts": 49.583,
+              "bgr_sha256": "64aab4dbe1ae5c680339871273a29c44fd6ba42981138da94f76b2b8a51bc66e"
+            },
+            {
+              "ordinal": 1490,
+              "pts": 49.716,
+              "bgr_sha256": "3cd844d3ff5a8a13d8db725ce756d655ab9e769ced493662872198f88bf2045d"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Final sustained F#3/C#4/A4 bodies extend after the attack coverage endpoint.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_055",
+      "pitch": 68,
+      "onset": [
+        47.881,
+        47.915
+      ],
+      "offset": [
+        48.382,
+        48.515
+      ],
+      "provenance": {
+        "id": "lala_holdout_055",
+        "manual_group": 32,
+        "midi_pitch": 68,
+        "pitch_name": "G#4",
+        "source_x_center_approx": 1379,
+        "onset": {
+          "seconds": [
+            47.881,
+            47.915
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1435,
+              "pts": 47.881,
+              "bgr_sha256": "a61056daf4713887ed8f4621479be885f2db84954b4a695749dd6778287be653"
+            },
+            {
+              "ordinal": 1436,
+              "pts": 47.915,
+              "bgr_sha256": "9bb86d1c36787406b068f6bd58818a7ea7d0956ea35bd4d704b38c4df80ef4f6"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            48.382,
+            48.515
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1450,
+              "pts": 48.382,
+              "bgr_sha256": "d29c9dd981b3653e53d3f624f1a573dde1a5c4f026dc098f2afb4712bfa5b1bc"
+            },
+            {
+              "ordinal": 1454,
+              "pts": 48.515,
+              "bgr_sha256": "814ae51fbc99ad8dc4abab221e1a35a133b6fcbe9aa03299760863f8258d901a"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Final G#4 is a shorter foreground orange bar beside/over the A4 body, not one merged pitch.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    },
+    {
+      "id": "lala_holdout_056",
+      "pitch": 69,
+      "onset": [
+        47.881,
+        47.915
+      ],
+      "offset": [
+        49.583,
+        49.716
+      ],
+      "provenance": {
+        "id": "lala_holdout_056",
+        "manual_group": 31,
+        "midi_pitch": 69,
+        "pitch_name": "A4",
+        "source_x_center_approx": 1403,
+        "onset": {
+          "seconds": [
+            47.881,
+            47.915
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1435,
+              "pts": 47.881,
+              "bgr_sha256": "a61056daf4713887ed8f4621479be885f2db84954b4a695749dd6778287be653"
+            },
+            {
+              "ordinal": 1436,
+              "pts": 47.915,
+              "bgr_sha256": "9bb86d1c36787406b068f6bd58818a7ea7d0956ea35bd4d704b38c4df80ef4f6"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "offset": {
+          "seconds": [
+            49.583,
+            49.716
+          ],
+          "endpoint_frames": [
+            {
+              "ordinal": 1486,
+              "pts": 49.583,
+              "bgr_sha256": "64aab4dbe1ae5c680339871273a29c44fd6ba42981138da94f76b2b8a51bc66e"
+            },
+            {
+              "ordinal": 1490,
+              "pts": 49.716,
+              "bgr_sha256": "3cd844d3ff5a8a13d8db725ce756d655ab9e769ced493662872198f88bf2045d"
+            }
+          ],
+          "method": "manual source bar-body edge crossing at y=1138; no detector/MIDI timing"
+        },
+        "reason": "Final sustained F#3/C#4/A4 bodies extend after the attack coverage endpoint.",
+        "timing_quality": "single-frame onset bracket; conservative glow-censored release bracket",
+        "channel": null,
+        "channel_reason": "Pitch and geometry reference only; source bar colors are documented visually but no MIDI channel is asserted."
+      }
+    }
+  ],
+  "snapshots": []
+}

@@ -50,7 +50,7 @@ The audit's original saved profiles use octave 3 (first pin MIDI36), while their
 
 ## Coverage limits
 
-This is a reusable benchmark foundation containing **12 selected single-reviewer sustained snapshots, three bounded Agra targets, and seven independently inspected bounded events from the first monophonic Synthesia phrase**. Phrase boundaries were inspected frame by frame from visual strike/key-fill transitions, with source PTS and BGR hashes; MIDI was used only to locate approximate inspection windows. Coverage remains narrow: the original F4/snapshot/phrase labels still lack independent second review, and it does not establish dense-chord/polyphonic coverage, extensive representative event annotations, held-out time intervals, unseen videos/styles, or adaptive release gates. The third video has no independent transcription reference. Source/INI/MIDI binaries and audit images remain external; provenance includes the artifact names and hashes.
+The original seed coverage comprised **12 selected single-reviewer sustained snapshots, three bounded Agra targets, and seven independently inspected bounded events from the first monophonic Synthesia phrase**. Those phrase boundaries were inspected frame by frame from visual strike/key-fill transitions, with source PTS and BGR hashes; MIDI was used only to locate approximate inspection windows. The original F4/snapshot/phrase labels still lack independent second review. Later sections describe the additional 13-event complete Agra phrase and the separate 50-event Agra and 56-event Lala complete windows, including their review limits. The latter passages supplied first-pass held-out evaluation and are now development/regression data after error analysis; they are not untouched validation for future tuning. Coverage remains narrow and does not establish whole-video accuracy, representative dense-polyphonic accuracy, unseen videos/styles, or adaptive release gates. The third video has no independent transcription reference. Source/INI/MIDI binaries and audit images remain external; provenance includes the artifact names and hashes.
 
 The added Agra Db5/Bb5 targets were reviewed independently against sequential source frames. Both attacks lie in frames 180..181. Db5 release retains the conservative union 184..187 of reviewer intervals 184..186 and 186..187; Bb5 release is 186..188. The fixture records exact source PTS, BGR hashes, contact-sheet/review hashes, and moderate release confidence. These are bounded visual labels with strike-glow uncertainty, not exact acoustic note releases. Earlier one-target Agra event scores describe the F4 target only; rerun reports for the expanded three-target set.
 
@@ -67,3 +67,27 @@ Labels came from sequential source images, keyboard/bar pitch labels and visual 
 Glow-obscured edges retain visual uncertainty. F4 release combines the earlier frames 85..87 and phrase-review frames 84..86 into the conservative union **84..87**, approximately 100.207 ms wide. Other intervals span one or two source steps. The narrower F4 onset 79..80 lies within the earlier 79..81 interval. The old reference is unchanged. **F4 appears in both Agra datasets; do not naively aggregate their event counts or F1 scores.** Report each dataset separately or explicitly deduplicate that event.
 
 This adds 2.05 seconds of complete-window coverage; it does not establish whole-video, broad polyphonic, held-out-style, acoustic-release or adaptive-promotion accuracy. Channels are unlabelled. Raw timing benchmarks should disable minimum-duration padding, snapping and start alignment in an explicit experimental profile; ordinary exported MIDI policies are a separate measurement.
+
+## Accepted separated-window references
+
+These two additional fixtures preserve the accepted Stage 4 source-only annotations byte-for-byte, including their original provenance and historical held-out descriptions:
+
+| Explicit reference | Complete all-pitch onset window | Events | Distinct pitches | Window length |
+|---|---|---:|---:|---:|
+| `agra_heldout_reference.json` | [8.05, 15.90] seconds | 50 | 20 | 7.85 seconds |
+| `lala_heldout_reference.json` | [39.98, 48.0] seconds | 56 | 22 | 8.02 seconds |
+
+The 106 events were frozen before the first held-out predictions and scores. They were separate passages within the same videos, with source-first inventories, independent corroborating review after reading the proposals, and root review of selected source panels. The independent review was not blind annotation; root did not independently inventory every event. Subsequent error analysis and future tuning make these windows **development/regression data**. Future tuned results on them must not be described as untouched held-out validation or evidence of unseen-video/style accuracy. The filenames and embedded historical acceptance text are preserved to retain provenance.
+
+Both windows count extra attacks at **any MIDI pitch** as false positives and retain full releases after the onset-window end: Agra through approximately 16.006413 seconds and Lala through 49.716 seconds. Agra's end is deliberately 15.90 rather than 16.0 because the next attack's exact membership is visually ambiguous. Lala's 39.98 start extends the requested 40.0 start into a source-verified gap to retain the scorer's 50 ms onset margin, without adding attacks. Carry-in bodies and later attacks remain excluded. These passages do not overlap the earlier complete-window references; the earlier F4 duplication warning still applies to the two older Agra references.
+
+The files bind the frozen source identity, actual decoded-frame PTS and raw BGR endpoint hashes, candidate references, independent source/provenance checks, and independent/root review artifact hashes. They preserve source-dependent metadata shapes rather than normalizing or narrowing accepted intervals. Media, panels and review artifacts remain external; normal CI checks the embedded identities and consistency without decoding media or asserting that external files are present. Agra has 101 unique endpoint frames, Lala 87. Agra timing remains moderate confidence; Lala release brackets retain approximately 100–134 ms of glow uncertainty. No exact acoustic release, pedal or MIDI channel truth is asserted.
+
+Default case references remain the original seed files. Select these references explicitly, for example:
+
+```powershell
+.\.venv\Scripts\python.exe tools/benchmark_detection.py --case agra --mode legacy --octave 2 --reference video2midi/tests/fixtures/detection/agra_heldout_reference.json --output-dir "$env:TEMP\agra-separated-window-legacy"
+.\.venv\Scripts\python.exe tools/benchmark_detection.py --case lala --mode legacy --octave 2 --reference video2midi/tests/fixtures/detection/lala_heldout_reference.json --output-dir "$env:TEMP\lala-separated-window-legacy"
+```
+
+Use a new output destination on each run and explicit experimental settings for raw timing comparisons as described above. Fixture preservation does not change recognition behavior or promote the adaptive engine. Reserved source-review and independent-review material remains separate future untuned validation data and is outside this fixture integration.
