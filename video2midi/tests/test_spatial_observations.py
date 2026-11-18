@@ -187,6 +187,35 @@ def test_dark_background_between_close_bright_bars_does_not_bridge_their_masks()
     assert len(result.candidates) == 2
 
 
+@pytest.mark.parametrize('rgb', [(230, 80, 40), (8, 8, 8)])
+def test_adjacent_same_colored_bodies_preserve_their_separating_gap(rgb):
+    image = background(base=100)
+    for bounds in [(88, 28, 15, 75), (105, 28, 9, 75)]:
+        bar(image, bounds, rgb)
+    candidates = detector().observe(image).candidates
+    assert [(item.key_index, item.x, item.width) for item in candidates] == [(5, 88, 15), (6, 105, 9)]
+
+
+@pytest.mark.parametrize('dark_bar', [None, False, True])
+def test_grid_line_beside_gap_does_not_make_a_dark_note(dark_bar):
+    image = background(base=48)
+    image[:, 107:109] = 86
+    rounded_bar(image, (84, 0, 23, 114), (255, 177, 69))
+    rounded_bar(image, (60, 116, 23, 90), (255, 177, 69))
+    rounded_bar(image, (126, 116, 14, 90), (255, 118, 36))
+    if dark_bar is not None:
+        bar(image, (84, 116, 22, 90), (8, 8, 8), hollow=dark_bar)
+    result = detector().observe(image)
+    lower = at(result, 5, (96, 140))
+    if dark_bar is None:
+        assert lower == []
+    else:
+        assert len(lower) == 1
+        assert lower[0].rgb == (8, 8, 8)
+        assert lower[0].bottom_clipped
+    assert len(result.candidates) == (3 if dark_bar is None else 4)
+
+
 def test_multiple_upcoming_bars_in_one_lane_and_touching_adjacent_colors_stay_distinct():
     image = background()
     bar(image, (87, 20, 18, 40), (50, 170, 220))
@@ -213,6 +242,25 @@ def test_distinct_overlapping_neighbor_keeps_the_visible_enclosing_bar(height, r
     assert (second[0].x, second[0].y, second[0].width, second[0].height) == (103, 48, 11, height)
     assert second[0].rgb == rgb
     assert len(result.candidates) == 2
+
+
+@pytest.mark.parametrize('channels', [(0, 1, 2), (1, 2, 0), (2, 0, 1)])
+def test_overlapping_colored_bars_with_shared_bright_channel_keep_separate_lanes(channels):
+    image = background(base=48)
+    backing, foreground = (
+        tuple(rgb[channel] for channel in channels) for rgb in ((255, 177, 69), (255, 118, 36))
+    )
+    rounded_bar(image, (97, 0, 22, 143), backing)
+    rounded_bar(image, (90, 48, 12, 95), foreground)
+    image = cv2.GaussianBlur(image, (0, 0), 1.1)
+    result = detector().observe(image)
+    nearest = at(result, 5, (96, 85))
+    next_lane = at(result, 6, (108, 30))
+    assert len(result.candidates) == 2
+    assert len(nearest) == len(next_lane) == 1
+    assert (nearest[0].y, nearest[0].height) == pytest.approx((48, 95), abs=2)
+    assert nearest[0].rgb == foreground
+    assert not nearest[0].top_clipped and next_lane[0].top_clipped
 
 
 @pytest.mark.parametrize('hollow', [False, True])
@@ -319,3 +367,62 @@ def test_boundary_rim_support_does_not_join_neighboring_outline_chord():
     assert len(at(result, 5, (96, 90))) == 1
     assert len(at(result, 7, (120, 90))) == 1
     assert len(result.candidates) == 2
+
+@pytest.mark.parametrize('colors', [((230,170,70),(230,90,30)), ((190,190,190),(70,120,200))])
+def test_staggered_neighbor_does_not_join_two_same_lane_attacks(colors):
+    image=background()
+    rounded_bar(image,(87,25,18,38),colors[0])
+    rounded_bar(image,(87,106,18,38),colors[0])
+    rounded_bar(image,(101,64,11,41),colors[1])
+    image=cv2.GaussianBlur(image,(0,0),1.1)
+    result=detector().observe(image)
+    first=at(result,5,(96,40));last=at(result,5,(96,125));middle=at(result,6,(108,80))
+    assert len(first)==len(last)==len(middle)==1
+    assert first[0] is not last[0]
+    assert (first[0].y,first[0].height,last[0].y,last[0].height)==pytest.approx((25,38,106,38),abs=2)
+    assert len(result.candidates)==3
+
+
+def test_narrow_entry_does_not_take_its_wider_neighbors_leading_edge():
+    image = background(base=48)
+    rounded_bar(image, (89, 0, 14, 106), (255, 118, 36))
+    rounded_bar(image, (96, 107, 24, 31), (255, 177, 69))
+    image = cv2.GaussianBlur(image, (0, 0), .8)
+    result = detector().observe(image)
+    upper = at(result, 5, (96, 50))
+    lower = at(result, 6, (108, 120))
+    assert len(upper) == len(lower) == 1
+    assert upper[0].top_clipped
+    assert upper[0].y + upper[0].height == pytest.approx(106, abs=2)
+    assert not lower[0].top_clipped
+    assert lower[0].y == pytest.approx(107, abs=2)
+    assert len(result.candidates) == 2
+
+
+@pytest.mark.parametrize('hollow',[False,True])
+def test_staggered_chromatic_bodies_keep_independent_caps_and_roi_censoring(hollow):
+    image=background()
+    bar(image,(87,63,18,66),(220,170,60),hollow=hollow)
+    bar(image,(101,0,11,59),(220,90,30),hollow=hollow)
+    image=cv2.GaussianBlur(image,(0,0),1.1)
+    result=detector().observe(image)
+    low=at(result,5,(96,85));high=at(result,6,(108,30))
+    assert len(low)==len(high)==1
+    assert (low[0].y,low[0].height)==pytest.approx((63,66),abs=2)
+    assert not low[0].top_clipped
+    assert high[0].top_clipped
+    assert len(result.candidates)==2
+
+
+@pytest.mark.parametrize('hollow',[False,True])
+def test_enclosing_bar_with_two_background_holes_and_a_label_stays_one_object(hollow):
+    image=background()
+    bar(image,(82,25,29,130),(50,170,220),hollow=hollow)
+    if not hollow:
+        cv2.rectangle(image,(88,48),(104,63),(30,30,30),-1)
+        cv2.rectangle(image,(88,108),(104,123),(30,30,30),-1)
+    cv2.putText(image,'D',(97,91),cv2.FONT_HERSHEY_SIMPLEX,.5,(240,240,240),2)
+    result=detector().observe(image)
+    assert len(result.candidates)==1
+    found=at(result,5,(96,35))[0]
+    assert (found.y,found.height)==pytest.approx((25,130),abs=2)

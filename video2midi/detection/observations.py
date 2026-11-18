@@ -97,26 +97,69 @@ class SpatialBarDetector:
 		# levels can leave a strong hollow rim hidden inside an oversized bloom.
 		levels = sorted({threshold, *(base_threshold * 2**power for power in range(5)
 										 if threshold <= base_threshold * 2**power <= 255)})
-		for plane in planes:
-			for level in levels:
-				mask = (plane >= level).astype(np.uint8) * 255
-				union |= mask
-				# Closing only censored contour ends restores a hollow bar's envelope.
-				# Interior pixels/edges are never filled or joined across real gaps.
-				contour_mask = self._censored_rims(mask)
-				contours, _ = cv2.findContours(contour_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-				for contour in contours:
-					x, y, width, height = cv2.boundingRect(contour)
-					if width < max(3, .24 * self._minimum_spacing) or height < max(4, .18 * self._minimum_spacing):
-						continue
-					key = (contour.tobytes(), mask[y:y+height, x:x+width].tobytes())
-					if key not in candidate_cache:
-						candidate_cache[key] = self._candidate(crop, contrast, mask, contour, threshold)
-					evidence = candidate_cache[key]
-					if evidence is not None:
-						candidate, shape = evidence
-						proposals.append(candidate)
-						shape_support[candidate] = shape
+
+		def measure(source_planes, neighbors=()):
+			for plane in source_planes:
+				for level in levels:
+					mask = (plane >= level).astype(np.uint8) * 255
+					union[:] |= mask
+					# Only censored contour ends receive caps for outline geometry.
+					contour_mask = self._censored_rims(mask)
+					contours, _ = cv2.findContours(contour_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+					for contour in contours:
+						x, y, width, height = cv2.boundingRect(contour)
+						if width < max(3, .24 * self._minimum_spacing) or height < max(4, .18 * self._minimum_spacing):
+							continue
+						if neighbors and not any(
+								n.x < x+width+region.left and x+region.left < n.x+n.width
+								and n.y < y+height+region.top and y+region.top < n.y+n.height
+								for n in neighbors):
+							continue
+						key = (contour.tobytes(), mask[y:y+height, x:x+width].tobytes())
+						if key not in candidate_cache:
+							candidate_cache[key] = self._candidate(crop, contrast, mask, contour, threshold)
+						if candidate_cache[key] is not None:
+							yield candidate_cache[key]
+
+		for candidate, shape in measure(planes):
+			proposals.append(candidate)
+			shape_support[candidate] = shape
+		selected = self._select(proposals, shape_support, threshold)
+		# A shared bright RGB channel can merge differently colored neighbors
+		# across two pins. Channel differences recover the obscured boundary.
+		pins = region.pin_x
+		wide = [item for item in selected if bisect_left(pins, item.x+item.width) - bisect_left(pins, item.x) >= 2]
+		if wide:
+			blue, green, red = cv2.split(crop)
+			chromatic = []
+			for axis in (cv2.absdiff(red, green), cv2.absdiff(red, blue), cv2.absdiff(green, blue)):
+				plane = cv2.subtract(axis, cv2.morphologyEx(axis, cv2.MORPH_OPEN, kernel))
+				if plane.max() >= threshold and not any(np.array_equal(plane, other) for other in chromatic):
+					chromatic.append(plane)
+			extras = {item: shape for item, shape in measure(chromatic, wide)
+					  if item.width <= self._maximum_width[item.key_index] and shape.parallel_edges >= .75}
+			for item, shape in extras.items():
+				shape_support.setdefault(item, shape)
+			for item in sorted(extras, key=lambda proposal: proposal.confidence, reverse=True):
+				if not any(_overlap(item, neighbor) > .5
+						   and _independent_neighbor(item, neighbor, shape_support, threshold) for neighbor in wide):
+					continue
+				duplicates = [other for other in selected if _duplicates(item, other, shape_support, threshold)]
+				# Preserve resolved RGB bodies. A small interior fragment can give
+				# way to an independently resolved body with the same appearance.
+				if any(other.key_index != item.key_index or other.width > item.width*.8
+					   or other.height > item.height*.5 or _overlap(item, other) < .9
+					   or max(abs(a-b) for a, b in zip(item.rgb, other.rgb)) >= threshold
+					   for other in duplicates):
+					continue
+				selected = [other for other in selected if other not in duplicates]
+				selected.append(item)
+		selected.sort(key=lambda item: (item.key_index, item.y, item.x))
+		if diagnostics:
+			union.flags.writeable = False
+		return ObservationResult(tuple(selected), timestamp, union if diagnostics else None)
+
+	def _select(self, proposals, shape_support, threshold):
 		# Different channels/levels frequently propose the exact same geometry.
 		# Keep its strongest evidence before the geometric containment comparison.
 		unique = {}
@@ -134,7 +177,8 @@ class SpatialBarDetector:
 			and _independent_neighbor(item, other, shape_support, threshold) for other in proposals)]
 		selected = []
 		# A low-threshold halo/union must not suppress two separately visible colors.
-		proposals = [item for item in proposals if not _contains_distinct_bars(item, proposals)]
+		proposals = [item for item in proposals if not _contains_distinct_bars(item, proposals)
+					 and not _contains_staggered_bars(item, proposals, shape_support, threshold)]
 		# Once an enclosing bar is resolved, its hollow center is not another note.
 		proposals = [item for item in proposals if not any(
 			other.key_index == item.key_index and other.width > item.width * 1.15
@@ -143,10 +187,7 @@ class SpatialBarDetector:
 		for candidate in sorted(proposals, key=lambda item: item.confidence, reverse=True):
 			if not any(_duplicates(candidate, other, shape_support, threshold) for other in selected):
 				selected.append(candidate)
-		selected.sort(key=lambda item: (item.key_index, item.y, item.x))
-		if diagnostics:
-			union.flags.writeable = False
-		return ObservationResult(tuple(selected), timestamp, union if diagnostics else None)
+		return selected
 
 	def _censored_rims(self, mask):
 		"""Cap supported paired sides at the ROI border for contour geometry only.
@@ -237,15 +278,32 @@ class SpatialBarDetector:
 			return None
 		strength = contrast[y:y+height, x:x+width]
 		foreground = patch & (strength >= threshold)
+		if not foreground.any():
+			return None
 		appearance = np.median(crop[y:y+height, x:x+width][foreground], axis=0)
 		# Morphological closing also marks empty valleys between neighboring bars.
 		# Require appearance contrast against a wider local backdrop, not just the
 		# two immediate neighboring surfaces that happen to enclose that valley.
 		radius = max(2, int(round(1.5 * spacing)))
 		context = np.concatenate((crop[y:y+height, max(0, x-radius):max(0, x-radius//2)].reshape(-1, 3),
-								  crop[y:y+height, min(crop.shape[1], x+width+radius//2):min(crop.shape[1], x+width+radius)].reshape(-1, 3)))
+								  crop[y:y+height, x+width+radius//2:x+width+radius].reshape(-1, 3)))
 		if context.size and np.max(np.abs(appearance - np.median(context, axis=0))) < threshold * .65:
 			return None
+		# A thin guide line can supply a gradient even where the same backdrop
+		# continues across it. Confirm that continuation on one side at two scales.
+		left, right = x-edge_distance, x+width+edge_distance
+		for exterior in (crop[y:y+height, max(0, left-2*edge_band):left],
+						 crop[y:y+height, right:right+2*edge_band]):
+			if exterior.shape[1] == 2*edge_band and all(
+					np.max(np.abs(appearance - np.median(strip, axis=(0, 1)))) < threshold*.35
+					for strip in (exterior[:, :edge_band], exterior[:, edge_band:])):
+				# The near strips may both lie on a nearby same-colored body.
+				# Corroborate ambient color across the surrounding lanes and caps.
+				backdrop = crop[max(0, y-radius):y+height+radius:edge_distance,
+								max(0, x-2*radius):x+width+2*radius:edge_distance]
+				if np.max(np.abs(appearance - np.median(backdrop, axis=(0, 1)))) < threshold*.35:
+					return None
+				break
 		if width > height:
 			# Short wide bars can resolve through horizontal caps while rounded corners
 			# occupy much of their vertical sides. Keep the cap tolerance source-scaled.
@@ -334,3 +392,27 @@ def _contains_distinct_bars(parent, proposals):
 			   for first in best):
 			return True
 	return False
+
+
+def _contains_staggered_bars(parent, proposals, shape_support, threshold):
+	# Diagonally touching chromatic bars can form one tall contour. Resolve its
+	# independently shaped, differently colored parts before hollow-center NMS.
+	children = []
+	for item in proposals:
+		if item == parent:
+			continue
+		left, right = max(parent.x, item.x), min(parent.x+parent.width, item.x+item.width)
+		top, bottom = max(parent.y, item.y), min(parent.y+parent.height, item.y+item.height)
+		# The wider part may overlap only one side of the narrower envelope.
+		if right-left+1 >= min(parent.width, item.width)*.5 and bottom-top >= item.height*.8:
+			children.append((item, top, bottom))
+	spans = set()
+	for index, (first, first_top, first_bottom) in enumerate(children):
+		for second, second_top, second_bottom in children[index+1:]:
+			if (first.y+first.height <= second.y or second.y+second.height <= first.y) and _independent_neighbor(first, second, shape_support, threshold):
+				spans.update(((first_top, first_bottom), (second_top, second_bottom)))
+	covered, end = 0, parent.y
+	for top, bottom in sorted(spans):
+		covered += max(0, bottom-max(top, end))
+		end = max(end, bottom)
+	return covered >= parent.height*.8

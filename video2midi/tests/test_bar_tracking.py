@@ -257,3 +257,99 @@ def test_motion_can_resume_after_exposed_edge_rejected_old_fit(onset, duration, 
     notes.extend(subject.finish(2.8))
     assert len(notes) == 1
     assert_note(notes[0], 0, *expected, tolerance=.04)
+
+@pytest.mark.parametrize('speed', [90., 300.])
+def test_top_entry_identity_cannot_steal_distant_bottom_censored_object(speed):
+    subject = tracker()
+    for frame in range(5):
+        end = 30+speed*frame/30
+        update(subject, frame/30, [BarObservation(0,31,10,18,end-10,(60,190,220),.95,True,False)])
+    # For 300px/s use the next sample before its predicted edge enters the ROI;
+    # the other exposed tail lies far below that prediction in either case.
+    time = 5/30
+    tail = BarObservation(0,31,105,18,5,(60,190,220),.95,False,True)
+    assert subject._cost(subject._tracks[0], tail, time) is None
+
+
+def test_unfitted_entry_identity_cannot_jump_to_exit_with_no_shared_exposed_edge():
+    subject = tracker()
+    update(subject,0.,[BarObservation(0,31,10,18,15,(60,190,220),.95,True,False)])
+    tail = BarObservation(0,31,95,18,15,(60,190,220),.95,False,True)
+    assert subject._cost(subject._tracks[0],tail,1/30) is None
+
+
+@pytest.mark.parametrize('speed', [100.,250.,400.])
+def test_short_body_keeps_ownership_while_a_future_long_body_enters_same_lane(speed):
+    events=[dict(onset=.9,duration=.18,speed=speed),dict(onset=1.3,duration=.8,speed=speed)]
+    notes=run(tracker(),events,end=2.6)
+    assert len(notes)==2
+    assert_note(notes[0],0,.9,.18)
+    assert_note(notes[1],0,1.3,.8)
+
+
+def test_track_keeps_measured_attack_when_glow_censors_the_leading_edge_early():
+    subject, notes = tracker(), []
+    for frame in range(72):
+        time = frame / 30
+        candidate = bar(time)
+        if candidate is not None and .5 <= time < .8:
+            candidate = replace(candidate, height=REGION.bottom - candidate.y, bottom_clipped=True)
+        notes.extend(update(subject, time, [candidate]).notes)
+    notes.extend(subject.finish(2.4))
+    assert len(notes) == 1
+    assert_note(notes[0], 0, 1., .4)
+
+
+def test_full_band_composite_preserves_both_measured_same_lane_identities():
+    subject, notes = tracker(), []
+    events=[dict(onset=.9,duration=.18),dict(onset=1.5,duration=.8)]
+    for frame in range(84):
+        time=frame/30
+        values=[bar(time,**event) for event in events]
+        # A spatial envelope temporarily joins two bodies across the ROI.
+        if .7<=time<=.85:
+            values=[BarObservation(0,31,10,18,100,(60,190,220),.95,True,True)]
+        notes.extend(update(subject,time,values).notes)
+    notes.extend(subject.finish(2.8))
+    notes.sort(key=lambda n:n.start_sec)
+    assert len(notes)==2
+    assert_note(notes[0],0,.9,.18)
+    assert_note(notes[1],0,1.5,.8)
+
+
+@pytest.mark.parametrize('reverse', [False, True])
+def test_full_band_envelope_does_not_hide_exposed_motion_rejection(reverse):
+    subject, notes = tracker(), []
+    for frame in range(84):
+        time = frame / 30
+        geometry_time = min(time, .75)
+        if reverse and time > .75:
+            geometry_time = max(.45, .75 - (time - .75) / 2)
+        values = [bar(geometry_time)]
+        if .75 < time <= 1.4:
+            values.append(BarObservation(0, 31, 10, 18, 100, (60, 190, 220), .8, True, True))
+        notes.extend(update(subject, time, values).notes)
+    notes.extend(subject.finish(2.8))
+    assert notes == []
+
+
+@pytest.mark.parametrize(('stop', 'hidden_frames'), [(.7, range(22, 25)), (.85, ())])
+def test_stationary_body_keeps_ownership_when_a_full_band_envelope_overlaps(stop, hidden_frames):
+    subject, notes = tracker(), []
+    envelope = BarObservation(0, 31, 10, 18, 100, (60, 190, 220), .8, True, True)
+    for frame in range(84):
+        time = frame / 30
+        visible = bar(min(time, stop))
+        candidates = [visible]
+        if stop < time <= 1.45:
+            candidates = [envelope] if frame in hidden_frames else [visible, envelope]
+        notes.extend(update(subject, time, candidates).notes)
+    notes.extend(subject.finish(2.8))
+    assert notes == []
+
+
+def test_roi_tall_outline_can_lose_all_proposals_before_its_tail_enters_band():
+    notes=run(tracker(),[dict(onset=1.,duration=1.,speed=250.)],
+              drop=range(29,46),end=2.5)
+    assert len(notes)==1
+    assert_note(notes[0],0,1.,1.)

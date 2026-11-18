@@ -145,6 +145,7 @@ class _Track:
     missing_since: float | None = None
     exited: bool = False
     first_bottom_clipped: bool = False
+    covered: bool = False
 
     def edge(self, leading):
         own = self.leading.fit if leading else self.trailing.fit
@@ -211,12 +212,31 @@ class BarTracker:
         pairs = []
         for index, track in enumerate(self._tracks):
             for position, candidate in enumerate(candidates):
+                full_band = candidate.top_clipped and candidate.bottom_clipped
+                if full_band and self._occluded_by(track, candidate, time):
+                    pairs.append((2, 0., index, position))
+                    continue
                 cost = self._cost(track, candidate, time)
                 if cost is not None:
-                    pairs.append((cost, index, position))
+                    # An identity seeded by a full-band box has no measured
+                    # edge to claim a returning body ahead of its owner.
+                    unmeasured = track.last.top_clipped and track.last.bottom_clipped
+                    priority = 3 if full_band else int(unmeasured)
+                    pairs.append((priority, cost, index, position))
         matched_tracks, matched_candidates = set(), set()
-        for _, index, position in sorted(pairs):
-            if index not in matched_tracks and position not in matched_candidates:
+        for priority, _, index, position in sorted(pairs):
+            # Exposed measurements, including contradictory ones, reach the
+            # fitter first. A fully cropped envelope can then cover many paths.
+            if priority == 2:
+                matched_candidates.add(position)
+                if index not in matched_tracks:
+                    # Support visibility without replacing measured geometry
+                    # or advancing its timestamp, even across several frames.
+                    track = self._tracks[index]
+                    track.covered = True
+                    track.missing_since = None
+                    matched_tracks.add(index)
+            elif index not in matched_tracks and position not in matched_candidates:
                 self._observe(self._tracks[index], candidates[position], time)
                 matched_tracks.add(index)
                 matched_candidates.add(position)
@@ -300,11 +320,31 @@ class BarTracker:
         # Cropping an outline opens its contour: the sides can disappear from the
         # spatial proposals until its trailing cap returns. Retain that identity
         # only with a measured downward trajectory and an already censored bottom.
-        return (track.last.bottom_clipped and trailing is not None
-                and time <= min(trailing.time+_horizon(trailing),
-                                trailing.crossing(self.region.bottom)+.15))
+        if not (track.last.bottom_clipped or track.covered):
+            return False
+        if trailing is not None:
+            return time <= min(trailing.time+_horizon(trailing),
+                               trailing.crossing(self.region.bottom)+.15)
+        leading = track.edge(True)
+        return leading is not None and time <= leading.time+_horizon(leading)
+
+    def _occluded_by(self, track, candidate, time):
+        previous = track.last
+        if track.exited or previous.key_index != candidate.key_index:
+            return False
+        spacing = self._spacing[candidate.key_index]
+        if (min(previous.width, candidate.width)/max(previous.width, candidate.width) < .5
+                or abs(previous.x+previous.width/2-candidate.x-candidate.width/2) > spacing*.3):
+            return False
+        leading, trailing = track.edge(True), track.edge(False)
+        fit = leading or trailing
+        if fit is None or time > fit.time+_horizon(fit):
+            return False
+        return ((leading is None or leading.at(time) >= self.region.top)
+                and (trailing is None or trailing.at(time) <= self.region.bottom))
 
     def _observe(self, track, candidate, time):
+        track.covered = False
         spacing = self._spacing[candidate.key_index]
         track.leading.observe(time, None if candidate.bottom_clipped else candidate.y+candidate.height, spacing)
         track.trailing.observe(time, None if candidate.top_clipped else candidate.y, spacing)
@@ -351,7 +391,7 @@ class BarTracker:
             return None
         spacing = self._spacing[candidate.key_index]
         differences, deltas, steps, velocity, residual = [], [], [], 0., 0.
-        unfitted_edge = False
+        unfitted_edge = exposed_agreement = False
         for leading in (True, False):
             clipped = candidate.bottom_clipped if leading else candidate.top_clipped
             old_clipped = previous.bottom_clipped if leading else previous.top_clipped
@@ -359,13 +399,22 @@ class BarTracker:
             if fit is not None:
                 velocity = max(velocity, fit.speed)
                 residual = max(residual, fit.error)
-            if not clipped and not old_clipped:
+            if fit is not None or not old_clipped:
                 unfitted_edge |= fit is None
                 value = candidate.y+candidate.height if leading else candidate.y
-                expected = fit.at(time) if fit else previous.y+previous.height if leading else previous.y
-                differences.append(abs(value-expected))
-                deltas.append(value-expected)
-                steps.append(abs(value-(previous.y+previous.height if leading else previous.y)))
+                old = previous.y+previous.height if leading else previous.y
+                expected = fit.at(time) if fit else old
+                delta, step = value-expected, value-old
+                # A cropped edge is a one-sided measurement, not missing data:
+                # its true bottom is below the band, or its top above the band.
+                if clipped:
+                    violation = max if leading else min
+                    delta, step = violation(0., delta), violation(0., step)
+                differences.append(abs(delta))
+                deltas.append(delta)
+                steps.append(abs(step))
+                if not clipped and not old_clipped and fit is not None:
+                    exposed_agreement |= abs(delta) <= max(3., spacing*.15, 2*fit.error)
         tolerance = max(5., spacing*.4, velocity*(time-track.last_time+.06)*.75,
                         velocity*(time-track.last_time)+2*residual+spacing*.2)
         if previous.bottom_clipped and not candidate.bottom_clipped:
@@ -383,7 +432,10 @@ class BarTracker:
             tolerance = max(tolerance, spacing*1.5)
         # Nearby exposed measurements must reach the fitter even when they
         # contradict its forward prediction (a stop or reversal, not a dropout).
-        if differences and max(differences) > tolerance and max(steps) > tolerance:
+        # A nearby neighboring body or glow can reach the border first. A
+        # consistent exposed edge still measures this track's motion.
+        early_censor = exposed_agreement and (candidate.top_clipped or candidate.bottom_clipped)
+        if differences and max(differences) > tolerance and max(steps) > tolerance and not early_censor:
             return None
         center_delta = abs(previous.x+previous.width/2-candidate.x-candidate.width/2)
         if center_delta > spacing*.3:
