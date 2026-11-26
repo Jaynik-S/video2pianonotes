@@ -100,7 +100,7 @@ def load_reference(path):
         rows = data.get(name, [])
         if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
             raise ValueError(f'{name} must be a list of objects')
-    events = [ReferenceEvent(row['pitch'], row['onset'], row['offset'], row.get('channel')) for row in data.get('events', [])]
+    events = [ReferenceEvent(row['pitch'], row['onset'], row.get('offset'), row.get('channel')) for row in data.get('events', [])]
     snapshots = [ActivitySnapshot(row['time'], row['pitches'], row.get('decoded_frame', row.get('frame')))
                  for row in data.get('snapshots', [])]
     selection = data.get('event_selection')

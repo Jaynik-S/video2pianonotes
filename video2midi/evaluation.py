@@ -60,22 +60,24 @@ class NoteEvent:
 
 @dataclass(frozen=True)
 class ReferenceEvent:
-    """Independent pitch label with closed onset/offset uncertainty bounds."""
+    """Independent pitch label with closed onset and optional offset bounds."""
 
     pitch: int
     onset: tuple[float, float]
-    offset: tuple[float, float]
+    offset: tuple[float, float] | None = None
     channel: int | None = None
 
     def __post_init__(self):
         _integer(self.pitch, 'pitch', 127)
         _interval(self.onset, 'onset')
-        _interval(self.offset, 'offset')
+        if self.offset is not None:
+            _interval(self.offset, 'offset')
         _channel(self.channel)
-        if self.offset[1] <= self.onset[0]:
+        if self.offset is not None and self.offset[1] <= self.onset[0]:
             raise ValueError('onset/offset intervals must permit a positive-duration event')
         object.__setattr__(self, 'onset', tuple(self.onset))
-        object.__setattr__(self, 'offset', tuple(self.offset))
+        if self.offset is not None:
+            object.__setattr__(self, 'offset', tuple(self.offset))
 
 
 @dataclass(frozen=True)
@@ -208,46 +210,64 @@ def score_events(predictions, references, *, fps):
     references = _inputs(references, ReferenceEvent, 'references')
     tolerance = max(.05, 1. / fps)
     pairs = _matching(predictions, references, tolerance)
-    offset_pairs = _matching(predictions, references, tolerance, require_offset=True)
     matches, channel_correct, channel_count, missing_channels = [], 0, 0, 0
     for p, r in pairs:
         note, ref = predictions[p], references[r]
-        duration_bounds = _duration_bounds(ref)
-        offset_tolerance = _offset_tolerance(ref)
-        offset_error = _error(note.end, ref.offset)
-        matches.append({'prediction': p, 'reference': r, 'pitch': ref.pitch,
-                        'onset_error_seconds': _error(note.start, ref.onset),
-                        'offset_error_seconds': offset_error,
-                        'duration_error_seconds': _error(note.end - note.start, duration_bounds),
-                        'reference_duration_bounds_seconds': list(duration_bounds),
-                        'offset_tolerance_seconds': offset_tolerance,
-                        'offset_correct': abs(offset_error) <= offset_tolerance + 1e-12})
+        match = {'prediction': p, 'reference': r, 'pitch': ref.pitch,
+                 'onset_error_seconds': _error(note.start, ref.onset),
+                 'offset_error_seconds': None, 'duration_error_seconds': None,
+                 'reference_duration_bounds_seconds': None, 'offset_tolerance_seconds': None,
+                 'offset_correct': None}
+        if ref.offset is not None:
+            duration_bounds = _duration_bounds(ref)
+            offset_tolerance = _offset_tolerance(ref)
+            offset_error = _error(note.end, ref.offset)
+            match.update(offset_error_seconds=offset_error,
+                         duration_error_seconds=_error(note.end - note.start, duration_bounds),
+                         reference_duration_bounds_seconds=list(duration_bounds),
+                         offset_tolerance_seconds=offset_tolerance,
+                         offset_correct=abs(offset_error) <= offset_tolerance + 1e-12)
+        matches.append(match)
         if ref.channel is not None:
             channel_count += 1
             channel_correct += note.channel == ref.channel
             missing_channels += note.channel is None
     used_predictions = {p for p, _ in pairs}
     used_references = {r for _, r in pairs}
-    return {'onset': _metric(len(pairs), len(predictions), len(references)),
-            'offset': _metric(len(offset_pairs), len(predictions), len(references)),
-            'offset_matches': [{'prediction': p, 'reference': r} for p, r in offset_pairs],
-            'channel': {'correct': channel_correct, 'evaluated': channel_count, 'missing_predictions': missing_channels,
-                        'accuracy': channel_correct / channel_count if channel_count else None},
-            'matches': matches,
-            'unmatched_predictions': [i for i in range(len(predictions)) if i not in used_predictions],
-            'unmatched_references': [i for i in range(len(references)) if i not in used_references],
-            'onset_error_seconds': _distribution(row['onset_error_seconds'] for row in matches),
-            'offset_error_seconds': _distribution(row['offset_error_seconds'] for row in matches),
-            'duration_error_seconds': _distribution(row['duration_error_seconds'] for row in matches),
-            'onset_tolerance_seconds': tolerance,
-            'one_frame_onset': _metric(len(_matching(predictions, references, 1. / fps)), len(predictions), len(references)),
-            'repetitions': _repetitions(predictions, references),
-            'policy': {'pitch': 'Exact MIDI pitch; no transpose or time shift.',
-                       'matching': 'Maximum cardinality; input prediction order, nearest interval error then reference index; augmenting reassignment; not minimum total error.',
-                       'offset': 'Independent maximum-cardinality matching requiring both onset tolerance and offset within max(50ms, 20% midpoint feasible reference duration). Joint indices are offset_matches.',
-                       'timing_diagnostics': 'Timing errors and per-pair offset_correct flags describe the chosen onset matches; they do not determine independent joint offset F1.',
-                       'uncertainty': 'Zero boundary error inside labeled interval; signed nearest-bound error otherwise. Duration error uses feasible duration bounds [max(0, offset.lower-onset.upper), offset.upper-onset.lower]; their midpoint sets offset tolerance.',
-                       'empty': 'Both empty: precision/recall/F1=1; otherwise undefined denominators yield 0.'}}
+    result = {'onset': _metric(len(pairs), len(predictions), len(references)),
+              'offset': None, 'offset_matches': None,
+              'channel': {'correct': channel_correct, 'evaluated': channel_count, 'missing_predictions': missing_channels,
+                          'accuracy': channel_correct / channel_count if channel_count else None},
+              'matches': matches,
+              'unmatched_predictions': [i for i in range(len(predictions)) if i not in used_predictions],
+              'unmatched_references': [i for i in range(len(references)) if i not in used_references],
+              'onset_error_seconds': _distribution(row['onset_error_seconds'] for row in matches),
+              'offset_error_seconds': None, 'duration_error_seconds': None,
+              'onset_tolerance_seconds': tolerance,
+              'one_frame_onset': _metric(len(_matching(predictions, references, 1. / fps)), len(predictions), len(references)),
+              'repetitions': None,
+              'policy': {'pitch': 'Exact MIDI pitch; no transpose or time shift.',
+                         'matching': 'Maximum cardinality; input prediction order, nearest interval error then reference index; augmenting reassignment; not minimum total error.',
+                         'offset': 'Independent maximum-cardinality matching requiring both onset tolerance and offset within max(50ms, 20% midpoint feasible reference duration). Joint indices are offset_matches.',
+                         'timing_diagnostics': 'Timing errors and per-pair offset_correct flags describe the chosen onset matches; they do not determine independent joint offset F1.',
+                         'uncertainty': 'Zero boundary error inside labeled interval; signed nearest-bound error otherwise. Duration error uses feasible duration bounds [max(0, offset.lower-onset.upper), offset.upper-onset.lower]; their midpoint sets offset tolerance.',
+                         'empty': 'Both empty: precision/recall/F1=1; otherwise undefined denominators yield 0.'}}
+    unknown_offsets = sum(ref.offset is None for ref in references)
+    if unknown_offsets:
+        result['boundary_coverage'] = {'onset': len(references), 'offset_known': len(references) - unknown_offsets,
+                                       'offset_unknown': unknown_offsets}
+        result['policy']['offset'] = ('Aggregate joint offset scores and matches, offset and duration distributions, '
+                                      'and repetition diagnostics are unscored because at least one reference offset is unknown.')
+        result['policy']['timing_diagnostics'] = ('Timing errors describe the chosen onset matches. Per-match offset '
+                                                  'and duration diagnostics require a labeled offset.')
+    else:
+        offset_pairs = _matching(predictions, references, tolerance, require_offset=True)
+        result.update(offset=_metric(len(offset_pairs), len(predictions), len(references)),
+                      offset_matches=[{'prediction': p, 'reference': r} for p, r in offset_pairs],
+                      offset_error_seconds=_distribution(row['offset_error_seconds'] for row in matches),
+                      duration_error_seconds=_distribution(row['duration_error_seconds'] for row in matches),
+                      repetitions=_repetitions(predictions, references))
+    return result
 
 
 def score_snapshots(predictions, snapshots):

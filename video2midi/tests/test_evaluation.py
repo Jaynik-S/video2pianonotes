@@ -42,6 +42,58 @@ def test_matching_reassigns_to_achieve_maximum_cardinality():
     assert [(row['prediction'], row['reference']) for row in result['matches']] == [(0, 1), (1, 0)]
 
 
+def test_onset_only_scores_exact_pitch_attacks_independently_of_predicted_end_times():
+    references = [ReferenceEvent(60, [1., 1.01], channel=2), ReferenceEvent(62, (1.5, 1.5), None)]
+    notes = [NoteEvent(60, 1., 1.02, 2), NoteEvent(60, 1., 1.05, 2),
+             NoteEvent(74, 1.5, 1.7), NoteEvent(67, 2., 2.2)]
+    result = score_events(notes, references, fps=30)
+    assert result == score_events([NoteEvent(note.pitch, note.start, 20., note.channel) for note in notes],
+                                  references, fps=30)
+    assert result['onset'] == {'tp': 1, 'fp': 3, 'fn': 1, 'precision': .25, 'recall': .5, 'f1': 1 / 3}
+    assert result['one_frame_onset'] == result['onset']
+    assert result['unmatched_predictions'] == [1, 2, 3]
+    assert result['unmatched_references'] == [1]
+    assert result['channel'] == {'correct': 1, 'evaluated': 1, 'missing_predictions': 0, 'accuracy': 1.}
+    assert result['boundary_coverage'] == {'onset': 2, 'offset_known': 0, 'offset_unknown': 2}
+    for key in ('offset', 'offset_matches', 'offset_error_seconds', 'duration_error_seconds', 'repetitions'):
+        assert result[key] is None
+    assert result['matches'] == [{'prediction': 0, 'reference': 0, 'pitch': 60, 'onset_error_seconds': 0.,
+                                  'offset_error_seconds': None, 'duration_error_seconds': None,
+                                  'reference_duration_bounds_seconds': None, 'offset_tolerance_seconds': None,
+                                  'offset_correct': None}]
+    assert references[0].onset == (1., 1.01)
+    assert references[0].offset is None
+
+
+def test_mixed_bounds_keep_onset_reassignment_and_known_pair_diagnostics():
+    references = [ReferenceEvent(60, [1., 1.], [2., 2.]), ReferenceEvent(60, (1.07, 1.07), channel=1)]
+    notes = [NoteEvent(60, 1.03, 8.), NoteEvent(60, .96, 2., 9)]
+    result = score_events(notes, references, fps=30)
+    assert result['onset']['tp'] == 2
+    assert result['one_frame_onset']['tp'] == 1
+    assert result['boundary_coverage'] == {'onset': 2, 'offset_known': 1, 'offset_unknown': 1}
+    assert result['channel'] == {'correct': 0, 'evaluated': 1, 'missing_predictions': 1, 'accuracy': 0.}
+    unknown, known = result['matches']
+    assert (unknown['prediction'], unknown['reference']) == (0, 1)
+    assert (known['prediction'], known['reference']) == (1, 0)
+    assert unknown['offset_correct'] is None
+    assert known['offset_correct'] is True
+    assert known['offset_error_seconds'] == 0.
+    assert known['duration_error_seconds'] == pytest.approx(.04)
+    assert known['reference_duration_bounds_seconds'] == [1., 1.]
+    assert known['offset_tolerance_seconds'] == .2
+    assert references[0].offset == (2., 2.)
+    for key in ('offset', 'offset_matches', 'offset_error_seconds', 'duration_error_seconds', 'repetitions'):
+        assert result[key] is None
+
+
+def test_unmatched_unknown_offset_still_disables_aggregate_release_scoring():
+    result = score_events([NoteEvent(60, 1., 2.)], [ref(), ReferenceEvent(62, (1., 1.))], fps=30)
+    assert result['onset']['fn'] == 1
+    assert result['matches'][0]['offset_correct'] is True
+    assert result['offset'] is None
+
+
 def test_joint_offset_matching_accepts_identical_events_despite_onset_ties():
     notes = [NoteEvent(60, 1., 2.), NoteEvent(60, 1., 4.)]
     references = [ref(end=2.), ref(end=4.)]
@@ -148,6 +200,11 @@ def test_missing_prediction_channel_does_not_reduce_onset_score():
     lambda: NoteEvent(60, math.nan, 1.), lambda: NoteEvent(60, 0., math.inf),
     lambda: NoteEvent(60, 0., 1., 16), lambda: ReferenceEvent(60, (2., 1.), (3., 4.)),
     lambda: ReferenceEvent(60, (1., 3.), (0., .5)),
+    lambda: ReferenceEvent(60, None, None), lambda: ReferenceEvent(60, (math.nan, 1.), None),
+    lambda: ReferenceEvent(60, (1., math.inf), None), lambda: ReferenceEvent(60, (2., 1.), None),
+    lambda: ReferenceEvent(60, (1., 1.), []), lambda: ReferenceEvent(60, (1., 1.), False),
+    lambda: ReferenceEvent(60, (1., 1.), (2., math.inf)), lambda: ReferenceEvent(60, (1., 1.), (3., 2.)),
+    lambda: ReferenceEvent(128, (1., 1.), None), lambda: ReferenceEvent(60, (1., 1.), None, 16),
     lambda: ActivitySnapshot(-1., (60,)), lambda: ActivitySnapshot(1., (60, 60)),
     lambda: ActivitySnapshot(1., (60,), frame=-1),
     lambda: score_events([], [], fps=0), lambda: score_events([], [], fps=math.nan),

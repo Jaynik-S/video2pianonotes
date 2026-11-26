@@ -1,5 +1,6 @@
 """Exercise benchmark I/O boundaries and real MIDI/video runner paths."""
 
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -57,6 +58,62 @@ def test_existing_midi_scores_and_records_provenance(inputs, tmp_path):
     assert not any(name.startswith('PySide6') for name in report['run']['loaded_gui_modules'])
 
 
+@pytest.mark.parametrize('second_offset', [None, [2.95, 3.05]], ids=['onset-only', 'mixed-bounds'])
+def test_existing_midi_scores_partial_references(inputs, tmp_path, second_offset):
+    prediction, reference = inputs
+    data = mido.MidiFile()
+    data.tracks.append(mido.MidiTrack([
+        mido.Message('note_on', note=60, velocity=100, channel=2, time=960),
+        mido.Message('note_off', note=60, channel=2, time=480),
+        mido.Message('note_on', note=62, velocity=100, channel=3, time=480),
+        mido.Message('note_on', note=72, velocity=100),
+        mido.Message('note_off', note=72, time=960),
+        mido.Message('note_off', note=62, channel=3),
+    ]))
+    data.save(prediction)
+    selection = {'kind': 'complete_windows', 'windows': [{'onset_window': [.9, 2.6]}]}
+    reference.write_text(json.dumps({
+        'fps': 30, 'pitch_origin': {'first_pin_midi': 24}, 'coverage': 'Synthetic all-pitch attacks.',
+        'event_selection': selection, 'provenance': {'source': 'Synthetic'},
+        'events': [{'pitch': 60, 'onset': [1., 1.01], 'channel': 2},
+                   {'pitch': 62, 'onset': [1.96, 1.97], 'offset': second_offset},
+                   {'pitch': 64, 'onset': [2.5, 2.5], 'offset': None}],
+    }))
+    original_inputs = {path: path.read_bytes() for path in (prediction, reference)}
+    output = tmp_path / 'results'
+    result = run('--predicted-midi', prediction, '--reference', reference, '--output-dir', output)
+    assert result.returncode == 0, result.stderr
+    assert set(output.iterdir()) == {output / 'report.json'}
+    report = json.loads((output / 'report.json').read_text())
+    events = report['events']
+    assert events['onset'] == {'tp': 2, 'fp': 1, 'fn': 1, 'precision': 2 / 3, 'recall': 2 / 3, 'f1': 2 / 3}
+    assert events['one_frame_onset'] == events['onset']
+    assert [row['onset_error_seconds'] for row in events['matches']] == pytest.approx([0., .03])
+    assert events['onset_error_seconds']['absolute_max'] == pytest.approx(.03)
+    assert events['unmatched_predictions'] == [2]
+    assert events['unmatched_references'] == [2]
+    for key in ('offset', 'offset_matches', 'offset_error_seconds', 'duration_error_seconds', 'repetitions'):
+        assert events[key] is None
+    known_count = int(second_offset is not None)
+    assert events['boundary_coverage'] == {'onset': 3, 'offset_known': known_count, 'offset_unknown': 3 - known_count}
+    assert 'unknown' in events['policy']['offset'] and 'unscored' in events['policy']['offset'].lower()
+    assert events['matches'][0]['offset_error_seconds'] is None
+    assert events['matches'][1]['offset_error_seconds'] == (0. if known_count else None)
+    assert report['coverage']['provenance'] == {'source': 'Synthetic'}
+    assert report['coverage']['event_selection'] == selection
+    assert report['coverage']['included_prediction_indices'] == [0, 1, 2]
+    assert report['coverage']['pitch_origin_contract']['profile_first_pin_midi'] is None
+    assert report['run']['operation'] == 'score-existing-midi'
+    assert report['run']['prediction_events_sha256'] == hashlib.sha256(
+        b'[[60,1.0,1.5,2],[62,2.0,3.0,3],[72,2.0,3.0,0]]').hexdigest()
+    assert report['run']['generated_outputs'] == []
+    for role, path in [('prediction', prediction), ('reference', reference)]:
+        before = original_inputs[path]
+        assert path.read_bytes() == before
+        assert report['run'][role] == {'path': str(path.resolve()), 'sha256': hashlib.sha256(before).hexdigest(),
+                                       'bytes': len(before)}
+
+
 def test_existing_report_is_never_overwritten(inputs, tmp_path):
     assert SCRIPT.is_file(), 'The reusable benchmark CLI is missing'
     prediction, reference = inputs
@@ -78,14 +135,20 @@ def test_existing_empty_output_directory_is_rejected(inputs, tmp_path):
     assert list(output.iterdir()) == []
 
 
-def test_output_input_collision_fails_before_write(tmp_path, inputs):
+@pytest.mark.parametrize('onset_only', [False, True])
+def test_output_input_collision_fails_before_write(tmp_path, inputs, onset_only):
     assert SCRIPT.is_file(), 'The reusable benchmark CLI is missing'
     prediction, reference = inputs
+    if onset_only:
+        data = json.loads(reference.read_text())
+        data['events'][0]['offset'] = None
+        reference.write_text(json.dumps(data))
     collision = tmp_path / 'report.json'
     collision.write_bytes(prediction.read_bytes())
     before = collision.read_bytes()
     result = run('--predicted-midi', collision, '--reference', reference, '--output-dir', tmp_path)
     assert result.returncode != 0
+    assert 'collides with input/reference' in result.stderr
     assert collision.read_bytes() == before
 
 
