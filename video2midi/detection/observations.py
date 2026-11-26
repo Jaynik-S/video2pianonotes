@@ -154,10 +154,178 @@ class SpatialBarDetector:
 					continue
 				selected = [other for other in selected if other not in duplicates]
 				selected.append(item)
+		selected = [item for item in selected if not self._borrowed_cap(frame, item, selected, threshold)]
+		selected = self._occluded_bodies(frame, selected, threshold)
 		selected.sort(key=lambda item: (item.key_index, item.y, item.x))
 		if diagnostics:
 			union.flags.writeable = False
 		return ObservationResult(tuple(selected), timestamp, union if diagnostics else None)
+
+	def _borrowed_cap(self, frame, item, neighbors, threshold):
+		"""Check the exposed part of a wider cap beside a resolved narrow body."""
+		caps = [y for y, clipped in ((item.y, item.top_clipped),
+				(item.y+item.height, item.bottom_clipped)) if not clipped]
+		if not caps:
+			return False
+		radius = max(2, round(self._maximum_width[item.key_index]*.1))
+		# A closing can also fill the whole valley between two flanking bars.
+		# Both sides and both ends of that valley coincide with their outlines.
+		flanks = [c for c in neighbors if c.key_index != item.key_index
+				  and abs(c.y-item.y) <= radius and abs(c.y+c.height-item.y-item.height) <= radius]
+		if (any(abs(c.x+c.width-item.x) <= radius for c in flanks)
+				and any(abs(c.x-item.x-item.width) <= radius for c in flanks)
+				and self._flat_caps(frame, caps, radius, item.x, item.x+item.width, threshold)):
+			return True
+		for other in neighbors:
+			if (item.key_index == other.key_index or other.width > item.width*.75
+					or other.height < item.height*.65 or _overlap(item, other) < .75):
+				continue
+			# Inspect columns the narrower body cannot explain. A genuine hollow
+			# rim has a cap transition here too. One visible cap is sufficient.
+			left, right = item.x, item.x+item.width
+			if other.x+other.width/2 < left+item.width/2:
+				left = max(left, other.x+other.width)
+			else:
+				right = min(right, other.x)
+			if right-left < item.width*.25:
+				continue
+			if self._flat_caps(frame, caps, radius, left, right, threshold):
+				return True
+		return False
+
+	def _flat_caps(self, frame, caps, radius, left, right, threshold):
+		inset = max(1, (right-left)//4)
+		for y in caps:
+			strip = frame[max(self.region.top, y-radius):min(self.region.bottom, y+radius+1),
+						  left+inset:right-inset]
+			if not strip.size or np.median(np.ptp(strip, axis=0).max(axis=1)) >= threshold*.5:
+				return False
+		return True
+
+	def _occluded_bodies(self, frame, selected, threshold):
+		"""Resolve a rear surface where it widens below an overlapping front cap."""
+		result = list(selected)
+		tolerance = max(12, round(1.5*threshold))
+		for front in sorted(selected, key=lambda item: (item.key_index, item.y, item.x)):
+			spacing = self.region.local_spacings[_nearest_pin(self.region.pin_x, front.x+front.width/2)]
+			if front.bottom_clipped or front.height < spacing*.75:
+				continue
+			band = max(2, round(spacing*.2))
+			for rear in self._rear_surfaces(frame, front, spacing, band, tolerance, threshold):
+				if any(c.key_index == rear.key_index and abs(c.y-rear.y) <= band
+					   and abs(c.y+c.height-rear.y-rear.height) <= band
+					   and c.width >= rear.width*.8 for c in result):
+					continue
+				result = [c for c in result if not _surface_fragment(frame, c, rear, front, spacing, tolerance)]
+				result.append(rear)
+		return result
+
+	def _rear_surfaces(self, frame, front, spacing, band, tolerance, threshold):
+		region = self.region
+		left = max(region.left, front.x-math.ceil(spacing))
+		right = min(region.right, front.x+front.width+math.ceil(spacing))
+		patch = frame[region.top:region.bottom, left:right]
+		color = np.asarray(front.rgb[::-1])
+		surface = cv2.inRange(patch, np.maximum(0, color-tolerance).astype(np.uint8),
+							  np.minimum(255, color+tolerance).astype(np.uint8))
+		_, labels, stats, _ = cv2.connectedComponentsWithStats(surface)
+		bounds = [tuple(map(int, row[:4])) for row in stats[1:]]
+		cap = front.y+front.height
+		for label, (x, y, width, height) in enumerate(bounds, 1):
+			if not .24*spacing <= width <= 1.3*spacing or height < spacing:
+				continue
+			ax, top = x+left, y+region.top
+			bottom = top+height
+			if x == 0 or x+width == patch.shape[1] or not front.y-band <= top < cap-band or bottom < cap+band:
+				continue
+			center = ax+width/2
+			key = region.key_indices[_nearest_pin(region.pin_x, center)]
+			if key == front.key_index:
+				continue
+			on_right = center > front.x+front.width/2
+			side = front.x+front.width if on_right else front.x
+			if not ax+1 < side < ax+width-1:
+				continue
+			component = labels[y:y+height, x:x+width] == label
+			# Near the front bar, only the outer strip of the rear is visible.
+			# The same connected pixels widen behind the front below its cap.
+			behind = slice(0, side-ax) if on_right else slice(side-ax, width)
+			over = component[max(0, front.y-top):cap-top-band, behind]
+			under = component[cap-top+band:, behind]
+			if (not over.size or not under.size or np.mean(over) > .25
+					or np.mean(under.any(axis=1)) < .6 or np.max(under.sum(axis=1)) < 2):
+				continue
+			tip = self._surface_tip(frame, labels, bounds, left, ax, width, top, bottom, spacing, band, threshold)
+			pixels = patch[y:y+height, x:x+width][component]
+			rgb = tuple(int(round(v)) for v in np.median(pixels, axis=0)[::-1])
+			# Only originally exposed color pixels determine this body's appearance.
+			confidence = float(component.any(axis=1).mean()+component.mean())/2
+			yield BarObservation(key, ax, top, width, tip-top, rgb, confidence,
+								 top == region.top, tip == region.bottom)
+
+	def _surface_tip(self, frame, labels, bounds, left, x, width, top, bottom, spacing, band, threshold):
+		# Text may interrupt the surface. Join aligned segments only across
+		# observed foreground. Empty space, including thin guides, separates repeats.
+		for label, (dx, dy, other_width, other_height) in enumerate(bounds, 1):
+			other_x, other_y = left+dx, self.region.top+dy
+			gap = other_y-bottom
+			if (not -band < gap <= spacing or other_height < band*.5
+					or abs(other_x-x) > band or abs(other_x+other_width-x-width) > band):
+				continue
+			component = labels[dy:dy+other_height, dx:dx+other_width] == label
+			independent_cap = (other_y+other_height == self.region.bottom
+							   or self._matching_caps(component))
+			if self._ink_between(frame, x, width, min(bottom, other_y), max(bottom+1, other_y),
+								 threshold, overlapping=gap <= 0, caps=(top, other_y+other_height),
+								 independent_cap=independent_cap):
+				return other_y+other_height
+		if (0 < self.region.bottom-bottom <= spacing
+				and self._ink_between(frame, x, width, bottom, self.region.bottom, threshold)):
+			return self.region.bottom
+		return bottom
+
+	def _matching_caps(self, component):
+		# Compare original surface occupancy with the opposite exposed cap.
+		# A cut through a rounded fill or open hollow sides lacks its closing shape.
+		depth = min(max(2, component.shape[1]//4), component.shape[0]//2)
+		if not depth:
+			return True
+		near = component[:depth].sum(axis=1)
+		far = component[-depth:][::-1].sum(axis=1)
+		return np.max(np.abs(near-far)) <= 2
+
+	def _ink_between(self, frame, x, width, top, bottom, threshold, *, overlapping=False, caps=(),
+					 independent_cap=False):
+		band = max(2, width//3)
+		inside = frame[top:bottom, x+width//4:x+width-width//4]
+		outside = np.concatenate((frame[top:bottom, max(self.region.left, x-2*band):max(self.region.left, x-band)],
+								  frame[top:bottom, x+width+band:min(self.region.right, x+width+2*band)]), axis=1)
+		if not inside.size or not outside.size:
+			return False
+		backdrop = np.median(outside, axis=1, keepdims=True)
+		contrast = np.max(np.abs(inside-backdrop), axis=2)
+		if not np.all(np.median(contrast, axis=1) > threshold):
+			return False
+		# A contrasting lane or material in the flanking lanes says nothing
+		# about ownership of the gap. Look for actual strokes between the two
+		# components: variation across the body and down its interior columns.
+		# Overlapping projections have no intervening row for the second test.
+		across = np.ptp(inside, axis=1).max(axis=1)
+		down = np.ptp(inside, axis=0).max(axis=1)
+		if np.max(across) >= 2*threshold and (overlapping or np.median(down) >= 2*threshold):
+			return True
+		if independent_cap:
+			return False
+		# A flat overprint has no internal strokes. Its material must end along
+		# the lane: a shaded gap instead reappears beyond an exposed body cap.
+		contexts = []
+		if caps:
+			for start, end in ((max(self.region.top, caps[0]-band), caps[0]),
+							   (caps[1], min(self.region.bottom, caps[1]+band))):
+				if end > start:
+					contexts.append(np.median(frame[start:end, x+width//4:x+width-width//4], axis=0))
+		return bool(contexts) and all(np.all(np.median(np.max(np.abs(inside-context), axis=2), axis=1)
+										 > threshold) for context in contexts)
 
 	def _select(self, proposals, shape_support, threshold):
 		# Different channels/levels frequently propose the exact same geometry.
@@ -315,6 +483,34 @@ class SpatialBarDetector:
 		return (BarObservation(region.key_indices[position], x + region.left, y + region.top,
 							  width, height, tuple(int(round(v)) for v in appearance[::-1]), confidence,
 							  y == 0, y + height == crop.shape[0]), _ShapeEvidence(fill, parallel_edges))
+
+
+def _surface_fragment(frame, child, rear, front, spacing, tolerance):
+	overlap = _overlap(rear, child)
+	if child == front or overlap < .25 or child.height > rear.height+spacing*.2:
+		return False
+	if child.key_index == rear.key_index and overlap > .7:
+		return True
+	if (child.y < front.y+front.height or child.y+child.height > rear.y+rear.height+spacing*.2
+			or child.height > spacing):
+		return False
+	# Short neighbors can be genuine filled or hollow bars. Their own color
+	# then describes a rectangle around all four sides, even with an empty center.
+	raw = frame[child.y:child.y+child.height, child.x:child.x+child.width].astype(np.int16)
+	# A vertical gradient changes its representative RGB on every row. A
+	# coherent interior that terminates at both sides still owns its rectangle.
+	row_color = np.median(raw, axis=1, keepdims=True)
+	uniform = np.mean(np.max(np.abs(raw-row_color), axis=2) <= tolerance, axis=1) >= .8
+	if 0 < child.x and child.x+child.width < frame.shape[1]:
+		outside = frame[child.y:child.y+child.height, (child.x-1, child.x+child.width)]
+		sides = np.all(np.max(np.abs(outside-row_color), axis=2) > tolerance, axis=1)
+		if np.mean(uniform & sides) >= .8:
+			return False
+	mask = np.max(np.abs(raw-np.asarray(child.rgb[::-1])), axis=2) <= tolerance
+	rim = max(1, round(min(child.width, child.height)*.12))
+	edges = (mask[:rim].any(axis=0), mask[-rim:].any(axis=0),
+			 mask[:, :rim].any(axis=1), mask[:, -rim:].any(axis=1))
+	return np.mean(mask) < .8 and min(np.mean(edge) for edge in edges) < .8
 
 
 def _nearest_pin(pins, center):

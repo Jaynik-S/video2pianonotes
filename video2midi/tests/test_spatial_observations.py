@@ -187,6 +187,105 @@ def test_dark_background_between_close_bright_bars_does_not_bridge_their_masks()
     assert len(result.candidates) == 2
 
 
+def test_opposite_edges_of_different_shaded_bodies_do_not_enclose_a_lane():
+    image = background(base=48)
+    rounded_bar(image, (88, 78, 14, 115), (235, 112, 28))
+    rounded_bar(image, (118, 78, 24, 115), (242, 180, 90))
+    result = detector().observe(cv2.GaussianBlur(image, (0, 0), 1))
+    assert [item.key_index for item in result.candidates] == [5, 8]
+
+
+@pytest.mark.parametrize('text', ['Db', 'Ab'])
+def test_partly_hidden_lettered_body_keeps_its_two_exposed_caps(text):
+    image = background(base=22)
+    rounded_bar(image, (101, 38, 15, 108), (90, 150, 218))
+    cv2.putText(image, text, (97, 138), cv2.FONT_HERSHEY_SIMPLEX, .52, (65, 50, 45), 4)
+    cv2.putText(image, text, (97, 138), cv2.FONT_HERSHEY_SIMPLEX, .52, (244, 250, 248), 2)
+    # The nearer, outlined body covers the rear body's left side and part of
+    # its upper cap. The rear right edge and a section of each cap remain visible.
+    rounded_bar(image, (83, 18, 27, 82), (20, 25, 37))
+    rounded_bar(image, (84, 19, 25, 80), (94, 153, 222))
+    result = detector().observe(image)
+    assert [item.key_index for item in result.candidates] == [5, 6]
+    rear = result.candidates[1]
+    assert (rear.x, rear.y, rear.width, rear.height) == pytest.approx((101, 38, 15, 108), abs=2)
+    assert rear.rgb == (90, 150, 218)
+
+
+@pytest.mark.parametrize('style', ['solid', 'hollow', 'vertical-gradient', 'horizontal-gradient'])
+def test_occluded_surface_keeps_an_independent_neutral_neighbor(style):
+    image = background(base=22)
+    rounded_bar(image, (101, 38, 15, 108), (90, 150, 218))
+    rounded_bar(image, (83, 18, 27, 82), (20, 25, 37))
+    rounded_bar(image, (84, 19, 25, 80), (94, 153, 222))
+    if style == 'vertical-gradient':
+        image[115:130, 112:125] = np.linspace(100, 240, 15, dtype=np.uint8)[:, None, None]
+    elif style == 'horizontal-gradient':
+        image[115:130, 112:125] = np.linspace(100, 240, 13, dtype=np.uint8)[None, :, None]
+    else:
+        bar(image, (112, 115, 13, 15), (235, 235, 235), hollow=style == 'hollow')
+    result = detector().observe(image)
+    assert [item.key_index for item in result.candidates] == [5, 6, 7]
+    neutral = result.candidates[-1]
+    assert len(set(neutral.rgb)) == 1
+    assert neutral.x <= 120 < neutral.x+neutral.width and neutral.y <= 123 < neutral.y+neutral.height
+
+
+@pytest.mark.parametrize(('surround', 'gap'), [
+    ('guide', 3), ('shaded-lane', 3),
+    ('guide', 10), ('shaded-lane', 10), ('flanking-bars', 10),
+])
+def test_occluded_body_stops_at_a_real_gap(surround, gap):
+    image = background(base=22)
+    if surround == 'guide':
+        image[:, 108:110] = 75
+    elif surround == 'shaded-lane':
+        image[:, 101:116] = 63
+    else:
+        bar(image, (90, 107, 10, 26), (180, 150, 90))
+        bar(image, (117, 107, 10, 26), (180, 150, 90))
+    rounded_bar(image, (101, 38, 15, 77), (90, 150, 218))
+    rounded_bar(image, (101, 115+gap, 15, 31-gap), (90, 150, 218))
+    rounded_bar(image, (83, 18, 27, 82), (20, 25, 37))
+    rounded_bar(image, (84, 19, 25, 80), (94, 153, 222))
+    rear = [c for c in detector().observe(image).candidates if c.key_index == 6]
+    assert [(c.y, c.y+c.height) for c in rear] == [(38, 115), (115+gap, 146)]
+
+
+@pytest.mark.parametrize('shader', ['bump', 'linear'])
+@pytest.mark.parametrize('style', ['rounded', 'square', 'rounded-outline', 'square-outline'])
+def test_varying_stationary_lane_does_not_join_capped_repeats(shader, style):
+    image = background(base=22)
+    y = np.arange(image.shape[0])
+    shade = (np.interp(y, [0, 85, 115, 125, 155, 219], [22, 22, 80, 80, 22, 22])
+             if shader == 'bump' else 22 + .75*y)
+    image[:, 101:116] = np.round(shade).astype(np.uint8)[:, None, None]
+    draw = rounded_bar if style.startswith('rounded') else bar
+    # OpenCV's two-pixel square outline extends one pixel outside its rectangle.
+    inset = int(style == 'square-outline')
+    draw(image, (101+inset, 38+inset, 15-2*inset, 77-2*inset),
+         (90, 150, 218), hollow=style.endswith('outline'))
+    draw(image, (101+inset, 125+inset, 15-2*inset, 21-2*inset),
+         (90, 150, 218), hollow=style.endswith('outline'))
+    rounded_bar(image, (83, 18, 27, 82), (20, 25, 37))
+    rounded_bar(image, (84, 19, 25, 80), (94, 153, 222))
+    rear = [c for c in detector().observe(image).candidates if c.key_index == 6 and c.y < 146]
+    assert [(c.y, c.y+c.height) for c in rear] == [(38, 115), (125, 146)]
+
+
+@pytest.mark.parametrize('overhang', [0, 3])
+def test_flat_overprint_retains_both_visible_parts_of_occluded_body(overhang):
+    image = background(base=22)
+    rounded_bar(image, (101, 38, 15, 108), (90, 150, 218))
+    bar(image, (101-overhang, 123, 15+2*overhang, 3), (245, 245, 245))
+    rounded_bar(image, (83, 18, 27, 82), (20, 25, 37))
+    rounded_bar(image, (84, 19, 25, 80), (94, 153, 222))
+    result = detector().observe(image)
+    assert [c.key_index for c in result.candidates] == [5, 6]
+    rear = result.candidates[1]
+    assert (rear.x, rear.y, rear.width, rear.height) == (101, 38, 15, 108)
+
+
 @pytest.mark.parametrize('rgb', [(230, 80, 40), (8, 8, 8)])
 def test_adjacent_same_colored_bodies_preserve_their_separating_gap(rgb):
     image = background(base=100)

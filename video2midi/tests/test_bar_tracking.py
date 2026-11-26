@@ -70,6 +70,21 @@ def test_short_occlusion_and_three_frame_visual_duplicates_do_not_retrigger():
     assert_note(notes[0], 0, 1., .7, tolerance=.05)
 
 
+def test_two_sprite_advances_at_exit_do_not_establish_a_new_scroll_rate():
+    subject, notes = tracker(), []
+    end = 35/30 + .2
+    # Irregular animation updates bracket the constant-speed motion. Three
+    # presentations of each endpoint surround two distinct spatial advances.
+    last_sprites = [25, 28, 31, 31, 31, 31.5, 33, 33, 33]
+    for frame in range(64):
+        sprite = last_sprites[frame-26] if 26 <= frame <= 34 else (frame//2)*2+.5
+        item = bar(sprite/30, onset=end-.5, duration=.5)
+        notes.extend(update(subject, frame/30, [item] if frame <= 34 else []).notes)
+    notes.extend(subject.finish(64/30))
+    assert len(notes) == 1
+    assert notes[0].start_sec + notes[0].duration_sec == pytest.approx(end, abs=1/30)
+
+
 def test_full_band_long_hold_keeps_censored_edges_out_of_motion_fit():
     notes = run(tracker(), [dict(onset=.8, duration=3.)], end=4.2)
     assert len(notes) == 1

@@ -90,8 +90,14 @@ class _Edge:
         recent = list(self.points)[-6:]
         if len(recent) == 6 and recent[-1][0]-recent[0][0] >= .12:
             local = _fit(recent)
+            # Held animation pictures can make a six-presentation window look
+            # like a precise slower scroll. Require independent advances to
+            # establish a new downward rate. A stop/reversal can still reject
+            # motion immediately through the ordinary fit checks below.
+            advances = sum(b[1]-a[1] > 1 for a, b in zip(recent, recent[1:]))
             if (abs(local.speed-fit.speed) > max(15., abs(fit.speed)*.25)
-                    and local.error < fit.error*.6 and fit.error > .5):
+                    and local.error < fit.error*.6 and fit.error > .5
+                    and (advances >= 3 or local.speed*local.span < max(2., spacing*.08))):
                 self.points = deque(recent, maxlen=18)
                 fit = local
         speed, error, span = fit.speed, fit.error, fit.span
