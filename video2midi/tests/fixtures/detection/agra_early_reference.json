@@ -1,0 +1,2493 @@
+{
+  "schema_version": 1,
+  "status": "source_only_root_adopted_onsets_pending_evaluator_support_and_frozen_scoring",
+  "recognition_access": "Remain unread by recognition implementers until algorithm freeze.",
+  "fps": 29.97280992045517,
+  "pitch_origin": {
+    "first_pin_midi": 24,
+    "first_pin_name": "C1"
+  },
+  "coverage": "All visible incoming bar onsets in source half-open interval [0, 7.85]; source-only reviewed contact, no acoustic/pedal/channel or release truth.",
+  "source": {
+    "path": "data/videos/agra.mp4",
+    "sha256": "c5b4d1f81932f1ff66d2bfe09a4f303ecef9b1e220d3956d331b0236eb53aed0",
+    "bytes": 16093168
+  },
+  "settings_identity": {
+    "path": "data/videos/agra.mp4.ini",
+    "sha256": "0984b5d1cd38ec35348214846bacd2363a08e5bda39abf3080267ff9d325f33b",
+    "bytes": 5890
+  },
+  "clock": "Actual sequential source presentation timestamps, zero-based source ordinals; BGR hashes describe full source frames as recorded in the original manifest.",
+  "event_selection": {
+    "kind": "complete_windows",
+    "windows": [
+      {
+        "onset_window": [
+          0,
+          7.849999999999999
+        ]
+      }
+    ]
+  },
+  "source_half_open_window": [
+    0,
+    7.85
+  ],
+  "selection_end_policy": "Inclusive scorer window uses nextafter(exclusive source end,-infinity). Source-confirmed guard gaps avoid membership ambiguity.",
+  "events": [
+    {
+      "id": "agra-early-001",
+      "pitch": 53,
+      "onset": [
+        2.1780346048500236,
+        2.2448393346248916
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 66,
+          "pts_s": 2.1780346048500236,
+          "bgr_sha256": "c4bff72793c182bff5864e7844f6adf540ca85e3235c7f4d953d197b9c371cb5"
+        },
+        {
+          "ordinal": 68,
+          "pts_s": 2.2448393346248916,
+          "bgr_sha256": "3dd9a0e4e842ae4a6cc964d55090d0ace1d6762578536beba277b43ccd3d32ad"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-001",
+        "midi_pitch": 53,
+        "pitch_name": "F3",
+        "source_lane_x_px": 766.0272758963537,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          66,
+          68
+        ],
+        "original_onset_interval_s": [
+          2.1780346048500236,
+          2.2448393346248916
+        ],
+        "reviewed_onset_source_ordinals": [
+          66,
+          68
+        ],
+        "reviewed_onset_interval_s": [
+          2.1780346048500236,
+          2.2448393346248916
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 66,
+            "pts_s": 2.1780346048500236,
+            "bgr_sha256": "c4bff72793c182bff5864e7844f6adf540ca85e3235c7f4d953d197b9c371cb5"
+          },
+          {
+            "ordinal": 68,
+            "pts_s": 2.2448393346248916,
+            "bgr_sha256": "3dd9a0e4e842ae4a6cc964d55090d0ace1d6762578536beba277b43ccd3d32ad"
+          }
+        ],
+        "visual_evidence": "Both separate leading edges reach the line with fresh key light at 67.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-002",
+      "pitch": 84,
+      "onset": [
+        2.1780346048500236,
+        2.2448393346248916
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 66,
+          "pts_s": 2.1780346048500236,
+          "bgr_sha256": "c4bff72793c182bff5864e7844f6adf540ca85e3235c7f4d953d197b9c371cb5"
+        },
+        {
+          "ordinal": 68,
+          "pts_s": 2.2448393346248916,
+          "bgr_sha256": "3dd9a0e4e842ae4a6cc964d55090d0ace1d6762578536beba277b43ccd3d32ad"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-002",
+        "midi_pitch": 84,
+        "pitch_name": "C6",
+        "source_lane_x_px": 1479.787676917942,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          66,
+          68
+        ],
+        "original_onset_interval_s": [
+          2.1780346048500236,
+          2.2448393346248916
+        ],
+        "reviewed_onset_source_ordinals": [
+          66,
+          68
+        ],
+        "reviewed_onset_interval_s": [
+          2.1780346048500236,
+          2.2448393346248916
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 66,
+            "pts_s": 2.1780346048500236,
+            "bgr_sha256": "c4bff72793c182bff5864e7844f6adf540ca85e3235c7f4d953d197b9c371cb5"
+          },
+          {
+            "ordinal": 68,
+            "pts_s": 2.2448393346248916,
+            "bgr_sha256": "3dd9a0e4e842ae4a6cc964d55090d0ace1d6762578536beba277b43ccd3d32ad"
+          }
+        ],
+        "visual_evidence": "Both separate leading edges reach the line with fresh key light at 67.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-003",
+      "pitch": 60,
+      "onset": [
+        2.3784487941746275,
+        2.445253523949496
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 72,
+          "pts_s": 2.3784487941746275,
+          "bgr_sha256": "030fdef9dea800e236dc6797e012d23dc32a8be8ebdb605d26f422109961fb49"
+        },
+        {
+          "ordinal": 74,
+          "pts_s": 2.445253523949496,
+          "bgr_sha256": "0b69ed6e721cd9f949ff2a337ee45fa9d2b359af46c7d17f88854005acc71350"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-003",
+        "midi_pitch": 60,
+        "pitch_name": "C4",
+        "source_lane_x_px": 927.6668192058024,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          72,
+          74
+        ],
+        "original_onset_interval_s": [
+          2.3784487941746275,
+          2.445253523949496
+        ],
+        "reviewed_onset_source_ordinals": [
+          72,
+          74
+        ],
+        "reviewed_onset_interval_s": [
+          2.3784487941746275,
+          2.445253523949496
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 72,
+            "pts_s": 2.3784487941746275,
+            "bgr_sha256": "030fdef9dea800e236dc6797e012d23dc32a8be8ebdb605d26f422109961fb49"
+          },
+          {
+            "ordinal": 74,
+            "pts_s": 2.445253523949496,
+            "bgr_sha256": "0b69ed6e721cd9f949ff2a337ee45fa9d2b359af46c7d17f88854005acc71350"
+          }
+        ],
+        "visual_evidence": "Green C sits above the line at 72 and meets it at 73.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-004",
+      "pitch": 65,
+      "onset": [
+        2.612265348386666,
+        2.679070078161534
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 79,
+          "pts_s": 2.612265348386666,
+          "bgr_sha256": "fa510c96dbd0b1d11cddf5981b189e1fd08a85f3a9be92956070f46cdec3dbf1"
+        },
+        {
+          "ordinal": 81,
+          "pts_s": 2.679070078161534,
+          "bgr_sha256": "e7f5368cefce86f2ca282225cfb02eff146a118bd8022542e9bc2ddaa82d3127"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-004",
+        "midi_pitch": 65,
+        "pitch_name": "F4",
+        "source_lane_x_px": 1044.121265656055,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          79,
+          81
+        ],
+        "original_onset_interval_s": [
+          2.612265348386666,
+          2.679070078161534
+        ],
+        "reviewed_onset_source_ordinals": [
+          79,
+          81
+        ],
+        "reviewed_onset_interval_s": [
+          2.612265348386666,
+          2.679070078161534
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 79,
+            "pts_s": 2.612265348386666,
+            "bgr_sha256": "fa510c96dbd0b1d11cddf5981b189e1fd08a85f3a9be92956070f46cdec3dbf1"
+          },
+          {
+            "ordinal": 81,
+            "pts_s": 2.679070078161534,
+            "bgr_sha256": "e7f5368cefce86f2ca282225cfb02eff146a118bd8022542e9bc2ddaa82d3127"
+          }
+        ],
+        "visual_evidence": "Two distinct bodies are above at 79 and at the line at 80. The adjacent C6 feature is its outgoing tail.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-005",
+      "pitch": 85,
+      "onset": [
+        2.612265348386666,
+        2.679070078161534
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 79,
+          "pts_s": 2.612265348386666,
+          "bgr_sha256": "fa510c96dbd0b1d11cddf5981b189e1fd08a85f3a9be92956070f46cdec3dbf1"
+        },
+        {
+          "ordinal": 81,
+          "pts_s": 2.679070078161534,
+          "bgr_sha256": "e7f5368cefce86f2ca282225cfb02eff146a118bd8022542e9bc2ddaa82d3127"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-005",
+        "midi_pitch": 85,
+        "pitch_name": "Db6",
+        "source_lane_x_px": 1496.3029965753112,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          79,
+          81
+        ],
+        "original_onset_interval_s": [
+          2.612265348386666,
+          2.679070078161534
+        ],
+        "reviewed_onset_source_ordinals": [
+          79,
+          81
+        ],
+        "reviewed_onset_interval_s": [
+          2.612265348386666,
+          2.679070078161534
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 79,
+            "pts_s": 2.612265348386666,
+            "bgr_sha256": "fa510c96dbd0b1d11cddf5981b189e1fd08a85f3a9be92956070f46cdec3dbf1"
+          },
+          {
+            "ordinal": 81,
+            "pts_s": 2.679070078161534,
+            "bgr_sha256": "e7f5368cefce86f2ca282225cfb02eff146a118bd8022542e9bc2ddaa82d3127"
+          }
+        ],
+        "visual_evidence": "Two distinct bodies are above at 79 and at the line at 80. The adjacent C6 feature is its outgoing tail.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-006",
+      "pitch": 68,
+      "onset": [
+        2.8794842674861383,
+        2.9462889972610062
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 87,
+          "pts_s": 2.8794842674861383,
+          "bgr_sha256": "912876723a7667046b6bb8597ed06e043dd678e3f5c9891d9849a085efda3036"
+        },
+        {
+          "ordinal": 89,
+          "pts_s": 2.9462889972610062,
+          "bgr_sha256": "6d377024d299167bbe782a2bbc54af26ff9f067546605ba33e7648d0b05ee7aa"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-006",
+        "midi_pitch": 68,
+        "pitch_name": "Ab4",
+        "source_lane_x_px": 1106.3917571658315,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          87,
+          89
+        ],
+        "original_onset_interval_s": [
+          2.8794842674861383,
+          2.9462889972610062
+        ],
+        "reviewed_onset_source_ordinals": [
+          87,
+          89
+        ],
+        "reviewed_onset_interval_s": [
+          2.8794842674861383,
+          2.9462889972610062
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 87,
+            "pts_s": 2.8794842674861383,
+            "bgr_sha256": "912876723a7667046b6bb8597ed06e043dd678e3f5c9891d9849a085efda3036"
+          },
+          {
+            "ordinal": 89,
+            "pts_s": 2.9462889972610062,
+            "bgr_sha256": "6d377024d299167bbe782a2bbc54af26ff9f067546605ba33e7648d0b05ee7aa"
+          }
+        ],
+        "visual_evidence": "Narrow green Ab and wide blue C are above at 87, with contact by 88.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-007",
+      "pitch": 84,
+      "onset": [
+        2.8794842674861383,
+        2.9462889972610062
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 87,
+          "pts_s": 2.8794842674861383,
+          "bgr_sha256": "912876723a7667046b6bb8597ed06e043dd678e3f5c9891d9849a085efda3036"
+        },
+        {
+          "ordinal": 89,
+          "pts_s": 2.9462889972610062,
+          "bgr_sha256": "6d377024d299167bbe782a2bbc54af26ff9f067546605ba33e7648d0b05ee7aa"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-007",
+        "midi_pitch": 84,
+        "pitch_name": "C6",
+        "source_lane_x_px": 1479.787676917942,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          87,
+          89
+        ],
+        "original_onset_interval_s": [
+          2.8794842674861383,
+          2.9462889972610062
+        ],
+        "reviewed_onset_source_ordinals": [
+          87,
+          89
+        ],
+        "reviewed_onset_interval_s": [
+          2.8794842674861383,
+          2.9462889972610062
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 87,
+            "pts_s": 2.8794842674861383,
+            "bgr_sha256": "912876723a7667046b6bb8597ed06e043dd678e3f5c9891d9849a085efda3036"
+          },
+          {
+            "ordinal": 89,
+            "pts_s": 2.9462889972610062,
+            "bgr_sha256": "6d377024d299167bbe782a2bbc54af26ff9f067546605ba33e7648d0b05ee7aa"
+          }
+        ],
+        "visual_evidence": "Narrow green Ab and wide blue C are above at 87, with contact by 88.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-008",
+      "pitch": 72,
+      "onset": [
+        3.0798984568107426,
+        3.1467031865856105
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 93,
+          "pts_s": 3.0798984568107426,
+          "bgr_sha256": "ee8e91408dc99f187fc19516460421f5c7f1b68912ecfce0a63c2ba57d5a7499"
+        },
+        {
+          "ordinal": 95,
+          "pts_s": 3.1467031865856105,
+          "bgr_sha256": "022187c11aae6d61ff79494b98cb47dc0b0ff3f602d625d25ba27078cbb70b03"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-008",
+        "midi_pitch": 72,
+        "pitch_name": "C5",
+        "source_lane_x_px": 1201.9698808402852,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          93,
+          95
+        ],
+        "original_onset_interval_s": [
+          3.0798984568107426,
+          3.1467031865856105
+        ],
+        "reviewed_onset_source_ordinals": [
+          93,
+          95
+        ],
+        "reviewed_onset_interval_s": [
+          3.0798984568107426,
+          3.1467031865856105
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 93,
+            "pts_s": 3.0798984568107426,
+            "bgr_sha256": "ee8e91408dc99f187fc19516460421f5c7f1b68912ecfce0a63c2ba57d5a7499"
+          },
+          {
+            "ordinal": 95,
+            "pts_s": 3.1467031865856105,
+            "bgr_sha256": "022187c11aae6d61ff79494b98cb47dc0b0ff3f602d625d25ba27078cbb70b03"
+          }
+        ],
+        "visual_evidence": "Green C is detached at 93 and reaches the line by 94.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-009",
+      "pitch": 68,
+      "onset": [
+        3.280279243770459,
+        3.347083973545327
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 99,
+          "pts_s": 3.280279243770459,
+          "bgr_sha256": "98bbf65b9ebc609af2e70689dd9462ae0f61748d320b21a22d101e892e35b148"
+        },
+        {
+          "ordinal": 101,
+          "pts_s": 3.347083973545327,
+          "bgr_sha256": "c4398b269c838b6523518641ac860a70d8cad552343c853cd8fdf3014bbc64a8"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-009",
+        "midi_pitch": 68,
+        "pitch_name": "Ab4",
+        "source_lane_x_px": 1106.3917571658315,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          99,
+          101
+        ],
+        "original_onset_interval_s": [
+          3.280279243770459,
+          3.347083973545327
+        ],
+        "reviewed_onset_source_ordinals": [
+          99,
+          101
+        ],
+        "reviewed_onset_interval_s": [
+          3.280279243770459,
+          3.347083973545327
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 99,
+            "pts_s": 3.280279243770459,
+            "bgr_sha256": "98bbf65b9ebc609af2e70689dd9462ae0f61748d320b21a22d101e892e35b148"
+          },
+          {
+            "ordinal": 101,
+            "pts_s": 3.347083973545327,
+            "bgr_sha256": "c4398b269c838b6523518641ac860a70d8cad552343c853cd8fdf3014bbc64a8"
+          }
+        ],
+        "visual_evidence": "Incoming bars are distinct from the adjacent glow at 99. Both meet the strike region within 100\u2013101.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-010",
+      "pitch": 85,
+      "onset": [
+        3.280279243770459,
+        3.347083973545327
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 99,
+          "pts_s": 3.280279243770459,
+          "bgr_sha256": "98bbf65b9ebc609af2e70689dd9462ae0f61748d320b21a22d101e892e35b148"
+        },
+        {
+          "ordinal": 101,
+          "pts_s": 3.347083973545327,
+          "bgr_sha256": "c4398b269c838b6523518641ac860a70d8cad552343c853cd8fdf3014bbc64a8"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-010",
+        "midi_pitch": 85,
+        "pitch_name": "Db6",
+        "source_lane_x_px": 1496.3029965753112,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          99,
+          101
+        ],
+        "original_onset_interval_s": [
+          3.280279243770459,
+          3.347083973545327
+        ],
+        "reviewed_onset_source_ordinals": [
+          99,
+          101
+        ],
+        "reviewed_onset_interval_s": [
+          3.280279243770459,
+          3.347083973545327
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 99,
+            "pts_s": 3.280279243770459,
+            "bgr_sha256": "98bbf65b9ebc609af2e70689dd9462ae0f61748d320b21a22d101e892e35b148"
+          },
+          {
+            "ordinal": 101,
+            "pts_s": 3.347083973545327,
+            "bgr_sha256": "c4398b269c838b6523518641ac860a70d8cad552343c853cd8fdf3014bbc64a8"
+          }
+        ],
+        "visual_evidence": "Incoming bars are distinct from the adjacent glow at 99. Both meet the strike region within 100\u2013101.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-011",
+      "pitch": 72,
+      "onset": [
+        3.514095797982497,
+        3.5809005277573656
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 106,
+          "pts_s": 3.514095797982497,
+          "bgr_sha256": "c123880245a3bf9128c1f390c968d9a33e3328f942fc8210c3efd0b26c320ab7"
+        },
+        {
+          "ordinal": 108,
+          "pts_s": 3.5809005277573656,
+          "bgr_sha256": "bf840ea1f733e1d0298341492b6ea8418c52bf3a8a52e5ccb3bdd3c7e627b53d"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-011",
+        "midi_pitch": 72,
+        "pitch_name": "C5",
+        "source_lane_x_px": 1201.9698808402852,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          106,
+          108
+        ],
+        "original_onset_interval_s": [
+          3.514095797982497,
+          3.5809005277573656
+        ],
+        "reviewed_onset_source_ordinals": [
+          106,
+          108
+        ],
+        "reviewed_onset_interval_s": [
+          3.514095797982497,
+          3.5809005277573656
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 106,
+            "pts_s": 3.514095797982497,
+            "bgr_sha256": "c123880245a3bf9128c1f390c968d9a33e3328f942fc8210c3efd0b26c320ab7"
+          },
+          {
+            "ordinal": 108,
+            "pts_s": 3.5809005277573656,
+            "bgr_sha256": "bf840ea1f733e1d0298341492b6ea8418c52bf3a8a52e5ccb3bdd3c7e627b53d"
+          }
+        ],
+        "visual_evidence": "Separate green and blue C bodies reach the line by 107.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-012",
+      "pitch": 84,
+      "onset": [
+        3.514095797982497,
+        3.5809005277573656
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 106,
+          "pts_s": 3.514095797982497,
+          "bgr_sha256": "c123880245a3bf9128c1f390c968d9a33e3328f942fc8210c3efd0b26c320ab7"
+        },
+        {
+          "ordinal": 108,
+          "pts_s": 3.5809005277573656,
+          "bgr_sha256": "bf840ea1f733e1d0298341492b6ea8418c52bf3a8a52e5ccb3bdd3c7e627b53d"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-012",
+        "midi_pitch": 84,
+        "pitch_name": "C6",
+        "source_lane_x_px": 1479.787676917942,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          106,
+          108
+        ],
+        "original_onset_interval_s": [
+          3.514095797982497,
+          3.5809005277573656
+        ],
+        "reviewed_onset_source_ordinals": [
+          106,
+          108
+        ],
+        "reviewed_onset_interval_s": [
+          3.514095797982497,
+          3.5809005277573656
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 106,
+            "pts_s": 3.514095797982497,
+            "bgr_sha256": "c123880245a3bf9128c1f390c968d9a33e3328f942fc8210c3efd0b26c320ab7"
+          },
+          {
+            "ordinal": 108,
+            "pts_s": 3.5809005277573656,
+            "bgr_sha256": "bf840ea1f733e1d0298341492b6ea8418c52bf3a8a52e5ccb3bdd3c7e627b53d"
+          }
+        ],
+        "visual_evidence": "Separate green and blue C bodies reach the line by 107.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-013",
+      "pitch": 77,
+      "onset": [
+        3.7479123521945357,
+        3.8147170819694036
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 113,
+          "pts_s": 3.7479123521945357,
+          "bgr_sha256": "5de15dc6b035f33d10603076c16f814caaa2f2f2f3e3a049211cc5de32ffebb3"
+        },
+        {
+          "ordinal": 115,
+          "pts_s": 3.8147170819694036,
+          "bgr_sha256": "5f708a05c4422874004a8e202216c3924d2ce8a4eb31b1d75cb2a2c71ce7a631"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-013",
+        "midi_pitch": 77,
+        "pitch_name": "F5",
+        "source_lane_x_px": 1320.4728861295089,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          113,
+          115
+        ],
+        "original_onset_interval_s": [
+          3.7479123521945357,
+          3.8147170819694036
+        ],
+        "reviewed_onset_source_ordinals": [
+          113,
+          115
+        ],
+        "reviewed_onset_interval_s": [
+          3.7479123521945357,
+          3.8147170819694036
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 113,
+            "pts_s": 3.7479123521945357,
+            "bgr_sha256": "5de15dc6b035f33d10603076c16f814caaa2f2f2f3e3a049211cc5de32ffebb3"
+          },
+          {
+            "ordinal": 115,
+            "pts_s": 3.8147170819694036,
+            "bgr_sha256": "5f708a05c4422874004a8e202216c3924d2ce8a4eb31b1d75cb2a2c71ce7a631"
+          }
+        ],
+        "visual_evidence": "At 113\u2013114 the blue lower outline is still just above y754. At 115 the body is clipped into the bright strike line.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-014",
+      "pitch": 85,
+      "onset": [
+        3.9817289064065737,
+        4.048533636181442
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 120,
+          "pts_s": 3.9817289064065737,
+          "bgr_sha256": "2fc9002241e4a076cbeb38f294534caacb4094a3e433ed8d17ee183dbc556c4e"
+        },
+        {
+          "ordinal": 122,
+          "pts_s": 4.048533636181442,
+          "bgr_sha256": "5358bd8dd338fa02067d2c9e756c62fd09206c3ff77a96aba890fa2ee78d97c6"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-014",
+        "midi_pitch": 85,
+        "pitch_name": "Db6",
+        "source_lane_x_px": 1496.3029965753112,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          120,
+          122
+        ],
+        "original_onset_interval_s": [
+          3.9817289064065737,
+          4.048533636181442
+        ],
+        "reviewed_onset_source_ordinals": [
+          120,
+          122
+        ],
+        "reviewed_onset_interval_s": [
+          3.9817289064065737,
+          4.048533636181442
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 120,
+            "pts_s": 3.9817289064065737,
+            "bgr_sha256": "2fc9002241e4a076cbeb38f294534caacb4094a3e433ed8d17ee183dbc556c4e"
+          },
+          {
+            "ordinal": 122,
+            "pts_s": 4.048533636181442,
+            "bgr_sha256": "5358bd8dd338fa02067d2c9e756c62fd09206c3ff77a96aba890fa2ee78d97c6"
+          }
+        ],
+        "visual_evidence": "A narrow blue Db front at 120 reaches the flare by 121. The next descending blue C remains above it.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-015",
+      "pitch": 84,
+      "onset": [
+        4.215545460618612,
+        4.28235019039348
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 127,
+          "pts_s": 4.215545460618612,
+          "bgr_sha256": "846770923ae52e0ebdbc35f78d8b067d749fc1dddaa8c6d90d03357b7442f7fd"
+        },
+        {
+          "ordinal": 129,
+          "pts_s": 4.28235019039348,
+          "bgr_sha256": "fb73029c540f56c56cfae32ad6ce6dd271c7aa5b96c0ac5193710cb7c3465a61"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-015",
+        "midi_pitch": 84,
+        "pitch_name": "C6",
+        "source_lane_x_px": 1479.787676917942,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          127,
+          129
+        ],
+        "original_onset_interval_s": [
+          4.215545460618612,
+          4.28235019039348
+        ],
+        "reviewed_onset_source_ordinals": [
+          127,
+          129
+        ],
+        "reviewed_onset_interval_s": [
+          4.215545460618612,
+          4.28235019039348
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 127,
+            "pts_s": 4.215545460618612,
+            "bgr_sha256": "846770923ae52e0ebdbc35f78d8b067d749fc1dddaa8c6d90d03357b7442f7fd"
+          },
+          {
+            "ordinal": 129,
+            "pts_s": 4.28235019039348,
+            "bgr_sha256": "fb73029c540f56c56cfae32ad6ce6dd271c7aa5b96c0ac5193710cb7c3465a61"
+          }
+        ],
+        "visual_evidence": "The blue C is still above the line at 127 and joins it by 128.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-016",
+      "pitch": 82,
+      "onset": [
+        4.44936201483065,
+        4.516166744605519
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 134,
+          "pts_s": 4.44936201483065,
+          "bgr_sha256": "cc6669c7b1beca83b2e30cd3c4371c7924f625f43561fb3f60fddbec2991aabb"
+        },
+        {
+          "ordinal": 136,
+          "pts_s": 4.516166744605519,
+          "bgr_sha256": "1716a23c3733689d8f086403012fd599471c40c64e6ac788fdb3e125f566bb21"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-016",
+        "midi_pitch": 82,
+        "pitch_name": "Bb5",
+        "source_lane_x_px": 1424.1566363258933,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          134,
+          136
+        ],
+        "original_onset_interval_s": [
+          4.44936201483065,
+          4.516166744605519
+        ],
+        "reviewed_onset_source_ordinals": [
+          134,
+          136
+        ],
+        "reviewed_onset_interval_s": [
+          4.44936201483065,
+          4.516166744605519
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 134,
+            "pts_s": 4.44936201483065,
+            "bgr_sha256": "cc6669c7b1beca83b2e30cd3c4371c7924f625f43561fb3f60fddbec2991aabb"
+          },
+          {
+            "ordinal": 136,
+            "pts_s": 4.516166744605519,
+            "bgr_sha256": "1716a23c3733689d8f086403012fd599471c40c64e6ac788fdb3e125f566bb21"
+          }
+        ],
+        "visual_evidence": "The narrow Bb front is above at 134, with contact by 135.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-017",
+      "pitch": 80,
+      "onset": [
+        4.649776204155254,
+        4.716580933930122
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 140,
+          "pts_s": 4.649776204155254,
+          "bgr_sha256": "17fe6eb3dd033384cc3cf2170edd7600544b63aa907de6fbcd6603bf3884c815"
+        },
+        {
+          "ordinal": 142,
+          "pts_s": 4.716580933930122,
+          "bgr_sha256": "2a75b86584a5c8f2c86c9a72683a458b0ad604b0491ee54e87d9e74bd4b5c3ae"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-017",
+        "midi_pitch": 80,
+        "pitch_name": "Ab5",
+        "source_lane_x_px": 1382.7433776392843,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          140,
+          142
+        ],
+        "original_onset_interval_s": [
+          4.649776204155254,
+          4.716580933930122
+        ],
+        "reviewed_onset_source_ordinals": [
+          140,
+          142
+        ],
+        "reviewed_onset_interval_s": [
+          4.649776204155254,
+          4.716580933930122
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 140,
+            "pts_s": 4.649776204155254,
+            "bgr_sha256": "17fe6eb3dd033384cc3cf2170edd7600544b63aa907de6fbcd6603bf3884c815"
+          },
+          {
+            "ordinal": 142,
+            "pts_s": 4.716580933930122,
+            "bgr_sha256": "2a75b86584a5c8f2c86c9a72683a458b0ad604b0491ee54e87d9e74bd4b5c3ae"
+          }
+        ],
+        "visual_evidence": "An Ab front descends from above and reaches the line during 141\u2013142.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-018",
+      "pitch": 80,
+      "onset": [
+        4.916995123254726,
+        4.950397488142161
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 148,
+          "pts_s": 4.916995123254726,
+          "bgr_sha256": "de5e02234d9cfaea9dc8b69acd07025069822f578e53be5d13d329648a37f7d1"
+        },
+        {
+          "ordinal": 149,
+          "pts_s": 4.950397488142161,
+          "bgr_sha256": "518950b101c672a1ce6b97d7bc3065e5778857a05e7d179a337386b96a1e3abd"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-018",
+        "midi_pitch": 80,
+        "pitch_name": "Ab5",
+        "source_lane_x_px": 1382.7433776392843,
+        "pitch_corroborated": true,
+        "onset_result": "bracket_correction_required",
+        "original_onset_source_ordinals": [
+          146,
+          148
+        ],
+        "original_onset_interval_s": [
+          4.850190393479859,
+          4.916995123254726
+        ],
+        "reviewed_onset_source_ordinals": [
+          148,
+          149
+        ],
+        "reviewed_onset_interval_s": [
+          4.916995123254726,
+          4.950397488142161
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 148,
+            "pts_s": 4.916995123254726,
+            "bgr_sha256": "de5e02234d9cfaea9dc8b69acd07025069822f578e53be5d13d329648a37f7d1"
+          },
+          {
+            "ordinal": 149,
+            "pts_s": 4.950397488142161,
+            "bgr_sha256": "518950b101c672a1ce6b97d7bc3065e5778857a05e7d179a337386b96a1e3abd"
+          }
+        ],
+        "visual_evidence": "The second Ab is still distinct from the first bar's glow at 146. Its rounded face remains just above y754 at 147\u2013148 and contacts at 149.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-019",
+      "pitch": 49,
+      "onset": [
+        4.916995123254726,
+        4.983799853029595
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 148,
+          "pts_s": 4.916995123254726,
+          "bgr_sha256": "de5e02234d9cfaea9dc8b69acd07025069822f578e53be5d13d329648a37f7d1"
+        },
+        {
+          "ordinal": 150,
+          "pts_s": 4.983799853029595,
+          "bgr_sha256": "a0aeab03d00040198d22cbb77f70fcf62a64469202989ae82c638f4d39597d88"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-019",
+        "midi_pitch": 49,
+        "pitch_name": "Db3",
+        "source_lane_x_px": 668.3672543989982,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          148,
+          150
+        ],
+        "original_onset_interval_s": [
+          4.916995123254726,
+          4.983799853029595
+        ],
+        "reviewed_onset_source_ordinals": [
+          148,
+          150
+        ],
+        "reviewed_onset_interval_s": [
+          4.916995123254726,
+          4.983799853029595
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 148,
+            "pts_s": 4.916995123254726,
+            "bgr_sha256": "de5e02234d9cfaea9dc8b69acd07025069822f578e53be5d13d329648a37f7d1"
+          },
+          {
+            "ordinal": 150,
+            "pts_s": 4.983799853029595,
+            "bgr_sha256": "a0aeab03d00040198d22cbb77f70fcf62a64469202989ae82c638f4d39597d88"
+          }
+        ],
+        "visual_evidence": "The green Db front is visible above the line at 148 and joins a fresh flare at 149.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-020",
+      "pitch": 56,
+      "onset": [
+        5.084006947691897,
+        5.117409312579331
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 153,
+          "pts_s": 5.084006947691897,
+          "bgr_sha256": "83b43b3984bc3d337e7f51aa3cbb30fb14c357db37cd3c6bc95834e5101b124c"
+        },
+        {
+          "ordinal": 154,
+          "pts_s": 5.117409312579331,
+          "bgr_sha256": "4107893e8b1a397370d03c145865a627c0bc094b770335ba82b673a74a764e1b"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-020",
+        "midi_pitch": 56,
+        "pitch_name": "Ab3",
+        "source_lane_x_px": 830.5739610881758,
+        "pitch_corroborated": true,
+        "onset_result": "bracket_correction_required",
+        "original_onset_source_ordinals": [
+          154,
+          156
+        ],
+        "original_onset_interval_s": [
+          5.117409312579331,
+          5.184214042354198
+        ],
+        "reviewed_onset_source_ordinals": [
+          153,
+          154
+        ],
+        "reviewed_onset_interval_s": [
+          5.084006947691897,
+          5.117409312579331
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 153,
+            "pts_s": 5.084006947691897,
+            "bgr_sha256": "83b43b3984bc3d337e7f51aa3cbb30fb14c357db37cd3c6bc95834e5101b124c"
+          },
+          {
+            "ordinal": 154,
+            "pts_s": 5.117409312579331,
+            "bgr_sha256": "4107893e8b1a397370d03c145865a627c0bc094b770335ba82b673a74a764e1b"
+          }
+        ],
+        "visual_evidence": "An open gap at 153 closes by 154, with fresh key illumination beneath the body.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-021",
+      "pitch": 61,
+      "onset": [
+        5.317823501903935,
+        5.351225866791369
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 160,
+          "pts_s": 5.317823501903935,
+          "bgr_sha256": "3083ffcf83d18986e89966317d46cb14d93b89987c462361f5eb8653a6f71308"
+        },
+        {
+          "ordinal": 161,
+          "pts_s": 5.351225866791369,
+          "bgr_sha256": "3f5a8e726fbc8174df302483e55c957fb063b3933fcf7c4cdf66d87bcb31cbaf"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-021",
+        "midi_pitch": 61,
+        "pitch_name": "Db4",
+        "source_lane_x_px": 945.47549319,
+        "pitch_corroborated": true,
+        "onset_result": "bracket_correction_required",
+        "original_onset_source_ordinals": [
+          161,
+          163
+        ],
+        "original_onset_interval_s": [
+          5.351225866791369,
+          5.418030596566237
+        ],
+        "reviewed_onset_source_ordinals": [
+          160,
+          161
+        ],
+        "reviewed_onset_interval_s": [
+          5.317823501903935,
+          5.351225866791369
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 160,
+            "pts_s": 5.317823501903935,
+            "bgr_sha256": "3083ffcf83d18986e89966317d46cb14d93b89987c462361f5eb8653a6f71308"
+          },
+          {
+            "ordinal": 161,
+            "pts_s": 5.351225866791369,
+            "bgr_sha256": "3f5a8e726fbc8174df302483e55c957fb063b3933fcf7c4cdf66d87bcb31cbaf"
+          }
+        ],
+        "visual_evidence": "The narrow green front is detached at 160 and already enters a new localized white-green flare at 161.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-022",
+      "pitch": 82,
+      "onset": [
+        5.351225866791369,
+        5.418030596566237
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 161,
+          "pts_s": 5.351225866791369,
+          "bgr_sha256": "3f5a8e726fbc8174df302483e55c957fb063b3933fcf7c4cdf66d87bcb31cbaf"
+        },
+        {
+          "ordinal": 163,
+          "pts_s": 5.418030596566237,
+          "bgr_sha256": "273022fb2e170c5900c40fdc84c9aa7cff6276a6bd7a2e4fe36dbb14f2ce7aa2"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-022",
+        "midi_pitch": 82,
+        "pitch_name": "Bb5",
+        "source_lane_x_px": 1424.1566363258933,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          161,
+          163
+        ],
+        "original_onset_interval_s": [
+          5.351225866791369,
+          5.418030596566237
+        ],
+        "reviewed_onset_source_ordinals": [
+          161,
+          163
+        ],
+        "reviewed_onset_interval_s": [
+          5.351225866791369,
+          5.418030596566237
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 161,
+            "pts_s": 5.351225866791369,
+            "bgr_sha256": "3f5a8e726fbc8174df302483e55c957fb063b3933fcf7c4cdf66d87bcb31cbaf"
+          },
+          {
+            "ordinal": 163,
+            "pts_s": 5.418030596566237,
+            "bgr_sha256": "273022fb2e170c5900c40fdc84c9aa7cff6276a6bd7a2e4fe36dbb14f2ce7aa2"
+          }
+        ],
+        "visual_evidence": "The blue lower contour remains above the strike at 161, then meets it with fresh key light at 162.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-023",
+      "pitch": 65,
+      "onset": [
+        5.551640056115973,
+        5.618411383525954
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 167,
+          "pts_s": 5.551640056115973,
+          "bgr_sha256": "af807a75a5637f4913956e18b497fb0de906b772da7292e049960bc31168aec1"
+        },
+        {
+          "ordinal": 169,
+          "pts_s": 5.618411383525954,
+          "bgr_sha256": "7f59ecea2e5de69cd800f26a8a628ed111aff79d686742b0b75f82461d4ffad5"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-023",
+        "midi_pitch": 65,
+        "pitch_name": "F4",
+        "source_lane_x_px": 1044.121265656055,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          167,
+          169
+        ],
+        "original_onset_interval_s": [
+          5.551640056115973,
+          5.618411383525954
+        ],
+        "reviewed_onset_source_ordinals": [
+          167,
+          169
+        ],
+        "reviewed_onset_interval_s": [
+          5.551640056115973,
+          5.618411383525954
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 167,
+            "pts_s": 5.551640056115973,
+            "bgr_sha256": "af807a75a5637f4913956e18b497fb0de906b772da7292e049960bc31168aec1"
+          },
+          {
+            "ordinal": 169,
+            "pts_s": 5.618411383525954,
+            "bgr_sha256": "7f59ecea2e5de69cd800f26a8a628ed111aff79d686742b0b75f82461d4ffad5"
+          }
+        ],
+        "visual_evidence": "Both incoming shapes are above at 167 and are in contact by 168.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-024",
+      "pitch": 80,
+      "onset": [
+        5.551640056115973,
+        5.618411383525954
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 167,
+          "pts_s": 5.551640056115973,
+          "bgr_sha256": "af807a75a5637f4913956e18b497fb0de906b772da7292e049960bc31168aec1"
+        },
+        {
+          "ordinal": 169,
+          "pts_s": 5.618411383525954,
+          "bgr_sha256": "7f59ecea2e5de69cd800f26a8a628ed111aff79d686742b0b75f82461d4ffad5"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-024",
+        "midi_pitch": 80,
+        "pitch_name": "Ab5",
+        "source_lane_x_px": 1382.7433776392843,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          167,
+          169
+        ],
+        "original_onset_interval_s": [
+          5.551640056115973,
+          5.618411383525954
+        ],
+        "reviewed_onset_source_ordinals": [
+          167,
+          169
+        ],
+        "reviewed_onset_interval_s": [
+          5.551640056115973,
+          5.618411383525954
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 167,
+            "pts_s": 5.551640056115973,
+            "bgr_sha256": "af807a75a5637f4913956e18b497fb0de906b772da7292e049960bc31168aec1"
+          },
+          {
+            "ordinal": 169,
+            "pts_s": 5.618411383525954,
+            "bgr_sha256": "7f59ecea2e5de69cd800f26a8a628ed111aff79d686742b0b75f82461d4ffad5"
+          }
+        ],
+        "visual_evidence": "Both incoming shapes are above at 167 and are in contact by 168.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-025",
+      "pitch": 68,
+      "onset": [
+        5.75202084307569,
+        5.785423207963124
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 173,
+          "pts_s": 5.75202084307569,
+          "bgr_sha256": "f00aa53c3b3f18f0918923882b48eec8312885fe394aff6c2768bf4e3b6b81ed"
+        },
+        {
+          "ordinal": 174,
+          "pts_s": 5.785423207963124,
+          "bgr_sha256": "ef1cdf207bda348cb3c587c8dd549cc90211e6bbd13e986affc61ef464143aff"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-025",
+        "midi_pitch": 68,
+        "pitch_name": "Ab4",
+        "source_lane_x_px": 1106.3917571658315,
+        "pitch_corroborated": true,
+        "onset_result": "bracket_correction_required",
+        "original_onset_source_ordinals": [
+          174,
+          176
+        ],
+        "original_onset_interval_s": [
+          5.785423207963124,
+          5.852227937737992
+        ],
+        "reviewed_onset_source_ordinals": [
+          173,
+          174
+        ],
+        "reviewed_onset_interval_s": [
+          5.75202084307569,
+          5.785423207963124
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 173,
+            "pts_s": 5.75202084307569,
+            "bgr_sha256": "f00aa53c3b3f18f0918923882b48eec8312885fe394aff6c2768bf4e3b6b81ed"
+          },
+          {
+            "ordinal": 174,
+            "pts_s": 5.785423207963124,
+            "bgr_sha256": "ef1cdf207bda348cb3c587c8dd549cc90211e6bbd13e986affc61ef464143aff"
+          }
+        ],
+        "visual_evidence": "The outline is detached at 173. The body reaches the line with new key light in 174\u2013175 before descending farther at 176.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-026",
+      "pitch": 73,
+      "onset": [
+        5.985837397287728,
+        6.019239762175163
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 180,
+          "pts_s": 5.985837397287728,
+          "bgr_sha256": "19ecb331df1b1480b9761d172d926913c20ddbbb570d51c518b806e67d4c778e"
+        },
+        {
+          "ordinal": 181,
+          "pts_s": 6.019239762175163,
+          "bgr_sha256": "7fafdd84484b4ab69049e6b8c4fbf2471812b21971845d043593564717c1584e"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-026",
+        "midi_pitch": 73,
+        "pitch_name": "Db5",
+        "source_lane_x_px": 1220.8271136634542,
+        "pitch_corroborated": true,
+        "onset_result": "bracket_correction_required",
+        "original_onset_source_ordinals": [
+          181,
+          183
+        ],
+        "original_onset_interval_s": [
+          6.019239762175163,
+          6.08604449195003
+        ],
+        "reviewed_onset_source_ordinals": [
+          180,
+          181
+        ],
+        "reviewed_onset_interval_s": [
+          5.985837397287728,
+          6.019239762175163
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 180,
+            "pts_s": 5.985837397287728,
+            "bgr_sha256": "19ecb331df1b1480b9761d172d926913c20ddbbb570d51c518b806e67d4c778e"
+          },
+          {
+            "ordinal": 181,
+            "pts_s": 6.019239762175163,
+            "bgr_sha256": "7fafdd84484b4ab69049e6b8c4fbf2471812b21971845d043593564717c1584e"
+          }
+        ],
+        "visual_evidence": "Two above-line leading edges at 180 enter their respective strike flares at 181.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-027",
+      "pitch": 82,
+      "onset": [
+        5.985837397287728,
+        6.019239762175163
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 180,
+          "pts_s": 5.985837397287728,
+          "bgr_sha256": "19ecb331df1b1480b9761d172d926913c20ddbbb570d51c518b806e67d4c778e"
+        },
+        {
+          "ordinal": 181,
+          "pts_s": 6.019239762175163,
+          "bgr_sha256": "7fafdd84484b4ab69049e6b8c4fbf2471812b21971845d043593564717c1584e"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-027",
+        "midi_pitch": 82,
+        "pitch_name": "Bb5",
+        "source_lane_x_px": 1424.1566363258933,
+        "pitch_corroborated": true,
+        "onset_result": "bracket_correction_required",
+        "original_onset_source_ordinals": [
+          181,
+          183
+        ],
+        "original_onset_interval_s": [
+          6.019239762175163,
+          6.08604449195003
+        ],
+        "reviewed_onset_source_ordinals": [
+          180,
+          181
+        ],
+        "reviewed_onset_interval_s": [
+          5.985837397287728,
+          6.019239762175163
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 180,
+            "pts_s": 5.985837397287728,
+            "bgr_sha256": "19ecb331df1b1480b9761d172d926913c20ddbbb570d51c518b806e67d4c778e"
+          },
+          {
+            "ordinal": 181,
+            "pts_s": 6.019239762175163,
+            "bgr_sha256": "7fafdd84484b4ab69049e6b8c4fbf2471812b21971845d043593564717c1584e"
+          }
+        ],
+        "visual_evidence": "Two above-line leading edges at 180 enter their respective strike flares at 181.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-028",
+      "pitch": 68,
+      "onset": [
+        6.219653951499766,
+        6.286458681274635
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 187,
+          "pts_s": 6.219653951499766,
+          "bgr_sha256": "a73e5f076c762e4555da1e8356c02b79b32468fff8a8e4e40dc24fc32aec86da"
+        },
+        {
+          "ordinal": 189,
+          "pts_s": 6.286458681274635,
+          "bgr_sha256": "2e45580b6e8a4e13bf59636b51c01a6bfd2c2d384c3a904621c9eb2428df3efb"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-028",
+        "midi_pitch": 68,
+        "pitch_name": "Ab4",
+        "source_lane_x_px": 1106.3917571658315,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          187,
+          189
+        ],
+        "original_onset_interval_s": [
+          6.219653951499766,
+          6.286458681274635
+        ],
+        "reviewed_onset_source_ordinals": [
+          187,
+          189
+        ],
+        "reviewed_onset_interval_s": [
+          6.219653951499766,
+          6.286458681274635
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 187,
+            "pts_s": 6.219653951499766,
+            "bgr_sha256": "a73e5f076c762e4555da1e8356c02b79b32468fff8a8e4e40dc24fc32aec86da"
+          },
+          {
+            "ordinal": 189,
+            "pts_s": 6.286458681274635,
+            "bgr_sha256": "2e45580b6e8a4e13bf59636b51c01a6bfd2c2d384c3a904621c9eb2428df3efb"
+          }
+        ],
+        "visual_evidence": "Both separate fronts are above at 187 and visibly strike at 188.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-029",
+      "pitch": 80,
+      "onset": [
+        6.219653951499766,
+        6.286458681274635
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 187,
+          "pts_s": 6.219653951499766,
+          "bgr_sha256": "a73e5f076c762e4555da1e8356c02b79b32468fff8a8e4e40dc24fc32aec86da"
+        },
+        {
+          "ordinal": 189,
+          "pts_s": 6.286458681274635,
+          "bgr_sha256": "2e45580b6e8a4e13bf59636b51c01a6bfd2c2d384c3a904621c9eb2428df3efb"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-029",
+        "midi_pitch": 80,
+        "pitch_name": "Ab5",
+        "source_lane_x_px": 1382.7433776392843,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          187,
+          189
+        ],
+        "original_onset_interval_s": [
+          6.219653951499766,
+          6.286458681274635
+        ],
+        "reviewed_onset_source_ordinals": [
+          187,
+          189
+        ],
+        "reviewed_onset_interval_s": [
+          6.219653951499766,
+          6.286458681274635
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 187,
+            "pts_s": 6.219653951499766,
+            "bgr_sha256": "a73e5f076c762e4555da1e8356c02b79b32468fff8a8e4e40dc24fc32aec86da"
+          },
+          {
+            "ordinal": 189,
+            "pts_s": 6.286458681274635,
+            "bgr_sha256": "2e45580b6e8a4e13bf59636b51c01a6bfd2c2d384c3a904621c9eb2428df3efb"
+          }
+        ],
+        "visual_evidence": "Both separate fronts are above at 187 and visibly strike at 188.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-030",
+      "pitch": 73,
+      "onset": [
+        6.453470505711805,
+        6.520275235486673
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 194,
+          "pts_s": 6.453470505711805,
+          "bgr_sha256": "dbf889d4398af90f051437b7fd1cc9c09c1f14f8a35df9bcfbc64808d37b30e9"
+        },
+        {
+          "ordinal": 196,
+          "pts_s": 6.520275235486673,
+          "bgr_sha256": "04938a1dbbcc6f2469c8753793b5fa45bcdd142dbe65099e5e0cc0af373735f7"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-030",
+        "midi_pitch": 73,
+        "pitch_name": "Db5",
+        "source_lane_x_px": 1220.8271136634542,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          194,
+          196
+        ],
+        "original_onset_interval_s": [
+          6.453470505711805,
+          6.520275235486673
+        ],
+        "reviewed_onset_source_ordinals": [
+          194,
+          196
+        ],
+        "reviewed_onset_interval_s": [
+          6.453470505711805,
+          6.520275235486673
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 194,
+            "pts_s": 6.453470505711805,
+            "bgr_sha256": "dbf889d4398af90f051437b7fd1cc9c09c1f14f8a35df9bcfbc64808d37b30e9"
+          },
+          {
+            "ordinal": 196,
+            "pts_s": 6.520275235486673,
+            "bgr_sha256": "04938a1dbbcc6f2469c8753793b5fa45bcdd142dbe65099e5e0cc0af373735f7"
+          }
+        ],
+        "visual_evidence": "The long green Db leading edge is above at 194 and joins the line by 195.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-031",
+      "pitch": 77,
+      "onset": [
+        6.620482330148975,
+        6.720689424811277
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 199,
+          "pts_s": 6.620482330148975,
+          "bgr_sha256": "1064c42331ba4c199a5d064fcdf8e56c1005fa241d1ad1bcaa817b0d6fdb4c01"
+        },
+        {
+          "ordinal": 202,
+          "pts_s": 6.720689424811277,
+          "bgr_sha256": "ffff8bc8d55284da24c205441e053dace0426925d789d1b95613985a18da970f"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-031",
+        "midi_pitch": 77,
+        "pitch_name": "F5",
+        "source_lane_x_px": 1320.4728861295089,
+        "pitch_corroborated": true,
+        "onset_result": "bracket_correction_required",
+        "original_onset_source_ordinals": [
+          200,
+          202
+        ],
+        "original_onset_interval_s": [
+          6.653884695036409,
+          6.720689424811277
+        ],
+        "reviewed_onset_source_ordinals": [
+          199,
+          202
+        ],
+        "reviewed_onset_interval_s": [
+          6.620482330148975,
+          6.720689424811277
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 199,
+            "pts_s": 6.620482330148975,
+            "bgr_sha256": "1064c42331ba4c199a5d064fcdf8e56c1005fa241d1ad1bcaa817b0d6fdb4c01"
+          },
+          {
+            "ordinal": 202,
+            "pts_s": 6.720689424811277,
+            "bgr_sha256": "ffff8bc8d55284da24c205441e053dace0426925d789d1b95613985a18da970f"
+          }
+        ],
+        "visual_evidence": "Both fronts are separated at 199. They enter saturated strike light by 200 and clearly meet y754 by 202. The glare at 200\u2013201 warrants retaining the later upper bound.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-032",
+      "pitch": 82,
+      "onset": [
+        6.620482330148975,
+        6.720689424811277
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 199,
+          "pts_s": 6.620482330148975,
+          "bgr_sha256": "1064c42331ba4c199a5d064fcdf8e56c1005fa241d1ad1bcaa817b0d6fdb4c01"
+        },
+        {
+          "ordinal": 202,
+          "pts_s": 6.720689424811277,
+          "bgr_sha256": "ffff8bc8d55284da24c205441e053dace0426925d789d1b95613985a18da970f"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-032",
+        "midi_pitch": 82,
+        "pitch_name": "Bb5",
+        "source_lane_x_px": 1424.1566363258933,
+        "pitch_corroborated": true,
+        "onset_result": "bracket_correction_required",
+        "original_onset_source_ordinals": [
+          200,
+          202
+        ],
+        "original_onset_interval_s": [
+          6.653884695036409,
+          6.720689424811277
+        ],
+        "reviewed_onset_source_ordinals": [
+          199,
+          202
+        ],
+        "reviewed_onset_interval_s": [
+          6.620482330148975,
+          6.720689424811277
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 199,
+            "pts_s": 6.620482330148975,
+            "bgr_sha256": "1064c42331ba4c199a5d064fcdf8e56c1005fa241d1ad1bcaa817b0d6fdb4c01"
+          },
+          {
+            "ordinal": 202,
+            "pts_s": 6.720689424811277,
+            "bgr_sha256": "ffff8bc8d55284da24c205441e053dace0426925d789d1b95613985a18da970f"
+          }
+        ],
+        "visual_evidence": "Both fronts are separated at 199. They enter saturated strike light by 200 and clearly meet y754 by 202. The glare at 200\u2013201 warrants retaining the later upper bound.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-033",
+      "pitch": 80,
+      "onset": [
+        6.8877012492484475,
+        6.954505979023315
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 207,
+          "pts_s": 6.8877012492484475,
+          "bgr_sha256": "6ec489cc09f9a3d68295f46d35af309184281902f3f8983a9fe0cb2e4ea8b6d0"
+        },
+        {
+          "ordinal": 209,
+          "pts_s": 6.954505979023315,
+          "bgr_sha256": "8e33c3a2dee4e281e85005f4262876da3b3ae4370438d8a0cbb26e36a2981314"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-033",
+        "midi_pitch": 80,
+        "pitch_name": "Ab5",
+        "source_lane_x_px": 1382.7433776392843,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          207,
+          209
+        ],
+        "original_onset_interval_s": [
+          6.8877012492484475,
+          6.954505979023315
+        ],
+        "reviewed_onset_source_ordinals": [
+          207,
+          209
+        ],
+        "reviewed_onset_interval_s": [
+          6.8877012492484475,
+          6.954505979023315
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 207,
+            "pts_s": 6.8877012492484475,
+            "bgr_sha256": "6ec489cc09f9a3d68295f46d35af309184281902f3f8983a9fe0cb2e4ea8b6d0"
+          },
+          {
+            "ordinal": 209,
+            "pts_s": 6.954505979023315,
+            "bgr_sha256": "8e33c3a2dee4e281e85005f4262876da3b3ae4370438d8a0cbb26e36a2981314"
+          }
+        ],
+        "visual_evidence": "The blue Ab front descends into a fresh local strike during 208\u2013209.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-034",
+      "pitch": 79,
+      "onset": [
+        7.121517803460486,
+        7.188322533235353
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 214,
+          "pts_s": 7.121517803460486,
+          "bgr_sha256": "89dd9f1c0b20d04a034e39d5f9da47cebfd061a1db72607702adba876ed9704d"
+        },
+        {
+          "ordinal": 216,
+          "pts_s": 7.188322533235353,
+          "bgr_sha256": "0622dd99c773f7d8b43af708d166932bc6d58d64f2ede3d08b8e3d5c88867c80"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-034",
+        "midi_pitch": 79,
+        "pitch_name": "G5",
+        "source_lane_x_px": 1357.2846716287165,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          214,
+          216
+        ],
+        "original_onset_interval_s": [
+          7.121517803460486,
+          7.188322533235353
+        ],
+        "reviewed_onset_source_ordinals": [
+          214,
+          216
+        ],
+        "reviewed_onset_interval_s": [
+          7.121517803460486,
+          7.188322533235353
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 214,
+            "pts_s": 7.121517803460486,
+            "bgr_sha256": "89dd9f1c0b20d04a034e39d5f9da47cebfd061a1db72607702adba876ed9704d"
+          },
+          {
+            "ordinal": 216,
+            "pts_s": 7.188322533235353,
+            "bgr_sha256": "0622dd99c773f7d8b43af708d166932bc6d58d64f2ede3d08b8e3d5c88867c80"
+          }
+        ],
+        "visual_evidence": "At 214\u2013215 the colored face sits above the line even though its dark rounded outline is close. Contact and fresh flare appear by 216.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-035",
+      "pitch": 77,
+      "onset": [
+        7.288529627897654,
+        7.355334357672524
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 219,
+          "pts_s": 7.288529627897654,
+          "bgr_sha256": "f8885a408cb93ccfd67be0a183ac155f43bb30db9a8b81ce15ea66728b4d52b3"
+        },
+        {
+          "ordinal": 221,
+          "pts_s": 7.355334357672524,
+          "bgr_sha256": "c5e5795d1678885282a6faee493b0b76db839c1ba397930f50053daf08bd30fa"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-035",
+        "midi_pitch": 77,
+        "pitch_name": "F5",
+        "source_lane_x_px": 1320.4728861295089,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          219,
+          221
+        ],
+        "original_onset_interval_s": [
+          7.288529627897654,
+          7.355334357672524
+        ],
+        "reviewed_onset_source_ordinals": [
+          219,
+          221
+        ],
+        "reviewed_onset_interval_s": [
+          7.288529627897654,
+          7.355334357672524
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 219,
+            "pts_s": 7.288529627897654,
+            "bgr_sha256": "f8885a408cb93ccfd67be0a183ac155f43bb30db9a8b81ce15ea66728b4d52b3"
+          },
+          {
+            "ordinal": 221,
+            "pts_s": 7.355334357672524,
+            "bgr_sha256": "c5e5795d1678885282a6faee493b0b76db839c1ba397930f50053daf08bd30fa"
+          }
+        ],
+        "visual_evidence": "The first F5 face is above the line at 219 and contacts by 220.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-036",
+      "pitch": 51,
+      "onset": [
+        7.455541452334826,
+        7.522346182109694
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 224,
+          "pts_s": 7.455541452334826,
+          "bgr_sha256": "eff49cded865f5889cdc9259ca8ba6b0886ad83b6e6d19d491b4ade22055b920"
+        },
+        {
+          "ordinal": 226,
+          "pts_s": 7.522346182109694,
+          "bgr_sha256": "da5e99eaeeeea66ed9ec70d9a4f884cc88d7161b0dc98c4bacd021f501896db5"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-036",
+        "midi_pitch": 51,
+        "pitch_name": "Eb3",
+        "source_lane_x_px": 713.4753142696085,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          224,
+          226
+        ],
+        "original_onset_interval_s": [
+          7.455541452334826,
+          7.522346182109694
+        ],
+        "reviewed_onset_source_ordinals": [
+          224,
+          226
+        ],
+        "reviewed_onset_interval_s": [
+          7.455541452334826,
+          7.522346182109694
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 224,
+            "pts_s": 7.455541452334826,
+            "bgr_sha256": "eff49cded865f5889cdc9259ca8ba6b0886ad83b6e6d19d491b4ade22055b920"
+          },
+          {
+            "ordinal": 226,
+            "pts_s": 7.522346182109694,
+            "bgr_sha256": "da5e99eaeeeea66ed9ec70d9a4f884cc88d7161b0dc98c4bacd021f501896db5"
+          }
+        ],
+        "visual_evidence": "Separate green Eb and second blue F bodies are above at 224 and in contact by 225.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-037",
+      "pitch": 77,
+      "onset": [
+        7.455541452334826,
+        7.522346182109694
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 224,
+          "pts_s": 7.455541452334826,
+          "bgr_sha256": "eff49cded865f5889cdc9259ca8ba6b0886ad83b6e6d19d491b4ade22055b920"
+        },
+        {
+          "ordinal": 226,
+          "pts_s": 7.522346182109694,
+          "bgr_sha256": "da5e99eaeeeea66ed9ec70d9a4f884cc88d7161b0dc98c4bacd021f501896db5"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-037",
+        "midi_pitch": 77,
+        "pitch_name": "F5",
+        "source_lane_x_px": 1320.4728861295089,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated",
+        "original_onset_source_ordinals": [
+          224,
+          226
+        ],
+        "original_onset_interval_s": [
+          7.455541452334826,
+          7.522346182109694
+        ],
+        "reviewed_onset_source_ordinals": [
+          224,
+          226
+        ],
+        "reviewed_onset_interval_s": [
+          7.455541452334826,
+          7.522346182109694
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 224,
+            "pts_s": 7.455541452334826,
+            "bgr_sha256": "eff49cded865f5889cdc9259ca8ba6b0886ad83b6e6d19d491b4ade22055b920"
+          },
+          {
+            "ordinal": 226,
+            "pts_s": 7.522346182109694,
+            "bgr_sha256": "da5e99eaeeeea66ed9ec70d9a4f884cc88d7161b0dc98c4bacd021f501896db5"
+          }
+        ],
+        "visual_evidence": "Separate green Eb and second blue F bodies are above at 224 and in contact by 225.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    },
+    {
+      "id": "agra-early-038",
+      "pitch": 58,
+      "onset": [
+        7.756162736321732,
+        7.789565101209166
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 233,
+          "pts_s": 7.756162736321732,
+          "bgr_sha256": "64a2c1b4c290bc8a7391520f10b14c7fcd454f13e94aa4a04e95837ec2bdfe67"
+        },
+        {
+          "ordinal": 234,
+          "pts_s": 7.789565101209166,
+          "bgr_sha256": "433e2492c8a828a4b9cab45f0e82d79ee14c8e0a54dcd5d2e837d07220c72576"
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "Strike flare obscures physical trailing crossing.",
+      "source_review": {
+        "event_id": "agra-early-038",
+        "midi_pitch": 58,
+        "pitch_name": "Bb3",
+        "source_lane_x_px": 871.9872197747849,
+        "pitch_corroborated": true,
+        "onset_result": "original_bracket_corroborated_tightened_for_window",
+        "original_onset_source_ordinals": [
+          233,
+          235
+        ],
+        "original_onset_interval_s": [
+          7.756162736321732,
+          7.822967466096599
+        ],
+        "reviewed_onset_source_ordinals": [
+          233,
+          234
+        ],
+        "reviewed_onset_interval_s": [
+          7.756162736321732,
+          7.789565101209166
+        ],
+        "reviewed_onset_source_endpoints": [
+          {
+            "ordinal": 233,
+            "pts_s": 7.756162736321732,
+            "bgr_sha256": "64a2c1b4c290bc8a7391520f10b14c7fcd454f13e94aa4a04e95837ec2bdfe67"
+          },
+          {
+            "ordinal": 234,
+            "pts_s": 7.789565101209166,
+            "bgr_sha256": "433e2492c8a828a4b9cab45f0e82d79ee14c8e0a54dcd5d2e837d07220c72576"
+          }
+        ],
+        "visual_evidence": "The green Bb remains visibly above at 233 and joins the localized flare at 234. The proposed upper bound is safe and can be narrowed for the window check.",
+        "offset_interval_s": null,
+        "offset_source_endpoints": null,
+        "offset_censored": true
+      }
+    }
+  ],
+  "snapshots": [],
+  "provenance": {
+    "candidate": {
+      "path": "C:\\Users\\jay03\\Jaynik\\Projects\\video2pianonotes\\.superpowers\\sdd\\falling-note-detection\\reserved-source-review\\agra_early\\provisional_reference.json",
+      "sha256": "e3ffcc693c2e14bb4fab0f9934e83a66479f622052239dcf2499d449c346bf49",
+      "bytes": 50348
+    },
+    "review": {
+      "path": "C:\\Users\\jay03\\Jaynik\\Projects\\video2pianonotes\\.superpowers\\sdd\\falling-note-detection\\reserved-independent-review\\agra_early\\verification.json",
+      "sha256": "08bcd4d46229ce0b4d7a87245ee574d5f11d87c9137dadae07cba310e16bfbe9",
+      "bytes": 56281
+    },
+    "source_manifest": {
+      "path": "C:\\Users\\jay03\\Jaynik\\Projects\\video2pianonotes\\.superpowers\\sdd\\falling-note-detection\\reserved-source-review\\agra_early\\source_manifest.json",
+      "sha256": "fb5a1664a033c24e5c7b59467544281acc39e7cfe2508a75e2d30ca984c40eb4",
+      "bytes": 112287
+    },
+    "review_independence": "Corroboration after reading proposal, not blind annotation.",
+    "root_adoption": "Adopt the eight source-backed corrected brackets and the final-event tightening, with window [0,7.85]. Root also visually checked contact_0140 and contact_0230, confirming the repeated Ab5 and boundary Bb3/next Eb4+G5 transitions. Original bundles retained unchanged."
+  },
+  "limits": "Coverage expansion overlaps earlier seed/phrase/target development events; do not aggregate without event deduplication. Original candidate is not adopted unchanged. All releases unknown. Reviewer checked all contact strips/packet PTS and saved full-frame anchors, without re-decoding every endpoint."
+}

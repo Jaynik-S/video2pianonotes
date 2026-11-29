@@ -1,0 +1,3141 @@
+{
+  "schema_version": 1,
+  "status": "source_only_root_adopted_onsets_pending_evaluator_support_and_frozen_scoring",
+  "recognition_access": "Remain unread by recognition implementers until algorithm freeze.",
+  "fps": 29.97002997002997,
+  "pitch_origin": {
+    "first_pin_midi": 24,
+    "first_pin_name": "C1"
+  },
+  "coverage": "All visible incoming bar onsets in source half-open interval [80.0, 88.0]; source-only reviewed contact, no acoustic/pedal/channel or release truth.",
+  "source": {
+    "path": "data/videos/lala.mkv",
+    "sha256": "9e7396e0dfc44270e6e88f8a9bfb213c00fd222dc8b37d85391779ed6e7a0dc2",
+    "bytes": 7789262
+  },
+  "settings_identity": {
+    "path": "data/videos/lala.ini",
+    "sha256": "c5d076e90361d7ed291f6a1cf6f16e94acba048114072e519ea4d3d5ae00eedb",
+    "bytes": 5818
+  },
+  "clock": "Actual sequential source presentation timestamps, zero-based source ordinals; BGR hashes describe full source frames as recorded in the original manifest.",
+  "event_selection": {
+    "kind": "complete_windows",
+    "windows": [
+      {
+        "onset_window": [
+          80.0,
+          87.99999999999999
+        ]
+      }
+    ]
+  },
+  "source_half_open_window": [
+    80.0,
+    88.0
+  ],
+  "selection_end_policy": "Inclusive scorer window uses nextafter(exclusive source end,-infinity). Source-confirmed guard gaps avoid membership ambiguity.",
+  "events": [
+    {
+      "id": "lala_reserved_001",
+      "pitch": 57,
+      "onset": [
+        80.18,
+        80.21300000000001
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2403,
+          "pts_seconds": 80.18,
+          "bgr_sha256": "28a15243d7b19d0a1e7fcfa227e173a92c1018a9fda1b1e25f015de657cb44e0",
+          "image": "frames/002403.png"
+        },
+        {
+          "ordinal_zero_based": 2404,
+          "pts_seconds": 80.21300000000001,
+          "bgr_sha256": "d818b02772aacbaa81c5f7aa573e5178d1188cdb01d4bbdbb0ae086f82150898",
+          "image": "frames/002404.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_001",
+        "midi_note": 57,
+        "pitch": "A3",
+        "lane_x_source_pixels": 1055.647,
+        "onset": {
+          "interval_seconds": [
+            80.18,
+            80.21300000000001
+          ],
+          "endpoint_ordinals_zero_based": [
+            2403,
+            2404
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2404.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2413,
+            2414,
+            2415,
+            2416,
+            2417,
+            2418,
+            2419
+          ],
+          "pts_seconds": [
+            80.514,
+            80.547,
+            80.581,
+            80.614,
+            80.647,
+            80.681,
+            80.714
+          ],
+          "boundary_sheet": "boundaries/release_2404_57.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_002",
+      "pitch": 61,
+      "onset": [
+        80.18,
+        80.21300000000001
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2403,
+          "pts_seconds": 80.18,
+          "bgr_sha256": "28a15243d7b19d0a1e7fcfa227e173a92c1018a9fda1b1e25f015de657cb44e0",
+          "image": "frames/002403.png"
+        },
+        {
+          "ordinal_zero_based": 2404,
+          "pts_seconds": 80.21300000000001,
+          "bgr_sha256": "d818b02772aacbaa81c5f7aa573e5178d1188cdb01d4bbdbb0ae086f82150898",
+          "image": "frames/002404.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_002",
+        "midi_note": 61,
+        "pitch": "C#4",
+        "lane_x_source_pixels": 1178.186,
+        "onset": {
+          "interval_seconds": [
+            80.18,
+            80.21300000000001
+          ],
+          "endpoint_ordinals_zero_based": [
+            2403,
+            2404
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2404.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2413,
+            2414,
+            2415,
+            2416,
+            2417,
+            2418,
+            2419
+          ],
+          "pts_seconds": [
+            80.514,
+            80.547,
+            80.581,
+            80.614,
+            80.647,
+            80.681,
+            80.714
+          ],
+          "boundary_sheet": "boundaries/release_2404_57.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_003",
+      "pitch": 59,
+      "onset": [
+        80.814,
+        80.84700000000001
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2422,
+          "pts_seconds": 80.814,
+          "bgr_sha256": "968fb2c56a5d3cbde4c9aa9a07dd4118cb433221dc160fdf18c695b703ecdf7d",
+          "image": "frames/002422.png"
+        },
+        {
+          "ordinal_zero_based": 2423,
+          "pts_seconds": 80.84700000000001,
+          "bgr_sha256": "2d90af65b9691c46f23b28db825c34a19a65e4229ba4633741c8cbda9d9b8648",
+          "image": "frames/002423.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_003",
+        "midi_note": 59,
+        "pitch": "B3",
+        "lane_x_source_pixels": 1105.816,
+        "onset": {
+          "interval_seconds": [
+            80.814,
+            80.84700000000001
+          ],
+          "endpoint_ordinals_zero_based": [
+            2422,
+            2423
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2423.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2433,
+            2434,
+            2435,
+            2436,
+            2437,
+            2438,
+            2439
+          ],
+          "pts_seconds": [
+            81.181,
+            81.214,
+            81.248,
+            81.281,
+            81.315,
+            81.348,
+            81.381
+          ],
+          "boundary_sheet": "boundaries/release_2423_59.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_004",
+      "pitch": 47,
+      "onset": [
+        81.515,
+        81.548
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2443,
+          "pts_seconds": 81.515,
+          "bgr_sha256": "aa70e88ce14786a1dab6f50e07897f2384e28d7dc31b8f944f80f9bd3e36e7c4",
+          "image": "frames/002443.png"
+        },
+        {
+          "ordinal_zero_based": 2444,
+          "pts_seconds": 81.548,
+          "bgr_sha256": "56c5814a650cac081766cf474954df96aefc16474279aa11eb6a7078e1bcb9d8",
+          "image": "frames/002444.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_004",
+        "midi_note": 47,
+        "pitch": "B2",
+        "lane_x_source_pixels": 760.653,
+        "onset": {
+          "interval_seconds": [
+            81.515,
+            81.548
+          ],
+          "endpoint_ordinals_zero_based": [
+            2443,
+            2444
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2444.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2455,
+            2456,
+            2457,
+            2458,
+            2459,
+            2460,
+            2461
+          ],
+          "pts_seconds": [
+            81.915,
+            81.949,
+            81.982,
+            82.015,
+            82.049,
+            82.08200000000001,
+            82.115
+          ],
+          "boundary_sheet": "boundaries/release_2444_47.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_005",
+      "pitch": 74,
+      "onset": [
+        81.515,
+        81.548
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2443,
+          "pts_seconds": 81.515,
+          "bgr_sha256": "aa70e88ce14786a1dab6f50e07897f2384e28d7dc31b8f944f80f9bd3e36e7c4",
+          "image": "frames/002443.png"
+        },
+        {
+          "ordinal_zero_based": 2444,
+          "pts_seconds": 81.548,
+          "bgr_sha256": "56c5814a650cac081766cf474954df96aefc16474279aa11eb6a7078e1bcb9d8",
+          "image": "frames/002444.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_005",
+        "midi_note": 74,
+        "pitch": "D5",
+        "lane_x_source_pixels": 1549.311,
+        "onset": {
+          "interval_seconds": [
+            81.515,
+            81.548
+          ],
+          "endpoint_ordinals_zero_based": [
+            2443,
+            2444
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2444.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2451,
+            2452,
+            2453,
+            2454,
+            2455,
+            2456,
+            2457
+          ],
+          "pts_seconds": [
+            81.782,
+            81.815,
+            81.848,
+            81.882,
+            81.915,
+            81.949,
+            81.982
+          ],
+          "boundary_sheet": "boundaries/release_2444_74.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_006",
+      "pitch": 86,
+      "onset": [
+        81.515,
+        81.548
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2443,
+          "pts_seconds": 81.515,
+          "bgr_sha256": "aa70e88ce14786a1dab6f50e07897f2384e28d7dc31b8f944f80f9bd3e36e7c4",
+          "image": "frames/002443.png"
+        },
+        {
+          "ordinal_zero_based": 2444,
+          "pts_seconds": 81.548,
+          "bgr_sha256": "56c5814a650cac081766cf474954df96aefc16474279aa11eb6a7078e1bcb9d8",
+          "image": "frames/002444.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_006",
+        "midi_note": 86,
+        "pitch": "D6",
+        "lane_x_source_pixels": 1896.481,
+        "onset": {
+          "interval_seconds": [
+            81.515,
+            81.548
+          ],
+          "endpoint_ordinals_zero_based": [
+            2443,
+            2444
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2444.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2451,
+            2452,
+            2453,
+            2454,
+            2455,
+            2456,
+            2457
+          ],
+          "pts_seconds": [
+            81.782,
+            81.815,
+            81.848,
+            81.882,
+            81.915,
+            81.949,
+            81.982
+          ],
+          "boundary_sheet": "boundaries/release_2444_74.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_007",
+      "pitch": 73,
+      "onset": [
+        81.915,
+        81.949
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2455,
+          "pts_seconds": 81.915,
+          "bgr_sha256": "5f313c1c01ac05a111bfdf67db78c4dd086a7b86b95a93f74a487c2fa6fbbd64",
+          "image": "frames/002455.png"
+        },
+        {
+          "ordinal_zero_based": 2456,
+          "pts_seconds": 81.949,
+          "bgr_sha256": "875c7cfeb93473ba1d94e0a937c8afd41b6fe297fd44e1467fdd46aa40926560",
+          "image": "frames/002456.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_007",
+        "midi_note": 73,
+        "pitch": "C#5",
+        "lane_x_source_pixels": 1520.356,
+        "onset": {
+          "interval_seconds": [
+            81.915,
+            81.949
+          ],
+          "endpoint_ordinals_zero_based": [
+            2455,
+            2456
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2454.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2460,
+            2461,
+            2462,
+            2463,
+            2464,
+            2465,
+            2466
+          ],
+          "pts_seconds": [
+            82.08200000000001,
+            82.115,
+            82.149,
+            82.182,
+            82.215,
+            82.249,
+            82.282
+          ],
+          "boundary_sheet": "boundaries/release_2456_73.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_008",
+      "pitch": 85,
+      "onset": [
+        81.915,
+        81.949
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2455,
+          "pts_seconds": 81.915,
+          "bgr_sha256": "5f313c1c01ac05a111bfdf67db78c4dd086a7b86b95a93f74a487c2fa6fbbd64",
+          "image": "frames/002455.png"
+        },
+        {
+          "ordinal_zero_based": 2456,
+          "pts_seconds": 81.949,
+          "bgr_sha256": "875c7cfeb93473ba1d94e0a937c8afd41b6fe297fd44e1467fdd46aa40926560",
+          "image": "frames/002456.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_008",
+        "midi_note": 85,
+        "pitch": "C#6",
+        "lane_x_source_pixels": 1865.519,
+        "onset": {
+          "interval_seconds": [
+            81.915,
+            81.949
+          ],
+          "endpoint_ordinals_zero_based": [
+            2455,
+            2456
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2454.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2460,
+            2461,
+            2462,
+            2463,
+            2464,
+            2465,
+            2466
+          ],
+          "pts_seconds": [
+            82.08200000000001,
+            82.115,
+            82.149,
+            82.182,
+            82.215,
+            82.249,
+            82.282
+          ],
+          "boundary_sheet": "boundaries/release_2456_73.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_009",
+      "pitch": 54,
+      "onset": [
+        82.249,
+        82.282
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2465,
+          "pts_seconds": 82.249,
+          "bgr_sha256": "bdaea26682929d1e00bda0ae719e401ac26688f9b92636f7723bb18e1db732ee",
+          "image": "frames/002465.png"
+        },
+        {
+          "ordinal_zero_based": 2466,
+          "pts_seconds": 82.282,
+          "bgr_sha256": "a018e3f9b5201c6f7caca42c9135fb4773504c6f2c6e3103e047722bc8bba3a8",
+          "image": "frames/002466.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_009",
+        "midi_note": 54,
+        "pitch": "F#3",
+        "lane_x_source_pixels": 981.523,
+        "onset": {
+          "interval_seconds": [
+            82.249,
+            82.282
+          ],
+          "endpoint_ordinals_zero_based": [
+            2465,
+            2466
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2466.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2472,
+            2473,
+            2474,
+            2475,
+            2476,
+            2477,
+            2478
+          ],
+          "pts_seconds": [
+            82.482,
+            82.516,
+            82.549,
+            82.583,
+            82.616,
+            82.649,
+            82.683
+          ],
+          "boundary_sheet": "boundaries/release_2466_54.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_010",
+      "pitch": 62,
+      "onset": [
+        82.249,
+        82.282
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2465,
+          "pts_seconds": 82.249,
+          "bgr_sha256": "bdaea26682929d1e00bda0ae719e401ac26688f9b92636f7723bb18e1db732ee",
+          "image": "frames/002465.png"
+        },
+        {
+          "ordinal_zero_based": 2466,
+          "pts_seconds": 82.282,
+          "bgr_sha256": "a018e3f9b5201c6f7caca42c9135fb4773504c6f2c6e3103e047722bc8bba3a8",
+          "image": "frames/002466.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_010",
+        "midi_note": 62,
+        "pitch": "D4",
+        "lane_x_source_pixels": 1204.148,
+        "onset": {
+          "interval_seconds": [
+            82.249,
+            82.282
+          ],
+          "endpoint_ordinals_zero_based": [
+            2465,
+            2466
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2466.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2472,
+            2473,
+            2474,
+            2475,
+            2476,
+            2477,
+            2478
+          ],
+          "pts_seconds": [
+            82.482,
+            82.516,
+            82.549,
+            82.583,
+            82.616,
+            82.649,
+            82.683
+          ],
+          "boundary_sheet": "boundaries/release_2466_54.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_011",
+      "pitch": 71,
+      "onset": [
+        82.249,
+        82.282
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2465,
+          "pts_seconds": 82.249,
+          "bgr_sha256": "bdaea26682929d1e00bda0ae719e401ac26688f9b92636f7723bb18e1db732ee",
+          "image": "frames/002465.png"
+        },
+        {
+          "ordinal_zero_based": 2466,
+          "pts_seconds": 82.282,
+          "bgr_sha256": "a018e3f9b5201c6f7caca42c9135fb4773504c6f2c6e3103e047722bc8bba3a8",
+          "image": "frames/002466.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_011",
+        "midi_note": 71,
+        "pitch": "B4",
+        "lane_x_source_pixels": 1450.979,
+        "onset": {
+          "interval_seconds": [
+            82.249,
+            82.282
+          ],
+          "endpoint_ordinals_zero_based": [
+            2465,
+            2466
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2466.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2469,
+            2470,
+            2471,
+            2472,
+            2473,
+            2474,
+            2475
+          ],
+          "pts_seconds": [
+            82.382,
+            82.416,
+            82.449,
+            82.482,
+            82.516,
+            82.549,
+            82.583
+          ],
+          "boundary_sheet": "boundaries/release_2466_71.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_012",
+      "pitch": 83,
+      "onset": [
+        82.249,
+        82.282
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2465,
+          "pts_seconds": 82.249,
+          "bgr_sha256": "bdaea26682929d1e00bda0ae719e401ac26688f9b92636f7723bb18e1db732ee",
+          "image": "frames/002465.png"
+        },
+        {
+          "ordinal_zero_based": 2466,
+          "pts_seconds": 82.282,
+          "bgr_sha256": "a018e3f9b5201c6f7caca42c9135fb4773504c6f2c6e3103e047722bc8bba3a8",
+          "image": "frames/002466.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_012",
+        "midi_note": 83,
+        "pitch": "B5",
+        "lane_x_source_pixels": 1796.143,
+        "onset": {
+          "interval_seconds": [
+            82.249,
+            82.282
+          ],
+          "endpoint_ordinals_zero_based": [
+            2465,
+            2466
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2466.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2469,
+            2470,
+            2471,
+            2472,
+            2473,
+            2474,
+            2475
+          ],
+          "pts_seconds": [
+            82.382,
+            82.416,
+            82.449,
+            82.482,
+            82.516,
+            82.549,
+            82.583
+          ],
+          "boundary_sheet": "boundaries/release_2466_71.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_013",
+      "pitch": 73,
+      "onset": [
+        82.549,
+        82.583
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2474,
+          "pts_seconds": 82.549,
+          "bgr_sha256": "3b4bb91753e26b232990b15248dfe1b9e752b9eb5a322e1bd81a1c6fafd45dfa",
+          "image": "frames/002474.png"
+        },
+        {
+          "ordinal_zero_based": 2475,
+          "pts_seconds": 82.583,
+          "bgr_sha256": "d7b9e1e7395fd1c6c1a8046ed47af4244b30878f48197e458bf384e37b58afa9",
+          "image": "frames/002475.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_013",
+        "midi_note": 73,
+        "pitch": "C#5",
+        "lane_x_source_pixels": 1520.356,
+        "onset": {
+          "interval_seconds": [
+            82.549,
+            82.583
+          ],
+          "endpoint_ordinals_zero_based": [
+            2474,
+            2475
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2475.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2477,
+            2478,
+            2479,
+            2480,
+            2481,
+            2482,
+            2483
+          ],
+          "pts_seconds": [
+            82.649,
+            82.683,
+            82.71600000000001,
+            82.749,
+            82.783,
+            82.816,
+            82.849
+          ],
+          "boundary_sheet": "boundaries/release_2475_73.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_014",
+      "pitch": 85,
+      "onset": [
+        82.549,
+        82.583
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2474,
+          "pts_seconds": 82.549,
+          "bgr_sha256": "3b4bb91753e26b232990b15248dfe1b9e752b9eb5a322e1bd81a1c6fafd45dfa",
+          "image": "frames/002474.png"
+        },
+        {
+          "ordinal_zero_based": 2475,
+          "pts_seconds": 82.583,
+          "bgr_sha256": "d7b9e1e7395fd1c6c1a8046ed47af4244b30878f48197e458bf384e37b58afa9",
+          "image": "frames/002475.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_014",
+        "midi_note": 85,
+        "pitch": "C#6",
+        "lane_x_source_pixels": 1865.519,
+        "onset": {
+          "interval_seconds": [
+            82.549,
+            82.583
+          ],
+          "endpoint_ordinals_zero_based": [
+            2474,
+            2475
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2475.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2477,
+            2478,
+            2479,
+            2480,
+            2481,
+            2482,
+            2483
+          ],
+          "pts_seconds": [
+            82.649,
+            82.683,
+            82.71600000000001,
+            82.749,
+            82.783,
+            82.816,
+            82.849
+          ],
+          "boundary_sheet": "boundaries/release_2475_73.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_015",
+      "pitch": 54,
+      "onset": [
+        82.816,
+        82.849
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2482,
+          "pts_seconds": 82.816,
+          "bgr_sha256": "20c0ca12523a3b814eab626565fa5069c2a38c239417d28403c382e24ce9d2e4",
+          "image": "frames/002482.png"
+        },
+        {
+          "ordinal_zero_based": 2483,
+          "pts_seconds": 82.849,
+          "bgr_sha256": "37083ec28a685db4797b79496e0f56c01f94fbb3d726ef8af5335a83ecfa0891",
+          "image": "frames/002483.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_015",
+        "midi_note": 54,
+        "pitch": "F#3",
+        "lane_x_source_pixels": 981.523,
+        "onset": {
+          "interval_seconds": [
+            82.816,
+            82.849
+          ],
+          "endpoint_ordinals_zero_based": [
+            2482,
+            2483
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2483.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2489,
+            2490,
+            2491,
+            2492,
+            2493,
+            2494,
+            2495
+          ],
+          "pts_seconds": [
+            83.05,
+            83.083,
+            83.116,
+            83.15,
+            83.183,
+            83.21600000000001,
+            83.25
+          ],
+          "boundary_sheet": "boundaries/release_2483_54.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_016",
+      "pitch": 62,
+      "onset": [
+        82.816,
+        82.849
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2482,
+          "pts_seconds": 82.816,
+          "bgr_sha256": "20c0ca12523a3b814eab626565fa5069c2a38c239417d28403c382e24ce9d2e4",
+          "image": "frames/002482.png"
+        },
+        {
+          "ordinal_zero_based": 2483,
+          "pts_seconds": 82.849,
+          "bgr_sha256": "37083ec28a685db4797b79496e0f56c01f94fbb3d726ef8af5335a83ecfa0891",
+          "image": "frames/002483.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_016",
+        "midi_note": 62,
+        "pitch": "D4",
+        "lane_x_source_pixels": 1204.148,
+        "onset": {
+          "interval_seconds": [
+            82.816,
+            82.849
+          ],
+          "endpoint_ordinals_zero_based": [
+            2482,
+            2483
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2483.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2489,
+            2490,
+            2491,
+            2492,
+            2493,
+            2494,
+            2495
+          ],
+          "pts_seconds": [
+            83.05,
+            83.083,
+            83.116,
+            83.15,
+            83.183,
+            83.21600000000001,
+            83.25
+          ],
+          "boundary_sheet": "boundaries/release_2483_54.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_017",
+      "pitch": 71,
+      "onset": [
+        82.816,
+        82.849
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2482,
+          "pts_seconds": 82.816,
+          "bgr_sha256": "20c0ca12523a3b814eab626565fa5069c2a38c239417d28403c382e24ce9d2e4",
+          "image": "frames/002482.png"
+        },
+        {
+          "ordinal_zero_based": 2483,
+          "pts_seconds": 82.849,
+          "bgr_sha256": "37083ec28a685db4797b79496e0f56c01f94fbb3d726ef8af5335a83ecfa0891",
+          "image": "frames/002483.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_017",
+        "midi_note": 71,
+        "pitch": "B4",
+        "lane_x_source_pixels": 1450.979,
+        "onset": {
+          "interval_seconds": [
+            82.816,
+            82.849
+          ],
+          "endpoint_ordinals_zero_based": [
+            2482,
+            2483
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2483.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2486,
+            2487,
+            2488,
+            2489,
+            2490,
+            2491,
+            2492
+          ],
+          "pts_seconds": [
+            82.95,
+            82.983,
+            83.016,
+            83.05,
+            83.083,
+            83.116,
+            83.15
+          ],
+          "boundary_sheet": "boundaries/release_2483_71.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_018",
+      "pitch": 83,
+      "onset": [
+        82.816,
+        82.849
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2482,
+          "pts_seconds": 82.816,
+          "bgr_sha256": "20c0ca12523a3b814eab626565fa5069c2a38c239417d28403c382e24ce9d2e4",
+          "image": "frames/002482.png"
+        },
+        {
+          "ordinal_zero_based": 2483,
+          "pts_seconds": 82.849,
+          "bgr_sha256": "37083ec28a685db4797b79496e0f56c01f94fbb3d726ef8af5335a83ecfa0891",
+          "image": "frames/002483.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_018",
+        "midi_note": 83,
+        "pitch": "B5",
+        "lane_x_source_pixels": 1796.143,
+        "onset": {
+          "interval_seconds": [
+            82.816,
+            82.849
+          ],
+          "endpoint_ordinals_zero_based": [
+            2482,
+            2483
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2483.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2486,
+            2487,
+            2488,
+            2489,
+            2490,
+            2491,
+            2492
+          ],
+          "pts_seconds": [
+            82.95,
+            82.983,
+            83.016,
+            83.05,
+            83.083,
+            83.116,
+            83.15
+          ],
+          "boundary_sheet": "boundaries/release_2483_71.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_019",
+      "pitch": 69,
+      "onset": [
+        83.083,
+        83.116
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2490,
+          "pts_seconds": 83.083,
+          "bgr_sha256": "d9e24d7ca3d4a02bb792333971c05dc5deaec6d0b2b062800ec77ed09ed9ab91",
+          "image": "frames/002490.png"
+        },
+        {
+          "ordinal_zero_based": 2491,
+          "pts_seconds": 83.116,
+          "bgr_sha256": "61087b12b82a810d5d11ad3bc91dfaa5ff8dcbfaf3fc45c5ca9f6111738c931e",
+          "image": "frames/002491.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_019",
+        "midi_note": 69,
+        "pitch": "A4",
+        "lane_x_source_pixels": 1402.817,
+        "onset": {
+          "interval_seconds": [
+            83.083,
+            83.116
+          ],
+          "endpoint_ordinals_zero_based": [
+            2490,
+            2491
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2491.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2495,
+            2496,
+            2497,
+            2498,
+            2499,
+            2500,
+            2501
+          ],
+          "pts_seconds": [
+            83.25,
+            83.283,
+            83.317,
+            83.35000000000001,
+            83.383,
+            83.417,
+            83.45
+          ],
+          "boundary_sheet": "boundaries/release_2491_69.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_020",
+      "pitch": 81,
+      "onset": [
+        83.083,
+        83.116
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2490,
+          "pts_seconds": 83.083,
+          "bgr_sha256": "d9e24d7ca3d4a02bb792333971c05dc5deaec6d0b2b062800ec77ed09ed9ab91",
+          "image": "frames/002490.png"
+        },
+        {
+          "ordinal_zero_based": 2491,
+          "pts_seconds": 83.116,
+          "bgr_sha256": "61087b12b82a810d5d11ad3bc91dfaa5ff8dcbfaf3fc45c5ca9f6111738c931e",
+          "image": "frames/002491.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_020",
+        "midi_note": 81,
+        "pitch": "A5",
+        "lane_x_source_pixels": 1747.98,
+        "onset": {
+          "interval_seconds": [
+            83.083,
+            83.116
+          ],
+          "endpoint_ordinals_zero_based": [
+            2490,
+            2491
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2491.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2495,
+            2496,
+            2497,
+            2498,
+            2499,
+            2500,
+            2501
+          ],
+          "pts_seconds": [
+            83.25,
+            83.283,
+            83.317,
+            83.35000000000001,
+            83.383,
+            83.417,
+            83.45
+          ],
+          "boundary_sheet": "boundaries/release_2491_69.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_021",
+      "pitch": 52,
+      "onset": [
+        83.417,
+        83.45
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2500,
+          "pts_seconds": 83.417,
+          "bgr_sha256": "7b6fd429ab98433b50cf922685ac45f064f957a216f70c106df7f4a19efd2e67",
+          "image": "frames/002500.png"
+        },
+        {
+          "ordinal_zero_based": 2501,
+          "pts_seconds": 83.45,
+          "bgr_sha256": "ae46607da7d303ceecdf63bf64d710735d69f246ada8390863e5c9e20305cbd5",
+          "image": "frames/002501.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_021",
+        "midi_note": 52,
+        "pitch": "E3",
+        "lane_x_source_pixels": 909.153,
+        "onset": {
+          "interval_seconds": [
+            83.417,
+            83.45
+          ],
+          "endpoint_ordinals_zero_based": [
+            2500,
+            2501
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2501.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2509,
+            2510,
+            2511,
+            2512,
+            2513,
+            2514,
+            2515
+          ],
+          "pts_seconds": [
+            83.717,
+            83.75,
+            83.784,
+            83.817,
+            83.85000000000001,
+            83.884,
+            83.917
+          ],
+          "boundary_sheet": "boundaries/release_2501_52.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_022",
+      "pitch": 66,
+      "onset": [
+        83.417,
+        83.45
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2500,
+          "pts_seconds": 83.417,
+          "bgr_sha256": "7b6fd429ab98433b50cf922685ac45f064f957a216f70c106df7f4a19efd2e67",
+          "image": "frames/002500.png"
+        },
+        {
+          "ordinal_zero_based": 2501,
+          "pts_seconds": 83.45,
+          "bgr_sha256": "ae46607da7d303ceecdf63bf64d710735d69f246ada8390863e5c9e20305cbd5",
+          "image": "frames/002501.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_022",
+        "midi_note": 66,
+        "pitch": "F#4",
+        "lane_x_source_pixels": 1326.686,
+        "onset": {
+          "interval_seconds": [
+            83.417,
+            83.45
+          ],
+          "endpoint_ordinals_zero_based": [
+            2500,
+            2501
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2501.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2526,
+            2527,
+            2528,
+            2529,
+            2530,
+            2531,
+            2532
+          ],
+          "pts_seconds": [
+            84.284,
+            84.318,
+            84.351,
+            84.384,
+            84.418,
+            84.45100000000001,
+            84.484
+          ],
+          "boundary_sheet": "boundaries/release_2501_66.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_023",
+      "pitch": 78,
+      "onset": [
+        83.417,
+        83.45
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2500,
+          "pts_seconds": 83.417,
+          "bgr_sha256": "7b6fd429ab98433b50cf922685ac45f064f957a216f70c106df7f4a19efd2e67",
+          "image": "frames/002500.png"
+        },
+        {
+          "ordinal_zero_based": 2501,
+          "pts_seconds": 83.45,
+          "bgr_sha256": "ae46607da7d303ceecdf63bf64d710735d69f246ada8390863e5c9e20305cbd5",
+          "image": "frames/002501.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_023",
+        "midi_note": 78,
+        "pitch": "F#5",
+        "lane_x_source_pixels": 1666.849,
+        "onset": {
+          "interval_seconds": [
+            83.417,
+            83.45
+          ],
+          "endpoint_ordinals_zero_based": [
+            2500,
+            2501
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2501.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2526,
+            2527,
+            2528,
+            2529,
+            2530,
+            2531,
+            2532
+          ],
+          "pts_seconds": [
+            84.284,
+            84.318,
+            84.351,
+            84.384,
+            84.418,
+            84.45100000000001,
+            84.484
+          ],
+          "boundary_sheet": "boundaries/release_2501_66.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_024",
+      "pitch": 57,
+      "onset": [
+        84.017,
+        84.051
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2518,
+          "pts_seconds": 84.017,
+          "bgr_sha256": "219338f9a693ad49566ace7eeaefde1c03cf90eb861af50fa51f7cd50c6a5d24",
+          "image": "frames/002518.png"
+        },
+        {
+          "ordinal_zero_based": 2519,
+          "pts_seconds": 84.051,
+          "bgr_sha256": "802333b9010e8e4bb837ea4e3ed08ef9b5ae1239270e86ad0fa42082614a9a4e",
+          "image": "frames/002519.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_024",
+        "midi_note": 57,
+        "pitch": "A3",
+        "lane_x_source_pixels": 1055.647,
+        "onset": {
+          "interval_seconds": [
+            84.017,
+            84.051
+          ],
+          "endpoint_ordinals_zero_based": [
+            2518,
+            2519
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2519.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2526,
+            2527,
+            2528,
+            2529,
+            2530,
+            2531,
+            2532
+          ],
+          "pts_seconds": [
+            84.284,
+            84.318,
+            84.351,
+            84.384,
+            84.418,
+            84.45100000000001,
+            84.484
+          ],
+          "boundary_sheet": "boundaries/release_2519_57.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_025",
+      "pitch": 62,
+      "onset": [
+        84.017,
+        84.051
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2518,
+          "pts_seconds": 84.017,
+          "bgr_sha256": "219338f9a693ad49566ace7eeaefde1c03cf90eb861af50fa51f7cd50c6a5d24",
+          "image": "frames/002518.png"
+        },
+        {
+          "ordinal_zero_based": 2519,
+          "pts_seconds": 84.051,
+          "bgr_sha256": "802333b9010e8e4bb837ea4e3ed08ef9b5ae1239270e86ad0fa42082614a9a4e",
+          "image": "frames/002519.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_025",
+        "midi_note": 62,
+        "pitch": "D4",
+        "lane_x_source_pixels": 1204.148,
+        "onset": {
+          "interval_seconds": [
+            84.017,
+            84.051
+          ],
+          "endpoint_ordinals_zero_based": [
+            2518,
+            2519
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2519.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2526,
+            2527,
+            2528,
+            2529,
+            2530,
+            2531,
+            2532
+          ],
+          "pts_seconds": [
+            84.284,
+            84.318,
+            84.351,
+            84.384,
+            84.418,
+            84.45100000000001,
+            84.484
+          ],
+          "boundary_sheet": "boundaries/release_2519_57.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_026",
+      "pitch": 59,
+      "onset": [
+        84.618,
+        84.651
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2536,
+          "pts_seconds": 84.618,
+          "bgr_sha256": "c9eb5e3ad1ea2dac19c133044ad02b099a11bf49b50f8448511155c826a4348e",
+          "image": "frames/002536.png"
+        },
+        {
+          "ordinal_zero_based": 2537,
+          "pts_seconds": 84.651,
+          "bgr_sha256": "f3b2fe08d3c4184a6ff2905380bf0288e90f9fde35828e8b6e41a269a6ddae2b",
+          "image": "frames/002537.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_026",
+        "midi_note": 59,
+        "pitch": "B3",
+        "lane_x_source_pixels": 1105.816,
+        "onset": {
+          "interval_seconds": [
+            84.618,
+            84.651
+          ],
+          "endpoint_ordinals_zero_based": [
+            2536,
+            2537
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2537.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2547,
+            2548,
+            2549,
+            2550,
+            2551,
+            2552,
+            2553
+          ],
+          "pts_seconds": [
+            84.985,
+            85.018,
+            85.052,
+            85.08500000000001,
+            85.118,
+            85.152,
+            85.185
+          ],
+          "boundary_sheet": "boundaries/release_2537_59.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_027",
+      "pitch": 68,
+      "onset": [
+        84.618,
+        84.651
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2536,
+          "pts_seconds": 84.618,
+          "bgr_sha256": "c9eb5e3ad1ea2dac19c133044ad02b099a11bf49b50f8448511155c826a4348e",
+          "image": "frames/002536.png"
+        },
+        {
+          "ordinal_zero_based": 2537,
+          "pts_seconds": 84.651,
+          "bgr_sha256": "f3b2fe08d3c4184a6ff2905380bf0288e90f9fde35828e8b6e41a269a6ddae2b",
+          "image": "frames/002537.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_027",
+        "midi_note": 68,
+        "pitch": "G#4",
+        "lane_x_source_pixels": 1380.869,
+        "onset": {
+          "interval_seconds": [
+            84.618,
+            84.651
+          ],
+          "endpoint_ordinals_zero_based": [
+            2536,
+            2537
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2537.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2547,
+            2548,
+            2549,
+            2550,
+            2551,
+            2552,
+            2553
+          ],
+          "pts_seconds": [
+            84.985,
+            85.018,
+            85.052,
+            85.08500000000001,
+            85.118,
+            85.152,
+            85.185
+          ],
+          "boundary_sheet": "boundaries/release_2537_59.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_028",
+      "pitch": 80,
+      "onset": [
+        84.618,
+        84.651
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2536,
+          "pts_seconds": 84.618,
+          "bgr_sha256": "c9eb5e3ad1ea2dac19c133044ad02b099a11bf49b50f8448511155c826a4348e",
+          "image": "frames/002536.png"
+        },
+        {
+          "ordinal_zero_based": 2537,
+          "pts_seconds": 84.651,
+          "bgr_sha256": "f3b2fe08d3c4184a6ff2905380bf0288e90f9fde35828e8b6e41a269a6ddae2b",
+          "image": "frames/002537.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_028",
+        "midi_note": 80,
+        "pitch": "G#5",
+        "lane_x_source_pixels": 1723.039,
+        "onset": {
+          "interval_seconds": [
+            84.618,
+            84.651
+          ],
+          "endpoint_ordinals_zero_based": [
+            2536,
+            2537
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2537.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2547,
+            2548,
+            2549,
+            2550,
+            2551,
+            2552,
+            2553
+          ],
+          "pts_seconds": [
+            84.985,
+            85.018,
+            85.052,
+            85.08500000000001,
+            85.118,
+            85.152,
+            85.185
+          ],
+          "boundary_sheet": "boundaries/release_2537_59.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_029",
+      "pitch": 45,
+      "onset": [
+        85.319,
+        85.352
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2557,
+          "pts_seconds": 85.319,
+          "bgr_sha256": "bafcdf5b6873b4cfe4865630455978e8552151098de9862c431a5be86f85013f",
+          "image": "frames/002557.png"
+        },
+        {
+          "ordinal_zero_based": 2558,
+          "pts_seconds": 85.352,
+          "bgr_sha256": "8fe6c6809f60e7819f4e039579d3a2c5dbd716856d85be5d8c07677a81ae6707",
+          "image": "frames/002558.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_029",
+        "midi_note": 45,
+        "pitch": "A2",
+        "lane_x_source_pixels": 710.484,
+        "onset": {
+          "interval_seconds": [
+            85.319,
+            85.352
+          ],
+          "endpoint_ordinals_zero_based": [
+            2557,
+            2558
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2558.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2565,
+            2566,
+            2567,
+            2568,
+            2569,
+            2570,
+            2571
+          ],
+          "pts_seconds": [
+            85.586,
+            85.619,
+            85.652,
+            85.686,
+            85.71900000000001,
+            85.752,
+            85.786
+          ],
+          "boundary_sheet": "boundaries/release_2558_45.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_030",
+      "pitch": 73,
+      "onset": [
+        85.319,
+        85.352
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2557,
+          "pts_seconds": 85.319,
+          "bgr_sha256": "bafcdf5b6873b4cfe4865630455978e8552151098de9862c431a5be86f85013f",
+          "image": "frames/002557.png"
+        },
+        {
+          "ordinal_zero_based": 2558,
+          "pts_seconds": 85.352,
+          "bgr_sha256": "8fe6c6809f60e7819f4e039579d3a2c5dbd716856d85be5d8c07677a81ae6707",
+          "image": "frames/002558.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_030",
+        "midi_note": 73,
+        "pitch": "C#5",
+        "lane_x_source_pixels": 1520.356,
+        "onset": {
+          "interval_seconds": [
+            85.319,
+            85.352
+          ],
+          "endpoint_ordinals_zero_based": [
+            2557,
+            2558
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2558.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2565,
+            2566,
+            2567,
+            2568,
+            2569,
+            2570,
+            2571
+          ],
+          "pts_seconds": [
+            85.586,
+            85.619,
+            85.652,
+            85.686,
+            85.71900000000001,
+            85.752,
+            85.786
+          ],
+          "boundary_sheet": "boundaries/release_2558_45.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_031",
+      "pitch": 85,
+      "onset": [
+        85.319,
+        85.352
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2557,
+          "pts_seconds": 85.319,
+          "bgr_sha256": "bafcdf5b6873b4cfe4865630455978e8552151098de9862c431a5be86f85013f",
+          "image": "frames/002557.png"
+        },
+        {
+          "ordinal_zero_based": 2558,
+          "pts_seconds": 85.352,
+          "bgr_sha256": "8fe6c6809f60e7819f4e039579d3a2c5dbd716856d85be5d8c07677a81ae6707",
+          "image": "frames/002558.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_031",
+        "midi_note": 85,
+        "pitch": "C#6",
+        "lane_x_source_pixels": 1865.519,
+        "onset": {
+          "interval_seconds": [
+            85.319,
+            85.352
+          ],
+          "endpoint_ordinals_zero_based": [
+            2557,
+            2558
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2558.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2565,
+            2566,
+            2567,
+            2568,
+            2569,
+            2570,
+            2571
+          ],
+          "pts_seconds": [
+            85.586,
+            85.619,
+            85.652,
+            85.686,
+            85.71900000000001,
+            85.752,
+            85.786
+          ],
+          "boundary_sheet": "boundaries/release_2558_45.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_032",
+      "pitch": 52,
+      "onset": [
+        85.953,
+        85.986
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2576,
+          "pts_seconds": 85.953,
+          "bgr_sha256": "59ec9c5d950a00b45832422a42b592a245193ff09627fe0be89bf47c843eef77",
+          "image": "frames/002576.png"
+        },
+        {
+          "ordinal_zero_based": 2577,
+          "pts_seconds": 85.986,
+          "bgr_sha256": "d23121ca9285f1b9c6562c779ac75834dd142583261aac9f5440aa30c249e8c5",
+          "image": "frames/002577.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_032",
+        "midi_note": 52,
+        "pitch": "E3",
+        "lane_x_source_pixels": 909.153,
+        "onset": {
+          "interval_seconds": [
+            85.953,
+            85.986
+          ],
+          "endpoint_ordinals_zero_based": [
+            2576,
+            2577
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2577.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590
+          ],
+          "pts_seconds": [
+            86.21900000000001,
+            86.253,
+            86.286,
+            86.32000000000002,
+            86.35300000000001,
+            86.386,
+            86.42
+          ],
+          "boundary_sheet": "boundaries/release_2577_52.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_033",
+      "pitch": 64,
+      "onset": [
+        85.953,
+        85.986
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2576,
+          "pts_seconds": 85.953,
+          "bgr_sha256": "59ec9c5d950a00b45832422a42b592a245193ff09627fe0be89bf47c843eef77",
+          "image": "frames/002576.png"
+        },
+        {
+          "ordinal_zero_based": 2577,
+          "pts_seconds": 85.986,
+          "bgr_sha256": "d23121ca9285f1b9c6562c779ac75834dd142583261aac9f5440aa30c249e8c5",
+          "image": "frames/002577.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_033",
+        "midi_note": 64,
+        "pitch": "E4",
+        "lane_x_source_pixels": 1254.317,
+        "onset": {
+          "interval_seconds": [
+            85.953,
+            85.986
+          ],
+          "endpoint_ordinals_zero_based": [
+            2576,
+            2577
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2577.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590
+          ],
+          "pts_seconds": [
+            86.21900000000001,
+            86.253,
+            86.286,
+            86.32000000000002,
+            86.35300000000001,
+            86.386,
+            86.42
+          ],
+          "boundary_sheet": "boundaries/release_2577_52.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_034",
+      "pitch": 76,
+      "onset": [
+        85.953,
+        85.986
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2576,
+          "pts_seconds": 85.953,
+          "bgr_sha256": "59ec9c5d950a00b45832422a42b592a245193ff09627fe0be89bf47c843eef77",
+          "image": "frames/002576.png"
+        },
+        {
+          "ordinal_zero_based": 2577,
+          "pts_seconds": 85.986,
+          "bgr_sha256": "d23121ca9285f1b9c6562c779ac75834dd142583261aac9f5440aa30c249e8c5",
+          "image": "frames/002577.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_034",
+        "midi_note": 76,
+        "pitch": "E5",
+        "lane_x_source_pixels": 1599.48,
+        "onset": {
+          "interval_seconds": [
+            85.953,
+            85.986
+          ],
+          "endpoint_ordinals_zero_based": [
+            2576,
+            2577
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2577.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590
+          ],
+          "pts_seconds": [
+            86.21900000000001,
+            86.253,
+            86.286,
+            86.32000000000002,
+            86.35300000000001,
+            86.386,
+            86.42
+          ],
+          "boundary_sheet": "boundaries/release_2577_52.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_035",
+      "pitch": 53,
+      "onset": [
+        86.52,
+        86.553
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2593,
+          "pts_seconds": 86.52,
+          "bgr_sha256": "ec321bfbbede494ba56a0d01d2c8e7e9af2bcfba98c81398f9ea9a670cad112e",
+          "image": "frames/002593.png"
+        },
+        {
+          "ordinal_zero_based": 2594,
+          "pts_seconds": 86.553,
+          "bgr_sha256": "b908e7733759e14cc748c53e6c86a36395bf29d27aa4b7d5209137a1e67e1b35",
+          "image": "frames/002594.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_035",
+        "midi_note": 53,
+        "pitch": "F3",
+        "lane_x_source_pixels": 957.316,
+        "onset": {
+          "interval_seconds": [
+            86.52,
+            86.553
+          ],
+          "endpoint_ordinals_zero_based": [
+            2593,
+            2594
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2594.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2600,
+            2601,
+            2602,
+            2603,
+            2604,
+            2605,
+            2606
+          ],
+          "pts_seconds": [
+            86.753,
+            86.787,
+            86.82000000000002,
+            86.85300000000001,
+            86.887,
+            86.92,
+            86.95400000000001
+          ],
+          "boundary_sheet": "boundaries/release_2594_53.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_036",
+      "pitch": 65,
+      "onset": [
+        86.52,
+        86.553
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2593,
+          "pts_seconds": 86.52,
+          "bgr_sha256": "ec321bfbbede494ba56a0d01d2c8e7e9af2bcfba98c81398f9ea9a670cad112e",
+          "image": "frames/002593.png"
+        },
+        {
+          "ordinal_zero_based": 2594,
+          "pts_seconds": 86.553,
+          "bgr_sha256": "b908e7733759e14cc748c53e6c86a36395bf29d27aa4b7d5209137a1e67e1b35",
+          "image": "frames/002594.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_036",
+        "midi_note": 65,
+        "pitch": "F4",
+        "lane_x_source_pixels": 1302.479,
+        "onset": {
+          "interval_seconds": [
+            86.52,
+            86.553
+          ],
+          "endpoint_ordinals_zero_based": [
+            2593,
+            2594
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2594.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2600,
+            2601,
+            2602,
+            2603,
+            2604,
+            2605,
+            2606
+          ],
+          "pts_seconds": [
+            86.753,
+            86.787,
+            86.82000000000002,
+            86.85300000000001,
+            86.887,
+            86.92,
+            86.95400000000001
+          ],
+          "boundary_sheet": "boundaries/release_2594_53.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_037",
+      "pitch": 77,
+      "onset": [
+        86.52,
+        86.553
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2593,
+          "pts_seconds": 86.52,
+          "bgr_sha256": "ec321bfbbede494ba56a0d01d2c8e7e9af2bcfba98c81398f9ea9a670cad112e",
+          "image": "frames/002593.png"
+        },
+        {
+          "ordinal_zero_based": 2594,
+          "pts_seconds": 86.553,
+          "bgr_sha256": "b908e7733759e14cc748c53e6c86a36395bf29d27aa4b7d5209137a1e67e1b35",
+          "image": "frames/002594.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_037",
+        "midi_note": 77,
+        "pitch": "F5",
+        "lane_x_source_pixels": 1649.649,
+        "onset": {
+          "interval_seconds": [
+            86.52,
+            86.553
+          ],
+          "endpoint_ordinals_zero_based": [
+            2593,
+            2594
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2594.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2600,
+            2601,
+            2602,
+            2603,
+            2604,
+            2605,
+            2606
+          ],
+          "pts_seconds": [
+            86.753,
+            86.787,
+            86.82000000000002,
+            86.85300000000001,
+            86.887,
+            86.92,
+            86.95400000000001
+          ],
+          "boundary_sheet": "boundaries/release_2594_53.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_038",
+      "pitch": 45,
+      "onset": [
+        87.054,
+        87.087
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2609,
+          "pts_seconds": 87.054,
+          "bgr_sha256": "3d99d6c6d6ae71dade17c6716145aa710bb456986e62104fe162f4e717c91c72",
+          "image": "frames/002609.png"
+        },
+        {
+          "ordinal_zero_based": 2610,
+          "pts_seconds": 87.087,
+          "bgr_sha256": "26374a320304dfc84515fd00c8334b2dba1887ea6497cd1c9b093fd9baa881be",
+          "image": "frames/002610.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_038",
+        "midi_note": 45,
+        "pitch": "A2",
+        "lane_x_source_pixels": 710.484,
+        "onset": {
+          "interval_seconds": [
+            87.054,
+            87.087
+          ],
+          "endpoint_ordinals_zero_based": [
+            2609,
+            2610
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2610.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2657,
+            2658,
+            2659,
+            2660,
+            2661,
+            2662,
+            2663
+          ],
+          "pts_seconds": [
+            88.655,
+            88.689,
+            88.72200000000001,
+            88.755,
+            88.789,
+            88.822,
+            88.855
+          ],
+          "boundary_sheet": "boundaries/release_2610_45.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_039",
+      "pitch": 54,
+      "onset": [
+        87.054,
+        87.087
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2609,
+          "pts_seconds": 87.054,
+          "bgr_sha256": "3d99d6c6d6ae71dade17c6716145aa710bb456986e62104fe162f4e717c91c72",
+          "image": "frames/002609.png"
+        },
+        {
+          "ordinal_zero_based": 2610,
+          "pts_seconds": 87.087,
+          "bgr_sha256": "26374a320304dfc84515fd00c8334b2dba1887ea6497cd1c9b093fd9baa881be",
+          "image": "frames/002610.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_039",
+        "midi_note": 54,
+        "pitch": "F#3",
+        "lane_x_source_pixels": 981.523,
+        "onset": {
+          "interval_seconds": [
+            87.054,
+            87.087
+          ],
+          "endpoint_ordinals_zero_based": [
+            2609,
+            2610
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2610.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2657,
+            2658,
+            2659,
+            2660,
+            2661,
+            2662,
+            2663
+          ],
+          "pts_seconds": [
+            88.655,
+            88.689,
+            88.72200000000001,
+            88.755,
+            88.789,
+            88.822,
+            88.855
+          ],
+          "boundary_sheet": "boundaries/release_2610_45.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_040",
+      "pitch": 66,
+      "onset": [
+        87.054,
+        87.087
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2609,
+          "pts_seconds": 87.054,
+          "bgr_sha256": "3d99d6c6d6ae71dade17c6716145aa710bb456986e62104fe162f4e717c91c72",
+          "image": "frames/002609.png"
+        },
+        {
+          "ordinal_zero_based": 2610,
+          "pts_seconds": 87.087,
+          "bgr_sha256": "26374a320304dfc84515fd00c8334b2dba1887ea6497cd1c9b093fd9baa881be",
+          "image": "frames/002610.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_040",
+        "midi_note": 66,
+        "pitch": "F#4",
+        "lane_x_source_pixels": 1326.686,
+        "onset": {
+          "interval_seconds": [
+            87.054,
+            87.087
+          ],
+          "endpoint_ordinals_zero_based": [
+            2609,
+            2610
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2610.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2618,
+            2619,
+            2620,
+            2621,
+            2622,
+            2623,
+            2624
+          ],
+          "pts_seconds": [
+            87.354,
+            87.387,
+            87.421,
+            87.45400000000001,
+            87.487,
+            87.521,
+            87.554
+          ],
+          "boundary_sheet": "boundaries/release_2610_66.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_041",
+      "pitch": 78,
+      "onset": [
+        87.054,
+        87.087
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2609,
+          "pts_seconds": 87.054,
+          "bgr_sha256": "3d99d6c6d6ae71dade17c6716145aa710bb456986e62104fe162f4e717c91c72",
+          "image": "frames/002609.png"
+        },
+        {
+          "ordinal_zero_based": 2610,
+          "pts_seconds": 87.087,
+          "bgr_sha256": "26374a320304dfc84515fd00c8334b2dba1887ea6497cd1c9b093fd9baa881be",
+          "image": "frames/002610.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_041",
+        "midi_note": 78,
+        "pitch": "F#5",
+        "lane_x_source_pixels": 1666.849,
+        "onset": {
+          "interval_seconds": [
+            87.054,
+            87.087
+          ],
+          "endpoint_ordinals_zero_based": [
+            2609,
+            2610
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2610.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2618,
+            2619,
+            2620,
+            2621,
+            2622,
+            2623,
+            2624
+          ],
+          "pts_seconds": [
+            87.354,
+            87.387,
+            87.421,
+            87.45400000000001,
+            87.487,
+            87.521,
+            87.554
+          ],
+          "boundary_sheet": "boundaries/release_2610_66.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_042",
+      "pitch": 57,
+      "onset": [
+        87.654,
+        87.688
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2627,
+          "pts_seconds": 87.654,
+          "bgr_sha256": "5da35c9a21e6af21a4c6b19aab6caf3a3246899ada07001b958e6849eef31e6a",
+          "image": "frames/002627.png"
+        },
+        {
+          "ordinal_zero_based": 2628,
+          "pts_seconds": 87.688,
+          "bgr_sha256": "fdffb3e9e4d456b7b6befb120fc7fb0fa629c39dfe5d19777d4a8bb03ededa49",
+          "image": "frames/002628.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_042",
+        "midi_note": 57,
+        "pitch": "A3",
+        "lane_x_source_pixels": 1055.647,
+        "onset": {
+          "interval_seconds": [
+            87.654,
+            87.688
+          ],
+          "endpoint_ordinals_zero_based": [
+            2627,
+            2628
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2628.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2657,
+            2658,
+            2659,
+            2660,
+            2661,
+            2662,
+            2663
+          ],
+          "pts_seconds": [
+            88.655,
+            88.689,
+            88.72200000000001,
+            88.755,
+            88.789,
+            88.822,
+            88.855
+          ],
+          "boundary_sheet": "boundaries/release_2628_57.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_043",
+      "pitch": 69,
+      "onset": [
+        87.654,
+        87.688
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2627,
+          "pts_seconds": 87.654,
+          "bgr_sha256": "5da35c9a21e6af21a4c6b19aab6caf3a3246899ada07001b958e6849eef31e6a",
+          "image": "frames/002627.png"
+        },
+        {
+          "ordinal_zero_based": 2628,
+          "pts_seconds": 87.688,
+          "bgr_sha256": "fdffb3e9e4d456b7b6befb120fc7fb0fa629c39dfe5d19777d4a8bb03ededa49",
+          "image": "frames/002628.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_043",
+        "midi_note": 69,
+        "pitch": "A4",
+        "lane_x_source_pixels": 1402.817,
+        "onset": {
+          "interval_seconds": [
+            87.654,
+            87.688
+          ],
+          "endpoint_ordinals_zero_based": [
+            2627,
+            2628
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2628.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2636,
+            2637,
+            2638,
+            2639,
+            2640,
+            2641,
+            2642
+          ],
+          "pts_seconds": [
+            87.955,
+            87.988,
+            88.021,
+            88.055,
+            88.08800000000001,
+            88.121,
+            88.155
+          ],
+          "boundary_sheet": "boundaries/release_2628_69.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    },
+    {
+      "id": "lala_reserved_044",
+      "pitch": 81,
+      "onset": [
+        87.654,
+        87.688
+      ],
+      "offset": null,
+      "channel": null,
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+      "onset_boundary_frames": [
+        {
+          "ordinal_zero_based": 2627,
+          "pts_seconds": 87.654,
+          "bgr_sha256": "5da35c9a21e6af21a4c6b19aab6caf3a3246899ada07001b958e6849eef31e6a",
+          "image": "frames/002627.png"
+        },
+        {
+          "ordinal_zero_based": 2628,
+          "pts_seconds": 87.688,
+          "bgr_sha256": "fdffb3e9e4d456b7b6befb120fc7fb0fa629c39dfe5d19777d4a8bb03ededa49",
+          "image": "frames/002628.png"
+        }
+      ],
+      "source_annotation": {
+        "id": "lala_reserved_044",
+        "midi_note": 81,
+        "pitch": "A5",
+        "lane_x_source_pixels": 1747.98,
+        "onset": {
+          "interval_seconds": [
+            87.654,
+            87.688
+          ],
+          "endpoint_ordinals_zero_based": [
+            2627,
+            2628
+          ],
+          "confidence": "high",
+          "reason": "Rounded lower bar-body edge remains above physical field end at the earlier source frame; the following frame shows body contact/cutoff and a local contact spark in the same continuous lane.",
+          "boundary_sheet": "boundaries/onset_2628.png"
+        },
+        "offset": null,
+        "offset_censored": true,
+        "offset_censor_reason": "The trailing bar-body edge enters the contact flare before its crossing of physical y=1138 can be directly resolved. Onset-only truth; no release time inferred from bar velocity, nominal duration, or early keyboard illumination.",
+        "release_review": {
+          "ordinals_zero_based": [
+            2636,
+            2637,
+            2638,
+            2639,
+            2640,
+            2641,
+            2642
+          ],
+          "pts_seconds": [
+            87.955,
+            87.988,
+            88.021,
+            88.055,
+            88.08800000000001,
+            88.121,
+            88.155
+          ],
+          "boundary_sheet": "boundaries/release_2628_69.png",
+          "observation": "Visible trailing body approaches contact; the final physical crossing is hidden by flare, followed by clear lane. Source context retained beyond onset window."
+        }
+      }
+    }
+  ],
+  "snapshots": [],
+  "provenance": {
+    "candidate": {
+      "path": "C:\\Users\\jay03\\Jaynik\\Projects\\video2pianonotes\\.superpowers\\sdd\\falling-note-detection\\reserved-source-review\\lala_80_88\\provisional_reference.json",
+      "sha256": "e656564232f597ba9a3898532c1f78b3e03190781c3e30bc599232e5522fd204",
+      "bytes": 72772
+    },
+    "review": {
+      "path": "C:\\Users\\jay03\\Jaynik\\Projects\\video2pianonotes\\.superpowers\\sdd\\falling-note-detection\\reserved-independent-review\\lala_80_88\\verification.json",
+      "sha256": "62fce4fc5525a8a4d9bc07e11e742704122ebc65df5fb80ae287bdb06b6f4e80",
+      "bytes": 18971
+    },
+    "source_manifest": {
+      "path": "C:\\Users\\jay03\\Jaynik\\Projects\\video2pianonotes\\.superpowers\\sdd\\falling-note-detection\\reserved-source-review\\lala_80_88\\source-manifest.json",
+      "sha256": "9749b29ce8d44f3e5131c048535ac8c163fbf0e25060ec00214a17c956e6d7b5",
+      "bytes": 83813
+    },
+    "review_independence": "Corroboration after reading proposal, not blind annotation.",
+    "root_adoption": "Adopt final proposed onsets after source-only corroborating review. manual-groups.json ordinal2454 and onset_2454.png filename are superseded by final C# boundary2455\u20132456; the unchanged image contents support the corrected final boundary. All offsets stay null."
+  },
+  "limits": "Reserved within-video passage, not unseen-style evidence. All releases unknown. First-pin mapping excludes visible A0\u2013B0 below calibrated C1, but full visible width was reviewed and all selected attacks are covered. No pedal/acoustic/channel truth."
+}

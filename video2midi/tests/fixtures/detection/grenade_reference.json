@@ -1,0 +1,2927 @@
+{
+  "schema_version": 1,
+  "status": "source_only_root_adopted_subwindows_pending_evaluator_support_and_frozen_scoring",
+  "recognition_access": "Remain unread by recognition implementers until algorithm freeze.",
+  "fps": 59.94005994005994,
+  "pitch_origin": {
+    "first_pin_midi": 24,
+    "first_pin_name": "C1"
+  },
+  "source": {
+    "name": "grenade.mp4",
+    "path": "C:\\Users\\jay03\\AppData\\Local\\Temp\\video2pianonotes-audit-20261111\\grenade.mp4",
+    "sha256": "bfce560eafa6a23548f334c1d5e40a40b2df03c4b90e4806e43f91b08260a26d",
+    "dimensions": [
+      1280,
+      720
+    ]
+  },
+  "settings_identity": {
+    "path": ".superpowers/sdd/falling-note-detection/grenade_calibrated.ini",
+    "sha256": "96a76dd0d2273335e305a559cf8cb6390ab349bb8fe059a3a155d619b6412de6"
+  },
+  "coverage": "All source-visible incoming bar/rim attacks at every pitch A0-C8 in two source-corroborated subwindows. All pitches in ordinal[650,666) are unscored; unresolved D4 is neither positive nor negative truth. Releases/channels unknown.",
+  "source_half_open_windows": [
+    [
+      10.043366666666667,
+      10.844166666666666
+    ],
+    [
+      11.1111,
+      14.948266666666667
+    ]
+  ],
+  "event_selection": {
+    "kind": "complete_windows",
+    "windows": [
+      {
+        "onset_window": [
+          10.043366666666667,
+          10.844166666666665
+        ]
+      },
+      {
+        "onset_window": [
+          11.1111,
+          14.948266666666665
+        ]
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "grenade-001",
+      "pitch": 62,
+      "onset": [
+        10.176833333333333,
+        10.193516666666667
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 610,
+          "pts": 610610,
+          "full_frame_bgr24_sha256": "ff7eb22538683d8c53a89c614bbdfa397e1fbd7b0ccdd8fa987967ecf6713ef9",
+          "strip_bgr24_sha256": "94f4aecb0e08701470a97f9c60b2c73da5d0d78134a3f2e044a319f0847fa7a2",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0610.png",
+          "time": 10.176833333333333,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 611,
+          "pts": 611611,
+          "full_frame_bgr24_sha256": "f84922f15e9dcd03dc8dd085f605d24aead8350a0b938d015eb21085210bffe5",
+          "strip_bgr24_sha256": "b3e2da933c413ea8fa90538ac12b9115165a314237707a2ae9a675339138fe1f",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0611.png",
+          "time": 10.193516666666667,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-001",
+        "pitch": 62,
+        "pitch_name": "D4",
+        "source_lane_x_approx": 604,
+        "onset": [
+          10.176833333333333,
+          10.193516666666667
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 610,
+            "pts": 610610,
+            "full_frame_bgr24_sha256": "ff7eb22538683d8c53a89c614bbdfa397e1fbd7b0ccdd8fa987967ecf6713ef9",
+            "strip_bgr24_sha256": "94f4aecb0e08701470a97f9c60b2c73da5d0d78134a3f2e044a319f0847fa7a2",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0610.png"
+          },
+          {
+            "ordinal": 611,
+            "pts": 611611,
+            "full_frame_bgr24_sha256": "f84922f15e9dcd03dc8dd085f605d24aead8350a0b938d015eb21085210bffe5",
+            "strip_bgr24_sha256": "b3e2da933c413ea8fa90538ac12b9115165a314237707a2ae9a675339138fe1f",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0611.png"
+          }
+        ],
+        "onset_reason": "The D4 lower rim remains distinct below the particle trail before clipping into the line.",
+        "evidence_panels": [
+          "panels/boundary_0611.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-002",
+      "pitch": 77,
+      "onset": [
+        10.16015,
+        10.2102
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 609,
+          "pts": 609609,
+          "full_frame_bgr24_sha256": "46e483513201cf5e643962ac0d93eef0cdfe124c82917abc778f80dac15cbb3d",
+          "strip_bgr24_sha256": "dba5a85f495af51a1db1e5a8214d6c787109538f93c85d7ff56568fc96ea8272",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0609.png",
+          "time": 10.16015,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 612,
+          "pts": 612612,
+          "full_frame_bgr24_sha256": "d687722e68112d1decc1bfbf47cad73418a5fed198b942af661886126e962e15",
+          "strip_bgr24_sha256": "f6edbd65e927fe7a858756280dd5165a30452022a641df7fb7427447c6dc37a6",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0612.png",
+          "time": 10.2102,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-002",
+        "pitch": 77,
+        "pitch_name": "F5",
+        "source_lane_x_approx": 821,
+        "onset": [
+          10.16015,
+          10.2102
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 609,
+            "pts": 609609,
+            "full_frame_bgr24_sha256": "46e483513201cf5e643962ac0d93eef0cdfe124c82917abc778f80dac15cbb3d",
+            "strip_bgr24_sha256": "dba5a85f495af51a1db1e5a8214d6c787109538f93c85d7ff56568fc96ea8272",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0609.png"
+          },
+          {
+            "ordinal": 612,
+            "pts": 612612,
+            "full_frame_bgr24_sha256": "d687722e68112d1decc1bfbf47cad73418a5fed198b942af661886126e962e15",
+            "strip_bgr24_sha256": "f6edbd65e927fe7a858756280dd5165a30452022a641df7fb7427447c6dc37a6",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0612.png"
+          }
+        ],
+        "onset_reason": "An F5 rim descends in the narrow right lane through the older particle column. Its rim is detached at 609 and disappears into the clipped boundary by 612.",
+        "evidence_panels": [
+          "panels/boundary_0611.png",
+          "panels/lane_0611_77.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-003",
+      "pitch": 57,
+      "onset": [
+        10.46045,
+        10.477133333333333
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 627,
+          "pts": 627627,
+          "full_frame_bgr24_sha256": "ede5c4d1d769a1e16b31654600f7021c2e86bdb72729f3015b260bbc230013f9",
+          "strip_bgr24_sha256": "182794157e500e9ebb4b9fe81679e8cf48e3eebab715ce586398470ce01726ed",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0627.png",
+          "time": 10.46045,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 628,
+          "pts": 628628,
+          "full_frame_bgr24_sha256": "83fc2ef7a48336ab7a37fb6be00de8c5bf2f6779d247edfc53bfac5e9797c5ba",
+          "strip_bgr24_sha256": "b6e5c27e392875f916be80f239d8a93c6983b96909a6e54f25f2317248a9e61d",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0628.png",
+          "time": 10.477133333333333,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-003",
+        "pitch": 57,
+        "pitch_name": "A3",
+        "source_lane_x_approx": 531,
+        "onset": [
+          10.46045,
+          10.477133333333333
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 627,
+            "pts": 627627,
+            "full_frame_bgr24_sha256": "ede5c4d1d769a1e16b31654600f7021c2e86bdb72729f3015b260bbc230013f9",
+            "strip_bgr24_sha256": "182794157e500e9ebb4b9fe81679e8cf48e3eebab715ce586398470ce01726ed",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0627.png"
+          },
+          {
+            "ordinal": 628,
+            "pts": 628628,
+            "full_frame_bgr24_sha256": "83fc2ef7a48336ab7a37fb6be00de8c5bf2f6779d247edfc53bfac5e9797c5ba",
+            "strip_bgr24_sha256": "b6e5c27e392875f916be80f239d8a93c6983b96909a6e54f25f2317248a9e61d",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0628.png"
+          }
+        ],
+        "onset_reason": "The descending lower cap is clear above the line at the lower endpoint. At the upper endpoint the cap meets the band and the same lane shows the clipped body or terminal contact.",
+        "evidence_panels": [
+          "panels/boundary_0628.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-004",
+      "pitch": 65,
+      "onset": [
+        10.727383333333334,
+        10.744066666666667
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 643,
+          "pts": 643643,
+          "full_frame_bgr24_sha256": "d7106011b47790d46cf57cecdcdf73d9691ef44de95b75af0b7ba0e73767ac9f",
+          "strip_bgr24_sha256": "80853774d3f7c8bf6991295a16d580e5d35f3ef00a67b0dbd3a8fd3210dd86b4",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0643.png",
+          "time": 10.727383333333334,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 644,
+          "pts": 644644,
+          "full_frame_bgr24_sha256": "b173f28664292f73c06e43da01836f47d7e254f7de823a9f2bb9743cfb96cdcd",
+          "strip_bgr24_sha256": "8de2e24dcffd6ff4fba0de4f37cb1eac6589a6da739867753c1d7e81a6a01bc4",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0644.png",
+          "time": 10.744066666666667,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-004",
+        "pitch": 65,
+        "pitch_name": "F4",
+        "source_lane_x_approx": 649,
+        "onset": [
+          10.727383333333334,
+          10.744066666666667
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 643,
+            "pts": 643643,
+            "full_frame_bgr24_sha256": "d7106011b47790d46cf57cecdcdf73d9691ef44de95b75af0b7ba0e73767ac9f",
+            "strip_bgr24_sha256": "80853774d3f7c8bf6991295a16d580e5d35f3ef00a67b0dbd3a8fd3210dd86b4",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0643.png"
+          },
+          {
+            "ordinal": 644,
+            "pts": 644644,
+            "full_frame_bgr24_sha256": "b173f28664292f73c06e43da01836f47d7e254f7de823a9f2bb9743cfb96cdcd",
+            "strip_bgr24_sha256": "8de2e24dcffd6ff4fba0de4f37cb1eac6589a6da739867753c1d7e81a6a01bc4",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0644.png"
+          }
+        ],
+        "onset_reason": "The descending lower cap is clear above the line at the lower endpoint. At the upper endpoint the cap meets the band and the same lane shows the clipped body or terminal contact.",
+        "evidence_panels": [
+          "panels/boundary_0644.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-005",
+      "pitch": 79,
+      "onset": [
+        10.727383333333334,
+        10.744066666666667
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 643,
+          "pts": 643643,
+          "full_frame_bgr24_sha256": "d7106011b47790d46cf57cecdcdf73d9691ef44de95b75af0b7ba0e73767ac9f",
+          "strip_bgr24_sha256": "80853774d3f7c8bf6991295a16d580e5d35f3ef00a67b0dbd3a8fd3210dd86b4",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0643.png",
+          "time": 10.727383333333334,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 644,
+          "pts": 644644,
+          "full_frame_bgr24_sha256": "b173f28664292f73c06e43da01836f47d7e254f7de823a9f2bb9743cfb96cdcd",
+          "strip_bgr24_sha256": "8de2e24dcffd6ff4fba0de4f37cb1eac6589a6da739867753c1d7e81a6a01bc4",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0644.png",
+          "time": 10.744066666666667,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+      "source_annotation": {
+        "id": "grenade-005",
+        "pitch": 79,
+        "pitch_name": "G5",
+        "source_lane_x_approx": 848,
+        "onset": [
+          10.727383333333334,
+          10.744066666666667
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 643,
+            "pts": 643643,
+            "full_frame_bgr24_sha256": "d7106011b47790d46cf57cecdcdf73d9691ef44de95b75af0b7ba0e73767ac9f",
+            "strip_bgr24_sha256": "80853774d3f7c8bf6991295a16d580e5d35f3ef00a67b0dbd3a8fd3210dd86b4",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0643.png"
+          },
+          {
+            "ordinal": 644,
+            "pts": 644644,
+            "full_frame_bgr24_sha256": "b173f28664292f73c06e43da01836f47d7e254f7de823a9f2bb9743cfb96cdcd",
+            "strip_bgr24_sha256": "8de2e24dcffd6ff4fba0de4f37cb1eac6589a6da739867753c1d7e81a6a01bc4",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0644.png"
+          }
+        ],
+        "onset_reason": "The short G5 capsule is separately visible to the right of the particle column, then terminates at the strike band.",
+        "evidence_panels": [
+          "panels/boundary_0644.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-007",
+      "pitch": 45,
+      "onset": [
+        11.26125,
+        11.277933333333333
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 675,
+          "pts": 675675,
+          "full_frame_bgr24_sha256": "5ac33e4f8bd9b91e8f9e78e0fc364a799a0242d67e712581648fb788a3e0997a",
+          "strip_bgr24_sha256": "25fe8cce8815c425814d363684cb217feea2e28eae73a60419d8609537654e13",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0675.png",
+          "time": 11.26125,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 676,
+          "pts": 676676,
+          "full_frame_bgr24_sha256": "a4fe7906170e6946794eb2d687941064ffb0ba6f89c74c3480b4ee1df3d1dd28",
+          "strip_bgr24_sha256": "67f42d8201742aac06fea4d48f27d67465bcffcfe7e585db3762cdc09cb54b19",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0676.png",
+          "time": 11.277933333333333,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+      "source_annotation": {
+        "id": "grenade-007",
+        "pitch": 45,
+        "pitch_name": "A2",
+        "source_lane_x_approx": 357,
+        "onset": [
+          11.26125,
+          11.277933333333333
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 675,
+            "pts": 675675,
+            "full_frame_bgr24_sha256": "5ac33e4f8bd9b91e8f9e78e0fc364a799a0242d67e712581648fb788a3e0997a",
+            "strip_bgr24_sha256": "25fe8cce8815c425814d363684cb217feea2e28eae73a60419d8609537654e13",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0675.png"
+          },
+          {
+            "ordinal": 676,
+            "pts": 676676,
+            "full_frame_bgr24_sha256": "a4fe7906170e6946794eb2d687941064ffb0ba6f89c74c3480b4ee1df3d1dd28",
+            "strip_bgr24_sha256": "67f42d8201742aac06fea4d48f27d67465bcffcfe7e585db3762cdc09cb54b19",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0676.png"
+          }
+        ],
+        "onset_reason": "The isolated short A2 cap is detached at 675 and terminates at the strike band at 676.",
+        "evidence_panels": [
+          "panels/boundary_0676.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-008",
+      "pitch": 64,
+      "onset": [
+        11.244566666666667,
+        11.294616666666666
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 674,
+          "pts": 674674,
+          "full_frame_bgr24_sha256": "afbe4f387d57fb07b1fadeb6ee52d55d09484452ef6d0a8e77bf76251b84a89b",
+          "strip_bgr24_sha256": "49607474f891bc2b2132dd4e8a5ecfa70ffa85a3e87a2788fbb75180880e258c",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0674.png",
+          "time": 11.244566666666667,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 677,
+          "pts": 677677,
+          "full_frame_bgr24_sha256": "6a4c3b30b8acbf269ae3c0df955b015a9e3da31ddc68378f912420a84cf0893c",
+          "strip_bgr24_sha256": "a7d0ce6aeadca1dc818476f394c41039d7bfe082dda2829ab94bfd839e746cca",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0677.png",
+          "time": 11.294616666666666,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+      "source_annotation": {
+        "id": "grenade-008",
+        "pitch": 64,
+        "pitch_name": "E4",
+        "source_lane_x_approx": 629,
+        "onset": [
+          11.244566666666667,
+          11.294616666666666
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 674,
+            "pts": 674674,
+            "full_frame_bgr24_sha256": "afbe4f387d57fb07b1fadeb6ee52d55d09484452ef6d0a8e77bf76251b84a89b",
+            "strip_bgr24_sha256": "49607474f891bc2b2132dd4e8a5ecfa70ffa85a3e87a2788fbb75180880e258c",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0674.png"
+          },
+          {
+            "ordinal": 677,
+            "pts": 677677,
+            "full_frame_bgr24_sha256": "6a4c3b30b8acbf269ae3c0df955b015a9e3da31ddc68378f912420a84cf0893c",
+            "strip_bgr24_sha256": "a7d0ce6aeadca1dc818476f394c41039d7bfe082dda2829ab94bfd839e746cca",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0677.png"
+          }
+        ],
+        "onset_reason": "The E4 rim descends through older D4 particles. It is detached at 674 and its clipped vertical outline attaches to the line by 677.",
+        "evidence_panels": [
+          "panels/boundary_0676.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-009",
+      "pitch": 76,
+      "onset": [
+        11.26125,
+        11.277933333333333
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 675,
+          "pts": 675675,
+          "full_frame_bgr24_sha256": "5ac33e4f8bd9b91e8f9e78e0fc364a799a0242d67e712581648fb788a3e0997a",
+          "strip_bgr24_sha256": "25fe8cce8815c425814d363684cb217feea2e28eae73a60419d8609537654e13",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0675.png",
+          "time": 11.26125,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 676,
+          "pts": 676676,
+          "full_frame_bgr24_sha256": "a4fe7906170e6946794eb2d687941064ffb0ba6f89c74c3480b4ee1df3d1dd28",
+          "strip_bgr24_sha256": "67f42d8201742aac06fea4d48f27d67465bcffcfe7e585db3762cdc09cb54b19",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0676.png",
+          "time": 11.277933333333333,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-009",
+        "pitch": 76,
+        "pitch_name": "E5",
+        "source_lane_x_approx": 802,
+        "onset": [
+          11.26125,
+          11.277933333333333
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 675,
+            "pts": 675675,
+            "full_frame_bgr24_sha256": "5ac33e4f8bd9b91e8f9e78e0fc364a799a0242d67e712581648fb788a3e0997a",
+            "strip_bgr24_sha256": "25fe8cce8815c425814d363684cb217feea2e28eae73a60419d8609537654e13",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0675.png"
+          },
+          {
+            "ordinal": 676,
+            "pts": 676676,
+            "full_frame_bgr24_sha256": "a4fe7906170e6946794eb2d687941064ffb0ba6f89c74c3480b4ee1df3d1dd28",
+            "strip_bgr24_sha256": "67f42d8201742aac06fea4d48f27d67465bcffcfe7e585db3762cdc09cb54b19",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0676.png"
+          }
+        ],
+        "onset_reason": "The descending lower cap is clear above the line at the lower endpoint. At the upper endpoint the cap meets the band and the same lane shows the clipped body or terminal contact.",
+        "evidence_panels": [
+          "panels/boundary_0676.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-010",
+      "pitch": 60,
+      "onset": [
+        11.528183333333333,
+        11.56155
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 691,
+          "pts": 691691,
+          "full_frame_bgr24_sha256": "c3b5c2dc6242feab71775f2ae1cc0e34da43084c74120870c3bb5466f43b108b",
+          "strip_bgr24_sha256": "426afeedcdd456fddfa5c33c96051b63f5995a57614dfb1641ea7341b601fb1c",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0691.png",
+          "time": 11.528183333333333,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 693,
+          "pts": 693693,
+          "full_frame_bgr24_sha256": "a9fe56e60f64615c30fcae031b229494f47040afe5ac9394e2fc9910b9329e66",
+          "strip_bgr24_sha256": "baca5e907f1418ca036f57c8e95a41ecc5f062af2588f2383cb881e9de89b9b7",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0693.png",
+          "time": 11.56155,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-010",
+        "pitch": 60,
+        "pitch_name": "C4",
+        "source_lane_x_approx": 575,
+        "onset": [
+          11.528183333333333,
+          11.56155
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 691,
+            "pts": 691691,
+            "full_frame_bgr24_sha256": "c3b5c2dc6242feab71775f2ae1cc0e34da43084c74120870c3bb5466f43b108b",
+            "strip_bgr24_sha256": "426afeedcdd456fddfa5c33c96051b63f5995a57614dfb1641ea7341b601fb1c",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0691.png"
+          },
+          {
+            "ordinal": 693,
+            "pts": 693693,
+            "full_frame_bgr24_sha256": "a9fe56e60f64615c30fcae031b229494f47040afe5ac9394e2fc9910b9329e66",
+            "strip_bgr24_sha256": "baca5e907f1418ca036f57c8e95a41ecc5f062af2588f2383cb881e9de89b9b7",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0693.png"
+          }
+        ],
+        "onset_reason": "The C4 head is detached at 691. At 692 its lower outline is very close to the top edge of the band, and by 693 the advancing body is clipped into the line.",
+        "evidence_panels": [
+          "panels/boundary_0693.png",
+          "panels/lane_0693_60.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-011",
+      "pitch": 57,
+      "onset": [
+        11.8118,
+        11.828483333333333
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 708,
+          "pts": 708708,
+          "full_frame_bgr24_sha256": "4cfd6e4a54a0a6abd2dacbedcf4b15b5d80b9a33883af2234892b3fa092dcda5",
+          "strip_bgr24_sha256": "cde5f5a1cb588e97c72c224c227368da2e8af69ae1e7fd2d3bea2ef797ee2a7a",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0708.png",
+          "time": 11.8118,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 709,
+          "pts": 709709,
+          "full_frame_bgr24_sha256": "b15d1b74b5fb25656632b24482ceed2b4511ad272427c7150b1f61ff06859fb0",
+          "strip_bgr24_sha256": "8de6c78e0caf6bc609028cdd05e58630a8a891bc856b7de5134074bae5f49d94",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0709.png",
+          "time": 11.828483333333333,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-011",
+        "pitch": 57,
+        "pitch_name": "A3",
+        "source_lane_x_approx": 531,
+        "onset": [
+          11.8118,
+          11.828483333333333
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 708,
+            "pts": 708708,
+            "full_frame_bgr24_sha256": "4cfd6e4a54a0a6abd2dacbedcf4b15b5d80b9a33883af2234892b3fa092dcda5",
+            "strip_bgr24_sha256": "cde5f5a1cb588e97c72c224c227368da2e8af69ae1e7fd2d3bea2ef797ee2a7a",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0708.png"
+          },
+          {
+            "ordinal": 709,
+            "pts": 709709,
+            "full_frame_bgr24_sha256": "b15d1b74b5fb25656632b24482ceed2b4511ad272427c7150b1f61ff06859fb0",
+            "strip_bgr24_sha256": "8de6c78e0caf6bc609028cdd05e58630a8a891bc856b7de5134074bae5f49d94",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0709.png"
+          }
+        ],
+        "onset_reason": "The descending lower cap is clear above the line at the lower endpoint. At the upper endpoint the cap meets the band and the same lane shows the clipped body or terminal contact.",
+        "evidence_panels": [
+          "panels/boundary_0709.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-012",
+      "pitch": 76,
+      "onset": [
+        11.795116666666667,
+        11.845166666666668
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 707,
+          "pts": 707707,
+          "full_frame_bgr24_sha256": "0dd971f4f2610c2edca3a3cb32495fba64e67a6695618939186a81a3da676ea1",
+          "strip_bgr24_sha256": "6ee0c31de6821cf1dfebdfcdaa6679b573e94027101d9ee9b2c48d6c21bee3d3",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0707.png",
+          "time": 11.795116666666667,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 710,
+          "pts": 710710,
+          "full_frame_bgr24_sha256": "72aeb485b841b7415a5cc48b3680d636cba1050d4a710b1f0f45aaf530b00f46",
+          "strip_bgr24_sha256": "17c79af577c0c7ef8d4960b1f6536b4fa814512b04c1b884b8d15de36e3589ee",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0710.png",
+          "time": 11.845166666666668,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-012",
+        "pitch": 76,
+        "pitch_name": "E5",
+        "source_lane_x_approx": 802,
+        "onset": [
+          11.795116666666667,
+          11.845166666666668
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 707,
+            "pts": 707707,
+            "full_frame_bgr24_sha256": "0dd971f4f2610c2edca3a3cb32495fba64e67a6695618939186a81a3da676ea1",
+            "strip_bgr24_sha256": "6ee0c31de6821cf1dfebdfcdaa6679b573e94027101d9ee9b2c48d6c21bee3d3",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0707.png"
+          },
+          {
+            "ordinal": 710,
+            "pts": 710710,
+            "full_frame_bgr24_sha256": "72aeb485b841b7415a5cc48b3680d636cba1050d4a710b1f0f45aaf530b00f46",
+            "strip_bgr24_sha256": "17c79af577c0c7ef8d4960b1f6536b4fa814512b04c1b884b8d15de36e3589ee",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0710.png"
+          }
+        ],
+        "onset_reason": "The long E5 two-sided rim advances through rising particles. Its last distinctly detached cap and its clipped remnant at the band support the wider bracket.",
+        "evidence_panels": [
+          "panels/boundary_0709.png",
+          "panels/lane_0709_76.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-013",
+      "pitch": 64,
+      "onset": [
+        12.078733333333334,
+        12.095416666666667
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 724,
+          "pts": 724724,
+          "full_frame_bgr24_sha256": "42230200829ce7248d5dd8b745bfa197a8678d953bd7c620482d77c972837618",
+          "strip_bgr24_sha256": "e73d456730387c7938fddfcce2442b95afe89e8d4f10f0ec7f4c0f658979e36d",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0724.png",
+          "time": 12.078733333333334,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 725,
+          "pts": 725725,
+          "full_frame_bgr24_sha256": "76667495eaae36e6ab59d17743ebe1c1bf936139d9a9b5efc871875078f372d1",
+          "strip_bgr24_sha256": "06d9966e0f9a19422ef12401bda6525257251b34fde306b3a60ff3f9134a89ed",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0725.png",
+          "time": 12.095416666666667,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-013",
+        "pitch": 64,
+        "pitch_name": "E4",
+        "source_lane_x_approx": 629,
+        "onset": [
+          12.078733333333334,
+          12.095416666666667
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 724,
+            "pts": 724724,
+            "full_frame_bgr24_sha256": "42230200829ce7248d5dd8b745bfa197a8678d953bd7c620482d77c972837618",
+            "strip_bgr24_sha256": "e73d456730387c7938fddfcce2442b95afe89e8d4f10f0ec7f4c0f658979e36d",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0724.png"
+          },
+          {
+            "ordinal": 725,
+            "pts": 725725,
+            "full_frame_bgr24_sha256": "76667495eaae36e6ab59d17743ebe1c1bf936139d9a9b5efc871875078f372d1",
+            "strip_bgr24_sha256": "06d9966e0f9a19422ef12401bda6525257251b34fde306b3a60ff3f9134a89ed",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0725.png"
+          }
+        ],
+        "onset_reason": "The descending lower cap is clear above the line at the lower endpoint. At the upper endpoint the cap meets the band and the same lane shows the clipped body or terminal contact.",
+        "evidence_panels": [
+          "panels/boundary_0725.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-014",
+      "pitch": 60,
+      "onset": [
+        12.345666666666666,
+        12.379033333333334
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 740,
+          "pts": 740740,
+          "full_frame_bgr24_sha256": "4cd2668ede6403cbe9a8bac45fc45a49766b2e4cd4c6915e15e2f2f53f99daae",
+          "strip_bgr24_sha256": "3fdad2b477cdd2ea1c70b5e55521e8c8b0fed674bf25cac38c3e1c967707fc53",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0740.png",
+          "time": 12.345666666666666,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 742,
+          "pts": 742742,
+          "full_frame_bgr24_sha256": "ff553d6dd36f1b5e043d093b8fbe1d15544158156b54a17dda044154d90f9be9",
+          "strip_bgr24_sha256": "98ca160cbf75b91fc4d7e87656dd5788ad533919f3fec37150766bae0bae3e44",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0742.png",
+          "time": 12.379033333333334,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-014",
+        "pitch": 60,
+        "pitch_name": "C4",
+        "source_lane_x_approx": 575,
+        "onset": [
+          12.345666666666666,
+          12.379033333333334
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 740,
+            "pts": 740740,
+            "full_frame_bgr24_sha256": "4cd2668ede6403cbe9a8bac45fc45a49766b2e4cd4c6915e15e2f2f53f99daae",
+            "strip_bgr24_sha256": "3fdad2b477cdd2ea1c70b5e55521e8c8b0fed674bf25cac38c3e1c967707fc53",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0740.png"
+          },
+          {
+            "ordinal": 742,
+            "pts": 742742,
+            "full_frame_bgr24_sha256": "ff553d6dd36f1b5e043d093b8fbe1d15544158156b54a17dda044154d90f9be9",
+            "strip_bgr24_sha256": "98ca160cbf75b91fc4d7e87656dd5788ad533919f3fec37150766bae0bae3e44",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0742.png"
+          }
+        ],
+        "onset_reason": "The C4 rim descends at fixed x through the edge of the E4 particle cloud and is clipped at the strike band by 742.",
+        "evidence_panels": [
+          "panels/boundary_0742.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-015",
+      "pitch": 76,
+      "onset": [
+        12.345666666666666,
+        12.395716666666667
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 740,
+          "pts": 740740,
+          "full_frame_bgr24_sha256": "4cd2668ede6403cbe9a8bac45fc45a49766b2e4cd4c6915e15e2f2f53f99daae",
+          "strip_bgr24_sha256": "3fdad2b477cdd2ea1c70b5e55521e8c8b0fed674bf25cac38c3e1c967707fc53",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0740.png",
+          "time": 12.345666666666666,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 743,
+          "pts": 743743,
+          "full_frame_bgr24_sha256": "4055dd040af3c565a125554aa823829c954fd29c1b7bca298c6cec2c4b0134fe",
+          "strip_bgr24_sha256": "75bd6234b2d414e8f479873d9d87c46bb5c266bd679f3216d4f3c78d9ebd953c",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0743.png",
+          "time": 12.395716666666667,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+      "source_annotation": {
+        "id": "grenade-015",
+        "pitch": 76,
+        "pitch_name": "E5",
+        "source_lane_x_approx": 802,
+        "onset": [
+          12.345666666666666,
+          12.395716666666667
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 740,
+            "pts": 740740,
+            "full_frame_bgr24_sha256": "4cd2668ede6403cbe9a8bac45fc45a49766b2e4cd4c6915e15e2f2f53f99daae",
+            "strip_bgr24_sha256": "3fdad2b477cdd2ea1c70b5e55521e8c8b0fed674bf25cac38c3e1c967707fc53",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0740.png"
+          },
+          {
+            "ordinal": 743,
+            "pts": 743743,
+            "full_frame_bgr24_sha256": "4055dd040af3c565a125554aa823829c954fd29c1b7bca298c6cec2c4b0134fe",
+            "strip_bgr24_sha256": "75bd6234b2d414e8f479873d9d87c46bb5c266bd679f3216d4f3c78d9ebd953c",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0743.png"
+          }
+        ],
+        "onset_reason": "A new dark-centered E5 cap descends through older E5 particles and is clipped into the band. The neighboring F5 flare lacks a corresponding incoming rim.",
+        "evidence_panels": [
+          "panels/boundary_0742.png",
+          "panels/lane_0742_76.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-016",
+      "pitch": 57,
+      "onset": [
+        12.629283333333333,
+        12.645966666666666
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 757,
+          "pts": 757757,
+          "full_frame_bgr24_sha256": "6e230e633f97591e8bb9606fd9d5fe8f2d510125c367e8fadb72abfb71c67fb3",
+          "strip_bgr24_sha256": "0e9ba5d32251a8607e174efe13d9a89477517adfcf9bc1792c05f07698179f4e",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0757.png",
+          "time": 12.629283333333333,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 758,
+          "pts": 758758,
+          "full_frame_bgr24_sha256": "aba0380a496ad004142eab2f6a6f7bf3febb1e74faaccb2fdce5be713ab867f9",
+          "strip_bgr24_sha256": "2b39b45e52c2199f18544d49641d717cf30ffe261d10c828dd959e10e4456a3e",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0758.png",
+          "time": 12.645966666666666,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-016",
+        "pitch": 57,
+        "pitch_name": "A3",
+        "source_lane_x_approx": 531,
+        "onset": [
+          12.629283333333333,
+          12.645966666666666
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 757,
+            "pts": 757757,
+            "full_frame_bgr24_sha256": "6e230e633f97591e8bb9606fd9d5fe8f2d510125c367e8fadb72abfb71c67fb3",
+            "strip_bgr24_sha256": "0e9ba5d32251a8607e174efe13d9a89477517adfcf9bc1792c05f07698179f4e",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0757.png"
+          },
+          {
+            "ordinal": 758,
+            "pts": 758758,
+            "full_frame_bgr24_sha256": "aba0380a496ad004142eab2f6a6f7bf3febb1e74faaccb2fdce5be713ab867f9",
+            "strip_bgr24_sha256": "2b39b45e52c2199f18544d49641d717cf30ffe261d10c828dd959e10e4456a3e",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0758.png"
+          }
+        ],
+        "onset_reason": "The descending lower cap is clear above the line at the lower endpoint. At the upper endpoint the cap meets the band and the same lane shows the clipped body or terminal contact.",
+        "evidence_panels": [
+          "panels/boundary_0758.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-017",
+      "pitch": 74,
+      "onset": [
+        12.629283333333333,
+        12.645966666666666
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 757,
+          "pts": 757757,
+          "full_frame_bgr24_sha256": "6e230e633f97591e8bb9606fd9d5fe8f2d510125c367e8fadb72abfb71c67fb3",
+          "strip_bgr24_sha256": "0e9ba5d32251a8607e174efe13d9a89477517adfcf9bc1792c05f07698179f4e",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0757.png",
+          "time": 12.629283333333333,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 758,
+          "pts": 758758,
+          "full_frame_bgr24_sha256": "aba0380a496ad004142eab2f6a6f7bf3febb1e74faaccb2fdce5be713ab867f9",
+          "strip_bgr24_sha256": "2b39b45e52c2199f18544d49641d717cf30ffe261d10c828dd959e10e4456a3e",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0758.png",
+          "time": 12.645966666666666,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+      "source_annotation": {
+        "id": "grenade-017",
+        "pitch": 74,
+        "pitch_name": "D5",
+        "source_lane_x_approx": 775,
+        "onset": [
+          12.629283333333333,
+          12.645966666666666
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 757,
+            "pts": 757757,
+            "full_frame_bgr24_sha256": "6e230e633f97591e8bb9606fd9d5fe8f2d510125c367e8fadb72abfb71c67fb3",
+            "strip_bgr24_sha256": "0e9ba5d32251a8607e174efe13d9a89477517adfcf9bc1792c05f07698179f4e",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0757.png"
+          },
+          {
+            "ordinal": 758,
+            "pts": 758758,
+            "full_frame_bgr24_sha256": "aba0380a496ad004142eab2f6a6f7bf3febb1e74faaccb2fdce5be713ab867f9",
+            "strip_bgr24_sha256": "2b39b45e52c2199f18544d49641d717cf30ffe261d10c828dd959e10e4456a3e",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0758.png"
+          }
+        ],
+        "onset_reason": "The separate short D5 dark-centered rim remains above the line until 757, then terminates at the band at 758.",
+        "evidence_panels": [
+          "panels/boundary_0758.png",
+          "panels/lane_0758_74.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-018",
+      "pitch": 65,
+      "onset": [
+        12.896216666666668,
+        12.9129
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 773,
+          "pts": 773773,
+          "full_frame_bgr24_sha256": "cb33f1cde1db8303d78d2a9ec2258f3eb1ae9738cc1cbbf6a1ce1778565d64fb",
+          "strip_bgr24_sha256": "045251bafa8e0b026c07c588abb4318047ae341d579d9b1b97b38881b3fc4b18",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0773.png",
+          "time": 12.896216666666668,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 774,
+          "pts": 774774,
+          "full_frame_bgr24_sha256": "fbfa6503087506abecdaaae559320949229380941ad8abeebe9b456123abec5b",
+          "strip_bgr24_sha256": "e23fd765054105b58ebe47f7600ce86334110d9c66223eff6ee853fb3eb72040",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0774.png",
+          "time": 12.9129,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-018",
+        "pitch": 65,
+        "pitch_name": "F4",
+        "source_lane_x_approx": 649,
+        "onset": [
+          12.896216666666668,
+          12.9129
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 773,
+            "pts": 773773,
+            "full_frame_bgr24_sha256": "cb33f1cde1db8303d78d2a9ec2258f3eb1ae9738cc1cbbf6a1ce1778565d64fb",
+            "strip_bgr24_sha256": "045251bafa8e0b026c07c588abb4318047ae341d579d9b1b97b38881b3fc4b18",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0773.png"
+          },
+          {
+            "ordinal": 774,
+            "pts": 774774,
+            "full_frame_bgr24_sha256": "fbfa6503087506abecdaaae559320949229380941ad8abeebe9b456123abec5b",
+            "strip_bgr24_sha256": "e23fd765054105b58ebe47f7600ce86334110d9c66223eff6ee853fb3eb72040",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0774.png"
+          }
+        ],
+        "onset_reason": "The descending lower cap is clear above the line at the lower endpoint. At the upper endpoint the cap meets the band and the same lane shows the clipped body or terminal contact.",
+        "evidence_panels": [
+          "panels/boundary_0774.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-019",
+      "pitch": 76,
+      "onset": [
+        12.896216666666668,
+        12.929583333333333
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 773,
+          "pts": 773773,
+          "full_frame_bgr24_sha256": "cb33f1cde1db8303d78d2a9ec2258f3eb1ae9738cc1cbbf6a1ce1778565d64fb",
+          "strip_bgr24_sha256": "045251bafa8e0b026c07c588abb4318047ae341d579d9b1b97b38881b3fc4b18",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0773.png",
+          "time": 12.896216666666668,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 775,
+          "pts": 775775,
+          "full_frame_bgr24_sha256": "bbd4c6d90716c7236032ceaa342be81246709cedbe4f0b6c5a007aabe79a980a",
+          "strip_bgr24_sha256": "019a1920e4512eb264bb633db9f7386d0b1e48f3947b25d645765163ccbd4679",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0775.png",
+          "time": 12.929583333333333,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+      "source_annotation": {
+        "id": "grenade-019",
+        "pitch": 76,
+        "pitch_name": "E5",
+        "source_lane_x_approx": 802,
+        "onset": [
+          12.896216666666668,
+          12.929583333333333
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 773,
+            "pts": 773773,
+            "full_frame_bgr24_sha256": "cb33f1cde1db8303d78d2a9ec2258f3eb1ae9738cc1cbbf6a1ce1778565d64fb",
+            "strip_bgr24_sha256": "045251bafa8e0b026c07c588abb4318047ae341d579d9b1b97b38881b3fc4b18",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0773.png"
+          },
+          {
+            "ordinal": 775,
+            "pts": 775775,
+            "full_frame_bgr24_sha256": "bbd4c6d90716c7236032ceaa342be81246709cedbe4f0b6c5a007aabe79a980a",
+            "strip_bgr24_sha256": "019a1920e4512eb264bb633db9f7386d0b1e48f3947b25d645765163ccbd4679",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0775.png"
+          }
+        ],
+        "onset_reason": "The short E5 rim is still detached at 773, then disappears at the line amid older particles.",
+        "evidence_panels": [
+          "panels/boundary_0774.png",
+          "panels/lane_0774_76.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-020",
+      "pitch": 60,
+      "onset": [
+        13.16315,
+        13.179833333333333
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 789,
+          "pts": 789789,
+          "full_frame_bgr24_sha256": "432eb34e96f3e0524bc636774edebb3476032b2fa5ec19fa74210e5a624c06f5",
+          "strip_bgr24_sha256": "9c320bc31948c2de7d72f9c526e41a6b58faab2a50079d169e7e1a03cb33fe6b",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0789.png",
+          "time": 13.16315,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 790,
+          "pts": 790790,
+          "full_frame_bgr24_sha256": "96c72dc65a2a45afa9bc88bd6117ee1931ff1271ecafa87bb990f27b805f2b08",
+          "strip_bgr24_sha256": "15ec6381bb9b59ba4fc3f312602ff65d5f9d6f74cab5720fdb08d79b88cccca5",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0790.png",
+          "time": 13.179833333333333,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+      "source_annotation": {
+        "id": "grenade-020",
+        "pitch": 60,
+        "pitch_name": "C4",
+        "source_lane_x_approx": 575,
+        "onset": [
+          13.16315,
+          13.179833333333333
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 789,
+            "pts": 789789,
+            "full_frame_bgr24_sha256": "432eb34e96f3e0524bc636774edebb3476032b2fa5ec19fa74210e5a624c06f5",
+            "strip_bgr24_sha256": "9c320bc31948c2de7d72f9c526e41a6b58faab2a50079d169e7e1a03cb33fe6b",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0789.png"
+          },
+          {
+            "ordinal": 790,
+            "pts": 790790,
+            "full_frame_bgr24_sha256": "96c72dc65a2a45afa9bc88bd6117ee1931ff1271ecafa87bb990f27b805f2b08",
+            "strip_bgr24_sha256": "15ec6381bb9b59ba4fc3f312602ff65d5f9d6f74cab5720fdb08d79b88cccca5",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0790.png"
+          }
+        ],
+        "onset_reason": "The short C4 rim is still detached within the neighboring A3/F4 particle field and terminates at its own lane in the band.",
+        "evidence_panels": [
+          "panels/boundary_0790.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-021",
+      "pitch": 45,
+      "onset": [
+        13.446766666666667,
+        13.46345
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 806,
+          "pts": 806806,
+          "full_frame_bgr24_sha256": "34a6b2d43a9161c54aec754162113e46fc3f549b088329f53f9ec7edb0130d0c",
+          "strip_bgr24_sha256": "1c9754b85f8f27aa1045e806518c668eb4308151f98d0f60d1974915fdcce9d4",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0806.png",
+          "time": 13.446766666666667,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 807,
+          "pts": 807807,
+          "full_frame_bgr24_sha256": "ea577cc084fa9508ebe2702c1ae752eb5ba3cf91438c68ba7e384de0e7ab8c68",
+          "strip_bgr24_sha256": "5499c16e3bd3fff27f4b3eaa64656bab980bc58e5c20c8c89b329d719f2a76fd",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0807.png",
+          "time": 13.46345,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+      "source_annotation": {
+        "id": "grenade-021",
+        "pitch": 45,
+        "pitch_name": "A2",
+        "source_lane_x_approx": 357,
+        "onset": [
+          13.446766666666667,
+          13.46345
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 806,
+            "pts": 806806,
+            "full_frame_bgr24_sha256": "34a6b2d43a9161c54aec754162113e46fc3f549b088329f53f9ec7edb0130d0c",
+            "strip_bgr24_sha256": "1c9754b85f8f27aa1045e806518c668eb4308151f98d0f60d1974915fdcce9d4",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0806.png"
+          },
+          {
+            "ordinal": 807,
+            "pts": 807807,
+            "full_frame_bgr24_sha256": "ea577cc084fa9508ebe2702c1ae752eb5ba3cf91438c68ba7e384de0e7ab8c68",
+            "strip_bgr24_sha256": "5499c16e3bd3fff27f4b3eaa64656bab980bc58e5c20c8c89b329d719f2a76fd",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0807.png"
+          }
+        ],
+        "onset_reason": "The isolated short A2 rim is detached at 806 and terminates at the band at 807.",
+        "evidence_panels": [
+          "panels/boundary_0807.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-022",
+      "pitch": 64,
+      "onset": [
+        13.430083333333334,
+        13.480133333333333
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 805,
+          "pts": 805805,
+          "full_frame_bgr24_sha256": "94fada208bacb2bf79e76ce04e876a18fc0e9edaf35522d3efa2326c0e125449",
+          "strip_bgr24_sha256": "09ca4a2a9c63e2a58100fbaca7da207c48be606932bb539b049f1cf042827905",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0805.png",
+          "time": 13.430083333333334,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 808,
+          "pts": 808808,
+          "full_frame_bgr24_sha256": "0a3b59648b750bea801d4adc5dc2954773b1242274eb2706e57bb7fbaed61b3b",
+          "strip_bgr24_sha256": "3c6301b009f4f79dbecb368454ee17ff7aa849b7fbaeb9a1691cd462ecf7137f",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0808.png",
+          "time": 13.480133333333333,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+      "source_annotation": {
+        "id": "grenade-022",
+        "pitch": 64,
+        "pitch_name": "E4",
+        "source_lane_x_approx": 629,
+        "onset": [
+          13.430083333333334,
+          13.480133333333333
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 805,
+            "pts": 805805,
+            "full_frame_bgr24_sha256": "94fada208bacb2bf79e76ce04e876a18fc0e9edaf35522d3efa2326c0e125449",
+            "strip_bgr24_sha256": "09ca4a2a9c63e2a58100fbaca7da207c48be606932bb539b049f1cf042827905",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0805.png"
+          },
+          {
+            "ordinal": 808,
+            "pts": 808808,
+            "full_frame_bgr24_sha256": "0a3b59648b750bea801d4adc5dc2954773b1242274eb2706e57bb7fbaed61b3b",
+            "strip_bgr24_sha256": "3c6301b009f4f79dbecb368454ee17ff7aa849b7fbaeb9a1691cd462ecf7137f",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0808.png"
+          }
+        ],
+        "onset_reason": "E4 has a distinct descending dark-centered capsule under a particle streak. Its rim is detached by 805 and terminates at the line by 808.",
+        "evidence_panels": [
+          "panels/boundary_0807.png",
+          "panels/lane_0807_64.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-023",
+      "pitch": 76,
+      "onset": [
+        13.446766666666667,
+        13.480133333333333
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 806,
+          "pts": 806806,
+          "full_frame_bgr24_sha256": "34a6b2d43a9161c54aec754162113e46fc3f549b088329f53f9ec7edb0130d0c",
+          "strip_bgr24_sha256": "1c9754b85f8f27aa1045e806518c668eb4308151f98d0f60d1974915fdcce9d4",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0806.png",
+          "time": 13.446766666666667,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 808,
+          "pts": 808808,
+          "full_frame_bgr24_sha256": "0a3b59648b750bea801d4adc5dc2954773b1242274eb2706e57bb7fbaed61b3b",
+          "strip_bgr24_sha256": "3c6301b009f4f79dbecb368454ee17ff7aa849b7fbaeb9a1691cd462ecf7137f",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0808.png",
+          "time": 13.480133333333333,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-023",
+        "pitch": 76,
+        "pitch_name": "E5",
+        "source_lane_x_approx": 802,
+        "onset": [
+          13.446766666666667,
+          13.480133333333333
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 806,
+            "pts": 806806,
+            "full_frame_bgr24_sha256": "34a6b2d43a9161c54aec754162113e46fc3f549b088329f53f9ec7edb0130d0c",
+            "strip_bgr24_sha256": "1c9754b85f8f27aa1045e806518c668eb4308151f98d0f60d1974915fdcce9d4",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0806.png"
+          },
+          {
+            "ordinal": 808,
+            "pts": 808808,
+            "full_frame_bgr24_sha256": "0a3b59648b750bea801d4adc5dc2954773b1242274eb2706e57bb7fbaed61b3b",
+            "strip_bgr24_sha256": "3c6301b009f4f79dbecb368454ee17ff7aa849b7fbaeb9a1691cd462ecf7137f",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0808.png"
+          }
+        ],
+        "onset_reason": "The last detached rim and the first clipped terminal body bound the contact. Particles soften the transition at the strike band.",
+        "evidence_panels": [
+          "panels/boundary_0807.png",
+          "panels/lane_0807_76.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-024",
+      "pitch": 60,
+      "onset": [
+        13.7137,
+        13.730383333333334
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 822,
+          "pts": 822822,
+          "full_frame_bgr24_sha256": "78019d0e1ae7459bc3edb4f7c96928163644666137cf38ab05e895e029195a38",
+          "strip_bgr24_sha256": "ca65bf88bd4a8171340b644ddffe53b506f2bad4a0008ff2e28d11b6e7e7196d",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0822.png",
+          "time": 13.7137,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 823,
+          "pts": 823823,
+          "full_frame_bgr24_sha256": "080c7c9a5c16c7d172d18bda79720d82ab2f03359a3a9d3f0732b1aba1240291",
+          "strip_bgr24_sha256": "3f36bd476dc1f1a388745baf46e709beb9205a5236a29d0f941c1f68b7f7f7bf",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0823.png",
+          "time": 13.730383333333334,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-024",
+        "pitch": 60,
+        "pitch_name": "C4",
+        "source_lane_x_approx": 575,
+        "onset": [
+          13.7137,
+          13.730383333333334
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 822,
+            "pts": 822822,
+            "full_frame_bgr24_sha256": "78019d0e1ae7459bc3edb4f7c96928163644666137cf38ab05e895e029195a38",
+            "strip_bgr24_sha256": "ca65bf88bd4a8171340b644ddffe53b506f2bad4a0008ff2e28d11b6e7e7196d",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0822.png"
+          },
+          {
+            "ordinal": 823,
+            "pts": 823823,
+            "full_frame_bgr24_sha256": "080c7c9a5c16c7d172d18bda79720d82ab2f03359a3a9d3f0732b1aba1240291",
+            "strip_bgr24_sha256": "3f36bd476dc1f1a388745baf46e709beb9205a5236a29d0f941c1f68b7f7f7bf",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0823.png"
+          }
+        ],
+        "onset_reason": "The descending lower cap is clear above the line at the lower endpoint. At the upper endpoint the cap meets the band and the same lane shows the clipped body or terminal contact.",
+        "evidence_panels": [
+          "panels/boundary_0823.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-025",
+      "pitch": 74,
+      "onset": [
+        13.697016666666666,
+        13.747066666666667
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 821,
+          "pts": 821821,
+          "full_frame_bgr24_sha256": "8d1c4f27ac661617cf678eaba2693371c0b9744789abb7d0fb5f381ee45495fe",
+          "strip_bgr24_sha256": "7c9e9ed8a6743f6cc705157b4ea31869dc7014610ab977f5d17df1ded2f389d6",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0821.png",
+          "time": 13.697016666666666,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 824,
+          "pts": 824824,
+          "full_frame_bgr24_sha256": "1a53b9c4489cf7ae2b8aa1eba84dc4075ff84ee2cab792b73684a3019a7f986f",
+          "strip_bgr24_sha256": "82c1a2fcd7b822659eb2cfceca6eb5edf3ade5a2c721aa9ec3a1197701a8c718",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0824.png",
+          "time": 13.747066666666667,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-025",
+        "pitch": 74,
+        "pitch_name": "D5",
+        "source_lane_x_approx": 775,
+        "onset": [
+          13.697016666666666,
+          13.747066666666667
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 821,
+            "pts": 821821,
+            "full_frame_bgr24_sha256": "8d1c4f27ac661617cf678eaba2693371c0b9744789abb7d0fb5f381ee45495fe",
+            "strip_bgr24_sha256": "7c9e9ed8a6743f6cc705157b4ea31869dc7014610ab977f5d17df1ded2f389d6",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0821.png"
+          },
+          {
+            "ordinal": 824,
+            "pts": 824824,
+            "full_frame_bgr24_sha256": "1a53b9c4489cf7ae2b8aa1eba84dc4075ff84ee2cab792b73684a3019a7f986f",
+            "strip_bgr24_sha256": "82c1a2fcd7b822659eb2cfceca6eb5edf3ade5a2c721aa9ec3a1197701a8c718",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0824.png"
+          }
+        ],
+        "onset_reason": "A second D5 rim advances through the left edge of the E5 particle cloud and clips into its own lane by 824.",
+        "evidence_panels": [
+          "panels/boundary_0823.png",
+          "panels/lane_0823_74.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-026",
+      "pitch": 57,
+      "onset": [
+        13.980633333333333,
+        13.997316666666666
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 838,
+          "pts": 838838,
+          "full_frame_bgr24_sha256": "b8eb6c2b24bc81c5012399e56b8a0c97f2313b8c82c9292f6de05de0a2f02fb4",
+          "strip_bgr24_sha256": "48670fc73f270a8f3bb270f38d2771467574cba118e9bb1ad038ed5148c7e684",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0838.png",
+          "time": 13.980633333333333,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 839,
+          "pts": 839839,
+          "full_frame_bgr24_sha256": "79c9e0e29872a1fe3db01fb353419d3486df14796ab881035c8668453c020f96",
+          "strip_bgr24_sha256": "71b770d1ed4bb4179733b0163a3fd4b037f08ac7498f6f796a6ce89304396a12",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0839.png",
+          "time": 13.997316666666666,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-026",
+        "pitch": 57,
+        "pitch_name": "A3",
+        "source_lane_x_approx": 531,
+        "onset": [
+          13.980633333333333,
+          13.997316666666666
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 838,
+            "pts": 838838,
+            "full_frame_bgr24_sha256": "b8eb6c2b24bc81c5012399e56b8a0c97f2313b8c82c9292f6de05de0a2f02fb4",
+            "strip_bgr24_sha256": "48670fc73f270a8f3bb270f38d2771467574cba118e9bb1ad038ed5148c7e684",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0838.png"
+          },
+          {
+            "ordinal": 839,
+            "pts": 839839,
+            "full_frame_bgr24_sha256": "79c9e0e29872a1fe3db01fb353419d3486df14796ab881035c8668453c020f96",
+            "strip_bgr24_sha256": "71b770d1ed4bb4179733b0163a3fd4b037f08ac7498f6f796a6ce89304396a12",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0839.png"
+          }
+        ],
+        "onset_reason": "The descending lower cap is clear above the line at the lower endpoint. At the upper endpoint the cap meets the band and the same lane shows the clipped body or terminal contact.",
+        "evidence_panels": [
+          "panels/boundary_0839.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-027",
+      "pitch": 76,
+      "onset": [
+        13.96395,
+        14.014
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 837,
+          "pts": 837837,
+          "full_frame_bgr24_sha256": "bf519ef90d8c5c6d591ea90302f2f7e6279b2f900887ca884d4e57fea770bb3f",
+          "strip_bgr24_sha256": "da9713d870210aadc174c4bd67805db5ee181061f959d6f8c05b7bc70c5bc395",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0837.png",
+          "time": 13.96395,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 840,
+          "pts": 840840,
+          "full_frame_bgr24_sha256": "53a1a4e3e662de8f0c72fb0ff1a0980fef637dd22349ea7c96f87695f48e1be8",
+          "strip_bgr24_sha256": "a766ee0b1a0a12445d39e3b0eb993077ce9a3e7e825a113c0c271dcb6f0d075e",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0840.png",
+          "time": 14.014,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-027",
+        "pitch": 76,
+        "pitch_name": "E5",
+        "source_lane_x_approx": 802,
+        "onset": [
+          13.96395,
+          14.014
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 837,
+            "pts": 837837,
+            "full_frame_bgr24_sha256": "bf519ef90d8c5c6d591ea90302f2f7e6279b2f900887ca884d4e57fea770bb3f",
+            "strip_bgr24_sha256": "da9713d870210aadc174c4bd67805db5ee181061f959d6f8c05b7bc70c5bc395",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0837.png"
+          },
+          {
+            "ordinal": 840,
+            "pts": 840840,
+            "full_frame_bgr24_sha256": "53a1a4e3e662de8f0c72fb0ff1a0980fef637dd22349ea7c96f87695f48e1be8",
+            "strip_bgr24_sha256": "a766ee0b1a0a12445d39e3b0eb993077ce9a3e7e825a113c0c271dcb6f0d075e",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0840.png"
+          }
+        ],
+        "onset_reason": "A new E5 rim descends into the narrow boundary lane after the previous E5 body. The rim is detached at 837 and clipped at the band by 840.",
+        "evidence_panels": [
+          "panels/boundary_0839.png",
+          "panels/lane_0839_76.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-028",
+      "pitch": 64,
+      "onset": [
+        14.26425,
+        14.280933333333333
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 855,
+          "pts": 855855,
+          "full_frame_bgr24_sha256": "5a3134fd5c1ed9565c6d83eb81041e483d8f616e6aa951d79328ff7f6b46cad0",
+          "strip_bgr24_sha256": "0eb61059fc6843093a543e90c092ca97d2de9d5610f24ef35de95ca8613df35f",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0855.png",
+          "time": 14.26425,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 856,
+          "pts": 856856,
+          "full_frame_bgr24_sha256": "3ac98b5ce50fa201acba9c692f87b88bb9b42db5e9a093923e362c262e03b733",
+          "strip_bgr24_sha256": "527173a16b2901f1db818cbb401e9bec2529952eb882749698aa842845d27217",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0856.png",
+          "time": 14.280933333333333,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-028",
+        "pitch": 64,
+        "pitch_name": "E4",
+        "source_lane_x_approx": 629,
+        "onset": [
+          14.26425,
+          14.280933333333333
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 855,
+            "pts": 855855,
+            "full_frame_bgr24_sha256": "5a3134fd5c1ed9565c6d83eb81041e483d8f616e6aa951d79328ff7f6b46cad0",
+            "strip_bgr24_sha256": "0eb61059fc6843093a543e90c092ca97d2de9d5610f24ef35de95ca8613df35f",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0855.png"
+          },
+          {
+            "ordinal": 856,
+            "pts": 856856,
+            "full_frame_bgr24_sha256": "3ac98b5ce50fa201acba9c692f87b88bb9b42db5e9a093923e362c262e03b733",
+            "strip_bgr24_sha256": "527173a16b2901f1db818cbb401e9bec2529952eb882749698aa842845d27217",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0856.png"
+          }
+        ],
+        "onset_reason": "The descending lower cap is clear above the line at the lower endpoint. At the upper endpoint the cap meets the band and the same lane shows the clipped body or terminal contact.",
+        "evidence_panels": [
+          "panels/boundary_0856.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-029",
+      "pitch": 69,
+      "onset": [
+        14.26425,
+        14.280933333333333
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 855,
+          "pts": 855855,
+          "full_frame_bgr24_sha256": "5a3134fd5c1ed9565c6d83eb81041e483d8f616e6aa951d79328ff7f6b46cad0",
+          "strip_bgr24_sha256": "0eb61059fc6843093a543e90c092ca97d2de9d5610f24ef35de95ca8613df35f",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0855.png",
+          "time": 14.26425,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 856,
+          "pts": 856856,
+          "full_frame_bgr24_sha256": "3ac98b5ce50fa201acba9c692f87b88bb9b42db5e9a093923e362c262e03b733",
+          "strip_bgr24_sha256": "527173a16b2901f1db818cbb401e9bec2529952eb882749698aa842845d27217",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0856.png",
+          "time": 14.280933333333333,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+      "source_annotation": {
+        "id": "grenade-029",
+        "pitch": 69,
+        "pitch_name": "A4",
+        "source_lane_x_approx": 703,
+        "onset": [
+          14.26425,
+          14.280933333333333
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 855,
+            "pts": 855855,
+            "full_frame_bgr24_sha256": "5a3134fd5c1ed9565c6d83eb81041e483d8f616e6aa951d79328ff7f6b46cad0",
+            "strip_bgr24_sha256": "0eb61059fc6843093a543e90c092ca97d2de9d5610f24ef35de95ca8613df35f",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0855.png"
+          },
+          {
+            "ordinal": 856,
+            "pts": 856856,
+            "full_frame_bgr24_sha256": "3ac98b5ce50fa201acba9c692f87b88bb9b42db5e9a093923e362c262e03b733",
+            "strip_bgr24_sha256": "527173a16b2901f1db818cbb401e9bec2529952eb882749698aa842845d27217",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0856.png"
+          }
+        ],
+        "onset_reason": "A short, detached A4 capsule reaches the band before the later long A4 bar.",
+        "evidence_panels": [
+          "panels/boundary_0856.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-030",
+      "pitch": 60,
+      "onset": [
+        14.531183333333333,
+        14.547866666666666
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 871,
+          "pts": 871871,
+          "full_frame_bgr24_sha256": "67a7be8aa2111296c2217360e5a7488fee88f42cd9deb4cf32afed8d4b8b2901",
+          "strip_bgr24_sha256": "09511b6d628b705368f6700cf80d95b411ff065cb021aac5977b18f3da43c9f2",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0871.png",
+          "time": 14.531183333333333,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 872,
+          "pts": 872872,
+          "full_frame_bgr24_sha256": "5e63b94f0dec4135ca8b6d74947f06ba3ae93dadeeda3a14d6ff16a57bb9d8c6",
+          "strip_bgr24_sha256": "eaffe6c4d06bc942803a5ec70b620a01876fdfdfa7a85917f837f8cbaffbdbcb",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0872.png",
+          "time": 14.547866666666666,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-030",
+        "pitch": 60,
+        "pitch_name": "C4",
+        "source_lane_x_approx": 575,
+        "onset": [
+          14.531183333333333,
+          14.547866666666666
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 871,
+            "pts": 871871,
+            "full_frame_bgr24_sha256": "67a7be8aa2111296c2217360e5a7488fee88f42cd9deb4cf32afed8d4b8b2901",
+            "strip_bgr24_sha256": "09511b6d628b705368f6700cf80d95b411ff065cb021aac5977b18f3da43c9f2",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0871.png"
+          },
+          {
+            "ordinal": 872,
+            "pts": 872872,
+            "full_frame_bgr24_sha256": "5e63b94f0dec4135ca8b6d74947f06ba3ae93dadeeda3a14d6ff16a57bb9d8c6",
+            "strip_bgr24_sha256": "eaffe6c4d06bc942803a5ec70b620a01876fdfdfa7a85917f837f8cbaffbdbcb",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0872.png"
+          }
+        ],
+        "onset_reason": "The descending lower cap is clear above the line at the lower endpoint. At the upper endpoint the cap meets the band and the same lane shows the clipped body or terminal contact.",
+        "evidence_panels": [
+          "panels/boundary_0872.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-031",
+      "pitch": 69,
+      "onset": [
+        14.531183333333333,
+        14.547866666666666
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 871,
+          "pts": 871871,
+          "full_frame_bgr24_sha256": "67a7be8aa2111296c2217360e5a7488fee88f42cd9deb4cf32afed8d4b8b2901",
+          "strip_bgr24_sha256": "09511b6d628b705368f6700cf80d95b411ff065cb021aac5977b18f3da43c9f2",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0871.png",
+          "time": 14.531183333333333,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 872,
+          "pts": 872872,
+          "full_frame_bgr24_sha256": "5e63b94f0dec4135ca8b6d74947f06ba3ae93dadeeda3a14d6ff16a57bb9d8c6",
+          "strip_bgr24_sha256": "eaffe6c4d06bc942803a5ec70b620a01876fdfdfa7a85917f837f8cbaffbdbcb",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0872.png",
+          "time": 14.547866666666666,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+      "source_annotation": {
+        "id": "grenade-031",
+        "pitch": 69,
+        "pitch_name": "A4",
+        "source_lane_x_approx": 703,
+        "onset": [
+          14.531183333333333,
+          14.547866666666666
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 871,
+            "pts": 871871,
+            "full_frame_bgr24_sha256": "67a7be8aa2111296c2217360e5a7488fee88f42cd9deb4cf32afed8d4b8b2901",
+            "strip_bgr24_sha256": "09511b6d628b705368f6700cf80d95b411ff065cb021aac5977b18f3da43c9f2",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0871.png"
+          },
+          {
+            "ordinal": 872,
+            "pts": 872872,
+            "full_frame_bgr24_sha256": "5e63b94f0dec4135ca8b6d74947f06ba3ae93dadeeda3a14d6ff16a57bb9d8c6",
+            "strip_bgr24_sha256": "eaffe6c4d06bc942803a5ec70b620a01876fdfdfa7a85917f837f8cbaffbdbcb",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0872.png"
+          }
+        ],
+        "onset_reason": "The longer second A4 bar has a distinct rim and detached lower cap before it is clipped at the line.",
+        "evidence_panels": [
+          "panels/boundary_0872.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured by the contact bloom or rising particles during the potential release.",
+        "channel": null
+      }
+    },
+    {
+      "id": "grenade-032",
+      "pitch": 57,
+      "onset": [
+        14.798116666666667,
+        14.8148
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 887,
+          "pts": 887887,
+          "full_frame_bgr24_sha256": "f842c7c638a65e34184f7ec23b950bf518cd4fee28429e013b0669379d0e1088",
+          "strip_bgr24_sha256": "20bd558ba6b308ea1bf1e66c092b7b7fd1464e793abac574e8e35435181b62da",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0887.png",
+          "time": 14.798116666666667,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        },
+        {
+          "ordinal": 888,
+          "pts": 888888,
+          "full_frame_bgr24_sha256": "e621a51ace4dba93f370312d1cf0c873ea25d6a2aebe8570b1986dd78d440bf6",
+          "strip_bgr24_sha256": "0a53425a661869e8804abdf9f538b469ec5ed2bd60cec0a2fcb9c790b15b38bb",
+          "strip_crop_box_xyxy": [
+            0,
+            235,
+            1280,
+            387
+          ],
+          "strip": "strips/frame_0888.png",
+          "time": 14.8148,
+          "hash_scope": "Full BGR24 frame and explicit cropped strip from the source FFmpeg pass."
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The terminal rim is obscured in the residual contact glow across and after the end cut.",
+      "source_annotation": {
+        "id": "grenade-032",
+        "pitch": 57,
+        "pitch_name": "A3",
+        "source_lane_x_approx": 531,
+        "onset": [
+          14.798116666666667,
+          14.8148
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 887,
+            "pts": 887887,
+            "full_frame_bgr24_sha256": "f842c7c638a65e34184f7ec23b950bf518cd4fee28429e013b0669379d0e1088",
+            "strip_bgr24_sha256": "20bd558ba6b308ea1bf1e66c092b7b7fd1464e793abac574e8e35435181b62da",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0887.png"
+          },
+          {
+            "ordinal": 888,
+            "pts": 888888,
+            "full_frame_bgr24_sha256": "e621a51ace4dba93f370312d1cf0c873ea25d6a2aebe8570b1986dd78d440bf6",
+            "strip_bgr24_sha256": "0a53425a661869e8804abdf9f538b469ec5ed2bd60cec0a2fcb9c790b15b38bb",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0888.png"
+          }
+        ],
+        "onset_reason": "The long A3 body descends beneath older particles and its lower rim clips at the band. Its visible tail context extends past the scoring cut.",
+        "evidence_panels": [
+          "panels/boundary_0888.png",
+          "panels/lane_0888_57.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The terminal rim is obscured in the residual contact glow across and after the end cut.",
+        "channel": null
+      }
+    }
+  ],
+  "snapshots": [],
+  "excluded_unscoreable": {
+    "source_ordinal_half_open": [
+      650,
+      666
+    ],
+    "pitch_scope": "All pitches",
+    "candidate_events": [
+      {
+        "id": "grenade-006",
+        "pitch": 62,
+        "pitch_name": "D4",
+        "source_lane_x_approx": 604,
+        "onset": [
+          10.96095,
+          11.027683333333334
+        ],
+        "onset_endpoints": [
+          {
+            "ordinal": 657,
+            "pts": 657657,
+            "full_frame_bgr24_sha256": "bc2eaedd0dacbfd2abdb1e4cfa0a16c4ba4eba4ec9f5da6b9a0e1e4fc80ccff7",
+            "strip_bgr24_sha256": "2b800a46cb0aeff36499b807bf8ae6daf86eaebe50d0b06ba5e2fd77f057bce2",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0657.png"
+          },
+          {
+            "ordinal": 661,
+            "pts": 661661,
+            "full_frame_bgr24_sha256": "084b39a037228d941045a201948810ebcabff204cec788035279d036e94d3390",
+            "strip_bgr24_sha256": "13d1dd54103e89a1120f025b946e0ee375ba2d43ce99319e9c19c2b686446eed",
+            "strip_crop_box_xyxy": [
+              0,
+              235,
+              1280,
+              387
+            ],
+            "strip": "strips/frame_0661.png"
+          }
+        ],
+        "onset_reason": "A separate short D4 rim descends through overlapping particles, with its last clearly detached outline at 657 and terminal contact at the line by 661.",
+        "evidence_panels": [
+          "panels/boundary_0660.png",
+          "panels/lane_0660_62.png"
+        ],
+        "offset": null,
+        "offset_censor_reason": "The short trailing rim is lost inside strike bloom.",
+        "channel": null
+      }
+    ],
+    "reason": "Independent source review cannot follow D4 lower rim through particles."
+  },
+  "provenance": {
+    "candidate": {
+      "path": "C:\\Users\\jay03\\Jaynik\\Projects\\video2pianonotes\\.superpowers\\sdd\\falling-note-detection\\reserved-source-review\\grenade_10_15\\provisional_reference.json",
+      "bytes": 55190,
+      "sha256": "5a90a34539b2874edf07a69da9bdfb08ea8321f93965674afcfa859f022cce94"
+    },
+    "review": {
+      "path": "C:\\Users\\jay03\\Jaynik\\Projects\\video2pianonotes\\.superpowers\\sdd\\falling-note-detection\\reserved-independent-review\\grenade_10_15\\verification.json",
+      "bytes": 21132,
+      "sha256": "014d911f00f166b162394db2c36706693f7a6640f9401caa79f1a74aedf286f1"
+    },
+    "review_text": {
+      "path": "C:\\Users\\jay03\\Jaynik\\Projects\\video2pianonotes\\.superpowers\\sdd\\falling-note-detection\\reserved-independent-review\\grenade_10_15\\review.md",
+      "bytes": 8578,
+      "sha256": "4b8178db7cbfd53f4ad01dc7e156648f09536ff4cd95244533b8e23031f14dad"
+    },
+    "source_manifest": {
+      "path": "C:\\Users\\jay03\\Jaynik\\Projects\\video2pianonotes\\.superpowers\\sdd\\falling-note-detection\\reserved-source-review\\grenade_10_15\\frame_manifest.json",
+      "bytes": 181762,
+      "sha256": "a66791189ecf05cd896607c3e7fcebade287d9f03c714859c630907c1d9aaa7f"
+    },
+    "review_independence": "Corroboration after reading proposals, not blind annotation.",
+    "root_adoption": "Adopt individually corroborated31events in guarded split windows. Do not endorse or score the original complete32-event inventory. Keep wide/qualified F5 and E5 intervals unchanged."
+  },
+  "decoder_provenance": {
+    "source_time_base": "1/60000",
+    "source_decode": "FFmpeg sequential, ordinal zero-based",
+    "pixel_hash_scope": "BGR hashes are decoder-specific, not promised identical to OpenCV conversion.",
+    "independent_common_frame_check": {
+      "ordinal": 720,
+      "opencv_bgr_sha256": "455c0d44b1677e0dd8079c345d96ad95969bdac67f873b4291b7ea15c8174497",
+      "ffmpeg_bgr_sha256": "9c576e8e581a0ccc44c04dcd7f4dae1aa463e19da885212cc074326ece594149",
+      "same_ordinal_strip_absolute_difference": {
+        "mean": 1.36041,
+        "p95": 7,
+        "max": 30
+      },
+      "nearby_frame_mean_differences": {
+        "718": 3.25568,
+        "719": 2.56023,
+        "721": 2.10253,
+        "722": 2.8047
+      },
+      "scope": "One independently decoded OpenCV source frame shares PTS/content alignment but differs in color conversion; no all-frame raw BGR equality claim."
+    }
+  },
+  "limits": "Within-video/style source coverage, not unseen-style evidence. This style and some source tracks were qualitatively inspected during earlier development. Flares limit contact precision; wide source intervals are visual bounds, not acoustic truth. No audio, hands, sustain, release or channel inference. Algorithm not frozen; no scores yet."
+}

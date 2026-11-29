@@ -16,7 +16,7 @@ Run from the repository root with the existing environment. The runner never dow
 
 `--case lala` and `--case agra` resolve the frozen assets relative to the repository and verify SHA-256 before running. Explicit experimental settings can be supplied with `--settings`; the original frozen profile is still checked. `--mode` sets `VideoSettings.detection_mode` when that field is available; older revisions accept only legacy conversion. Existing MIDI mode is a declaration recorded in the report, not proof of its origin. `--octave` only changes conversion settings and is rejected for existing MIDI.
 
-The manifest includes the exact audit-copy identity for the third video, its URL, 0–30 second source section, re-encoding method, and nominal clock. It has no labels. `--case grenade` therefore requires `--source` pointing to that exact external copy, `--settings`, and a separately reviewed `--reference`. A fresh download may have different bytes and is not interchangeable with the frozen audit copy. Do not treat the video of hands below the strike line as falling-bar reference material.
+The manifest includes the exact audit-copy identity for the third video, its URL, 0–30 second source section, re-encoding method, and nominal clock. Grenade has no default reference. `--case grenade` requires `--source` pointing to that exact external copy, `--settings`, and a separately reviewed `--reference`. A fresh download may have different bytes and is not interchangeable with the frozen audit copy. Do not treat the video of hands below the strike line as falling-bar reference material.
 
 ## Reference format
 
@@ -52,7 +52,7 @@ The audit's original saved profiles use octave 3 (first pin MIDI36), while their
 
 ## Coverage limits
 
-The original seed coverage comprised **12 selected single-reviewer sustained snapshots, three bounded Agra targets, and seven independently inspected bounded events from the first monophonic Synthesia phrase**. Those phrase boundaries were inspected frame by frame from visual strike/key-fill transitions, with source PTS and BGR hashes; MIDI was used only to locate approximate inspection windows. The original F4/snapshot/phrase labels still lack independent second review. Later sections describe the additional 13-event complete Agra phrase and the separate 50-event Agra and 56-event Lala complete windows, including their review limits. The latter passages supplied first-pass held-out evaluation and are now development/regression data after error analysis; they are not untouched validation for future tuning. Coverage remains narrow and does not establish whole-video accuracy, representative dense-polyphonic accuracy, unseen videos/styles, or adaptive release gates. The third video has no independent transcription reference. Source/INI/MIDI binaries and audit images remain external; provenance includes the artifact names and hashes.
+The original seed coverage comprised **12 selected single-reviewer sustained snapshots, three bounded Agra targets, and seven independently inspected bounded events from the first monophonic Synthesia phrase**. Those phrase boundaries were inspected frame by frame from visual strike/key-fill transitions, with source PTS and BGR hashes; MIDI was used only to locate approximate inspection windows. The original F4/snapshot/phrase labels still lack independent second review. Later sections describe the additional 13-event complete Agra phrase and the separate 50-event Agra and 56-event Lala complete windows, including their review limits. The latter passages supplied first-pass held-out evaluation and are now development/regression data after error analysis; they are not untouched validation for future tuning. Coverage remains narrow and does not establish whole-video accuracy, representative dense-polyphonic accuracy, unseen videos/styles, or adaptive release gates. Source/INI/MIDI binaries and audit images remain external; provenance includes the artifact names and hashes.
 
 The added Agra Db5/Bb5 targets were reviewed independently against sequential source frames. Both attacks lie in frames 180..181. Db5 release retains the conservative union 184..187 of reviewer intervals 184..186 and 186..187; Bb5 release is 186..188. The fixture records exact source PTS, BGR hashes, contact-sheet/review hashes, and moderate release confidence. These are bounded visual labels with strike-glow uncertainty, not exact acoustic note releases. Earlier one-target Agra event scores describe the F4 target only; rerun reports for the expanded three-target set.
 
@@ -92,4 +92,19 @@ Default case references remain the original seed files. Select these references 
 .\.venv\Scripts\python.exe tools/benchmark_detection.py --case lala --mode legacy --octave 2 --reference video2midi/tests/fixtures/detection/lala_heldout_reference.json --output-dir "$env:TEMP\lala-separated-window-legacy"
 ```
 
-Use a new output destination on each run and explicit experimental settings for raw timing comparisons as described above. Fixture preservation does not change recognition behavior or promote the adaptive engine. Reserved source-review and independent-review material remains separate future untuned validation data and is outside this fixture integration.
+Use a new output destination on each run and explicit experimental settings for raw timing comparisons as described above. Fixture preservation does not change recognition behavior or promote the adaptive engine.
+
+## Adopted reserved source-only attack references
+
+The four fixtures preserve 169 visual source-only attacks with uncertain onset intervals and unknown releases and MIDI channels. They use first pin C1 (MIDI 24) and complete-window onset scoring. An extra attack at any pitch in a selected window counts as a false positive. Source windows are half-open.
+
+| Explicit reference | Source window | Attacks |
+|---|---|---:|
+| `agra_early_reference.json` | [0, 7.85) seconds | 38 |
+| `agra_late_reference.json` | [15.885, 23.15428552341506) seconds | 56 |
+| `lala_80_88_reference.json` | [80, 88) seconds | 44 |
+| `grenade_reference.json` | Source frame ordinals [602, 650) and [666, 896) | 31 |
+
+Grenade excludes all pitches in ordinals [650, 666). The source review could not resolve a possible D4 attack there. Agra early overlaps the prior seed and phrase development references and needs event deduplication before aggregation. Agra late overlaps a development window by 15 ms in an attack-free guard, and its attack labels are distinct. Lala covers a new passage in an existing video. Grenade’s style and some source images had been inspected earlier, and these labels were withheld from the recognition implementation until the freeze.
+
+Reviewers read the proposed labels before corroborating them against source images. The implementation was frozen before recognition implementers accessed the labels. The external report records those first-pass results. The references are now development and regression data for subsequent tuning. These passages support within-video evaluation. Unseen-video and unseen-style validation require separate evidence. The embedded pending-scoring status is historical, and this section gives the current status. Media and review artifacts remain external. Select the fixtures by passing their paths to `--reference`.

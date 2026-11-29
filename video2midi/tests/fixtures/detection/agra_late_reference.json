@@ -1,0 +1,3197 @@
+{
+  "schema_version": 1,
+  "status": "source_only_root_adopted_onsets_pending_evaluator_support_and_frozen_scoring",
+  "recognition_access": "Remain unread by recognition implementers until algorithm freeze.",
+  "fps": 29.97280992045517,
+  "pitch_origin": {
+    "first_pin_midi": 24,
+    "first_pin_name": "C1"
+  },
+  "coverage": "All visible incoming bar onsets in source half-open interval [15.885, 23.15428552341506]; source-only reviewed contact, no acoustic/pedal/channel or release truth.",
+  "source": {
+    "path": "data/videos/agra.mp4",
+    "sha256": "c5b4d1f81932f1ff66d2bfe09a4f303ecef9b1e220d3956d331b0236eb53aed0",
+    "bytes": 16093168
+  },
+  "settings_identity": {
+    "path": "data/videos/agra.mp4.ini",
+    "sha256": "0984b5d1cd38ec35348214846bacd2363a08e5bda39abf3080267ff9d325f33b",
+    "bytes": 5890
+  },
+  "clock": "Actual sequential source presentation timestamps, zero-based source ordinals; BGR hashes describe full source frames as recorded in the original manifest.",
+  "event_selection": {
+    "kind": "complete_windows",
+    "windows": [
+      {
+        "onset_window": [
+          15.885,
+          23.154285523415055
+        ]
+      }
+    ]
+  },
+  "source_half_open_window": [
+    15.885,
+    23.15428552341506
+  ],
+  "selection_end_policy": "Inclusive scorer window uses nextafter(exclusive source end,-infinity). Source-confirmed guard gaps avoid membership ambiguity.",
+  "events": [
+    {
+      "id": "agra-late-001",
+      "pitch": 53,
+      "onset": [
+        15.93960852428352,
+        15.973010889170954
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 478,
+          "pts_s": 15.93960852428352,
+          "bgr_sha256": "1004a3b4b290e8a056b45a5d2021974316dde24dddcec10a5571933bd30f0069",
+          "contact_image": "source/contact_0470.png",
+          "contact_row_zero_based": 8
+        },
+        {
+          "ordinal": 479,
+          "pts_s": 15.973010889170954,
+          "bgr_sha256": "92251f20d4eed12cc5e41dbfb4b55eb3b38893f1ec49274c13145740c4fd47c6",
+          "contact_image": "source/contact_0470.png",
+          "contact_row_zero_based": 9
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-001",
+        "pitch": 53,
+        "note": "F3",
+        "lane_center_x_px_approx": 769,
+        "body_color": "green",
+        "onset_interval_s": [
+          15.93960852428352,
+          15.973010889170954
+        ],
+        "onset_before": {
+          "ordinal": 478,
+          "pts_s": 15.93960852428352,
+          "bgr_sha256": "1004a3b4b290e8a056b45a5d2021974316dde24dddcec10a5571933bd30f0069",
+          "contact_image": "source/contact_0470.png",
+          "contact_row_zero_based": 8
+        },
+        "onset_after": {
+          "ordinal": 479,
+          "pts_s": 15.973010889170954,
+          "bgr_sha256": "92251f20d4eed12cc5e41dbfb4b55eb3b38893f1ec49274c13145740c4fd47c6",
+          "contact_image": "source/contact_0470.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-002",
+      "pitch": 70,
+      "onset": [
+        15.93960852428352,
+        15.973010889170954
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 478,
+          "pts_s": 15.93960852428352,
+          "bgr_sha256": "1004a3b4b290e8a056b45a5d2021974316dde24dddcec10a5571933bd30f0069",
+          "contact_image": "source/contact_0470.png",
+          "contact_row_zero_based": 8
+        },
+        {
+          "ordinal": 479,
+          "pts_s": 15.973010889170954,
+          "bgr_sha256": "92251f20d4eed12cc5e41dbfb4b55eb3b38893f1ec49274c13145740c4fd47c6",
+          "contact_image": "source/contact_0470.png",
+          "contact_row_zero_based": 9
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-002",
+        "pitch": 70,
+        "note": "B\u266d4",
+        "lane_center_x_px_approx": 1145,
+        "body_color": "blue",
+        "onset_interval_s": [
+          15.93960852428352,
+          15.973010889170954
+        ],
+        "onset_before": {
+          "ordinal": 478,
+          "pts_s": 15.93960852428352,
+          "bgr_sha256": "1004a3b4b290e8a056b45a5d2021974316dde24dddcec10a5571933bd30f0069",
+          "contact_image": "source/contact_0470.png",
+          "contact_row_zero_based": 8
+        },
+        "onset_after": {
+          "ordinal": 479,
+          "pts_s": 15.973010889170954,
+          "bgr_sha256": "92251f20d4eed12cc5e41dbfb4b55eb3b38893f1ec49274c13145740c4fd47c6",
+          "contact_image": "source/contact_0470.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-003",
+      "pitch": 82,
+      "onset": [
+        15.93960852428352,
+        15.973010889170954
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 478,
+          "pts_s": 15.93960852428352,
+          "bgr_sha256": "1004a3b4b290e8a056b45a5d2021974316dde24dddcec10a5571933bd30f0069",
+          "contact_image": "source/contact_0470.png",
+          "contact_row_zero_based": 8
+        },
+        {
+          "ordinal": 479,
+          "pts_s": 15.973010889170954,
+          "bgr_sha256": "92251f20d4eed12cc5e41dbfb4b55eb3b38893f1ec49274c13145740c4fd47c6",
+          "contact_image": "source/contact_0470.png",
+          "contact_row_zero_based": 9
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-003",
+        "pitch": 82,
+        "note": "B\u266d5",
+        "lane_center_x_px_approx": 1421,
+        "body_color": "blue",
+        "onset_interval_s": [
+          15.93960852428352,
+          15.973010889170954
+        ],
+        "onset_before": {
+          "ordinal": 478,
+          "pts_s": 15.93960852428352,
+          "bgr_sha256": "1004a3b4b290e8a056b45a5d2021974316dde24dddcec10a5571933bd30f0069",
+          "contact_image": "source/contact_0470.png",
+          "contact_row_zero_based": 8
+        },
+        "onset_after": {
+          "ordinal": 479,
+          "pts_s": 15.973010889170954,
+          "bgr_sha256": "92251f20d4eed12cc5e41dbfb4b55eb3b38893f1ec49274c13145740c4fd47c6",
+          "contact_image": "source/contact_0470.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-004",
+      "pitch": 56,
+      "onset": [
+        16.20682744338299,
+        16.240229808270428
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 486,
+          "pts_s": 16.20682744338299,
+          "bgr_sha256": "329e39d9f495874c15aabdaff21a0c8636863183aef8affa4aac6822d0b216db",
+          "contact_image": "source/contact_0480.png",
+          "contact_row_zero_based": 6
+        },
+        {
+          "ordinal": 487,
+          "pts_s": 16.240229808270428,
+          "bgr_sha256": "cbd173f5d8e54251ea13d92c63c177251009f497fe376189619f68e1093ccbbb",
+          "contact_image": "source/contact_0480.png",
+          "contact_row_zero_based": 7
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-004",
+        "pitch": 56,
+        "note": "A\u266d3",
+        "lane_center_x_px_approx": 829,
+        "body_color": "green",
+        "onset_interval_s": [
+          16.20682744338299,
+          16.240229808270428
+        ],
+        "onset_before": {
+          "ordinal": 486,
+          "pts_s": 16.20682744338299,
+          "bgr_sha256": "329e39d9f495874c15aabdaff21a0c8636863183aef8affa4aac6822d0b216db",
+          "contact_image": "source/contact_0480.png",
+          "contact_row_zero_based": 6
+        },
+        "onset_after": {
+          "ordinal": 487,
+          "pts_s": 16.240229808270428,
+          "bgr_sha256": "cbd173f5d8e54251ea13d92c63c177251009f497fe376189619f68e1093ccbbb",
+          "contact_image": "source/contact_0480.png",
+          "contact_row_zero_based": 7
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-005",
+      "pitch": 68,
+      "onset": [
+        16.20682744338299,
+        16.240229808270428
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 486,
+          "pts_s": 16.20682744338299,
+          "bgr_sha256": "329e39d9f495874c15aabdaff21a0c8636863183aef8affa4aac6822d0b216db",
+          "contact_image": "source/contact_0480.png",
+          "contact_row_zero_based": 6
+        },
+        {
+          "ordinal": 487,
+          "pts_s": 16.240229808270428,
+          "bgr_sha256": "cbd173f5d8e54251ea13d92c63c177251009f497fe376189619f68e1093ccbbb",
+          "contact_image": "source/contact_0480.png",
+          "contact_row_zero_based": 7
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-005",
+        "pitch": 68,
+        "note": "A\u266d4",
+        "lane_center_x_px_approx": 1105,
+        "body_color": "blue",
+        "onset_interval_s": [
+          16.20682744338299,
+          16.240229808270428
+        ],
+        "onset_before": {
+          "ordinal": 486,
+          "pts_s": 16.20682744338299,
+          "bgr_sha256": "329e39d9f495874c15aabdaff21a0c8636863183aef8affa4aac6822d0b216db",
+          "contact_image": "source/contact_0480.png",
+          "contact_row_zero_based": 6
+        },
+        "onset_after": {
+          "ordinal": 487,
+          "pts_s": 16.240229808270428,
+          "bgr_sha256": "cbd173f5d8e54251ea13d92c63c177251009f497fe376189619f68e1093ccbbb",
+          "contact_image": "source/contact_0480.png",
+          "contact_row_zero_based": 7
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-006",
+      "pitch": 80,
+      "onset": [
+        16.20682744338299,
+        16.240229808270428
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 486,
+          "pts_s": 16.20682744338299,
+          "bgr_sha256": "329e39d9f495874c15aabdaff21a0c8636863183aef8affa4aac6822d0b216db",
+          "contact_image": "source/contact_0480.png",
+          "contact_row_zero_based": 6
+        },
+        {
+          "ordinal": 487,
+          "pts_s": 16.240229808270428,
+          "bgr_sha256": "cbd173f5d8e54251ea13d92c63c177251009f497fe376189619f68e1093ccbbb",
+          "contact_image": "source/contact_0480.png",
+          "contact_row_zero_based": 7
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-006",
+        "pitch": 80,
+        "note": "A\u266d5",
+        "lane_center_x_px_approx": 1381,
+        "body_color": "blue",
+        "onset_interval_s": [
+          16.20682744338299,
+          16.240229808270428
+        ],
+        "onset_before": {
+          "ordinal": 486,
+          "pts_s": 16.20682744338299,
+          "bgr_sha256": "329e39d9f495874c15aabdaff21a0c8636863183aef8affa4aac6822d0b216db",
+          "contact_image": "source/contact_0480.png",
+          "contact_row_zero_based": 6
+        },
+        "onset_after": {
+          "ordinal": 487,
+          "pts_s": 16.240229808270428,
+          "bgr_sha256": "cbd173f5d8e54251ea13d92c63c177251009f497fe376189619f68e1093ccbbb",
+          "contact_image": "source/contact_0480.png",
+          "contact_row_zero_based": 7
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-007",
+      "pitch": 61,
+      "onset": [
+        16.407241632707596,
+        16.440643997595032
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 492,
+          "pts_s": 16.407241632707596,
+          "bgr_sha256": "a324a6ad0feda7b4883fcedf4d1a47785b167b2e1db050348aff0e66c155149a",
+          "contact_image": "source/contact_0490.png",
+          "contact_row_zero_based": 2
+        },
+        {
+          "ordinal": 493,
+          "pts_s": 16.440643997595032,
+          "bgr_sha256": "438bbce9e621e48b8e6273eb194537f941775dba95ed3047231766e432202d51",
+          "contact_image": "source/contact_0490.png",
+          "contact_row_zero_based": 3
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-007",
+        "pitch": 61,
+        "note": "D\u266d4",
+        "lane_center_x_px_approx": 947,
+        "body_color": "green",
+        "onset_interval_s": [
+          16.407241632707596,
+          16.440643997595032
+        ],
+        "onset_before": {
+          "ordinal": 492,
+          "pts_s": 16.407241632707596,
+          "bgr_sha256": "a324a6ad0feda7b4883fcedf4d1a47785b167b2e1db050348aff0e66c155149a",
+          "contact_image": "source/contact_0490.png",
+          "contact_row_zero_based": 2
+        },
+        "onset_after": {
+          "ordinal": 493,
+          "pts_s": 16.440643997595032,
+          "bgr_sha256": "438bbce9e621e48b8e6273eb194537f941775dba95ed3047231766e432202d51",
+          "contact_image": "source/contact_0490.png",
+          "contact_row_zero_based": 3
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-008",
+      "pitch": 56,
+      "onset": [
+        16.641058186919636,
+        16.67446055180707
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 499,
+          "pts_s": 16.641058186919636,
+          "bgr_sha256": "a0d80e12af82779022f01a4491a0c5f97519183511afcb634fb968a4ed4e7040",
+          "contact_image": "source/contact_0490.png",
+          "contact_row_zero_based": 9
+        },
+        {
+          "ordinal": 500,
+          "pts_s": 16.67446055180707,
+          "bgr_sha256": "c2bf19a83c00bab79e259a911d6e7b5aa8cf01e3ed7246fdc2ccb834ad71cd76",
+          "contact_image": "source/contact_0500.png",
+          "contact_row_zero_based": 0
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-008",
+        "pitch": 56,
+        "note": "A\u266d3",
+        "lane_center_x_px_approx": 829,
+        "body_color": "green",
+        "onset_interval_s": [
+          16.641058186919636,
+          16.67446055180707
+        ],
+        "onset_before": {
+          "ordinal": 499,
+          "pts_s": 16.641058186919636,
+          "bgr_sha256": "a0d80e12af82779022f01a4491a0c5f97519183511afcb634fb968a4ed4e7040",
+          "contact_image": "source/contact_0490.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_after": {
+          "ordinal": 500,
+          "pts_s": 16.67446055180707,
+          "bgr_sha256": "c2bf19a83c00bab79e259a911d6e7b5aa8cf01e3ed7246fdc2ccb834ad71cd76",
+          "contact_image": "source/contact_0500.png",
+          "contact_row_zero_based": 0
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-009",
+      "pitch": 70,
+      "onset": [
+        16.641058186919636,
+        16.67446055180707
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 499,
+          "pts_s": 16.641058186919636,
+          "bgr_sha256": "a0d80e12af82779022f01a4491a0c5f97519183511afcb634fb968a4ed4e7040",
+          "contact_image": "source/contact_0490.png",
+          "contact_row_zero_based": 9
+        },
+        {
+          "ordinal": 500,
+          "pts_s": 16.67446055180707,
+          "bgr_sha256": "c2bf19a83c00bab79e259a911d6e7b5aa8cf01e3ed7246fdc2ccb834ad71cd76",
+          "contact_image": "source/contact_0500.png",
+          "contact_row_zero_based": 0
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-009",
+        "pitch": 70,
+        "note": "B\u266d4",
+        "lane_center_x_px_approx": 1145,
+        "body_color": "blue",
+        "onset_interval_s": [
+          16.641058186919636,
+          16.67446055180707
+        ],
+        "onset_before": {
+          "ordinal": 499,
+          "pts_s": 16.641058186919636,
+          "bgr_sha256": "a0d80e12af82779022f01a4491a0c5f97519183511afcb634fb968a4ed4e7040",
+          "contact_image": "source/contact_0490.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_after": {
+          "ordinal": 500,
+          "pts_s": 16.67446055180707,
+          "bgr_sha256": "c2bf19a83c00bab79e259a911d6e7b5aa8cf01e3ed7246fdc2ccb834ad71cd76",
+          "contact_image": "source/contact_0500.png",
+          "contact_row_zero_based": 0
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-010",
+      "pitch": 82,
+      "onset": [
+        16.641058186919636,
+        16.67446055180707
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 499,
+          "pts_s": 16.641058186919636,
+          "bgr_sha256": "a0d80e12af82779022f01a4491a0c5f97519183511afcb634fb968a4ed4e7040",
+          "contact_image": "source/contact_0490.png",
+          "contact_row_zero_based": 9
+        },
+        {
+          "ordinal": 500,
+          "pts_s": 16.67446055180707,
+          "bgr_sha256": "c2bf19a83c00bab79e259a911d6e7b5aa8cf01e3ed7246fdc2ccb834ad71cd76",
+          "contact_image": "source/contact_0500.png",
+          "contact_row_zero_based": 0
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-010",
+        "pitch": 82,
+        "note": "B\u266d5",
+        "lane_center_x_px_approx": 1421,
+        "body_color": "blue",
+        "onset_interval_s": [
+          16.641058186919636,
+          16.67446055180707
+        ],
+        "onset_before": {
+          "ordinal": 499,
+          "pts_s": 16.641058186919636,
+          "bgr_sha256": "a0d80e12af82779022f01a4491a0c5f97519183511afcb634fb968a4ed4e7040",
+          "contact_image": "source/contact_0490.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_after": {
+          "ordinal": 500,
+          "pts_s": 16.67446055180707,
+          "bgr_sha256": "c2bf19a83c00bab79e259a911d6e7b5aa8cf01e3ed7246fdc2ccb834ad71cd76",
+          "contact_image": "source/contact_0500.png",
+          "contact_row_zero_based": 0
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-011",
+      "pitch": 53,
+      "onset": [
+        16.908277106019106,
+        16.941679470906543
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 507,
+          "pts_s": 16.908277106019106,
+          "bgr_sha256": "5fd19847f63f81dab6360d139b4341b2f3b5155f0b7c177c3067a77d72cc21e2",
+          "contact_image": "source/contact_0500.png",
+          "contact_row_zero_based": 7
+        },
+        {
+          "ordinal": 508,
+          "pts_s": 16.941679470906543,
+          "bgr_sha256": "fbbd3e51d75a627460a0428e62f04c84b7a63cfa7ed816fb91d505374949c44f",
+          "contact_image": "source/contact_0500.png",
+          "contact_row_zero_based": 8
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-011",
+        "pitch": 53,
+        "note": "F3",
+        "lane_center_x_px_approx": 769,
+        "body_color": "green",
+        "onset_interval_s": [
+          16.908277106019106,
+          16.941679470906543
+        ],
+        "onset_before": {
+          "ordinal": 507,
+          "pts_s": 16.908277106019106,
+          "bgr_sha256": "5fd19847f63f81dab6360d139b4341b2f3b5155f0b7c177c3067a77d72cc21e2",
+          "contact_image": "source/contact_0500.png",
+          "contact_row_zero_based": 7
+        },
+        "onset_after": {
+          "ordinal": 508,
+          "pts_s": 16.941679470906543,
+          "bgr_sha256": "fbbd3e51d75a627460a0428e62f04c84b7a63cfa7ed816fb91d505374949c44f",
+          "contact_image": "source/contact_0500.png",
+          "contact_row_zero_based": 8
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-012",
+      "pitch": 68,
+      "onset": [
+        16.908277106019106,
+        16.941679470906543
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 507,
+          "pts_s": 16.908277106019106,
+          "bgr_sha256": "5fd19847f63f81dab6360d139b4341b2f3b5155f0b7c177c3067a77d72cc21e2",
+          "contact_image": "source/contact_0500.png",
+          "contact_row_zero_based": 7
+        },
+        {
+          "ordinal": 508,
+          "pts_s": 16.941679470906543,
+          "bgr_sha256": "fbbd3e51d75a627460a0428e62f04c84b7a63cfa7ed816fb91d505374949c44f",
+          "contact_image": "source/contact_0500.png",
+          "contact_row_zero_based": 8
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-012",
+        "pitch": 68,
+        "note": "A\u266d4",
+        "lane_center_x_px_approx": 1105,
+        "body_color": "blue",
+        "onset_interval_s": [
+          16.908277106019106,
+          16.941679470906543
+        ],
+        "onset_before": {
+          "ordinal": 507,
+          "pts_s": 16.908277106019106,
+          "bgr_sha256": "5fd19847f63f81dab6360d139b4341b2f3b5155f0b7c177c3067a77d72cc21e2",
+          "contact_image": "source/contact_0500.png",
+          "contact_row_zero_based": 7
+        },
+        "onset_after": {
+          "ordinal": 508,
+          "pts_s": 16.941679470906543,
+          "bgr_sha256": "fbbd3e51d75a627460a0428e62f04c84b7a63cfa7ed816fb91d505374949c44f",
+          "contact_image": "source/contact_0500.png",
+          "contact_row_zero_based": 8
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-013",
+      "pitch": 80,
+      "onset": [
+        16.908277106019106,
+        16.941679470906543
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 507,
+          "pts_s": 16.908277106019106,
+          "bgr_sha256": "5fd19847f63f81dab6360d139b4341b2f3b5155f0b7c177c3067a77d72cc21e2",
+          "contact_image": "source/contact_0500.png",
+          "contact_row_zero_based": 7
+        },
+        {
+          "ordinal": 508,
+          "pts_s": 16.941679470906543,
+          "bgr_sha256": "fbbd3e51d75a627460a0428e62f04c84b7a63cfa7ed816fb91d505374949c44f",
+          "contact_image": "source/contact_0500.png",
+          "contact_row_zero_based": 8
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-013",
+        "pitch": 80,
+        "note": "A\u266d5",
+        "lane_center_x_px_approx": 1381,
+        "body_color": "blue",
+        "onset_interval_s": [
+          16.908277106019106,
+          16.941679470906543
+        ],
+        "onset_before": {
+          "ordinal": 507,
+          "pts_s": 16.908277106019106,
+          "bgr_sha256": "5fd19847f63f81dab6360d139b4341b2f3b5155f0b7c177c3067a77d72cc21e2",
+          "contact_image": "source/contact_0500.png",
+          "contact_row_zero_based": 7
+        },
+        "onset_after": {
+          "ordinal": 508,
+          "pts_s": 16.941679470906543,
+          "bgr_sha256": "fbbd3e51d75a627460a0428e62f04c84b7a63cfa7ed816fb91d505374949c44f",
+          "contact_image": "source/contact_0500.png",
+          "contact_row_zero_based": 8
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-014",
+      "pitch": 56,
+      "onset": [
+        17.142093660231147,
+        17.17549602511858
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 514,
+          "pts_s": 17.142093660231147,
+          "bgr_sha256": "fdd704af7f74626b0ceb51e9d0e539ce227dd5d592e536e5028b98e93483b3c6",
+          "contact_image": "source/contact_0510.png",
+          "contact_row_zero_based": 4
+        },
+        {
+          "ordinal": 515,
+          "pts_s": 17.17549602511858,
+          "bgr_sha256": "3403289e784a11dae5758f43a97787ef3591c77776175d27344460466c47845d",
+          "contact_image": "source/contact_0510.png",
+          "contact_row_zero_based": 5
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-014",
+        "pitch": 56,
+        "note": "A\u266d3",
+        "lane_center_x_px_approx": 829,
+        "body_color": "green",
+        "onset_interval_s": [
+          17.142093660231147,
+          17.17549602511858
+        ],
+        "onset_before": {
+          "ordinal": 514,
+          "pts_s": 17.142093660231147,
+          "bgr_sha256": "fdd704af7f74626b0ceb51e9d0e539ce227dd5d592e536e5028b98e93483b3c6",
+          "contact_image": "source/contact_0510.png",
+          "contact_row_zero_based": 4
+        },
+        "onset_after": {
+          "ordinal": 515,
+          "pts_s": 17.17549602511858,
+          "bgr_sha256": "3403289e784a11dae5758f43a97787ef3591c77776175d27344460466c47845d",
+          "contact_image": "source/contact_0510.png",
+          "contact_row_zero_based": 5
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-015",
+      "pitch": 70,
+      "onset": [
+        17.309105484668315,
+        17.342507849555748
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 519,
+          "pts_s": 17.309105484668315,
+          "bgr_sha256": "384fb7602ee6d9a12ae64a8942a50eb2eae581d6d6bff28be8da761127104caf",
+          "contact_image": "source/contact_0510.png",
+          "contact_row_zero_based": 9
+        },
+        {
+          "ordinal": 520,
+          "pts_s": 17.342507849555748,
+          "bgr_sha256": "3239e51bde9c5622e3714077089a58e2ba0afd5922a14f4015dd2db12d476ab5",
+          "contact_image": "source/contact_0520.png",
+          "contact_row_zero_based": 0
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-015",
+        "pitch": 70,
+        "note": "B\u266d4",
+        "lane_center_x_px_approx": 1145,
+        "body_color": "blue",
+        "onset_interval_s": [
+          17.309105484668315,
+          17.342507849555748
+        ],
+        "onset_before": {
+          "ordinal": 519,
+          "pts_s": 17.309105484668315,
+          "bgr_sha256": "384fb7602ee6d9a12ae64a8942a50eb2eae581d6d6bff28be8da761127104caf",
+          "contact_image": "source/contact_0510.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_after": {
+          "ordinal": 520,
+          "pts_s": 17.342507849555748,
+          "bgr_sha256": "3239e51bde9c5622e3714077089a58e2ba0afd5922a14f4015dd2db12d476ab5",
+          "contact_image": "source/contact_0520.png",
+          "contact_row_zero_based": 0
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-016",
+      "pitch": 82,
+      "onset": [
+        17.309105484668315,
+        17.342507849555748
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 519,
+          "pts_s": 17.309105484668315,
+          "bgr_sha256": "384fb7602ee6d9a12ae64a8942a50eb2eae581d6d6bff28be8da761127104caf",
+          "contact_image": "source/contact_0510.png",
+          "contact_row_zero_based": 9
+        },
+        {
+          "ordinal": 520,
+          "pts_s": 17.342507849555748,
+          "bgr_sha256": "3239e51bde9c5622e3714077089a58e2ba0afd5922a14f4015dd2db12d476ab5",
+          "contact_image": "source/contact_0520.png",
+          "contact_row_zero_based": 0
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-016",
+        "pitch": 82,
+        "note": "B\u266d5",
+        "lane_center_x_px_approx": 1421,
+        "body_color": "blue",
+        "onset_interval_s": [
+          17.309105484668315,
+          17.342507849555748
+        ],
+        "onset_before": {
+          "ordinal": 519,
+          "pts_s": 17.309105484668315,
+          "bgr_sha256": "384fb7602ee6d9a12ae64a8942a50eb2eae581d6d6bff28be8da761127104caf",
+          "contact_image": "source/contact_0510.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_after": {
+          "ordinal": 520,
+          "pts_s": 17.342507849555748,
+          "bgr_sha256": "3239e51bde9c5622e3714077089a58e2ba0afd5922a14f4015dd2db12d476ab5",
+          "contact_image": "source/contact_0520.png",
+          "contact_row_zero_based": 0
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-017",
+      "pitch": 53,
+      "onset": [
+        17.309105484668315,
+        17.375910214443184
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 519,
+          "pts_s": 17.309105484668315,
+          "bgr_sha256": "384fb7602ee6d9a12ae64a8942a50eb2eae581d6d6bff28be8da761127104caf",
+          "contact_image": "source/contact_0510.png",
+          "contact_row_zero_based": 9
+        },
+        {
+          "ordinal": 521,
+          "pts_s": 17.375910214443184,
+          "bgr_sha256": "f0d7d8751aae2d5a05dfd9064f8308ad87aac1f7a7a941a2140a35c4af5bc810",
+          "contact_image": "source/contact_0520.png",
+          "contact_row_zero_based": 1
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-017",
+        "pitch": 53,
+        "note": "F3",
+        "lane_center_x_px_approx": 769,
+        "body_color": "green",
+        "onset_interval_s": [
+          17.309105484668315,
+          17.375910214443184
+        ],
+        "onset_before": {
+          "ordinal": 519,
+          "pts_s": 17.309105484668315,
+          "bgr_sha256": "384fb7602ee6d9a12ae64a8942a50eb2eae581d6d6bff28be8da761127104caf",
+          "contact_image": "source/contact_0510.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_after": {
+          "ordinal": 521,
+          "pts_s": 17.375910214443184,
+          "bgr_sha256": "f0d7d8751aae2d5a05dfd9064f8308ad87aac1f7a7a941a2140a35c4af5bc810",
+          "contact_image": "source/contact_0520.png",
+          "contact_row_zero_based": 1
+        },
+        "onset_evidence": "The F3 leading edge merges with green bloom in frame 520. Frame 519 has a visible gap, and frame 521 has definite contact and a filled key.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-018",
+      "pitch": 56,
+      "onset": [
+        17.609693366290333,
+        17.64309573117777
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 528,
+          "pts_s": 17.609693366290333,
+          "bgr_sha256": "26102c4df5d7174fc3368139b70817c8e6a71bfc4368975cbf582c459682f0a9",
+          "contact_image": "source/contact_0520.png",
+          "contact_row_zero_based": 8
+        },
+        {
+          "ordinal": 529,
+          "pts_s": 17.64309573117777,
+          "bgr_sha256": "08be090a0a3273869c50ef555e669010c31a5c85cf7e759ce127f6aeaa3da4ee",
+          "contact_image": "source/contact_0520.png",
+          "contact_row_zero_based": 9
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-018",
+        "pitch": 56,
+        "note": "A\u266d3",
+        "lane_center_x_px_approx": 829,
+        "body_color": "green",
+        "onset_interval_s": [
+          17.609693366290333,
+          17.64309573117777
+        ],
+        "onset_before": {
+          "ordinal": 528,
+          "pts_s": 17.609693366290333,
+          "bgr_sha256": "26102c4df5d7174fc3368139b70817c8e6a71bfc4368975cbf582c459682f0a9",
+          "contact_image": "source/contact_0520.png",
+          "contact_row_zero_based": 8
+        },
+        "onset_after": {
+          "ordinal": 529,
+          "pts_s": 17.64309573117777,
+          "bgr_sha256": "08be090a0a3273869c50ef555e669010c31a5c85cf7e759ce127f6aeaa3da4ee",
+          "contact_image": "source/contact_0520.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-019",
+      "pitch": 68,
+      "onset": [
+        17.609693366290333,
+        17.64309573117777
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 528,
+          "pts_s": 17.609693366290333,
+          "bgr_sha256": "26102c4df5d7174fc3368139b70817c8e6a71bfc4368975cbf582c459682f0a9",
+          "contact_image": "source/contact_0520.png",
+          "contact_row_zero_based": 8
+        },
+        {
+          "ordinal": 529,
+          "pts_s": 17.64309573117777,
+          "bgr_sha256": "08be090a0a3273869c50ef555e669010c31a5c85cf7e759ce127f6aeaa3da4ee",
+          "contact_image": "source/contact_0520.png",
+          "contact_row_zero_based": 9
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-019",
+        "pitch": 68,
+        "note": "A\u266d4",
+        "lane_center_x_px_approx": 1105,
+        "body_color": "blue",
+        "onset_interval_s": [
+          17.609693366290333,
+          17.64309573117777
+        ],
+        "onset_before": {
+          "ordinal": 528,
+          "pts_s": 17.609693366290333,
+          "bgr_sha256": "26102c4df5d7174fc3368139b70817c8e6a71bfc4368975cbf582c459682f0a9",
+          "contact_image": "source/contact_0520.png",
+          "contact_row_zero_based": 8
+        },
+        "onset_after": {
+          "ordinal": 529,
+          "pts_s": 17.64309573117777,
+          "bgr_sha256": "08be090a0a3273869c50ef555e669010c31a5c85cf7e759ce127f6aeaa3da4ee",
+          "contact_image": "source/contact_0520.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-020",
+      "pitch": 80,
+      "onset": [
+        17.609693366290333,
+        17.64309573117777
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 528,
+          "pts_s": 17.609693366290333,
+          "bgr_sha256": "26102c4df5d7174fc3368139b70817c8e6a71bfc4368975cbf582c459682f0a9",
+          "contact_image": "source/contact_0520.png",
+          "contact_row_zero_based": 8
+        },
+        {
+          "ordinal": 529,
+          "pts_s": 17.64309573117777,
+          "bgr_sha256": "08be090a0a3273869c50ef555e669010c31a5c85cf7e759ce127f6aeaa3da4ee",
+          "contact_image": "source/contact_0520.png",
+          "contact_row_zero_based": 9
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-020",
+        "pitch": 80,
+        "note": "A\u266d5",
+        "lane_center_x_px_approx": 1381,
+        "body_color": "blue",
+        "onset_interval_s": [
+          17.609693366290333,
+          17.64309573117777
+        ],
+        "onset_before": {
+          "ordinal": 528,
+          "pts_s": 17.609693366290333,
+          "bgr_sha256": "26102c4df5d7174fc3368139b70817c8e6a71bfc4368975cbf582c459682f0a9",
+          "contact_image": "source/contact_0520.png",
+          "contact_row_zero_based": 8
+        },
+        "onset_after": {
+          "ordinal": 529,
+          "pts_s": 17.64309573117777,
+          "bgr_sha256": "08be090a0a3273869c50ef555e669010c31a5c85cf7e759ce127f6aeaa3da4ee",
+          "contact_image": "source/contact_0520.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-021",
+      "pitch": 67,
+      "onset": [
+        17.776705190727505,
+        17.810107555614938
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 533,
+          "pts_s": 17.776705190727505,
+          "bgr_sha256": "372f3f436b1906d3859ad376db7d4bc3f66dae1e2334bdb3439ec82ab12ac313",
+          "contact_image": "source/contact_0530.png",
+          "contact_row_zero_based": 3
+        },
+        {
+          "ordinal": 534,
+          "pts_s": 17.810107555614938,
+          "bgr_sha256": "e9deafd4b1ee46e3784c952624d0ad28cb24970fe5129c0de0400f3ca24c3197",
+          "contact_image": "source/contact_0530.png",
+          "contact_row_zero_based": 4
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-021",
+        "pitch": 67,
+        "note": "G4",
+        "lane_center_x_px_approx": 1085,
+        "body_color": "blue",
+        "onset_interval_s": [
+          17.776705190727505,
+          17.810107555614938
+        ],
+        "onset_before": {
+          "ordinal": 533,
+          "pts_s": 17.776705190727505,
+          "bgr_sha256": "372f3f436b1906d3859ad376db7d4bc3f66dae1e2334bdb3439ec82ab12ac313",
+          "contact_image": "source/contact_0530.png",
+          "contact_row_zero_based": 3
+        },
+        "onset_after": {
+          "ordinal": 534,
+          "pts_s": 17.810107555614938,
+          "bgr_sha256": "e9deafd4b1ee46e3784c952624d0ad28cb24970fe5129c0de0400f3ca24c3197",
+          "contact_image": "source/contact_0530.png",
+          "contact_row_zero_based": 4
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-022",
+      "pitch": 79,
+      "onset": [
+        17.776705190727505,
+        17.810107555614938
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 533,
+          "pts_s": 17.776705190727505,
+          "bgr_sha256": "372f3f436b1906d3859ad376db7d4bc3f66dae1e2334bdb3439ec82ab12ac313",
+          "contact_image": "source/contact_0530.png",
+          "contact_row_zero_based": 3
+        },
+        {
+          "ordinal": 534,
+          "pts_s": 17.810107555614938,
+          "bgr_sha256": "e9deafd4b1ee46e3784c952624d0ad28cb24970fe5129c0de0400f3ca24c3197",
+          "contact_image": "source/contact_0530.png",
+          "contact_row_zero_based": 4
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-022",
+        "pitch": 79,
+        "note": "G5",
+        "lane_center_x_px_approx": 1361,
+        "body_color": "blue",
+        "onset_interval_s": [
+          17.776705190727505,
+          17.810107555614938
+        ],
+        "onset_before": {
+          "ordinal": 533,
+          "pts_s": 17.776705190727505,
+          "bgr_sha256": "372f3f436b1906d3859ad376db7d4bc3f66dae1e2334bdb3439ec82ab12ac313",
+          "contact_image": "source/contact_0530.png",
+          "contact_row_zero_based": 3
+        },
+        "onset_after": {
+          "ordinal": 534,
+          "pts_s": 17.810107555614938,
+          "bgr_sha256": "e9deafd4b1ee46e3784c952624d0ad28cb24970fe5129c0de0400f3ca24c3197",
+          "contact_image": "source/contact_0530.png",
+          "contact_row_zero_based": 4
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-023",
+      "pitch": 65,
+      "onset": [
+        17.97711938005211,
+        18.010521744939542
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 539,
+          "pts_s": 17.97711938005211,
+          "bgr_sha256": "8497bf76ea98272e9c5d8a4008b7e4f378d4d5b378077d6c3bf6e16ca81960ce",
+          "contact_image": "source/contact_0530.png",
+          "contact_row_zero_based": 9
+        },
+        {
+          "ordinal": 540,
+          "pts_s": 18.010521744939542,
+          "bgr_sha256": "c7b683b75c1c459e6f1a7b5a768a438658ce805926f5def0bfbf9b3c2acf8d99",
+          "contact_image": "source/contact_0540.png",
+          "contact_row_zero_based": 0
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-023",
+        "pitch": 65,
+        "note": "F4",
+        "lane_center_x_px_approx": 1046,
+        "body_color": "blue",
+        "onset_interval_s": [
+          17.97711938005211,
+          18.010521744939542
+        ],
+        "onset_before": {
+          "ordinal": 539,
+          "pts_s": 17.97711938005211,
+          "bgr_sha256": "8497bf76ea98272e9c5d8a4008b7e4f378d4d5b378077d6c3bf6e16ca81960ce",
+          "contact_image": "source/contact_0530.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_after": {
+          "ordinal": 540,
+          "pts_s": 18.010521744939542,
+          "bgr_sha256": "c7b683b75c1c459e6f1a7b5a768a438658ce805926f5def0bfbf9b3c2acf8d99",
+          "contact_image": "source/contact_0540.png",
+          "contact_row_zero_based": 0
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-024",
+      "pitch": 77,
+      "onset": [
+        17.97711938005211,
+        18.010521744939542
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 539,
+          "pts_s": 17.97711938005211,
+          "bgr_sha256": "8497bf76ea98272e9c5d8a4008b7e4f378d4d5b378077d6c3bf6e16ca81960ce",
+          "contact_image": "source/contact_0530.png",
+          "contact_row_zero_based": 9
+        },
+        {
+          "ordinal": 540,
+          "pts_s": 18.010521744939542,
+          "bgr_sha256": "c7b683b75c1c459e6f1a7b5a768a438658ce805926f5def0bfbf9b3c2acf8d99",
+          "contact_image": "source/contact_0540.png",
+          "contact_row_zero_based": 0
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-024",
+        "pitch": 77,
+        "note": "F5",
+        "lane_center_x_px_approx": 1322,
+        "body_color": "blue",
+        "onset_interval_s": [
+          17.97711938005211,
+          18.010521744939542
+        ],
+        "onset_before": {
+          "ordinal": 539,
+          "pts_s": 17.97711938005211,
+          "bgr_sha256": "8497bf76ea98272e9c5d8a4008b7e4f378d4d5b378077d6c3bf6e16ca81960ce",
+          "contact_image": "source/contact_0530.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_after": {
+          "ordinal": 540,
+          "pts_s": 18.010521744939542,
+          "bgr_sha256": "c7b683b75c1c459e6f1a7b5a768a438658ce805926f5def0bfbf9b3c2acf8d99",
+          "contact_image": "source/contact_0540.png",
+          "contact_row_zero_based": 0
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-025",
+      "pitch": 39,
+      "onset": [
+        18.210935934264146,
+        18.244338299151583
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 546,
+          "pts_s": 18.210935934264146,
+          "bgr_sha256": "e0299b3dec75138e6c079c480e64e6129ea18e0896355e2cd834c4077f2b795d",
+          "contact_image": "source/contact_0540.png",
+          "contact_row_zero_based": 6
+        },
+        {
+          "ordinal": 547,
+          "pts_s": 18.244338299151583,
+          "bgr_sha256": "dcf21264e8e6edc7ff0ba4f083e2adcf1cc0ac22eb255e3c9f153ad2e72929a1",
+          "contact_image": "source/contact_0540.png",
+          "contact_row_zero_based": 7
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-025",
+        "pitch": 39,
+        "note": "E\u266d2",
+        "lane_center_x_px_approx": 434,
+        "body_color": "green",
+        "onset_interval_s": [
+          18.210935934264146,
+          18.244338299151583
+        ],
+        "onset_before": {
+          "ordinal": 546,
+          "pts_s": 18.210935934264146,
+          "bgr_sha256": "e0299b3dec75138e6c079c480e64e6129ea18e0896355e2cd834c4077f2b795d",
+          "contact_image": "source/contact_0540.png",
+          "contact_row_zero_based": 6
+        },
+        "onset_after": {
+          "ordinal": 547,
+          "pts_s": 18.244338299151583,
+          "bgr_sha256": "dcf21264e8e6edc7ff0ba4f083e2adcf1cc0ac22eb255e3c9f153ad2e72929a1",
+          "contact_image": "source/contact_0540.png",
+          "contact_row_zero_based": 7
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-026",
+      "pitch": 65,
+      "onset": [
+        18.210935934264146,
+        18.244338299151583
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 546,
+          "pts_s": 18.210935934264146,
+          "bgr_sha256": "e0299b3dec75138e6c079c480e64e6129ea18e0896355e2cd834c4077f2b795d",
+          "contact_image": "source/contact_0540.png",
+          "contact_row_zero_based": 6
+        },
+        {
+          "ordinal": 547,
+          "pts_s": 18.244338299151583,
+          "bgr_sha256": "dcf21264e8e6edc7ff0ba4f083e2adcf1cc0ac22eb255e3c9f153ad2e72929a1",
+          "contact_image": "source/contact_0540.png",
+          "contact_row_zero_based": 7
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-026",
+        "pitch": 65,
+        "note": "F4",
+        "lane_center_x_px_approx": 1046,
+        "body_color": "blue",
+        "onset_interval_s": [
+          18.210935934264146,
+          18.244338299151583
+        ],
+        "onset_before": {
+          "ordinal": 546,
+          "pts_s": 18.210935934264146,
+          "bgr_sha256": "e0299b3dec75138e6c079c480e64e6129ea18e0896355e2cd834c4077f2b795d",
+          "contact_image": "source/contact_0540.png",
+          "contact_row_zero_based": 6
+        },
+        "onset_after": {
+          "ordinal": 547,
+          "pts_s": 18.244338299151583,
+          "bgr_sha256": "dcf21264e8e6edc7ff0ba4f083e2adcf1cc0ac22eb255e3c9f153ad2e72929a1",
+          "contact_image": "source/contact_0540.png",
+          "contact_row_zero_based": 7
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-027",
+      "pitch": 77,
+      "onset": [
+        18.210935934264146,
+        18.244338299151583
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 546,
+          "pts_s": 18.210935934264146,
+          "bgr_sha256": "e0299b3dec75138e6c079c480e64e6129ea18e0896355e2cd834c4077f2b795d",
+          "contact_image": "source/contact_0540.png",
+          "contact_row_zero_based": 6
+        },
+        {
+          "ordinal": 547,
+          "pts_s": 18.244338299151583,
+          "bgr_sha256": "dcf21264e8e6edc7ff0ba4f083e2adcf1cc0ac22eb255e3c9f153ad2e72929a1",
+          "contact_image": "source/contact_0540.png",
+          "contact_row_zero_based": 7
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-027",
+        "pitch": 77,
+        "note": "F5",
+        "lane_center_x_px_approx": 1322,
+        "body_color": "blue",
+        "onset_interval_s": [
+          18.210935934264146,
+          18.244338299151583
+        ],
+        "onset_before": {
+          "ordinal": 546,
+          "pts_s": 18.210935934264146,
+          "bgr_sha256": "e0299b3dec75138e6c079c480e64e6129ea18e0896355e2cd834c4077f2b795d",
+          "contact_image": "source/contact_0540.png",
+          "contact_row_zero_based": 6
+        },
+        "onset_after": {
+          "ordinal": 547,
+          "pts_s": 18.244338299151583,
+          "bgr_sha256": "dcf21264e8e6edc7ff0ba4f083e2adcf1cc0ac22eb255e3c9f153ad2e72929a1",
+          "contact_image": "source/contact_0540.png",
+          "contact_row_zero_based": 7
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-028",
+      "pitch": 46,
+      "onset": [
+        18.444752488476187,
+        18.47815485336362
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 553,
+          "pts_s": 18.444752488476187,
+          "bgr_sha256": "d85be299661d82cb92cb383b39da35c6c7e81efdebc2a24f979d58259675f900",
+          "contact_image": "source/contact_0550.png",
+          "contact_row_zero_based": 3
+        },
+        {
+          "ordinal": 554,
+          "pts_s": 18.47815485336362,
+          "bgr_sha256": "fb36c14e72f13c313b229b3a78ea121e1b4cf460775bc5547204ef498ae27bc3",
+          "contact_image": "source/contact_0550.png",
+          "contact_row_zero_based": 4
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-028",
+        "pitch": 46,
+        "note": "B\u266d2",
+        "lane_center_x_px_approx": 593,
+        "body_color": "green",
+        "onset_interval_s": [
+          18.444752488476187,
+          18.47815485336362
+        ],
+        "onset_before": {
+          "ordinal": 553,
+          "pts_s": 18.444752488476187,
+          "bgr_sha256": "d85be299661d82cb92cb383b39da35c6c7e81efdebc2a24f979d58259675f900",
+          "contact_image": "source/contact_0550.png",
+          "contact_row_zero_based": 3
+        },
+        "onset_after": {
+          "ordinal": 554,
+          "pts_s": 18.47815485336362,
+          "bgr_sha256": "fb36c14e72f13c313b229b3a78ea121e1b4cf460775bc5547204ef498ae27bc3",
+          "contact_image": "source/contact_0550.png",
+          "contact_row_zero_based": 4
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-029",
+      "pitch": 51,
+      "onset": [
+        18.678569042688224,
+        18.711971407575657
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 560,
+          "pts_s": 18.678569042688224,
+          "bgr_sha256": "e3af83f01eda2efcea5014b3087a78d026c4add7622711940d14223533474039",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 0
+        },
+        {
+          "ordinal": 561,
+          "pts_s": 18.711971407575657,
+          "bgr_sha256": "59894f7380e306d6bf91a732fce2fd62022d66bd2359379a346f206af6a44e28",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 1
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-029",
+        "pitch": 51,
+        "note": "E\u266d3",
+        "lane_center_x_px_approx": 710,
+        "body_color": "green",
+        "onset_interval_s": [
+          18.678569042688224,
+          18.711971407575657
+        ],
+        "onset_before": {
+          "ordinal": 560,
+          "pts_s": 18.678569042688224,
+          "bgr_sha256": "e3af83f01eda2efcea5014b3087a78d026c4add7622711940d14223533474039",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 0
+        },
+        "onset_after": {
+          "ordinal": 561,
+          "pts_s": 18.711971407575657,
+          "bgr_sha256": "59894f7380e306d6bf91a732fce2fd62022d66bd2359379a346f206af6a44e28",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 1
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-030",
+      "pitch": 67,
+      "onset": [
+        18.678569042688224,
+        18.711971407575657
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 560,
+          "pts_s": 18.678569042688224,
+          "bgr_sha256": "e3af83f01eda2efcea5014b3087a78d026c4add7622711940d14223533474039",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 0
+        },
+        {
+          "ordinal": 561,
+          "pts_s": 18.711971407575657,
+          "bgr_sha256": "59894f7380e306d6bf91a732fce2fd62022d66bd2359379a346f206af6a44e28",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 1
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-030",
+        "pitch": 67,
+        "note": "G4",
+        "lane_center_x_px_approx": 1085,
+        "body_color": "blue",
+        "onset_interval_s": [
+          18.678569042688224,
+          18.711971407575657
+        ],
+        "onset_before": {
+          "ordinal": 560,
+          "pts_s": 18.678569042688224,
+          "bgr_sha256": "e3af83f01eda2efcea5014b3087a78d026c4add7622711940d14223533474039",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 0
+        },
+        "onset_after": {
+          "ordinal": 561,
+          "pts_s": 18.711971407575657,
+          "bgr_sha256": "59894f7380e306d6bf91a732fce2fd62022d66bd2359379a346f206af6a44e28",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 1
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-031",
+      "pitch": 79,
+      "onset": [
+        18.678569042688224,
+        18.711971407575657
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 560,
+          "pts_s": 18.678569042688224,
+          "bgr_sha256": "e3af83f01eda2efcea5014b3087a78d026c4add7622711940d14223533474039",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 0
+        },
+        {
+          "ordinal": 561,
+          "pts_s": 18.711971407575657,
+          "bgr_sha256": "59894f7380e306d6bf91a732fce2fd62022d66bd2359379a346f206af6a44e28",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 1
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-031",
+        "pitch": 79,
+        "note": "G5",
+        "lane_center_x_px_approx": 1361,
+        "body_color": "blue",
+        "onset_interval_s": [
+          18.678569042688224,
+          18.711971407575657
+        ],
+        "onset_before": {
+          "ordinal": 560,
+          "pts_s": 18.678569042688224,
+          "bgr_sha256": "e3af83f01eda2efcea5014b3087a78d026c4add7622711940d14223533474039",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 0
+        },
+        "onset_after": {
+          "ordinal": 561,
+          "pts_s": 18.711971407575657,
+          "bgr_sha256": "59894f7380e306d6bf91a732fce2fd62022d66bd2359379a346f206af6a44e28",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 1
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-032",
+      "pitch": 51,
+      "onset": [
+        18.845580867125392,
+        18.87898323201283
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 565,
+          "pts_s": 18.845580867125392,
+          "bgr_sha256": "e12bc21c5be36716c513cda00fa2ecc79b29a13c84b4f0bf96f45fac82864de4",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 5
+        },
+        {
+          "ordinal": 566,
+          "pts_s": 18.87898323201283,
+          "bgr_sha256": "3771383bc3cfcc559c4c88143bc47ca0e0d3ab55c17c131431484308edbf26ed",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 6
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-032",
+        "pitch": 51,
+        "note": "E\u266d3",
+        "lane_center_x_px_approx": 710,
+        "body_color": "green",
+        "onset_interval_s": [
+          18.845580867125392,
+          18.87898323201283
+        ],
+        "onset_before": {
+          "ordinal": 565,
+          "pts_s": 18.845580867125392,
+          "bgr_sha256": "e12bc21c5be36716c513cda00fa2ecc79b29a13c84b4f0bf96f45fac82864de4",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 5
+        },
+        "onset_after": {
+          "ordinal": 566,
+          "pts_s": 18.87898323201283,
+          "bgr_sha256": "3771383bc3cfcc559c4c88143bc47ca0e0d3ab55c17c131431484308edbf26ed",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 6
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-033",
+      "pitch": 65,
+      "onset": [
+        18.845580867125392,
+        18.87898323201283
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 565,
+          "pts_s": 18.845580867125392,
+          "bgr_sha256": "e12bc21c5be36716c513cda00fa2ecc79b29a13c84b4f0bf96f45fac82864de4",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 5
+        },
+        {
+          "ordinal": 566,
+          "pts_s": 18.87898323201283,
+          "bgr_sha256": "3771383bc3cfcc559c4c88143bc47ca0e0d3ab55c17c131431484308edbf26ed",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 6
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-033",
+        "pitch": 65,
+        "note": "F4",
+        "lane_center_x_px_approx": 1046,
+        "body_color": "blue",
+        "onset_interval_s": [
+          18.845580867125392,
+          18.87898323201283
+        ],
+        "onset_before": {
+          "ordinal": 565,
+          "pts_s": 18.845580867125392,
+          "bgr_sha256": "e12bc21c5be36716c513cda00fa2ecc79b29a13c84b4f0bf96f45fac82864de4",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 5
+        },
+        "onset_after": {
+          "ordinal": 566,
+          "pts_s": 18.87898323201283,
+          "bgr_sha256": "3771383bc3cfcc559c4c88143bc47ca0e0d3ab55c17c131431484308edbf26ed",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 6
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-034",
+      "pitch": 77,
+      "onset": [
+        18.845580867125392,
+        18.87898323201283
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 565,
+          "pts_s": 18.845580867125392,
+          "bgr_sha256": "e12bc21c5be36716c513cda00fa2ecc79b29a13c84b4f0bf96f45fac82864de4",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 5
+        },
+        {
+          "ordinal": 566,
+          "pts_s": 18.87898323201283,
+          "bgr_sha256": "3771383bc3cfcc559c4c88143bc47ca0e0d3ab55c17c131431484308edbf26ed",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 6
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-034",
+        "pitch": 77,
+        "note": "F5",
+        "lane_center_x_px_approx": 1322,
+        "body_color": "blue",
+        "onset_interval_s": [
+          18.845580867125392,
+          18.87898323201283
+        ],
+        "onset_before": {
+          "ordinal": 565,
+          "pts_s": 18.845580867125392,
+          "bgr_sha256": "e12bc21c5be36716c513cda00fa2ecc79b29a13c84b4f0bf96f45fac82864de4",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 5
+        },
+        "onset_after": {
+          "ordinal": 566,
+          "pts_s": 18.87898323201283,
+          "bgr_sha256": "3771383bc3cfcc559c4c88143bc47ca0e0d3ab55c17c131431484308edbf26ed",
+          "contact_image": "source/contact_0560.png",
+          "contact_row_zero_based": 6
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-035",
+      "pitch": 55,
+      "onset": [
+        19.112799786224866,
+        19.1462021511123
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 573,
+          "pts_s": 19.112799786224866,
+          "bgr_sha256": "f05825fa9e47736c96e46314737c6141568f891064da2017dee56b01f411115e",
+          "contact_image": "source/contact_0570.png",
+          "contact_row_zero_based": 3
+        },
+        {
+          "ordinal": 574,
+          "pts_s": 19.1462021511123,
+          "bgr_sha256": "5c1141f60497940de0e5c57c1bedfe3589cc5d5bfa8889ba3706b42b69cce94e",
+          "contact_image": "source/contact_0570.png",
+          "contact_row_zero_based": 4
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-035",
+        "pitch": 55,
+        "note": "G3",
+        "lane_center_x_px_approx": 809,
+        "body_color": "green",
+        "onset_interval_s": [
+          19.112799786224866,
+          19.1462021511123
+        ],
+        "onset_before": {
+          "ordinal": 573,
+          "pts_s": 19.112799786224866,
+          "bgr_sha256": "f05825fa9e47736c96e46314737c6141568f891064da2017dee56b01f411115e",
+          "contact_image": "source/contact_0570.png",
+          "contact_row_zero_based": 3
+        },
+        "onset_after": {
+          "ordinal": 574,
+          "pts_s": 19.1462021511123,
+          "bgr_sha256": "5c1141f60497940de0e5c57c1bedfe3589cc5d5bfa8889ba3706b42b69cce94e",
+          "contact_image": "source/contact_0570.png",
+          "contact_row_zero_based": 4
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-036",
+      "pitch": 67,
+      "onset": [
+        19.31321397554947,
+        19.346616340436903
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 579,
+          "pts_s": 19.31321397554947,
+          "bgr_sha256": "90226f9b0b809cd1228c0edc834f666c671dc429f826abd176a6b1e7c50dfec4",
+          "contact_image": "source/contact_0570.png",
+          "contact_row_zero_based": 9
+        },
+        {
+          "ordinal": 580,
+          "pts_s": 19.346616340436903,
+          "bgr_sha256": "4d204c75ba3e4ff08ac7e55c01aa9ae3cf384138ec29d11e61d9d1c03683e593",
+          "contact_image": "source/contact_0580.png",
+          "contact_row_zero_based": 0
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-036",
+        "pitch": 67,
+        "note": "G4",
+        "lane_center_x_px_approx": 1085,
+        "body_color": "blue",
+        "onset_interval_s": [
+          19.31321397554947,
+          19.346616340436903
+        ],
+        "onset_before": {
+          "ordinal": 579,
+          "pts_s": 19.31321397554947,
+          "bgr_sha256": "90226f9b0b809cd1228c0edc834f666c671dc429f826abd176a6b1e7c50dfec4",
+          "contact_image": "source/contact_0570.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_after": {
+          "ordinal": 580,
+          "pts_s": 19.346616340436903,
+          "bgr_sha256": "4d204c75ba3e4ff08ac7e55c01aa9ae3cf384138ec29d11e61d9d1c03683e593",
+          "contact_image": "source/contact_0580.png",
+          "contact_row_zero_based": 0
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-037",
+      "pitch": 79,
+      "onset": [
+        19.31321397554947,
+        19.38001870532434
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 579,
+          "pts_s": 19.31321397554947,
+          "bgr_sha256": "90226f9b0b809cd1228c0edc834f666c671dc429f826abd176a6b1e7c50dfec4",
+          "contact_image": "source/contact_0570.png",
+          "contact_row_zero_based": 9
+        },
+        {
+          "ordinal": 581,
+          "pts_s": 19.38001870532434,
+          "bgr_sha256": "a13f7e12c562846f3c6548e6daed8896120b73c915f2dc293c9b92b426e8d4fe",
+          "contact_image": "source/contact_0580.png",
+          "contact_row_zero_based": 1
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-037",
+        "pitch": 79,
+        "note": "G5",
+        "lane_center_x_px_approx": 1361,
+        "body_color": "blue",
+        "onset_interval_s": [
+          19.31321397554947,
+          19.38001870532434
+        ],
+        "onset_before": {
+          "ordinal": 579,
+          "pts_s": 19.31321397554947,
+          "bgr_sha256": "90226f9b0b809cd1228c0edc834f666c671dc429f826abd176a6b1e7c50dfec4",
+          "contact_image": "source/contact_0570.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_after": {
+          "ordinal": 581,
+          "pts_s": 19.38001870532434,
+          "bgr_sha256": "a13f7e12c562846f3c6548e6daed8896120b73c915f2dc293c9b92b426e8d4fe",
+          "contact_image": "source/contact_0580.png",
+          "contact_row_zero_based": 1
+        },
+        "onset_evidence": "The G5 leading edge is at the bright rim in frame 580. Frame 579 has a visible gap, and frame 581 shows the body joined to the strike with an unambiguous key fill. The G4 bracket is narrower from its own visible contact.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-038",
+      "pitch": 65,
+      "onset": [
+        19.547030529761507,
+        19.580432894648943
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 586,
+          "pts_s": 19.547030529761507,
+          "bgr_sha256": "32f86c2a403ee348d9ef9f54fbbef0e00a2e589f78411fd374c80f44f24b31db",
+          "contact_image": "source/contact_0580.png",
+          "contact_row_zero_based": 6
+        },
+        {
+          "ordinal": 587,
+          "pts_s": 19.580432894648943,
+          "bgr_sha256": "aee96c4bfa03e5b5d95c591d89eb4d7b9b0167b64f8cba2b847c1203f0c7e2ed",
+          "contact_image": "source/contact_0580.png",
+          "contact_row_zero_based": 7
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-038",
+        "pitch": 65,
+        "note": "F4",
+        "lane_center_x_px_approx": 1046,
+        "body_color": "blue",
+        "onset_interval_s": [
+          19.547030529761507,
+          19.580432894648943
+        ],
+        "onset_before": {
+          "ordinal": 586,
+          "pts_s": 19.547030529761507,
+          "bgr_sha256": "32f86c2a403ee348d9ef9f54fbbef0e00a2e589f78411fd374c80f44f24b31db",
+          "contact_image": "source/contact_0580.png",
+          "contact_row_zero_based": 6
+        },
+        "onset_after": {
+          "ordinal": 587,
+          "pts_s": 19.580432894648943,
+          "bgr_sha256": "aee96c4bfa03e5b5d95c591d89eb4d7b9b0167b64f8cba2b847c1203f0c7e2ed",
+          "contact_image": "source/contact_0580.png",
+          "contact_row_zero_based": 7
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-039",
+      "pitch": 77,
+      "onset": [
+        19.547030529761507,
+        19.580432894648943
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 586,
+          "pts_s": 19.547030529761507,
+          "bgr_sha256": "32f86c2a403ee348d9ef9f54fbbef0e00a2e589f78411fd374c80f44f24b31db",
+          "contact_image": "source/contact_0580.png",
+          "contact_row_zero_based": 6
+        },
+        {
+          "ordinal": 587,
+          "pts_s": 19.580432894648943,
+          "bgr_sha256": "aee96c4bfa03e5b5d95c591d89eb4d7b9b0167b64f8cba2b847c1203f0c7e2ed",
+          "contact_image": "source/contact_0580.png",
+          "contact_row_zero_based": 7
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-039",
+        "pitch": 77,
+        "note": "F5",
+        "lane_center_x_px_approx": 1322,
+        "body_color": "blue",
+        "onset_interval_s": [
+          19.547030529761507,
+          19.580432894648943
+        ],
+        "onset_before": {
+          "ordinal": 586,
+          "pts_s": 19.547030529761507,
+          "bgr_sha256": "32f86c2a403ee348d9ef9f54fbbef0e00a2e589f78411fd374c80f44f24b31db",
+          "contact_image": "source/contact_0580.png",
+          "contact_row_zero_based": 6
+        },
+        "onset_after": {
+          "ordinal": 587,
+          "pts_s": 19.580432894648943,
+          "bgr_sha256": "aee96c4bfa03e5b5d95c591d89eb4d7b9b0167b64f8cba2b847c1203f0c7e2ed",
+          "contact_image": "source/contact_0580.png",
+          "contact_row_zero_based": 7
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-040",
+      "pitch": 58,
+      "onset": [
+        19.74744471908611,
+        19.780847083973548
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 592,
+          "pts_s": 19.74744471908611,
+          "bgr_sha256": "c579435f43f5ed5e8aeb2cc4add144f62d83151460c06d149a2426b2d55a585e",
+          "contact_image": "source/contact_0590.png",
+          "contact_row_zero_based": 2
+        },
+        {
+          "ordinal": 593,
+          "pts_s": 19.780847083973548,
+          "bgr_sha256": "9781776c20d81e1e38d47c356738abefd09c95938c2aaaf16b360fa86370c021",
+          "contact_image": "source/contact_0590.png",
+          "contact_row_zero_based": 3
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-040",
+        "pitch": 58,
+        "note": "B\u266d3",
+        "lane_center_x_px_approx": 869,
+        "body_color": "green",
+        "onset_interval_s": [
+          19.74744471908611,
+          19.780847083973548
+        ],
+        "onset_before": {
+          "ordinal": 592,
+          "pts_s": 19.74744471908611,
+          "bgr_sha256": "c579435f43f5ed5e8aeb2cc4add144f62d83151460c06d149a2426b2d55a585e",
+          "contact_image": "source/contact_0590.png",
+          "contact_row_zero_based": 2
+        },
+        "onset_after": {
+          "ordinal": 593,
+          "pts_s": 19.780847083973548,
+          "bgr_sha256": "9781776c20d81e1e38d47c356738abefd09c95938c2aaaf16b360fa86370c021",
+          "contact_image": "source/contact_0590.png",
+          "contact_row_zero_based": 3
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-041",
+      "pitch": 55,
+      "onset": [
+        20.014630235820697,
+        20.048032600708133
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 600,
+          "pts_s": 20.014630235820697,
+          "bgr_sha256": "187b06c1839eb77e86bbd7acdc6cc40fdb1fb08f95385c46f270bd94dcdd9ea8",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 0
+        },
+        {
+          "ordinal": 601,
+          "pts_s": 20.048032600708133,
+          "bgr_sha256": "03adc055d7d75693b57895e51bb228bbc39e87b5ea42b1d024cfd5d1cd457a09",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 1
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-041",
+        "pitch": 55,
+        "note": "G3",
+        "lane_center_x_px_approx": 809,
+        "body_color": "green",
+        "onset_interval_s": [
+          20.014630235820697,
+          20.048032600708133
+        ],
+        "onset_before": {
+          "ordinal": 600,
+          "pts_s": 20.014630235820697,
+          "bgr_sha256": "187b06c1839eb77e86bbd7acdc6cc40fdb1fb08f95385c46f270bd94dcdd9ea8",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 0
+        },
+        "onset_after": {
+          "ordinal": 601,
+          "pts_s": 20.048032600708133,
+          "bgr_sha256": "03adc055d7d75693b57895e51bb228bbc39e87b5ea42b1d024cfd5d1cd457a09",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 1
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-042",
+      "pitch": 67,
+      "onset": [
+        20.014630235820697,
+        20.048032600708133
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 600,
+          "pts_s": 20.014630235820697,
+          "bgr_sha256": "187b06c1839eb77e86bbd7acdc6cc40fdb1fb08f95385c46f270bd94dcdd9ea8",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 0
+        },
+        {
+          "ordinal": 601,
+          "pts_s": 20.048032600708133,
+          "bgr_sha256": "03adc055d7d75693b57895e51bb228bbc39e87b5ea42b1d024cfd5d1cd457a09",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 1
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-042",
+        "pitch": 67,
+        "note": "G4",
+        "lane_center_x_px_approx": 1085,
+        "body_color": "blue",
+        "onset_interval_s": [
+          20.014630235820697,
+          20.048032600708133
+        ],
+        "onset_before": {
+          "ordinal": 600,
+          "pts_s": 20.014630235820697,
+          "bgr_sha256": "187b06c1839eb77e86bbd7acdc6cc40fdb1fb08f95385c46f270bd94dcdd9ea8",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 0
+        },
+        "onset_after": {
+          "ordinal": 601,
+          "pts_s": 20.048032600708133,
+          "bgr_sha256": "03adc055d7d75693b57895e51bb228bbc39e87b5ea42b1d024cfd5d1cd457a09",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 1
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-043",
+      "pitch": 79,
+      "onset": [
+        20.014630235820697,
+        20.048032600708133
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 600,
+          "pts_s": 20.014630235820697,
+          "bgr_sha256": "187b06c1839eb77e86bbd7acdc6cc40fdb1fb08f95385c46f270bd94dcdd9ea8",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 0
+        },
+        {
+          "ordinal": 601,
+          "pts_s": 20.048032600708133,
+          "bgr_sha256": "03adc055d7d75693b57895e51bb228bbc39e87b5ea42b1d024cfd5d1cd457a09",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 1
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-043",
+        "pitch": 79,
+        "note": "G5",
+        "lane_center_x_px_approx": 1361,
+        "body_color": "blue",
+        "onset_interval_s": [
+          20.014630235820697,
+          20.048032600708133
+        ],
+        "onset_before": {
+          "ordinal": 600,
+          "pts_s": 20.014630235820697,
+          "bgr_sha256": "187b06c1839eb77e86bbd7acdc6cc40fdb1fb08f95385c46f270bd94dcdd9ea8",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 0
+        },
+        "onset_after": {
+          "ordinal": 601,
+          "pts_s": 20.048032600708133,
+          "bgr_sha256": "03adc055d7d75693b57895e51bb228bbc39e87b5ea42b1d024cfd5d1cd457a09",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 1
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-044",
+      "pitch": 65,
+      "onset": [
+        20.2150444251453,
+        20.248446790032734
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 606,
+          "pts_s": 20.2150444251453,
+          "bgr_sha256": "bc9aea9d54367b9f0020ca7fa3dcf5869a21065f964a995156423b27028c2f20",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 6
+        },
+        {
+          "ordinal": 607,
+          "pts_s": 20.248446790032734,
+          "bgr_sha256": "3a22ef4f7b8e6b7f9d0422219afffde446633d82055115605b0ec356b48ec2da",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 7
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-044",
+        "pitch": 65,
+        "note": "F4",
+        "lane_center_x_px_approx": 1046,
+        "body_color": "blue",
+        "onset_interval_s": [
+          20.2150444251453,
+          20.248446790032734
+        ],
+        "onset_before": {
+          "ordinal": 606,
+          "pts_s": 20.2150444251453,
+          "bgr_sha256": "bc9aea9d54367b9f0020ca7fa3dcf5869a21065f964a995156423b27028c2f20",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 6
+        },
+        "onset_after": {
+          "ordinal": 607,
+          "pts_s": 20.248446790032734,
+          "bgr_sha256": "3a22ef4f7b8e6b7f9d0422219afffde446633d82055115605b0ec356b48ec2da",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 7
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-045",
+      "pitch": 77,
+      "onset": [
+        20.2150444251453,
+        20.248446790032734
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 606,
+          "pts_s": 20.2150444251453,
+          "bgr_sha256": "bc9aea9d54367b9f0020ca7fa3dcf5869a21065f964a995156423b27028c2f20",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 6
+        },
+        {
+          "ordinal": 607,
+          "pts_s": 20.248446790032734,
+          "bgr_sha256": "3a22ef4f7b8e6b7f9d0422219afffde446633d82055115605b0ec356b48ec2da",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 7
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-045",
+        "pitch": 77,
+        "note": "F5",
+        "lane_center_x_px_approx": 1322,
+        "body_color": "blue",
+        "onset_interval_s": [
+          20.2150444251453,
+          20.248446790032734
+        ],
+        "onset_before": {
+          "ordinal": 606,
+          "pts_s": 20.2150444251453,
+          "bgr_sha256": "bc9aea9d54367b9f0020ca7fa3dcf5869a21065f964a995156423b27028c2f20",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 6
+        },
+        "onset_after": {
+          "ordinal": 607,
+          "pts_s": 20.248446790032734,
+          "bgr_sha256": "3a22ef4f7b8e6b7f9d0422219afffde446633d82055115605b0ec356b48ec2da",
+          "contact_image": "source/contact_0600.png",
+          "contact_row_zero_based": 7
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-046",
+      "pitch": 75,
+      "onset": [
+        20.415458614469905,
+        20.448860979357338
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 612,
+          "pts_s": 20.415458614469905,
+          "bgr_sha256": "77ff940e8d03b16fbc320fccadd251f590d001d13677f2439947a7f861fb95bf",
+          "contact_image": "source/contact_0610.png",
+          "contact_row_zero_based": 2
+        },
+        {
+          "ordinal": 613,
+          "pts_s": 20.448860979357338,
+          "bgr_sha256": "3fe81cba0ce7704169140fd704808a251a2abef21a80f204b7c14cf0aa15e155",
+          "contact_image": "source/contact_0610.png",
+          "contact_row_zero_based": 3
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-046",
+        "pitch": 75,
+        "note": "E\u266d5",
+        "lane_center_x_px_approx": 1263,
+        "body_color": "blue",
+        "onset_interval_s": [
+          20.415458614469905,
+          20.448860979357338
+        ],
+        "onset_before": {
+          "ordinal": 612,
+          "pts_s": 20.415458614469905,
+          "bgr_sha256": "77ff940e8d03b16fbc320fccadd251f590d001d13677f2439947a7f861fb95bf",
+          "contact_image": "source/contact_0610.png",
+          "contact_row_zero_based": 2
+        },
+        "onset_after": {
+          "ordinal": 613,
+          "pts_s": 20.448860979357338,
+          "bgr_sha256": "3fe81cba0ce7704169140fd704808a251a2abef21a80f204b7c14cf0aa15e155",
+          "contact_image": "source/contact_0610.png",
+          "contact_row_zero_based": 3
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-047",
+      "pitch": 61,
+      "onset": [
+        20.649275168681942,
+        20.68267753356938
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 619,
+          "pts_s": 20.649275168681942,
+          "bgr_sha256": "d59f6c6640af14783e7858b75412c0dd35b7c22cac9de6f0596194b921d5348d",
+          "contact_image": "source/contact_0610.png",
+          "contact_row_zero_based": 9
+        },
+        {
+          "ordinal": 620,
+          "pts_s": 20.68267753356938,
+          "bgr_sha256": "8fb9f11265174feeae704bd004a50179110b7f2f60ca7a7561ebca622728cbb4",
+          "contact_image": "source/contact_0620.png",
+          "contact_row_zero_based": 0
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-047",
+        "pitch": 61,
+        "note": "D\u266d4",
+        "lane_center_x_px_approx": 947,
+        "body_color": "blue",
+        "onset_interval_s": [
+          20.649275168681942,
+          20.68267753356938
+        ],
+        "onset_before": {
+          "ordinal": 619,
+          "pts_s": 20.649275168681942,
+          "bgr_sha256": "d59f6c6640af14783e7858b75412c0dd35b7c22cac9de6f0596194b921d5348d",
+          "contact_image": "source/contact_0610.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_after": {
+          "ordinal": 620,
+          "pts_s": 20.68267753356938,
+          "bgr_sha256": "8fb9f11265174feeae704bd004a50179110b7f2f60ca7a7561ebca622728cbb4",
+          "contact_image": "source/contact_0620.png",
+          "contact_row_zero_based": 0
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-048",
+      "pitch": 73,
+      "onset": [
+        20.649275168681942,
+        20.68267753356938
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 619,
+          "pts_s": 20.649275168681942,
+          "bgr_sha256": "d59f6c6640af14783e7858b75412c0dd35b7c22cac9de6f0596194b921d5348d",
+          "contact_image": "source/contact_0610.png",
+          "contact_row_zero_based": 9
+        },
+        {
+          "ordinal": 620,
+          "pts_s": 20.68267753356938,
+          "bgr_sha256": "8fb9f11265174feeae704bd004a50179110b7f2f60ca7a7561ebca622728cbb4",
+          "contact_image": "source/contact_0620.png",
+          "contact_row_zero_based": 0
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-048",
+        "pitch": 73,
+        "note": "D\u266d5",
+        "lane_center_x_px_approx": 1223,
+        "body_color": "blue",
+        "onset_interval_s": [
+          20.649275168681942,
+          20.68267753356938
+        ],
+        "onset_before": {
+          "ordinal": 619,
+          "pts_s": 20.649275168681942,
+          "bgr_sha256": "d59f6c6640af14783e7858b75412c0dd35b7c22cac9de6f0596194b921d5348d",
+          "contact_image": "source/contact_0610.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_after": {
+          "ordinal": 620,
+          "pts_s": 20.68267753356938,
+          "bgr_sha256": "8fb9f11265174feeae704bd004a50179110b7f2f60ca7a7561ebca622728cbb4",
+          "contact_image": "source/contact_0620.png",
+          "contact_row_zero_based": 0
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-049",
+      "pitch": 41,
+      "onset": [
+        20.883091722893983,
+        20.916494087781416
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 626,
+          "pts_s": 20.883091722893983,
+          "bgr_sha256": "ffd427f324ccc725fdce9319ef2b0a5561dfe0e897789c9fd3845f080df022c8",
+          "contact_image": "source/contact_0620.png",
+          "contact_row_zero_based": 6
+        },
+        {
+          "ordinal": 627,
+          "pts_s": 20.916494087781416,
+          "bgr_sha256": "4aa6c7dab80787f8a29c5b7f1710c94317d855950582f453e69fdb3fb59136c7",
+          "contact_image": "source/contact_0620.png",
+          "contact_row_zero_based": 7
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-049",
+        "pitch": 41,
+        "note": "F2",
+        "lane_center_x_px_approx": 493,
+        "body_color": "green",
+        "onset_interval_s": [
+          20.883091722893983,
+          20.916494087781416
+        ],
+        "onset_before": {
+          "ordinal": 626,
+          "pts_s": 20.883091722893983,
+          "bgr_sha256": "ffd427f324ccc725fdce9319ef2b0a5561dfe0e897789c9fd3845f080df022c8",
+          "contact_image": "source/contact_0620.png",
+          "contact_row_zero_based": 6
+        },
+        "onset_after": {
+          "ordinal": 627,
+          "pts_s": 20.916494087781416,
+          "bgr_sha256": "4aa6c7dab80787f8a29c5b7f1710c94317d855950582f453e69fdb3fb59136c7",
+          "contact_image": "source/contact_0620.png",
+          "contact_row_zero_based": 7
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-050",
+      "pitch": 60,
+      "onset": [
+        20.883091722893983,
+        20.916494087781416
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 626,
+          "pts_s": 20.883091722893983,
+          "bgr_sha256": "ffd427f324ccc725fdce9319ef2b0a5561dfe0e897789c9fd3845f080df022c8",
+          "contact_image": "source/contact_0620.png",
+          "contact_row_zero_based": 6
+        },
+        {
+          "ordinal": 627,
+          "pts_s": 20.916494087781416,
+          "bgr_sha256": "4aa6c7dab80787f8a29c5b7f1710c94317d855950582f453e69fdb3fb59136c7",
+          "contact_image": "source/contact_0620.png",
+          "contact_row_zero_based": 7
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-050",
+        "pitch": 60,
+        "note": "C4",
+        "lane_center_x_px_approx": 927,
+        "body_color": "blue",
+        "onset_interval_s": [
+          20.883091722893983,
+          20.916494087781416
+        ],
+        "onset_before": {
+          "ordinal": 626,
+          "pts_s": 20.883091722893983,
+          "bgr_sha256": "ffd427f324ccc725fdce9319ef2b0a5561dfe0e897789c9fd3845f080df022c8",
+          "contact_image": "source/contact_0620.png",
+          "contact_row_zero_based": 6
+        },
+        "onset_after": {
+          "ordinal": 627,
+          "pts_s": 20.916494087781416,
+          "bgr_sha256": "4aa6c7dab80787f8a29c5b7f1710c94317d855950582f453e69fdb3fb59136c7",
+          "contact_image": "source/contact_0620.png",
+          "contact_row_zero_based": 7
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-051",
+      "pitch": 72,
+      "onset": [
+        20.883091722893983,
+        20.916494087781416
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 626,
+          "pts_s": 20.883091722893983,
+          "bgr_sha256": "ffd427f324ccc725fdce9319ef2b0a5561dfe0e897789c9fd3845f080df022c8",
+          "contact_image": "source/contact_0620.png",
+          "contact_row_zero_based": 6
+        },
+        {
+          "ordinal": 627,
+          "pts_s": 20.916494087781416,
+          "bgr_sha256": "4aa6c7dab80787f8a29c5b7f1710c94317d855950582f453e69fdb3fb59136c7",
+          "contact_image": "source/contact_0620.png",
+          "contact_row_zero_based": 7
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-051",
+        "pitch": 72,
+        "note": "C5",
+        "lane_center_x_px_approx": 1204,
+        "body_color": "blue",
+        "onset_interval_s": [
+          20.883091722893983,
+          20.916494087781416
+        ],
+        "onset_before": {
+          "ordinal": 626,
+          "pts_s": 20.883091722893983,
+          "bgr_sha256": "ffd427f324ccc725fdce9319ef2b0a5561dfe0e897789c9fd3845f080df022c8",
+          "contact_image": "source/contact_0620.png",
+          "contact_row_zero_based": 6
+        },
+        "onset_after": {
+          "ordinal": 627,
+          "pts_s": 20.916494087781416,
+          "bgr_sha256": "4aa6c7dab80787f8a29c5b7f1710c94317d855950582f453e69fdb3fb59136c7",
+          "contact_image": "source/contact_0620.png",
+          "contact_row_zero_based": 7
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-052",
+      "pitch": 48,
+      "onset": [
+        21.05010354733115,
+        21.083505912218587
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 631,
+          "pts_s": 21.05010354733115,
+          "bgr_sha256": "c5a040cbc3125ce702660bf0f35496b0b0367b805b6a8bd1bd299169a933e195",
+          "contact_image": "source/contact_0630.png",
+          "contact_row_zero_based": 1
+        },
+        {
+          "ordinal": 632,
+          "pts_s": 21.083505912218587,
+          "bgr_sha256": "d7032149fe04a61bd53975a9ada43f12369ea426118288f5586ac71785dd654d",
+          "contact_image": "source/contact_0630.png",
+          "contact_row_zero_based": 2
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-052",
+        "pitch": 48,
+        "note": "C3",
+        "lane_center_x_px_approx": 651,
+        "body_color": "green",
+        "onset_interval_s": [
+          21.05010354733115,
+          21.083505912218587
+        ],
+        "onset_before": {
+          "ordinal": 631,
+          "pts_s": 21.05010354733115,
+          "bgr_sha256": "c5a040cbc3125ce702660bf0f35496b0b0367b805b6a8bd1bd299169a933e195",
+          "contact_image": "source/contact_0630.png",
+          "contact_row_zero_based": 1
+        },
+        "onset_after": {
+          "ordinal": 632,
+          "pts_s": 21.083505912218587,
+          "bgr_sha256": "d7032149fe04a61bd53975a9ada43f12369ea426118288f5586ac71785dd654d",
+          "contact_image": "source/contact_0630.png",
+          "contact_row_zero_based": 2
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-053",
+      "pitch": 53,
+      "onset": [
+        21.283920101543195,
+        21.317322466430625
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 638,
+          "pts_s": 21.283920101543195,
+          "bgr_sha256": "f8a32f445908330495fd042484a60ed19e61fdfd0dcc060d4f25e93a7b1b2413",
+          "contact_image": "source/contact_0630.png",
+          "contact_row_zero_based": 8
+        },
+        {
+          "ordinal": 639,
+          "pts_s": 21.317322466430625,
+          "bgr_sha256": "59d2826b720c9fb963c5ebeec69d66f22ecb08e47a5d5767f08835a668fd8ed9",
+          "contact_image": "source/contact_0630.png",
+          "contact_row_zero_based": 9
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-053",
+        "pitch": 53,
+        "note": "F3",
+        "lane_center_x_px_approx": 769,
+        "body_color": "green",
+        "onset_interval_s": [
+          21.283920101543195,
+          21.317322466430625
+        ],
+        "onset_before": {
+          "ordinal": 638,
+          "pts_s": 21.283920101543195,
+          "bgr_sha256": "f8a32f445908330495fd042484a60ed19e61fdfd0dcc060d4f25e93a7b1b2413",
+          "contact_image": "source/contact_0630.png",
+          "contact_row_zero_based": 8
+        },
+        "onset_after": {
+          "ordinal": 639,
+          "pts_s": 21.317322466430625,
+          "bgr_sha256": "59d2826b720c9fb963c5ebeec69d66f22ecb08e47a5d5767f08835a668fd8ed9",
+          "contact_image": "source/contact_0630.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-054",
+      "pitch": 56,
+      "onset": [
+        21.551139020642662,
+        21.5845413855301
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 646,
+          "pts_s": 21.551139020642662,
+          "bgr_sha256": "14b5f46c221b913643c5d32994374b7c47748bced2c12749035c7e85ac263187",
+          "contact_image": "source/contact_0640.png",
+          "contact_row_zero_based": 6
+        },
+        {
+          "ordinal": 647,
+          "pts_s": 21.5845413855301,
+          "bgr_sha256": "60e970dac51d3a3c8581f5590a7584a1f5d15eaab65b9bfc711f2ae5adf1d26d",
+          "contact_image": "source/contact_0640.png",
+          "contact_row_zero_based": 7
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-054",
+        "pitch": 56,
+        "note": "A\u266d3",
+        "lane_center_x_px_approx": 829,
+        "body_color": "green",
+        "onset_interval_s": [
+          21.551139020642662,
+          21.5845413855301
+        ],
+        "onset_before": {
+          "ordinal": 646,
+          "pts_s": 21.551139020642662,
+          "bgr_sha256": "14b5f46c221b913643c5d32994374b7c47748bced2c12749035c7e85ac263187",
+          "contact_image": "source/contact_0640.png",
+          "contact_row_zero_based": 6
+        },
+        "onset_after": {
+          "ordinal": 647,
+          "pts_s": 21.5845413855301,
+          "bgr_sha256": "60e970dac51d3a3c8581f5590a7584a1f5d15eaab65b9bfc711f2ae5adf1d26d",
+          "contact_image": "source/contact_0640.png",
+          "contact_row_zero_based": 7
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-055",
+      "pitch": 60,
+      "onset": [
+        21.751553209967266,
+        21.784955574854703
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 652,
+          "pts_s": 21.751553209967266,
+          "bgr_sha256": "8bf86e71ba3050236e5d90c23f2b27e7e78653142e41adca9cdc80e90f12871e",
+          "contact_image": "source/contact_0650.png",
+          "contact_row_zero_based": 2
+        },
+        {
+          "ordinal": 653,
+          "pts_s": 21.784955574854703,
+          "bgr_sha256": "9f1526882cdc9b7c13a452502f28da14c60ce05910fe8a81be3e0a06ff9282d9",
+          "contact_image": "source/contact_0650.png",
+          "contact_row_zero_based": 3
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-055",
+        "pitch": 60,
+        "note": "C4",
+        "lane_center_x_px_approx": 927,
+        "body_color": "blue",
+        "onset_interval_s": [
+          21.751553209967266,
+          21.784955574854703
+        ],
+        "onset_before": {
+          "ordinal": 652,
+          "pts_s": 21.751553209967266,
+          "bgr_sha256": "8bf86e71ba3050236e5d90c23f2b27e7e78653142e41adca9cdc80e90f12871e",
+          "contact_image": "source/contact_0650.png",
+          "contact_row_zero_based": 2
+        },
+        "onset_after": {
+          "ordinal": 653,
+          "pts_s": 21.784955574854703,
+          "bgr_sha256": "9f1526882cdc9b7c13a452502f28da14c60ce05910fe8a81be3e0a06ff9282d9",
+          "contact_image": "source/contact_0650.png",
+          "contact_row_zero_based": 3
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The trailing crossing lies in the saturated strike band and adjacent or residual key glow. The saved source does not resolve a distinct release crossing."
+      }
+    },
+    {
+      "id": "agra-late-056",
+      "pitch": 65,
+      "onset": [
+        21.985369764179307,
+        22.01877212906674
+      ],
+      "offset": null,
+      "channel": null,
+      "onset_boundary_frames": [
+        {
+          "ordinal": 659,
+          "pts_s": 21.985369764179307,
+          "bgr_sha256": "2389e96cb2787524542b35fcd3a4286c0a634556b7f7d7355b0bc423c9be79e6",
+          "contact_image": "source/contact_0650.png",
+          "contact_row_zero_based": 9
+        },
+        {
+          "ordinal": 660,
+          "pts_s": 22.01877212906674,
+          "bgr_sha256": "122f2a06a757e65e9ab73b7ac381714101a95dbdfae9d44b204af773df0404d8",
+          "contact_image": "source/contact_0660.png",
+          "contact_row_zero_based": 0
+        }
+      ],
+      "offset_censored": true,
+      "offset_censor_reason": "The rounded trailing blue body is still visible at 686 and is lost in the strike bloom at 687. Blue key glow persists through 693 and does not give a distinct release crossing.",
+      "source_annotation": {
+        "id": "agra-late-056",
+        "pitch": 65,
+        "note": "F4",
+        "lane_center_x_px_approx": 1046,
+        "body_color": "blue",
+        "onset_interval_s": [
+          21.985369764179307,
+          22.01877212906674
+        ],
+        "onset_before": {
+          "ordinal": 659,
+          "pts_s": 21.985369764179307,
+          "bgr_sha256": "2389e96cb2787524542b35fcd3a4286c0a634556b7f7d7355b0bc423c9be79e6",
+          "contact_image": "source/contact_0650.png",
+          "contact_row_zero_based": 9
+        },
+        "onset_after": {
+          "ordinal": 660,
+          "pts_s": 22.01877212906674,
+          "bgr_sha256": "122f2a06a757e65e9ab73b7ac381714101a95dbdfae9d44b204af773df0404d8",
+          "contact_image": "source/contact_0660.png",
+          "contact_row_zero_based": 0
+        },
+        "onset_evidence": "Lane-aligned descending body is above y754 in the first endpoint and visibly at the physical key-strike band in the second endpoint.",
+        "release_interval_s": null,
+        "release_censor_reason": "The rounded trailing blue body is still visible at 686 and is lost in the strike bloom at 687. Blue key glow persists through 693 and does not give a distinct release crossing."
+      }
+    }
+  ],
+  "snapshots": [],
+  "provenance": {
+    "candidate": {
+      "path": "C:\\Users\\jay03\\Jaynik\\Projects\\video2pianonotes\\.superpowers\\sdd\\falling-note-detection\\reserved-source-review\\agra_late\\provisional_reference.json",
+      "sha256": "ef5eb5289293ba54c9f406cf77ae7854e8a946ac84c799c1993df837f163e89c",
+      "bytes": 86827
+    },
+    "review": {
+      "path": "C:\\Users\\jay03\\Jaynik\\Projects\\video2pianonotes\\.superpowers\\sdd\\falling-note-detection\\reserved-independent-review\\agra_late\\verification.json",
+      "sha256": "3f792c06a9754d40006f628fa34a42f1e39736f29ebe0d63364c6ef7bd39ee16",
+      "bytes": 65632
+    },
+    "source_manifest": {
+      "path": "C:\\Users\\jay03\\Jaynik\\Projects\\video2pianonotes\\.superpowers\\sdd\\falling-note-detection\\reserved-source-review\\agra_late\\source_manifest.json",
+      "sha256": "fb5a1664a033c24e5c7b59467544281acc39e7cfe2508a75e2d30ca984c40eb4",
+      "bytes": 112287
+    },
+    "review_independence": "Corroboration after reading proposal, not blind annotation.",
+    "root_adoption": "Adopt original source-only inventory after full contact-strip/pitch/interval corroboration. Keep widened F3/017 and G5/037 brackets. Original source bundles remain unchanged."
+  },
+  "limits": "Reserved within-video passage, not unseen-style evidence. Its selection window overlaps the existing development window by15ms in a verified attack-free guard; selected reference events are distinct. Carry-in bodies/airborne EOF bars are excluded as new onsets. All releases unknown; last visual PTS and exclusive stream end remain distinct."
+}
