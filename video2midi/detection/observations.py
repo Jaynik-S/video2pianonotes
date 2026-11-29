@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from bisect import bisect_left
+from functools import cache, partial
 import math
 
 import cv2
@@ -75,38 +76,43 @@ class SpatialBarDetector:
 		kernel = self._kernel
 		bright = cv2.subtract(crop, cv2.morphologyEx(crop, cv2.MORPH_OPEN, kernel))
 		dark = cv2.subtract(cv2.morphologyEx(crop, cv2.MORPH_CLOSE, kernel), crop)
-		contrast = np.maximum(bright, dark).max(axis=2)
+		bright_channels, dark_channels = cv2.split(bright), cv2.split(dark)
+		bright_max, dark_max = (_channel_max(channels) for channels in (bright_channels, dark_channels))
+		contrast = cv2.max(bright_max, dark_max)
 		noise = float(np.median(cv2.absdiff(crop, cv2.medianBlur(crop, 3))))
 		base_threshold = max(14., 5 * noise)
 		threshold = base_threshold / self.sensitivity
-		union = np.zeros(crop.shape[:2], np.uint8)
+		union = np.zeros(crop.shape[:2], np.uint8) if diagnostics else None
 		proposals = []
 		shape_support = {}
 		# The cache exists for one frame only: repeated contour/mask evidence is exact.
 		candidate_cache = {}
+		side_strength = cache(partial(_side_edge_strength, crop))
+		context_color = cache(partial(_context_color, crop))
 		# Per-channel, multilevel regions retain distinct color boundaries hidden by
 		# low-threshold halos. The union also closes rims with differently colored sides.
 		# Keep polarities separate: taking abs contrast first fills the dark valley
 		# between two bright notes (and the bright valley between two dark notes).
 		planes = []
-		for polarity in (bright, dark):
-			for plane in (polarity.max(axis=2), *[polarity[:, :, channel] for channel in range(3)]):
-				if plane.max() >= threshold and not any(np.array_equal(plane, other) for other in planes):
-					planes.append(plane)
+		for strongest, channels in ((bright_max, bright_channels), (dark_max, dark_channels)):
+			for plane in (strongest, *channels):
+				_add_plane(planes, plane, threshold)
 		# Continue through the available contrast range: stopping after a few weak
 		# levels can leave a strong hollow rim hidden inside an oversized bloom.
 		levels = sorted({threshold, *(base_threshold * 2**power for power in range(5)
 										 if threshold <= base_threshold * 2**power <= 255)})
 
 		def measure(source_planes, neighbors=()):
-			for plane in source_planes:
+			for plane, peak in source_planes:
 				for level in levels:
-					mask = (plane >= level).astype(np.uint8) * 255
-					union[:] |= mask
-					# Only censored contour ends receive caps for outline geometry.
-					contour_mask = self._censored_rims(mask)
-					contours, _ = cv2.findContours(contour_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-					for contour in contours:
+					if level > peak:
+						break
+					# Integer pixels meet a fractional level exactly at its ceiling.
+					mask = cv2.inRange(plane, math.ceil(level), 255)
+					if union is not None and level == levels[0]:
+						# Higher levels on this plane are subsets of the first.
+						cv2.bitwise_or(union, mask, dst=union)
+					for contour in self._censored_contours(mask):
 						x, y, width, height = cv2.boundingRect(contour)
 						if width < max(3, .24 * self._minimum_spacing) or height < max(4, .18 * self._minimum_spacing):
 							continue
@@ -117,7 +123,7 @@ class SpatialBarDetector:
 							continue
 						key = (contour.tobytes(), mask[y:y+height, x:x+width].tobytes())
 						if key not in candidate_cache:
-							candidate_cache[key] = self._candidate(crop, contrast, mask, contour, threshold)
+							candidate_cache[key] = self._candidate(crop, contrast, mask, contour, threshold, side_strength, context_color)
 						if candidate_cache[key] is not None:
 							yield candidate_cache[key]
 
@@ -134,8 +140,7 @@ class SpatialBarDetector:
 			chromatic = []
 			for axis in (cv2.absdiff(red, green), cv2.absdiff(red, blue), cv2.absdiff(green, blue)):
 				plane = cv2.subtract(axis, cv2.morphologyEx(axis, cv2.MORPH_OPEN, kernel))
-				if plane.max() >= threshold and not any(np.array_equal(plane, other) for other in chromatic):
-					chromatic.append(plane)
+				_add_plane(chromatic, plane, threshold)
 			extras = {item: shape for item, shape in measure(chromatic, wide)
 					  if item.width <= self._maximum_width[item.key_index] and shape.parallel_edges >= .75}
 			for item, shape in extras.items():
@@ -159,7 +164,7 @@ class SpatialBarDetector:
 		selected.sort(key=lambda item: (item.key_index, item.y, item.x))
 		if diagnostics:
 			union.flags.writeable = False
-		return ObservationResult(tuple(selected), timestamp, union if diagnostics else None)
+		return ObservationResult(tuple(selected), timestamp, union)
 
 	def _borrowed_cap(self, frame, item, neighbors, threshold):
 		"""Check the exposed part of a wider cap beside a resolved narrow body."""
@@ -345,8 +350,17 @@ class SpatialBarDetector:
 			and _independent_neighbor(item, other, shape_support, threshold) for other in proposals)]
 		selected = []
 		# A low-threshold halo/union must not suppress two separately visible colors.
-		proposals = [item for item in proposals if not _contains_distinct_bars(item, proposals)
-					 and not _contains_staggered_bars(item, proposals, shape_support, threshold)]
+		if not proposals:
+			return []
+		bin_width = max(item.width for item in proposals)
+		neighbors = {}
+		for item in proposals:
+			# Index every bin where an overlapping parent's left edge could be.
+			# One extra pixel includes the staggered-containment tolerance.
+			for bucket in range((item.x-bin_width)//bin_width, (item.x+item.width)//bin_width+1):
+				neighbors.setdefault(bucket, []).append(item)
+		proposals = [item for item in proposals if not _contains_distinct_bars(item, neighbors[item.x//bin_width])
+					 and not _contains_staggered_bars(item, neighbors[item.x//bin_width], shape_support, threshold)]
 		# Once an enclosing bar is resolved, its hollow center is not another note.
 		proposals = [item for item in proposals if not any(
 			other.key_index == item.key_index and other.width > item.width * 1.15
@@ -357,7 +371,7 @@ class SpatialBarDetector:
 				selected.append(candidate)
 		return selected
 
-	def _censored_rims(self, mask):
+	def _censored_contours(self, mask):
 		"""Cap supported paired sides at the ROI border for contour geometry only.
 
 		The original mask still supplies row support and appearance; artificial caps
@@ -365,11 +379,13 @@ class SpatialBarDetector:
 		ambiguous with stationary rails, so temporal motion remains required.
 		"""
 		contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-		closed = mask.copy()
+		closed = None
 		height = mask.shape[0]
 		rails = []
 		for contour in contours:
 			x, y, width, span = cv2.boundingRect(contour)
+			if y > 0 and y+span < height:
+				continue
 			position = _nearest_pin(self.region.pin_x, x+width/2+self.region.left)
 			spacing = self.region.local_spacings[position]
 			if width <= max(2., spacing*.22) and y == 0 and span == height:
@@ -381,6 +397,8 @@ class SpatialBarDetector:
 					edge = mask[row, x:x+width] > 0
 					# Both sides belong to this same connected U-shaped contour.
 					if edge[0] and edge[-1] and not edge.all():
+						if closed is None:
+							closed = mask.copy()
 						closed[row, x:x+width] = 255
 		pairs = []
 		for i, (left, left_width) in enumerate(rails):
@@ -397,11 +415,15 @@ class SpatialBarDetector:
 		used = set()
 		for _, i, j, left, right in sorted(pairs):
 			if i not in used and j not in used:
+				if closed is None:
+					closed = mask.copy()
 				closed[0, left:right] = closed[-1, left:right] = 255
 				used.update((i, j))
-		return closed
+		if closed is None:
+			return contours
+		return cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]
 
-	def _candidate(self, crop, contrast, mask, contour, threshold):
+	def _candidate(self, crop, contrast, mask, contour, threshold, side_strength, context_color):
 		region = self.region
 		x, y, width, height = cv2.boundingRect(contour)
 		minimum_spacing = self._minimum_spacing
@@ -415,7 +437,6 @@ class SpatialBarDetector:
 		valid_rows = rows.any(axis=1)
 		lefts = rows.argmax(axis=1)[valid_rows]
 		rights = width - rows[:, ::-1].argmax(axis=1)[valid_rows]
-		parallel_edges = min(_envelope_recurrence(lefts), _envelope_recurrence(rights))
 		left, right = _integer_quartile(lefts, 1), _integer_quartile(rights, 3)
 		x, width = x + left, right - left
 		center = x + width / 2 + region.left
@@ -440,7 +461,7 @@ class SpatialBarDetector:
 		if x < edge_distance or x + width + edge_distance > crop.shape[1]:
 			return None
 		edge_band = max(2, int(round(.22 * spacing)))
-		edge_strength = min(_side_edge_strength(crop, y, height, side, edge_band, edge_distance)
+		edge_strength = min(side_strength(y, height, side, edge_band, edge_distance)
 							for side in (x, x + width))
 		if edge_strength < threshold * .45:
 			return None
@@ -453,9 +474,8 @@ class SpatialBarDetector:
 		# Require appearance contrast against a wider local backdrop, not just the
 		# two immediate neighboring surfaces that happen to enclose that valley.
 		radius = max(2, int(round(1.5 * spacing)))
-		context = np.concatenate((crop[y:y+height, max(0, x-radius):max(0, x-radius//2)].reshape(-1, 3),
-								  crop[y:y+height, x+width+radius//2:x+width+radius].reshape(-1, 3)))
-		if context.size and np.max(np.abs(appearance - np.median(context, axis=0))) < threshold * .65:
+		context = context_color(x, y, width, height, radius)
+		if context is not None and np.max(np.abs(appearance - context)) < threshold * .65:
 			return None
 		# A thin guide line can supply a gradient even where the same backdrop
 		# continues across it. Confirm that continuation on one side at two scales.
@@ -472,6 +492,7 @@ class SpatialBarDetector:
 				if np.max(np.abs(appearance - np.median(backdrop, axis=(0, 1)))) < threshold*.35:
 					return None
 				break
+		parallel_edges = min(_envelope_recurrence(lefts), _envelope_recurrence(rights))
 		if width > height:
 			# Short wide bars can resolve through horizontal caps while rounded corners
 			# occupy much of their vertical sides. Keep the cap tolerance source-scaled.
@@ -483,6 +504,24 @@ class SpatialBarDetector:
 		return (BarObservation(region.key_indices[position], x + region.left, y + region.top,
 							  width, height, tuple(int(round(v)) for v in appearance[::-1]), confidence,
 							  y == 0, y + height == crop.shape[0]), _ShapeEvidence(fill, parallel_edges))
+
+
+def _context_color(crop, x, y, width, height, radius):
+	context = np.concatenate((crop[y:y+height, max(0, x-radius):max(0, x-radius//2)].reshape(-1, 3),
+							  crop[y:y+height, x+width+radius//2:x+width+radius].reshape(-1, 3)))
+	return np.median(context, axis=0, overwrite_input=True) if context.size else None
+
+
+def _add_plane(planes, plane, threshold):
+	peak = int(plane.max())
+	if peak >= threshold and not any(peak == other_peak and np.array_equal(plane, other)
+									 for other, other_peak in planes):
+		planes.append((plane, peak))
+
+
+def _channel_max(channels):
+	blue, green, red = channels
+	return cv2.max(cv2.max(blue, green), red)
 
 
 def _surface_fragment(frame, child, rear, front, spacing, tolerance):
@@ -530,6 +569,8 @@ def _integer_quartile(values, quarter):
 
 def _envelope_recurrence(positions, tolerance=0):
 	counts = np.bincount(positions)
+	if tolerance == 0:
+		return float(counts.max() / len(positions))
 	return float(np.convolve(counts, np.ones(2*tolerance+1), mode='full').max() / len(positions))
 
 
@@ -537,9 +578,10 @@ def _side_edge_strength(crop, y, height, side, band, distance):
 	strip = crop[y:y+height, max(0, side-band-distance):min(crop.shape[1], side+band+distance)].astype(np.float32)
 	if distance > 1:
 		strip = cv2.blur(strip, (distance, 1))
-	gradient = np.max(np.abs(strip[:, 2*distance:] - strip[:, :-2*distance]), axis=2)
+	difference = cv2.absdiff(strip[:, 2*distance:], strip[:, :-2*distance])
+	gradient = _channel_max(cv2.split(difference))
 	# Median first: isolated particles cannot choose a different edge on every row.
-	return float(np.max(np.median(gradient, axis=0)))
+	return float(np.max(np.median(gradient, axis=0, overwrite_input=True)))
 
 
 def _overlap(first, second):
