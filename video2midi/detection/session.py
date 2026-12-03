@@ -11,6 +11,7 @@ import numpy as np
 from video2midi.calibration import Calibration
 from video2midi.prefs import VideoSettings
 from video2midi.transcription import TimedNote
+from .motion import MotionEvidence
 from .observations import SpatialBarDetector
 from .regions import DetectionRegion
 from .tracking import BarTracker, TrackingResult, _time
@@ -33,6 +34,7 @@ class AdaptiveSession:
         self._notes: list[TimedNote] = []
         self._selected_start: float | None = None
         self._scene = None
+        self._motion = MotionEvidence(self.region)
 
     def select_start(self, timestamp: float) -> None:
         _time(timestamp, 'selected start')
@@ -42,6 +44,7 @@ class AdaptiveSession:
         self._notes.clear()  # All finalized warm-up notes precede this boundary.
 
     def process(self, frame, timestamp: float, *, diagnostics: bool = False) -> TrackingResult:
+        self.tracker._check_timestamp(timestamp)
         observations = self.detector.observe(frame, timestamp, diagnostics=diagnostics)
         region = self.region
         scene = cv2.resize(frame[region.top:region.bottom, region.left:region.right], (32, 18),
@@ -50,6 +53,9 @@ class AdaptiveSession:
         # Sparse notes, moving rims and ordinary key/glow changes do not suffice.
         cut = self._scene is not None and np.mean(np.max(np.abs(scene-self._scene), axis=2) > 45) > .65
         reset_notes = self.tracker.reset(timestamp) if cut else ()
+        if cut:
+            self._motion.reset()
+        observations = self._motion.observe(frame, observations)
         result = self.tracker.process(observations)
         self._scene = scene
         if cut:

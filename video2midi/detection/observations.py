@@ -30,6 +30,17 @@ class BarObservation:
 	confidence: float
 	top_clipped: bool
 	bottom_clipped: bool
+	# In-band occlusion is unknown, unlike the one-sided bound at an ROI border.
+	top_occluded: bool = False
+	bottom_occluded: bool = False
+
+	@property
+	def top_measured(self):
+		return not (self.top_clipped or self.top_occluded)
+
+	@property
+	def bottom_measured(self):
+		return not (self.bottom_clipped or self.bottom_occluded)
 
 
 @dataclass(frozen=True)

@@ -368,3 +368,97 @@ def test_roi_tall_outline_can_lose_all_proposals_before_its_tail_enters_band():
               drop=range(29,46),end=2.5)
     assert len(notes)==1
     assert_note(notes[0],0,1.,1.)
+
+def test_partial_edges_retain_explicit_provenance_and_cannot_seed_a_track():
+    from dataclasses import asdict
+    item = replace(bar(.55), bottom_occluded=True)
+    assert not item.bottom_measured and item.top_measured
+    assert not item.bottom_clipped
+    assert BarObservation(**asdict(item)) == replace(item)
+    subject = tracker()
+    for n in range(8):
+        result = update(subject, n/30, [replace(item, y=item.y+n)])
+        assert not result.tracks and not result.notes
+
+
+def test_partial_cap_associates_with_the_measured_identity_only():
+    subject = tracker()
+    for n in range(12):
+        t = .4+n/30
+        update(subject, t, [bar(t, onset=1., duration=.3), bar(t, onset=1.25, duration=.16)])
+    first, second = sorted(subject._tracks, key=lambda track: -track.last.y)
+    measured = first.measured_length
+    other_time = second.last_time
+    t += 1/30
+    candidate = bar(t, onset=1., duration=.3)
+    result = update(subject, t, [replace(candidate, height=candidate.height+30, bottom_occluded=True)])
+    assert len(result.tracks) == 2
+    assert first.last_time == t and second.last_time == other_time
+    assert first.measured_length == measured
+    assert first.leading.points[-1][0] < t
+    assert first.trailing.points[-1][0] == t
+
+
+@pytest.mark.parametrize('partial_first', [False, True])
+def test_complete_current_measurement_precedes_a_cheaper_history_partial(partial_first):
+    subject = tracker()
+    for n in range(6):
+        t = .4+n/30
+        update(subject, t, [bar(t, onset=1., duration=.3)])
+    identity = subject._tracks[0]
+    t += 1/30
+    projected = bar(t, onset=1., duration=.3)
+    partial = replace(projected, bottom_occluded=True)
+    # Fresh raster geometry differs slightly from the old constant-speed fit.
+    current = replace(projected, y=projected.y+2)
+    candidates = [partial, current] if partial_first else [current, partial]
+    update(subject, t, candidates)
+    assert identity.last is current
+    assert identity.leading.points[-1][0] == t
+    assert len(subject._tracks) == 1
+
+
+@pytest.mark.parametrize('partial_first', [False, True])
+def test_rim_partial_cannot_reuse_a_current_cap_owned_by_the_complete_body(partial_first):
+    subject, notes = tracker(), []
+    for frame in range(60):
+        t = frame/30
+        body = bar(t, speed=200.)
+        values = [body]
+        if body is not None and .45 <= t < .9:
+            # Two contrast contours briefly split one bar's lower halo. Once
+            # the internal upper bound is hidden, only their SAME physical
+            # bottom cap remains measured in the current source picture.
+            rim = replace(body, x=42, width=10, y=body.y+body.height-12,
+                          height=12, top_clipped=False, top_occluded=t>=.6)
+            values = [rim, body] if partial_first else [body, rim]
+        notes.extend(update(subject,t,values).notes)
+    notes.extend(subject.finish(2.))
+    assert len(notes) == 1
+    assert_note(notes[0],0,1.,.4)
+
+
+@pytest.mark.parametrize('second_onset', [1.05,1.34])
+def test_current_cap_ownership_keeps_independently_capped_same_key_bodies(second_onset):
+    # One overlap and one short-gap repeat: neither shares a physical leading
+    # or trailing cap with its neighbor, despite their horizontal overlap.
+    notes = run(tracker(), [dict(onset=1.,duration=.3,speed=200.),
+                            dict(onset=second_onset,duration=.3,speed=200.)],end=2.)
+    assert len(notes) == 2
+    assert_note(notes[0],0,1.,.3)
+    assert_note(notes[1],0,second_onset,.3)
+
+
+def test_an_arriving_measurement_cannot_revive_an_already_expired_unexplained_gap():
+    subject = tracker()
+    for n in range(7):
+        t = .4+n*.05
+        update(subject,t,[bar(t,speed=200.)])
+    old_identity = subject._tracks[0].identity
+    for t in (.75,.8,.85,.9):
+        update(subject,t,[])
+    # The same existing .2s missing deadline would discard this identity if
+    # no candidate arrived. Arrival must not bypass that established deadline.
+    result = update(subject,.96,[bar(.96,speed=200.)])
+    assert old_identity not in [track.track_id for track in result.tracks]
+    assert len(result.tracks) == 1 and result.tracks[0].status == 'tentative'

@@ -175,12 +175,12 @@ class _Track:
 
     def position(self, leading):
         """Current measured edge, or opposite edge plus a measured bar length."""
-        clipped = self.last.bottom_clipped if leading else self.last.top_clipped
-        if not clipped:
+        measured = self.last.bottom_measured if leading else self.last.top_measured
+        if measured:
             return self.last.y+self.last.height if leading else self.last.y
-        opposite_clipped = self.last.top_clipped if leading else self.last.bottom_clipped
+        opposite_measured = self.last.top_measured if leading else self.last.bottom_measured
         length = self.length()
-        if length is not None and not opposite_clipped:
+        if length is not None and opposite_measured:
             return self.last.y+length if leading else self.last.y+self.last.height-length
         return None
 
@@ -205,11 +205,13 @@ class BarTracker:
         self._next_id = 0
         self._finished = False
 
-    def process(self, observations: ObservationResult) -> TrackingResult:
-        time = observations.timestamp
+    def _check_timestamp(self, time):
         _time(time, 'timestamp')
         if self._finished or self._timestamp is not None and time <= self._timestamp:
             raise ValueError('timestamp must strictly increase on an unfinished tracker')
+    def process(self, observations: ObservationResult) -> TrackingResult:
+        time = observations.timestamp
+        self._check_timestamp(time)
         candidates = observations.candidates
         for candidate in candidates:
             if candidate.key_index not in self._spacing:
@@ -217,23 +219,26 @@ class BarTracker:
         self._timestamp = time
         pairs = []
         for index, track in enumerate(self._tracks):
+            if self._unexplained_gap_expired(track,time):
+                continue
             for position, candidate in enumerate(candidates):
                 full_band = candidate.top_clipped and candidate.bottom_clipped
                 if full_band and self._occluded_by(track, candidate, time):
-                    pairs.append((2, 0., index, position))
+                    pairs.append((3, 0., index, position))
                     continue
                 cost = self._cost(track, candidate, time)
                 if cost is not None:
                     # An identity seeded by a full-band box has no measured
                     # edge to claim a returning body ahead of its owner.
                     unmeasured = track.last.top_clipped and track.last.bottom_clipped
-                    priority = 3 if full_band else int(unmeasured)
+                    partial = candidate.top_occluded or candidate.bottom_occluded
+                    priority = 4 if full_band else 2 if partial else int(unmeasured)
                     pairs.append((priority, cost, index, position))
         matched_tracks, matched_candidates = set(), set()
         for priority, _, index, position in sorted(pairs):
             # Exposed measurements, including contradictory ones, reach the
             # fitter first. A fully cropped envelope can then cover many paths.
-            if priority == 2:
+            if priority == 3:
                 matched_candidates.add(position)
                 if index not in matched_tracks:
                     # Support visibility without replacing measured geometry
@@ -243,11 +248,18 @@ class BarTracker:
                     track.missing_since = None
                     matched_tracks.add(index)
             elif index not in matched_tracks and position not in matched_candidates:
+                if priority == 2 and any(
+                        not (candidates[owner].top_occluded or candidates[owner].bottom_occluded)
+                        and self._shares_cap(candidates[position], candidates[owner])
+                        for owner in matched_candidates):
+                    # A recovered view of a current cap is not a second
+                    # independent measurement of another object's motion.
+                    continue
                 self._observe(self._tracks[index], candidates[position], time)
                 matched_tracks.add(index)
                 matched_candidates.add(position)
         for position, candidate in enumerate(candidates):
-            if position not in matched_candidates:
+            if position not in matched_candidates and not (candidate.top_occluded or candidate.bottom_occluded):
                 track = _Track(self._next_id, time, time, candidate,
                                first_bottom_clipped=candidate.bottom_clipped)
                 self._next_id += 1
@@ -267,8 +279,7 @@ class BarTracker:
                     track.exited |= trailing.at(track.last_time) >= self.region.bottom-margin
                     if self._clipped_gap(track, time):
                         track.exited |= trailing.at(time) >= self.region.bottom-margin
-                if (not track.exited and not self._clipped_gap(track, time)
-                        and time-track.missing_since >= .2):
+                if self._unexplained_gap_expired(track,time):
                     note = self._close(track, track.missing_since)
                     if note is not None:
                         notes.append(note)
@@ -334,6 +345,24 @@ class BarTracker:
         leading = track.edge(True)
         return leading is not None and time <= leading.time+_horizon(leading)
 
+    def _unexplained_gap_expired(self, track, time):
+        # Arrival must not bypass the same deadline used by missing cleanup.
+        return (track.missing_since is not None and not track.exited
+                and not self._clipped_gap(track,time) and time-track.missing_since>=.2)
+
+    @staticmethod
+    def _shares_cap(first, second):
+        if first.key_index != second.key_index:
+            return False
+        overlap = min(first.x+first.width, second.x+second.width)-max(first.x, second.x)
+        if overlap < min(first.width, second.width)*.5:
+            return False
+        # A curved cap has different raster bounds in a rim and whole view.
+        # Compare the same edge; touching repeats have opposite contact edges.
+        return ((first.top_measured and second.top_measured and abs(first.y-second.y)<=2)
+                or (first.bottom_measured and second.bottom_measured
+                    and abs(first.y+first.height-second.y-second.height)<=2))
+
     def _occluded_by(self, track, candidate, time):
         previous = track.last
         if track.exited or previous.key_index != candidate.key_index:
@@ -352,13 +381,13 @@ class BarTracker:
     def _observe(self, track, candidate, time):
         track.covered = False
         spacing = self._spacing[candidate.key_index]
-        track.leading.observe(time, None if candidate.bottom_clipped else candidate.y+candidate.height, spacing)
-        track.trailing.observe(time, None if candidate.top_clipped else candidate.y, spacing)
+        track.leading.observe(time, candidate.y+candidate.height if candidate.bottom_measured else None, spacing)
+        track.trailing.observe(time, candidate.y if candidate.top_measured else None, spacing)
         for values in (track.appearances, track.lengths):
             while values and values[0][0] < time-.6:
                 values.popleft()
         track.appearances.append((time, candidate.rgb))
-        if not candidate.top_clipped and not candidate.bottom_clipped:
+        if candidate.top_measured and candidate.bottom_measured:
             track.lengths.append((time, candidate.height))
             # Keep the last measured physical dimension when a long pause ages
             # its bounded sample history out; fresh motion can then resume.
@@ -391,7 +420,7 @@ class BarTracker:
         previous = track.last
         if previous.key_index != candidate.key_index or track.exited:
             return None
-        if not previous.top_clipped and candidate.top_clipped:
+        if previous.top_measured and candidate.top_clipped:
             return None
         if min(previous.width, candidate.width)/max(previous.width, candidate.width) < .5:
             return None
@@ -401,16 +430,20 @@ class BarTracker:
         for leading in (True, False):
             clipped = candidate.bottom_clipped if leading else candidate.top_clipped
             old_clipped = previous.bottom_clipped if leading else previous.top_clipped
+            if candidate.bottom_occluded if leading else candidate.top_occluded:
+                continue
+            old_unknown = previous.bottom_occluded if leading else previous.top_occluded
             fit = track.edge(leading)
             if fit is not None:
                 velocity = max(velocity, fit.speed)
                 residual = max(residual, fit.error)
-            if fit is not None or not old_clipped:
+            if fit is not None or not (old_clipped or old_unknown):
                 unfitted_edge |= fit is None
                 value = candidate.y+candidate.height if leading else candidate.y
                 old = previous.y+previous.height if leading else previous.y
                 expected = fit.at(time) if fit else old
-                delta, step = value-expected, value-old
+                delta = value-expected
+                step = delta if old_unknown else value-old
                 # A cropped edge is a one-sided measurement, not missing data:
                 # its true bottom is below the band, or its top above the band.
                 if clipped:
@@ -423,7 +456,12 @@ class BarTracker:
                     exposed_agreement |= abs(delta) <= max(3., spacing*.15, 2*fit.error)
         tolerance = max(5., spacing*.4, velocity*(time-track.last_time+.06)*.75,
                         velocity*(time-track.last_time)+2*residual+spacing*.2)
-        if previous.bottom_clipped and not candidate.bottom_clipped:
+        if candidate.top_occluded or candidate.bottom_occluded:
+            # A partial only belongs to an existing object with a compatible
+            # measured cap; its estimated envelope cannot seed or rescue a match.
+            if not differences or max(differences) > max(3., spacing*.2, 2*residual):
+                return None
+        if previous.bottom_clipped and candidate.bottom_measured:
             # A joined particle can censor a single proposal prematurely. Only
             # recover when a measured physical edge still predicts this in-band
             # bar; a genuine next object cannot reuse an already exited edge.
@@ -453,6 +491,16 @@ class BarTracker:
             return
         leading, trailing = track.edge(True), track.edge(False)
         if track.onset is None:
+            # An entirely censored envelope can preserve an identity without
+            # supplying any new measured advance. Require the last real edge
+            # near the ROI exit before cover alone can support its crossing.
+            if track.covered and not track.last.bottom_clipped:
+                last = track.position(True)
+                steps = track.leading.points
+                cadence = steps[-1][0]-steps[-2][0] if len(steps)>=2 else 0.
+                margin = max(3.,1.+leading.speed*min(.1,cadence)) if leading else 3.
+                if last is None or last < self.region.bottom-margin:
+                    return
             if leading is not None and leading.crossing(self.region.strike_y)-leading.time <= _horizon(leading):
                 onset = leading.crossing(self.region.strike_y)
             elif track.first_bottom_clipped and trailing is not None:
