@@ -914,18 +914,11 @@ class ScrollRollRecognizer:
                 if np.any(v_seam):
                     cut_cols = np.flatnonzero(v_seam.any(axis=0))
                     is_single_or_pair = bw <= self._spacing_x * 1.48
-                    min_side = max(4, int(round(self._spacing_x * 0.35)))
+                    min_wide_side = max(4, int(round(self._spacing_x * 0.35)))
                     for cc in cut_cols:
-                        if cc < min_side or (bw - 1 - cc) < min_side:
+                        if cc < 3 or (bw - 1 - cc) < 3:
                             continue
                         r_mask = v_seam[:, cc]
-                        both_present = (
-                            sub_c[:, max(0, cc - 3):cc].any(axis=1)
-                            & sub_c[:, cc + 1:min(bw, cc + 4)].any(axis=1)
-                        )
-                        n_both = int(np.count_nonzero(both_present))
-                        if n_both > 0 and int(np.count_nonzero(r_mask & both_present)) < n_both * 0.50:
-                            continue
                         # Verify genuinely distinct colors across left vs right neighborhoods (not a thin glyph).
                         l_col = np.median(sub_r[r_mask, max(0, cc - 4):cc], axis=(0, 1))
                         r_col = np.median(sub_r[r_mask, cc + 1:min(bw, cc + 5)], axis=(0, 1))
@@ -933,11 +926,24 @@ class ScrollRollRecognizer:
                             continue
                         # For blobs <= 1.48*spacing (either 1 bar with text OR 2 touching keys),
                         # outer left/right margins have the SAME bar color for 1 bar with text,
-                        # and DIFFERENT bar colors for 2 touching distinct-color keys!
+                        # and DIFFERENT bar colors for 2 touching distinct-color keys (including
+                        # a shorter narrow black key beside a taller white key).
                         if is_single_or_pair:
                             out_l = np.median(sub_r[r_mask, :3], axis=(0, 1))
                             out_r = np.median(sub_r[r_mask, -3:], axis=(0, 1))
                             if float(np.max(np.abs(out_l - out_r))) < 28.0:
+                                continue
+                        else:
+                            # Wide merged multi-key blob (> 1.48*spacing): reject internal note-name
+                            # glyphs that slice thin border slivers or span only a short patch inside a bar.
+                            if cc < min_wide_side or (bw - 1 - cc) < min_wide_side:
+                                continue
+                            both_present = (
+                                sub_c[:, max(0, cc - 3):cc].any(axis=1)
+                                & sub_c[:, cc + 1:min(bw, cc + 4)].any(axis=1)
+                            )
+                            n_both = int(np.count_nonzero(both_present))
+                            if n_both > 0 and int(np.count_nonzero(r_mask & both_present)) < n_both * 0.50:
                                 continue
                         fg_bool[by:by + bh, bx + cc][r_mask] = False
 

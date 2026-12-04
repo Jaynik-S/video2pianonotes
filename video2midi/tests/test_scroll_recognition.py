@@ -327,3 +327,36 @@ def test_adjacent_same_color_white_keys_with_printed_text_do_not_spawn_black_key
     assert [n.key for n in notes] == [0, 2]
     assert [n.start_sec for n in notes] == pytest.approx([1.60, 1.60], abs=0.04)
     assert [n.duration_sec for n in notes] == pytest.approx([0.80, 0.80], abs=0.04)
+
+
+def test_shorter_distinct_color_black_key_beside_taller_white_key_separates_cleanly():
+    # Chromatic octave layout: C(0), C#(1), D(2), D#(3), E(4), F(5), F#(6), G(7), G#(8), A(9)
+    pin_xs = [40, 50, 60, 70, 80, 100, 110, 120, 130, 140]
+    pin_ys = [200, 190, 200, 190, 200, 200, 190, 200, 190, 200]
+    settings = replace(
+        options(),
+        keys_pos=[[x, y] for x, y in zip(pin_xs, pin_ys)],
+        keys_pos_cnt=len(pin_xs),
+        strike_y=177,
+        analysis_top=12,
+        analysis_bottom=162,
+    )
+    session = AdaptiveSession(settings, 250, 220)
+    session.select_start(0.0)
+    # Taller light-blue A (key 9, x=133..149) touching a shorter orange G# (key 8, x=126..132)
+    for n in range(105):
+        t = n / 30
+        image = np.full((220, 250, 3), 17, np.uint8)
+        a_bot = round(177 + 96 * (t - 1.50))
+        a_top = round(177 + 96 * (t - 2.60))
+        if a_bot > 0 and a_top < 220:
+            cv2.rectangle(image, (133, a_top), (149, a_bot - 1), (213, 171, 138), -1)
+        gs_bot = round(177 + 96 * (t - 1.80))
+        gs_top = round(177 + 96 * (t - 2.25))
+        if gs_bot > 0 and gs_top < 220:
+            cv2.rectangle(image, (126, gs_top), (132, gs_bot - 1), (38, 118, 255), -1)
+        session.process(image, t)
+    notes = sorted(session.finish(105 / 30), key=lambda n: n.key)
+    assert [n.key for n in notes] == [8, 9]
+    assert [n.start_sec for n in notes] == pytest.approx([1.80, 1.50], abs=0.04)
+    assert [n.duration_sec for n in notes] == pytest.approx([0.45, 1.10], abs=0.04)
