@@ -11,52 +11,57 @@ import numpy as np
 from video2midi.calibration import Calibration
 from video2midi.prefs import VideoSettings
 from video2midi.transcription import TimedNote
-from .motion import MotionEvidence
 from .observations import SpatialBarDetector
 from .regions import DetectionRegion
-from .tracking import BarTracker, TrackingResult, _time
+from .scroll import ScrollRollRecognizer, TrackingResult, _check_time
 
 
 class AdaptiveSession:
-    """Own frozen geometry, observer and temporal state without Qt or MIDI I/O.
+    """Own frozen geometry, preview observer and streaming scroll-space recognizer.
 
     ``process(frame, timestamp, diagnostics=False)`` returns raw tracking results.
     ``select_start(timestamp)`` sets an inclusive source boundary after warm-up.
     ``finish(boundary)`` returns all raw notes clipped to the selected interval.
-    Final events may accumulate (like the MIDI writer); frame/track history does not.
+    Final events may accumulate (like the MIDI writer); frame/roll history stays O(1).
     """
 
     def __init__(self, settings: VideoSettings, width: int, height: int):
         self.settings = copy.deepcopy(settings)
         self.region = DetectionRegion.from_calibration(Calibration(self.settings, width, height))
+        # Retained for single-frame GUI preview diagnostics; conversion uses ScrollRollRecognizer.
         self.detector = SpatialBarDetector(self.region, sensitivity=settings.adaptive_sensitivity)
-        self.tracker = BarTracker(self.region, channel_for=self._channel)
+        self.recognizer = ScrollRollRecognizer(
+            self.region,
+            sensitivity=settings.adaptive_sensitivity,
+            channel_for=self._channel,
+        )
         self._notes: list[TimedNote] = []
         self._selected_start: float | None = None
         self._scene = None
-        self._motion = MotionEvidence(self.region)
 
     def select_start(self, timestamp: float) -> None:
-        _time(timestamp, 'selected start')
+        _check_time(timestamp, 'selected start')
         if self._selected_start is not None:
             raise ValueError('Selected start is already fixed for this session')
         self._selected_start = timestamp
         self._notes.clear()  # All finalized warm-up notes precede this boundary.
 
     def process(self, frame, timestamp: float, *, diagnostics: bool = False) -> TrackingResult:
-        self.tracker._check_timestamp(timestamp)
-        observations = self.detector.observe(frame, timestamp, diagnostics=diagnostics)
+        self.recognizer._check_timestamp(timestamp)
         region = self.region
+        if (
+            not isinstance(frame, np.ndarray)
+            or frame.dtype != np.uint8
+            or frame.shape != (region.source_height, region.source_width, 3)
+        ):
+            raise ValueError('Expected BGR uint8 frame matching calibrated source dimensions')
         scene = cv2.resize(frame[region.top:region.bottom, region.left:region.right], (32, 18),
                            interpolation=cv2.INTER_AREA).astype(np.int16)
         # Large simultaneous backdrop changes invalidate projected crossings.
         # Sparse notes, moving rims and ordinary key/glow changes do not suffice.
         cut = self._scene is not None and np.mean(np.max(np.abs(scene-self._scene), axis=2) > 45) > .65
-        reset_notes = self.tracker.reset(timestamp) if cut else ()
-        if cut:
-            self._motion.reset()
-        observations = self._motion.observe(frame, observations)
-        result = self.tracker.process(observations)
+        reset_notes = self.recognizer.reset(timestamp) if cut else ()
+        result = self.recognizer.process(frame, timestamp)
         self._scene = scene
         if cut:
             result = replace(result, notes=reset_notes+result.notes, scene_cut=True)
@@ -65,7 +70,7 @@ class AdaptiveSession:
         return result
 
     def finish(self, boundary: float) -> tuple[TimedNote, ...]:
-        self._notes.extend(self.tracker.finish(boundary))
+        self._notes.extend(self.recognizer.finish(boundary))
         if self._selected_start is None:
             return ()
         selected = []
