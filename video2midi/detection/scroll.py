@@ -113,10 +113,13 @@ def _estimate_scroll_shift(
     if tmpl_h < 8 or max_s < 2:
         return None, 0.0, False
 
-    p_full = prev_gy[neg_s:neg_s + tmpl_h].reshape(tmpl_h, -1)
+    p_roi = prev_gy[neg_s:neg_s + tmpl_h]
+    p_sharp_sq = np.where(np.abs(p_roi) >= 7.0, p_roi * p_roi, 0.0)
+    c_sharp_sq = np.where(np.abs(curr_gy) >= 7.0, curr_gy * curr_gy, 0.0)
+    p_full = p_roi.reshape(tmpl_h, -1)
     c_full = curr_gy.reshape(h, -1)
-    e_full_p = float(np.sum(p_full * p_full))
-    e_full_c = float(np.sum(c_full * c_full))
+    e_full_p = float(np.sum(p_sharp_sq))
+    e_full_c = float(np.sum(c_sharp_sq))
     min_full_e = max(9000.0, 0.40 * tmpl_h * w)
     if e_full_p < min_full_e or e_full_c < min_full_e:
         return None, 0.0, False
@@ -130,10 +133,10 @@ def _estimate_scroll_shift(
     for bi in range(n_bands):
         x0 = bi * band_w
         x1 = w if bi == n_bands - 1 else (bi + 1) * band_w
-        p_band = prev_gy[neg_s:neg_s + tmpl_h, x0:x1, :].reshape(tmpl_h, -1)
+        p_band = p_roi[:, x0:x1, :].reshape(tmpl_h, -1)
         c_band = curr_gy[:, x0:x1, :].reshape(h, -1)
-        e1 = float(np.sum(p_band * p_band))
-        e2 = float(np.sum(c_band * c_band))
+        e1 = float(np.sum(p_sharp_sq[:, x0:x1, :]))
+        e2 = float(np.sum(c_sharp_sq[:, x0:x1, :]))
         if e1 < min_band_e or e2 < min_band_e:
             continue
         m = _match_1d(p_band, c_band, neg_s)
@@ -516,7 +519,8 @@ class ScrollRollRecognizer:
         obs_bot = max(obs_top + 1, full_gy.shape[0] - min(6, max(2, full_gy.shape[0] // 10)))
         obs_slice = full_gy[obs_top:obs_bot]
         min_obs_e = max(9000.0, 0.40 * obs_slice.shape[0] * obs_slice.shape[1])
-        has_observable_caps = float(np.sum(obs_slice * obs_slice)) >= min_obs_e
+        obs_sharp = obs_slice[np.abs(obs_slice) >= 7.0]
+        has_observable_caps = float(np.sum(obs_sharp * obs_sharp)) >= min_obs_e
         same_picture = self._prev_small is not None and np.array_equal(small, self._prev_small)
 
         if self._ref_gy is None:
@@ -910,10 +914,18 @@ class ScrollRollRecognizer:
                 if np.any(v_seam):
                     cut_cols = np.flatnonzero(v_seam.any(axis=0))
                     is_single_or_pair = bw <= self._spacing_x * 1.48
+                    min_side = max(4, int(round(self._spacing_x * 0.35)))
                     for cc in cut_cols:
-                        if cc < 3 or (bw - 1 - cc) < 3:
+                        if cc < min_side or (bw - 1 - cc) < min_side:
                             continue
                         r_mask = v_seam[:, cc]
+                        both_present = (
+                            sub_c[:, max(0, cc - 3):cc].any(axis=1)
+                            & sub_c[:, cc + 1:min(bw, cc + 4)].any(axis=1)
+                        )
+                        n_both = int(np.count_nonzero(both_present))
+                        if n_both > 0 and int(np.count_nonzero(r_mask & both_present)) < n_both * 0.50:
+                            continue
                         # Verify genuinely distinct colors across left vs right neighborhoods (not a thin glyph).
                         l_col = np.median(sub_r[r_mask, max(0, cc - 4):cc], axis=(0, 1))
                         r_col = np.median(sub_r[r_mask, cc + 1:min(bw, cc + 5)], axis=(0, 1))

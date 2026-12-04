@@ -267,3 +267,63 @@ def test_backward_finish_and_invalid_sensitivity_rejected():
         session.finish(0.9)
     with pytest.raises(ValueError, match='adaptive_sensitivity'):
         ScrollRollRecognizer(session.region, sensitivity=0.0)
+
+
+def test_empty_fading_glow_coasts_cleanly_without_stretching_final_note():
+    session = _session()
+    session.select_start(0.0)
+    events = [(0, 1.05, 0.25, 'fill'), (4, 1.50, 0.25, 'fill')]
+    # Run well past the last bar while a smooth fading strike-line glow decays in the ROI.
+    ys = np.arange(220, dtype=np.float32)[:, None]
+    xs = np.arange(250, dtype=np.float32)[None, :]
+    x_center = 54.0 + 4 * 18.0
+    for n in range(105):
+        t = n / 30
+        image = _scene(t, events, spray=False)
+        if t >= 1.45:
+            decay = max(0.0, 1.0 - (t - 1.45) / 1.4)
+            # Broad, smooth vertical glow aura (|gy| <= 3) fading down toward the keyboard
+            glow = 36.0 * decay * np.exp(-((177.0 - ys) / 48.0) ** 2 - ((xs - x_center) / 65.0) ** 2)
+            image = np.clip(image.astype(np.float32) + glow[:, :, None], 0, 255).astype(np.uint8)
+        session.process(image, t)
+    notes = sorted(session.finish(105 / 30), key=lambda n: n.start_sec)
+    assert [n.key for n in notes] == [0, 4]
+    assert [n.start_sec for n in notes] == pytest.approx([1.05, 1.50], abs=0.04)
+    assert [n.duration_sec for n in notes] == pytest.approx([0.25, 0.25], abs=0.04)
+
+
+def test_adjacent_same_color_white_keys_with_printed_text_do_not_spawn_black_key_slivers():
+    # Chromatic octave layout: C(0), C#(1), D(2), D#(3), E(4), F(5), F#(6), G(7)
+    pin_xs = [60, 70, 80, 90, 100, 120, 130, 140]
+    pin_ys = [200, 190, 200, 190, 200, 200, 190, 200]
+    settings = replace(
+        options(),
+        keys_pos=[[x, y] for x, y in zip(pin_xs, pin_ys)],
+        keys_pos_cnt=len(pin_xs),
+        strike_y=177,
+        analysis_top=12,
+        analysis_bottom=162,
+    )
+    session = AdaptiveSession(settings, 250, 220)
+    session.select_start(0.0)
+    # Two adjacent full-width green white-key bars (C and D) touching across C#,
+    # plus bright white note letters printed near the bottom of each bar.
+    for n in range(95):
+        t = n / 30
+        image = np.full((220, 250, 3), 17, np.uint8)
+        bottom = round(177 + 96 * (t - 1.60))
+        top = round(177 + 96 * (t - 2.40))
+        if bottom > 0 and top < 220:
+            # Touching C (51..69) and D (71..89) bridged by soft green glow at x=70
+            cv2.rectangle(image, (51, top), (69, bottom - 1), (150, 235, 140), -1)
+            cv2.rectangle(image, (71, top), (89, bottom - 1), (150, 235, 140), -1)
+            cv2.line(image, (70, max(0, top)), (70, min(219, bottom - 1)), (95, 150, 90), 1)
+            # Bold white letters printed near the bottom of both bars
+            if bottom - top >= 20:
+                cv2.putText(image, 'C', (55, bottom - 6), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 2)
+                cv2.putText(image, 'D', (75, bottom - 6), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (255, 255, 255), 2)
+        session.process(image, t)
+    notes = sorted(session.finish(95 / 30), key=lambda n: n.key)
+    assert [n.key for n in notes] == [0, 2]
+    assert [n.start_sec for n in notes] == pytest.approx([1.60, 1.60], abs=0.04)
+    assert [n.duration_sec for n in notes] == pytest.approx([0.80, 0.80], abs=0.04)
