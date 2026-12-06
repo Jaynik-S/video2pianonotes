@@ -86,7 +86,7 @@ class VideoSettings:
 	analysis_top: float = -1
 	analysis_bottom: float = -1
 	adaptive_sensitivity: float = 1.0
-	detection_mode: str = 'legacy'
+	detection_mode: str = 'adaptive'
 	detection_version: int = 1
 	_ini_data: dict = field(default_factory=dict, repr=False, compare=False)
 

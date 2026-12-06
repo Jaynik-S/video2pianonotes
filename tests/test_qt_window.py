@@ -59,10 +59,7 @@ def test_engine_and_auto_region_edits_use_undo_and_saved_profile(window, tmp_pat
     w = window
     engine = w.sidebar.findChild(QtWidgets.QComboBox, 'detection_mode')
     assert engine is not None
-    assert engine.currentData() == 'legacy'
-    assert not w.sidebar.controls['adaptive_sensitivity'][0].isEnabled()
-    engine.setCurrentIndex(engine.findData('adaptive'))
-    assert w.settings.detection_mode == 'adaptive'
+    assert engine.currentData() == 'adaptive'
     assert w.sidebar.controls['adaptive_sensitivity'][0].isEnabled()
     assert not w.sidebar.controls['use_sparks'][0].isEnabled()
     assert w.sidebar.controls['keyp_delta'][0].isEnabled()
@@ -72,12 +69,15 @@ def test_engine_and_auto_region_edits_use_undo_and_saved_profile(window, tmp_pat
     strike.setValue(1138.125)
     strike.editingFinished.emit()
     assert w.settings.strike_y == 1138.125
+    engine.setCurrentIndex(engine.findData('legacy'))
+    assert w.settings.detection_mode == 'legacy'
+    assert not w.sidebar.controls['adaptive_sensitivity'][0].isEnabled()
+    w.undo_stack.undo()
+    assert w.settings.detection_mode == 'adaptive'
     w.undo_stack.undo()
     assert w.settings.strike_y == -1
-    w.undo_stack.undo()
-    assert w.settings.detection_mode == 'legacy'
     w.undo_stack.redo()
-    w.undo_stack.redo()
+    assert w.settings.strike_y == 1138.125
     w.calibration_path = tmp_path/'adaptive.ini'
     assert w.save_calibration()
     saved = load_settings(w.calibration_path)
@@ -246,7 +246,7 @@ def clip(tmp_path):
                 image[32, x] = [50, 200, 100]
         writer.write(image)
     writer.release()
-    settings = VideoSettings(autoclose=False, octave=4, keys_pos_cnt=2,
+    settings = VideoSettings(autoclose=False, detection_mode='legacy', octave=4, keys_pos_cnt=2,
         keys_pos=[[8, 32], [16, 32]], xoffset_whitekeys=0, yoffset_whitekeys=0,
         keyp_colors=[[100, 200, 50]], keyp_colors_channel=[0], keyp_colors_channel_prog=[0],
         keyp_delta=20, minimal_duration=.01)
@@ -536,3 +536,29 @@ def test_progress_display_reserves_completion_for_processed_total(window, done, 
     window.update_progress(done, total)
     assert window.progress.value() == value
     assert window.progress.format() == f'{done} / {total} frames · %p%'
+
+
+def test_locked_pins_resist_window_transforms_and_show_in_status(loaded_window):
+    w = loaded_window
+    w.canvas.select_all()
+    w.canvas.lock_selection()
+    assert '2 locked' in w.selection_label.text()
+    assert not w.x_spin.isEnabled()
+    before = copy.deepcopy(w.settings.keys_pos)
+    w.transform('scale', 1.5)
+    w.move_coordinate('x', 50)
+    assert w.settings.keys_pos == before
+    w.canvas.unlock_selection()
+    assert 'locked' not in w.selection_label.text()
+    assert w.x_spin.isEnabled()
+
+
+def test_shortcuts_dialog_lists_reconfigured_shortcuts(window, monkeypatch):
+    shown = []
+    monkeypatch.setattr(QtWidgets.QMessageBox, 'information', lambda parent, title, text: shown.append((title, text)))
+    window.show_shortcuts()
+    assert len(shown) == 1
+    title, text = shown[0]
+    assert title == 'Shortcuts'
+    for expected in ('Ctrl + Wheel', 'Alt + Wheel', 'Shift + ← / →', 'Ctrl + Shift + ← / →', 'Shift + ↑ / ↓', 'L / U'):
+        assert expected in text

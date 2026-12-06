@@ -13,6 +13,7 @@ from PySide6.QtWidgets import QWidget
 
 class VideoPreview(QWidget):
     selectionChanged = Signal()
+    lockChanged = Signal()
     geometryChanged = Signal()
     editStarted = Signal()
     editFinished = Signal(str)
@@ -34,9 +35,10 @@ class VideoPreview(QWidget):
         self.setMinimumSize(160, 100)
         self.setMouseTracking(True)
         self.setToolTip('Filled color: active detection. Hollow dashed color: filtered by the spark check. '
-                        'Blue ring: selected. Red: outside the sampling area.')
+                        'Blue ring: selected. Green: locked. Red: outside the sampling area.')
         self.calibration = None
         self.selection = set()
+        self.locked = set()
         self.eyedropper = False
         self.editing_enabled = True
         self.step_size = 1
@@ -50,6 +52,7 @@ class VideoPreview(QWidget):
         self._native_scale = None
         self._pan = QPointF()
         self._selection_anchor = None
+        self._selection_focus = None
         self._press = None
         self._last = None
         self._gesture = None
@@ -69,6 +72,9 @@ class VideoPreview(QWidget):
         valid = set(range(len(calibration.settings.keys_pos))) if calibration else set()
         if self._selection_anchor not in valid:
             self._selection_anchor = None
+        if self._selection_focus not in valid:
+            self._selection_focus = None
+        self._set_locked(self.locked & valid)
         self._set_selection(self.selection & valid)
         self.clear_diagnostics()
 
@@ -156,9 +162,114 @@ class VideoPreview(QWidget):
     def view_point(self, index):
         return self.map_from_source(QPointF(*self.calibration.source_point(index)))
 
+    @property
+    def editable_selection(self):
+        return self.selection - self.locked
+
+    @staticmethod
+    def _is_black(index):
+        return (index % 12) in (1, 3, 6, 8, 10)
+
     def select_all(self):
         if self.calibration:
-            self._set_selection(set(range(len(self.calibration.settings.keys_pos))))
+            unlocked = set(range(len(self.calibration.settings.keys_pos))) - self.locked
+            self._selection_anchor = min(unlocked) if unlocked else None
+            self._selection_focus = max(unlocked) if unlocked else None
+            self._set_selection(unlocked)
+
+    def select_row(self, black):
+        if self.calibration:
+            indices = {i for i in range(len(self.calibration.settings.keys_pos))
+                       if self._is_black(i) == black}
+            self._selection_anchor = min(indices) if indices else None
+            self._selection_focus = max(indices) if indices else None
+            self._set_selection(indices)
+
+    def _selection_pool(self):
+        count = len(self.calibration.settings.keys_pos)
+        if self.selection:
+            blacks = {self._is_black(i) for i in self.selection}
+            if len(blacks) == 1:
+                want_black = next(iter(blacks))
+                return [i for i in range(count) if self._is_black(i) == want_black]
+        return list(range(count))
+
+    def step_selection(self, delta, to_end=False):
+        if not self.calibration:
+            return
+        pool = self._selection_pool()
+        if not pool:
+            return
+        if not self.selection:
+            if to_end:
+                self._selection_anchor = pool[0] if delta > 0 else pool[-1]
+                self._selection_focus = pool[-1] if delta > 0 else pool[0]
+                self._set_selection(set(pool))
+            else:
+                index = pool[0] if delta > 0 else pool[-1]
+                self._selection_anchor = self._selection_focus = index
+                self._set_selection({index})
+            return
+        pos_of = {pin: pos for pos, pin in enumerate(pool)}
+        positions = sorted(pos_of[pin] for pin in self.selection if pin in pos_of)
+        lo_pos, hi_pos = positions[0], positions[-1]
+        contiguous = len(positions) == hi_pos - lo_pos + 1
+        if contiguous:
+            anchor_pos = pos_of.get(self._selection_anchor)
+            focus_pos = pos_of.get(self._selection_focus)
+            if {anchor_pos, focus_pos} != {lo_pos, hi_pos}:
+                anchor_pos, focus_pos = lo_pos, hi_pos
+            if to_end:
+                new_focus_pos = len(pool) - 1 if delta > 0 else 0
+            else:
+                new_focus_pos = max(0, min(len(pool) - 1, focus_pos + delta))
+            self._selection_anchor = pool[anchor_pos]
+            self._selection_focus = pool[new_focus_pos]
+            start, end = min(anchor_pos, new_focus_pos), max(anchor_pos, new_focus_pos)
+            self._set_selection(set(pool[start:end + 1]))
+        elif to_end:
+            if delta > 0:
+                updated = set(self.selection) | set(pool[hi_pos + 1:])
+                self._selection_anchor = pool[lo_pos]
+                self._selection_focus = pool[-1]
+            else:
+                updated = set(self.selection) | set(pool[:lo_pos])
+                self._selection_anchor = pool[hi_pos]
+                self._selection_focus = pool[0]
+            self._set_selection(updated)
+        elif delta < 0:
+            updated = set(self.selection)
+            updated.remove(pool[hi_pos])
+            self._selection_anchor = min(updated) if updated else None
+            self._selection_focus = max(updated) if updated else None
+            self._set_selection(updated)
+        else:
+            if hi_pos + 1 < len(pool):
+                next_pin = pool[hi_pos + 1]
+                updated = set(self.selection) | {next_pin}
+                self._selection_anchor = min(updated)
+                self._selection_focus = next_pin
+                self._set_selection(updated)
+
+    def lock_selection(self):
+        if not self.editing_enabled or not self.calibration or not self.selection:
+            return
+        self._set_locked(self.locked | self.selection)
+
+    def unlock_selection(self):
+        if not self.editing_enabled or not self.calibration or not self.locked:
+            return
+        if self.selection:
+            self._set_locked(self.locked - self.selection)
+        else:
+            self._set_locked(set())
+
+    def _set_locked(self, locked):
+        locked = set(locked)
+        if self.locked != locked:
+            self.locked = locked
+            self.lockChanged.emit()
+            self.update()
 
     def _set_selection(self, selection):
         selection = set(selection)
@@ -196,8 +307,9 @@ class VideoPreview(QWidget):
             for index in range(len(self.calibration.settings.keys_pos)):
                 point = self.view_point(index)
                 selected = index in self.selection
+                locked = index in self.locked
                 valid = self.calibration.pixel(index) != (-1, -1)
-                color = QColor('#e7eef5') if valid else QColor('#ff5964')
+                color = QColor('#22c55e') if locked else (QColor('#e7eef5') if valid else QColor('#ff5964'))
                 spark_filtered = False
                 if self.calibration.settings.detection_mode == 'legacy' and valid and index < len(self._detections):
                     detection = self._detections[index]
@@ -207,6 +319,10 @@ class VideoPreview(QWidget):
                 painter.setPen(QPen(color, 2, Qt.DashLine) if spark_filtered else QPen(QColor('#111820'), 1.5))
                 painter.setBrush(Qt.NoBrush if spark_filtered else color)
                 painter.drawEllipse(point, 3.5, 3.5)
+                if locked and not selected:
+                    painter.setBrush(Qt.NoBrush)
+                    painter.setPen(QPen(QColor('#22c55e'), 1.5))
+                    painter.drawEllipse(point, 5.5, 5.5)
                 if selected:
                     points.append(point)
                     painter.setBrush(Qt.NoBrush)
@@ -310,16 +426,20 @@ class VideoPreview(QWidget):
         else:
             if modifiers & Qt.ShiftModifier:
                 anchor = self._selection_anchor if self._selection_anchor is not None else key
+                self._selection_anchor = anchor
+                self._selection_focus = key
                 self._set_selection(set(range(min(anchor, key), max(anchor, key) + 1)))
             elif modifiers & Qt.ControlModifier:
                 self._set_selection(self.selection ^ {key})
                 self._selection_anchor = key
+                self._selection_focus = key
             else:
                 if key not in self.selection:
                     self._set_selection({key})
                 self._click_single = True
                 self._selection_anchor = key
-            if key in self.selection and self.editing_enabled:
+                self._selection_focus = key
+            if key in self.selection and self.editing_enabled and self.editable_selection:
                 self._gesture = 'move'
                 self._original_positions = copy.deepcopy(self.calibration.settings.keys_pos)
         event.accept()
@@ -343,7 +463,7 @@ class VideoPreview(QWidget):
                 new = self.map_to_source(position)
                 x1, y1 = self.calibration.from_source(old.x(), old.y())
                 x2, y2 = self.calibration.from_source(new.x(), new.y())
-                self.calibration.move(self.selection, x2 - x1, y2 - y1)
+                self.calibration.move(self.editable_selection, x2 - x1, y2 - y1)
                 self.geometryChanged.emit()
         self._last = position
         self.update()
@@ -359,7 +479,13 @@ class VideoPreview(QWidget):
                 elif self._click_single:
                     key = self._hit(event.position())
                     if key is not None:
+                        self._selection_anchor = self._selection_focus = key
                         self._set_selection({key})
+            elif self._click_single:
+                key = self._hit(event.position())
+                if key is not None:
+                    self._selection_anchor = self._selection_focus = key
+                    self._set_selection({key})
             self._gesture = self._rectangle = self._original_positions = None
             self._dragging = False
         self.update()
@@ -382,32 +508,38 @@ class VideoPreview(QWidget):
         self._cancel_gesture()
 
     def transform_selection(self, action, value=None, anchor='center'):
-        if not self.editing_enabled or not self.calibration or not self.selection:
+        editable = self.editable_selection
+        if not self.editing_enabled or not self.calibration or not editable:
             return
         if action not in ('scale_x', 'rotate', 'align', 'move'):
             raise ValueError(f'Unknown calibration transform: {action}')
         self.editStarted.emit()
         if action in ('scale_x', 'rotate'):
-            getattr(self.calibration, action)(self.selection, value, anchor=anchor)
+            getattr(self.calibration, action)(editable, value, anchor=anchor)
         elif action == 'align':
-            self.calibration.align(self.selection, axis=value or 'y')
+            self.calibration.align(editable, axis=value or 'y')
         else:
-            self.calibration.move(self.selection, *value)
+            self.calibration.move(editable, *value)
         self.update()
         self.geometryChanged.emit()
         self.editFinished.emit({'scale_x': 'Adjust key spacing', 'rotate': 'Rotate selected keys',
                                 'align': 'Align selected keys', 'move': 'Move selected keys'}[action])
 
     def wheelEvent(self, event):
-        steps = event.angleDelta().y() / 120
+        delta = event.angleDelta()
+        raw = delta.y() or (delta.x() if event.modifiers() & Qt.AltModifier else 0)
+        steps = raw / 120
+        if not steps:
+            event.ignore()
+            return
         if event.modifiers() & Qt.ControlModifier:
+            amount = .005 if event.modifiers() & Qt.ShiftModifier else .01
+            self.transform_selection('scale_x', (1 + amount) ** steps, anchor='first')
+        elif event.modifiers() & Qt.AltModifier:
             source = self.map_to_source(event.position())
             self.set_zoom(self.zoom * 1.15 ** steps)
             self._pan += event.position() - self.map_from_source(source)
             self.update()
-        elif event.modifiers() & Qt.AltModifier:
-            amount = .001 if event.modifiers() & Qt.ShiftModifier else .01
-            self.transform_selection('scale_x', (1 + amount) ** steps, self.anchor)
         else:
             self.stepRequested.emit(int(steps))
         event.accept()
@@ -415,6 +547,8 @@ class VideoPreview(QWidget):
     def keyPressEvent(self, event):
         key, modifiers = event.key(), event.modifiers()
         control = bool(modifiers & Qt.ControlModifier)
+        shift = bool(modifiers & Qt.ShiftModifier)
+        alt = bool(modifiers & Qt.AltModifier)
         if key == Qt.Key_Escape:
             if self._gesture:
                 self._cancel_gesture()
@@ -425,15 +559,24 @@ class VideoPreview(QWidget):
             self.select_all()
         elif control and key == Qt.Key_Z:
             if self.editing_enabled:
-                (self.redoRequested if modifiers & Qt.ShiftModifier else self.undoRequested).emit()
+                (self.redoRequested if shift else self.undoRequested).emit()
         elif control and key == Qt.Key_Y:
             if self.editing_enabled:
                 self.redoRequested.emit()
+        elif not control and not alt and key == Qt.Key_L:
+            self.lock_selection()
+        elif not control and not alt and key == Qt.Key_U:
+            self.unlock_selection()
         elif key in (Qt.Key_Left, Qt.Key_Right, Qt.Key_Up, Qt.Key_Down):
-            distance = self.step_size * (10. if control else (.1 if modifiers & Qt.ShiftModifier else 1.))
-            dx = distance * ((key == Qt.Key_Right) - (key == Qt.Key_Left))
-            dy = distance * ((key == Qt.Key_Down) - (key == Qt.Key_Up))
-            self.transform_selection('move', (dx, dy))
+            if shift and not alt and key in (Qt.Key_Left, Qt.Key_Right):
+                self.step_selection(1 if key == Qt.Key_Right else -1, to_end=control)
+            elif shift and not control and not alt:
+                self.select_row(key == Qt.Key_Up)
+            else:
+                distance = self.step_size * (10. if control else (.1 if alt else 1.))
+                dx = distance * ((key == Qt.Key_Right) - (key == Qt.Key_Left))
+                dy = distance * ((key == Qt.Key_Down) - (key == Qt.Key_Up))
+                self.transform_selection('move', (dx, dy))
         elif key in (Qt.Key_Comma, Qt.Key_PageDown, Qt.Key_Period, Qt.Key_PageUp):
             direction = -1 if key in (Qt.Key_Comma, Qt.Key_PageDown) else 1
             frames = 100 if key in (Qt.Key_PageDown, Qt.Key_PageUp) else 1

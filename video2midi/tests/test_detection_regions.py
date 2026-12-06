@@ -25,16 +25,16 @@ def keyboard(**overrides):
     return VideoSettings(**values)
 
 
-def test_old_profile_keeps_spatial_defaults_and_does_not_activate_an_engine(tmp_path):
+def test_old_profile_keeps_spatial_defaults_and_uses_adaptive_by_default(tmp_path):
     path = tmp_path/'old.ini'
     path.write_text('[options]\noctave=3\n[future]\nvalue=preserved\n')
     options = load_settings(path)
     assert getattr(options, 'strike_y', None) == -1
     assert options.analysis_top == options.analysis_bottom == -1
     assert options.adaptive_sensitivity == 1
-    assert options.detection_mode == 'legacy'
+    assert options.detection_mode == 'adaptive'
     assert options.detection_version == 1
-    validate_settings(options)  # No pins/ROI are required to use legacy settings.
+    validate_settings(options)
 
 
 def test_spatial_settings_roundtrip_preserves_unknown_data(tmp_path):

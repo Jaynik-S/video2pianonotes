@@ -122,6 +122,7 @@ def test_classification_snapshots_edits_and_discards_seek_stale_results(app, vid
     from video2midi.prefs import VideoSettings
     import video2midi.engine as engine
     settings = VideoSettings()
+    settings.detection_mode = 'legacy'
     settings.keys_pos_cnt = 1
     settings.keys_pos = [[10, 10]]
     settings.xoffset_whitekeys = settings.yoffset_whitekeys = 0

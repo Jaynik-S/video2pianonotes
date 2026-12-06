@@ -26,6 +26,50 @@ from .settings_panel import SettingsPanel, commit_on_edit
 
 ROOT = Path(__file__).resolve().parents[2]
 
+SHORTCUTS_HTML = """
+<style>
+  h4 { margin: 8px 0 3px 0; }
+  table { border-collapse: collapse; }
+  td { padding: 1px 12px 1px 0; }
+  td.k { font-weight: 600; white-space: nowrap; }
+</style>
+<h4>Pin Selection</h4>
+<table>
+  <tr><td class="k">Click / Drag</td><td>Select pin / box select</td></tr>
+  <tr><td class="k">Ctrl + Click / Drag</td><td>Toggle / add pins</td></tr>
+  <tr><td class="k">Shift + Click</td><td>Select range</td></tr>
+  <tr><td class="k">Shift + ← / →</td><td>Select / deselect one pin</td></tr>
+  <tr><td class="k">Ctrl + Shift + ← / →</td><td>Select to start / end</td></tr>
+  <tr><td class="k">Shift + ↑ / ↓</td><td>Select black / white keys</td></tr>
+  <tr><td class="k">Ctrl + A</td><td>Select all unlocked</td></tr>
+  <tr><td class="k">L / U</td><td>Lock (green) / unlock pins</td></tr>
+  <tr><td class="k">Esc</td><td>Cancel drag or clear selection</td></tr>
+</table>
+<h4>Pin Adjustment</h4>
+<table>
+  <tr><td class="k">Drag pin</td><td>Move selected pins</td></tr>
+  <tr><td class="k">Arrows</td><td>Nudge (Alt: ×0.1, Ctrl: ×10)</td></tr>
+  <tr><td class="k">Ctrl + Wheel</td><td>Wider / narrower from left (Shift: 0.5%)</td></tr>
+</table>
+<h4>View &amp; Playback</h4>
+<table>
+  <tr><td class="k">Alt + Wheel</td><td>Zoom</td></tr>
+  <tr><td class="k">Middle Drag</td><td>Pan</td></tr>
+  <tr><td class="k">Space</td><td>Play / pause</td></tr>
+  <tr><td class="k">, / . &nbsp;·&nbsp; PgDn / PgUp</td><td>±1 / ±100 frames</td></tr>
+  <tr><td class="k">Home / End</td><td>First / last frame</td></tr>
+  <tr><td class="k">S / E</td><td>Set start / end frame</td></tr>
+</table>
+<h4>File &amp; Export</h4>
+<table>
+  <tr><td class="k">Ctrl + Z / Y</td><td>Undo / redo</td></tr>
+  <tr><td class="k">Ctrl + O</td><td>Open video</td></tr>
+  <tr><td class="k">Ctrl + S / F2</td><td>Save calibration (Ctrl+Shift+S: Save as)</td></tr>
+  <tr><td class="k">Ctrl + Shift + O / F3</td><td>Load calibration</td></tr>
+  <tr><td class="k">Q / Ctrl + Enter</td><td>Export MIDI (Space: partial, Esc: cancel)</td></tr>
+</table>
+""".strip()
+
 
 class SettingsCommand(QUndoCommand):
     def __init__(self, window, before, after, label):
@@ -311,6 +355,7 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(central)
         self.statusBar().showMessage('Open a video. Ctrl-click adds pins; Shift-click selects a range. F1 shows shortcuts.')
         self.canvas.selectionChanged.connect(self.selection_changed)
+        self.canvas.lockChanged.connect(self.selection_changed)
         self.canvas.editStarted.connect(self.begin_edit)
         self.canvas.editFinished.connect(self.finish_edit)
         self.canvas.editCancelled.connect(self.cancel_edit)
@@ -442,17 +487,18 @@ class MainWindow(QMainWindow):
             self.restore_settings(before)
 
     def transform(self, action, value):
-        if self.calibration is None or not self.canvas.selection or self._converting:
+        editable = self.canvas.editable_selection
+        if self.calibration is None or not editable or self._converting:
             return
         self.begin_edit()
         anchor = ['center', 'first', 'last'][self.anchor.currentIndex()]
         try:
             if action == 'scale':
-                self.calibration.scale_x(self.canvas.selection, value, anchor)
+                self.calibration.scale_x(editable, value, anchor)
             elif action == 'rotate':
-                self.calibration.rotate(self.canvas.selection, value, anchor)
+                self.calibration.rotate(editable, value, anchor)
             else:
-                self.calibration.align(self.canvas.selection, value)
+                self.calibration.align(editable, value)
         except ValueError as exc:
             self.cancel_edit()
             self.show_error(str(exc))
@@ -462,19 +508,24 @@ class MainWindow(QMainWindow):
 
     def selection_changed(self):
         selected = sorted(self.canvas.selection)
+        editable = sorted(self.canvas.editable_selection)
+        locked_count = len(self.canvas.locked)
         if selected:
             lo, hi = self.settings.octave*12+selected[0], self.settings.octave*12+selected[-1]
-            self.selection_label.setText(f'{len(selected)} selected · MIDI {lo}–{hi}')
+            suffix = f' · {locked_count} locked' if locked_count else ''
+            self.selection_label.setText(f'{len(selected)} selected · MIDI {lo}–{hi}{suffix}')
+        elif locked_count:
+            self.selection_label.setText(f'{locked_count} locked · Select pins · Ctrl adds · Shift selects range')
         else:
             self.selection_label.setText('Select pins · Ctrl adds · Shift selects range')
         self.sidebar.selection = set(selected)
         self.sidebar.refresh_color()
         for control in (self.x_spin, self.y_spin, self.span_spin):
-            control.setEnabled(bool(selected) and not self._converting)
+            control.setEnabled(bool(editable) and not self._converting)
             control.blockSignals(True)
-        if selected and self.calibration:
-            x, y = self.calibration.point(selected[0])
-            positions = [self.calibration.point(i)[0] for i in selected]
+        if editable and self.calibration:
+            x, y = self.calibration.point(editable[0])
+            positions = [self.calibration.point(i)[0] for i in editable]
             span = max(positions)-min(positions)
             self.x_spin.setValue(x)
             self.y_spin.setValue(y)
@@ -486,23 +537,22 @@ class MainWindow(QMainWindow):
     def select_row(self, black):
         if self.calibration is None or self._converting:
             return
-        self.canvas.selection = {i for i in range(len(self.settings.keys_pos))
-                                 if (i % 12 in (1, 3, 6, 8, 10)) == black}
-        self.canvas.update()
-        self.selection_changed()
+        self.canvas.select_row(black)
 
     def move_coordinate(self, axis, value):
-        if self.calibration is None or not self.canvas.selection or self._converting:
+        editable = self.canvas.editable_selection
+        if self.calibration is None or not editable or self._converting:
             return
-        x, y = self.calibration.point(min(self.canvas.selection))
+        x, y = self.calibration.point(min(editable))
         self.begin_edit()
-        self.calibration.move(self.canvas.selection, value-x if axis == 'x' else 0, value-y if axis == 'y' else 0)
+        self.calibration.move(editable, value-x if axis == 'x' else 0, value-y if axis == 'y' else 0)
         self.finish_edit('Move selection '+axis)
 
     def change_span(self):
-        if self.calibration is None or len(self.canvas.selection) < 2:
+        editable = self.canvas.editable_selection
+        if self.calibration is None or len(editable) < 2:
             return
-        positions = [self.calibration.point(i)[0] for i in self.canvas.selection]
+        positions = [self.calibration.point(i)[0] for i in editable]
         span = max(positions)-min(positions)
         if span > 0:
             self.transform('scale', self.span_spin.value()/span)
@@ -513,6 +563,7 @@ class MainWindow(QMainWindow):
         self.begin_edit()
         self.calibration.rebuild()
         self.canvas.selection.clear()
+        self.canvas.locked.clear()
         self.finish_edit('Rebuild keyboard layout')
 
     def choose_video(self):
@@ -548,6 +599,7 @@ class MainWindow(QMainWindow):
         self.calibration.set_reference(self.calibration.reference_width, self.calibration.reference_height)
         self.canvas.set_calibration(self.calibration)
         self.canvas.selection.clear()
+        self.canvas.locked.clear()
         self.undo_stack.clear()
         self.video_label.setText(f'{self.source.name} · {info.width} × {info.height} · {info.fps:.3f} fps · {info.frame_count} frames')
         self.setWindowTitle(self.source.name+' — Video to MIDI[*]')
@@ -825,14 +877,7 @@ class MainWindow(QMainWindow):
             QDesktopServices.openUrl(QUrl.fromLocalFile(str(self.output_path.parent)))
 
     def show_shortcuts(self):
-        QMessageBox.information(self, 'Keyboard and mouse shortcuts',
-            'Pin selection: click; Ctrl-click toggles; Shift-click selects a range; drag empty space for a rectangle.\n'
-            'Ctrl+A: all pins. Drag a selected pin to move the set. Arrows: nudge; Shift: fine ×0.1; Ctrl: coarse ×10.\n'
-            'Alt+wheel: spacing; Shift+Alt+wheel: fine spacing. Ctrl+wheel: zoom. Middle drag: pan.\n'
-            'Space: play/pause. Comma/period: previous/next frame. Page Up/Down: ±100 frames. Home/End: first/last.\n'
-            'S/E: set start/end. Q or Ctrl+Enter: export. During conversion: Space saves partial; Escape cancels.\n'
-            'Ctrl+Z/Y: undo/redo. Ctrl+S or F2: save. Ctrl+Shift+O or F3: load. Ctrl+Shift+S: save as.\n'
-            'Canvas shortcuts apply only to the focused preview. Escape cancels an active tool or selection.')
+        QMessageBox.information(self, 'Shortcuts', SHORTCUTS_HTML)
 
     def closeEvent(self, event):
         if self._allow_close:

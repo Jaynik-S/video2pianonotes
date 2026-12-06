@@ -49,7 +49,7 @@ class SettingsPanel(QWidget):
 
         detection = self.group('Detection')
         self.combo(detection, 'detection_mode', 'Engine',
-                   ['Legacy (Synthesia)', 'Adaptive (falling bars)'], values=['legacy', 'adaptive'])
+                   ['Adaptive (falling bars)', 'Legacy (Synthesia)'], values=['adaptive', 'legacy'])
         self.spin(detection, 'keyp_delta', 'Sensitivity', 0, 255)
         self.palette_tolerance_label = detection.labelForField(self.controls['keyp_delta'][0])
         sensitivity = self.spin(detection, 'adaptive_sensitivity', 'Adaptive sensitivity', .000001, 10000, 6)

@@ -91,7 +91,7 @@ def load_settings(path, base=None) -> VideoSettings:
 	options = copy.deepcopy(base) if base is not None else VideoSettings()
 	# Detector selection belongs to the loaded profile, never the previous video.
 	# Retain historical base inheritance for all unrelated preferences.
-	options.detection_mode, options.detection_version = 'legacy', 1
+	options.detection_mode, options.detection_version = 'adaptive', 1
 	path = Path(path)
 	try:
 		config = _new_config()

@@ -16,6 +16,7 @@ CASES = (
 
 def case_settings(name):
     values = dict(
+        detection_mode='legacy',
         octave=4, startframe=1, keys_pos_cnt=4,
         keys_pos=[[12, 40], [30, 40], [48, 40], [66, 40]],
         resize=False, resize_width=80, resize_height=40,

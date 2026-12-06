@@ -8,6 +8,7 @@ import pytest
 
 pytest.importorskip('PySide6')
 from PySide6.QtCore import QPoint, QPointF, Qt
+from PySide6.QtGui import QWheelEvent
 from PySide6.QtTest import QSignalSpy, QTest
 from PySide6.QtWidgets import QApplication
 
@@ -16,6 +17,7 @@ from video2midi.gui.preview import VideoPreview
 
 def test_spark_filtered_match_is_visually_distinct_from_active_note(canvas):
     from video2midi.transcription import KeyDetection
+    canvas.calibration.settings.detection_mode = 'legacy'
     point = canvas.view_point(0).toPoint()
     canvas.set_detections([KeyDetection(1, 0, (255, 0, 0))])
     active = canvas.grab().toImage().pixelColor(point)
@@ -143,7 +145,7 @@ def test_clear_frame_prevents_eyedropper_from_reading_previous_video(canvas):
 def test_keyboard_nudges_and_frame_shortcuts_are_canvas_scoped(canvas):
     click_key(canvas, 0)
     canvas.step_size = 5
-    QTest.keyClick(canvas, Qt.Key_Right, Qt.ShiftModifier)
+    QTest.keyClick(canvas, Qt.Key_Right, Qt.AltModifier)
     assert canvas.calibration.point(0)[0] == pytest.approx(20.5)
     QTest.keyClick(canvas, Qt.Key_Down, Qt.ControlModifier)
     assert canvas.calibration.point(0)[1] == pytest.approx(90)
@@ -155,6 +157,152 @@ def test_keyboard_nudges_and_frame_shortcuts_are_canvas_scoped(canvas):
     QTest.keyClick(canvas, Qt.Key_Z, Qt.ControlModifier)
     assert [frames.at(i)[0] for i in range(frames.count())] == [-1, 1, -100, 100]
     assert undo.count() == 1
+
+
+def send_wheel(canvas, delta_y, modifiers=Qt.NoModifier, delta_x=0):
+    pos = QPointF(canvas.width() / 2, canvas.height() / 2)
+    event = QWheelEvent(pos, pos, QPoint(0, 0), QPoint(delta_x, delta_y),
+                        Qt.NoButton, modifiers, Qt.NoScrollPhase, False)
+    QApplication.sendEvent(canvas, event)
+
+
+def test_ctrl_wheel_scales_pin_spacing_and_alt_wheel_zooms(canvas):
+    canvas.select_all()
+    left_before = canvas.calibration.point(0)[0]
+    before_span = canvas.calibration.point(3)[0] - left_before
+    before_zoom = canvas.zoom
+    send_wheel(canvas, 120, Qt.ControlModifier)
+    assert canvas.calibration.point(0)[0] == pytest.approx(left_before)
+    wider_span = canvas.calibration.point(3)[0] - left_before
+    assert wider_span == pytest.approx(before_span * 1.01)
+    assert canvas.zoom == pytest.approx(before_zoom)
+    send_wheel(canvas, -120, Qt.ControlModifier | Qt.ShiftModifier)
+    assert canvas.calibration.point(0)[0] == pytest.approx(left_before)
+    fine_span = canvas.calibration.point(3)[0] - left_before
+    assert fine_span == pytest.approx(wider_span / 1.005)
+    send_wheel(canvas, 120, Qt.AltModifier)
+    zoomed_in = canvas.zoom
+    assert zoomed_in > before_zoom
+    # Windows/Qt swaps Alt+Wheel vertical scroll into angleDelta().x()
+    send_wheel(canvas, 0, Qt.AltModifier, delta_x=120)
+    assert canvas.zoom > zoomed_in
+    send_wheel(canvas, 0, Qt.AltModifier, delta_x=-120)
+    assert canvas.zoom == pytest.approx(zoomed_in)
+    assert canvas.calibration.point(3)[0] - left_before == pytest.approx(fine_span)
+
+
+def test_shift_left_right_selects_and_deselects_one_pin_at_a_time(canvas):
+    # Mixed black & white selection steps through all pins
+    canvas.select_all()
+    assert canvas.selection == {0, 1, 2, 3}
+    QTest.keyClick(canvas, Qt.Key_Left, Qt.ShiftModifier)
+    assert canvas.selection == {0, 1, 2}
+    QTest.keyClick(canvas, Qt.Key_Left, Qt.ShiftModifier)
+    assert canvas.selection == {0, 1}
+    QTest.keyClick(canvas, Qt.Key_Right, Qt.ShiftModifier)
+    assert canvas.selection == {0, 1, 2}
+
+    # White-only selection steps through white pins (0, 2)
+    click_key(canvas, 0)
+    assert canvas.selection == {0}
+    QTest.keyClick(canvas, Qt.Key_Right, Qt.ShiftModifier)
+    assert canvas.selection == {0, 2}
+    QTest.keyClick(canvas, Qt.Key_Left, Qt.ShiftModifier)
+    assert canvas.selection == {0}
+
+    # Black-only selection steps through black pins (1, 3)
+    click_key(canvas, 1)
+    assert canvas.selection == {1}
+    QTest.keyClick(canvas, Qt.Key_Right, Qt.ShiftModifier)
+    assert canvas.selection == {1, 3}
+    QTest.keyClick(canvas, Qt.Key_Left, Qt.ShiftModifier)
+    assert canvas.selection == {1}
+
+
+def test_ctrl_shift_left_right_selects_to_end_respecting_key_color(canvas):
+    from video2midi.calibration import Calibration
+    from video2midi.prefs import VideoSettings
+    settings = VideoSettings()
+    settings.keys_pos_cnt = 7
+    settings.xoffset_whitekeys = 0
+    settings.yoffset_whitekeys = 0
+    # 0(W), 1(B), 2(W), 3(B), 4(W), 5(W), 6(B)
+    settings.keys_pos = [[10. + i * 12., 40.] for i in range(7)]
+    canvas.set_calibration(Calibration(settings, 100, 50))
+
+    # White-only: from pin 2 to last white pin (5), and to first white pin (0)
+    click_key(canvas, 2)
+    QTest.keyClick(canvas, Qt.Key_Right, Qt.ControlModifier | Qt.ShiftModifier)
+    assert canvas.selection == {2, 4, 5}
+    QTest.keyClick(canvas, Qt.Key_Left, Qt.ControlModifier | Qt.ShiftModifier)
+    assert canvas.selection == {0, 2}
+
+    # Black-only: from pin 1 to last black pin (6)
+    click_key(canvas, 1)
+    QTest.keyClick(canvas, Qt.Key_Right, Qt.ControlModifier | Qt.ShiftModifier)
+    assert canvas.selection == {1, 3, 6}
+
+    # Mixed black & white: from {2, 3} to last pin (6)
+    click_key(canvas, 2)
+    click_key(canvas, 3, Qt.ControlModifier)
+    QTest.keyClick(canvas, Qt.Key_Right, Qt.ControlModifier | Qt.ShiftModifier)
+    assert canvas.selection == {2, 3, 4, 5, 6}
+
+
+def test_shift_up_down_selects_black_and_white_keys(canvas):
+    QTest.keyClick(canvas, Qt.Key_Up, Qt.ShiftModifier)
+    assert canvas.selection == {1, 3}
+    QTest.keyClick(canvas, Qt.Key_Down, Qt.ShiftModifier)
+    assert canvas.selection == {0, 2}
+
+
+def test_lock_and_unlock_pins_turns_green_and_prevents_movement(canvas):
+    click_key(canvas, 0)
+    click_key(canvas, 1, Qt.ControlModifier)
+    QTest.keyClick(canvas, Qt.Key_L)
+    assert canvas.locked == {0, 1}
+
+    # Ctrl+A excludes locked pins
+    QTest.keyClick(canvas, Qt.Key_A, Qt.ControlModifier)
+    assert canvas.selection == {2, 3}
+
+    # Verify locked pin renders green
+    canvas._set_selection(set())
+    pin0_color = canvas.grab().toImage().pixelColor(canvas.view_point(0).toPoint())
+    assert pin0_color.green() > pin0_color.red() + 80 and pin0_color.green() > pin0_color.blue() + 50
+
+    # Locked pins do not move via arrows, wheel scaling, or drag; unlocked pins still do
+    canvas._set_selection({0, 1, 2, 3})
+    before = [list(p) for p in canvas.calibration.settings.keys_pos]
+    QTest.keyClick(canvas, Qt.Key_Right)
+    assert canvas.calibration.settings.keys_pos[0] == before[0]
+    assert canvas.calibration.settings.keys_pos[1] == before[1]
+    assert canvas.calibration.settings.keys_pos[2][0] == pytest.approx(before[2][0] + 1)
+    assert canvas.calibration.settings.keys_pos[3][0] == pytest.approx(before[3][0] + 1)
+
+    send_wheel(canvas, 120, Qt.ControlModifier)
+    assert canvas.calibration.settings.keys_pos[0] == before[0]
+    assert canvas.calibration.settings.keys_pos[1] == before[1]
+
+    # Dragging only locked pins is ignored
+    click_key(canvas, 0)
+    pos = canvas.view_point(0).toPoint()
+    started = QSignalSpy(canvas.editStarted)
+    QTest.mousePress(canvas, Qt.LeftButton, Qt.NoModifier, pos)
+    QTest.mouseMove(canvas, pos + QPoint(40, 0))
+    QTest.mouseRelease(canvas, Qt.LeftButton, Qt.NoModifier, pos + QPoint(40, 0))
+    assert canvas.calibration.settings.keys_pos[0] == before[0]
+    assert started.count() == 0
+
+    # U unlocks selected pins; with nothing selected U unlocks remaining locked pins
+    QTest.keyClick(canvas, Qt.Key_U)
+    assert canvas.locked == {1}
+    canvas._set_selection(set())
+    QTest.keyClick(canvas, Qt.Key_U)
+    assert canvas.locked == set()
+    click_key(canvas, 0)
+    QTest.keyClick(canvas, Qt.Key_Right)
+    assert canvas.calibration.settings.keys_pos[0][0] == pytest.approx(before[0][0] + 1)
 
 
 def test_mapping_roundtrip_and_fit_tracks_resize(canvas):
@@ -221,6 +369,7 @@ def test_native_zoom_and_first_last_transform_anchors(canvas):
 
 def test_spark_and_pin_guides_are_painted_from_calibration(canvas):
     settings = canvas.calibration.settings
+    settings.detection_mode = 'legacy'
     settings.line_height = 0
     settings.use_sparks = False
     pin = canvas.map_from_source(QPointF(20, 30)).toPoint()

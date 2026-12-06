@@ -59,20 +59,23 @@ def request(tmp_path, events=((0, 1., .4),), *, style='filled', duration=2.4,
     return ConversionRequest(video, tmp_path/'notes.mid', settings or options())
 
 
-def test_mode_roundtrip_and_old_profiles_never_inherit_adaptive(tmp_path):
+def test_mode_roundtrip_and_old_profiles_default_to_adaptive(tmp_path):
     chosen = options()
     path = tmp_path/'profile.ini'
     save_settings(path, chosen)
     assert load_settings(path).detection_mode == 'adaptive'
     assert load_settings(path).detection_version == 1
+    chosen.detection_mode = 'legacy'
+    save_settings(path, chosen)
+    assert load_settings(path).detection_mode == 'legacy'
     path.write_text('[options]\nmidi_track_name=Old\n')
     chosen.tempo = 151
     loaded = load_settings(path, chosen)
-    assert loaded.detection_mode == 'legacy'
+    assert loaded.detection_mode == 'adaptive'
     assert loaded.tempo == 151
-    assert chosen.detection_mode == 'adaptive'
-    assert load_settings(tmp_path/'absent.ini', chosen).detection_mode == 'legacy'
-    assert VideoSettings().detection_mode == 'legacy'
+    assert chosen.detection_mode == 'legacy'
+    assert load_settings(tmp_path/'absent.ini', chosen).detection_mode == 'adaptive'
+    assert VideoSettings().detection_mode == 'adaptive'
 
 
 @pytest.mark.parametrize('name,value', [('detection_mode', 'auto'), ('detection_version', 2),
