@@ -50,8 +50,9 @@ LH:|g#d#f#---c#---g#c| 0:00
 
 - `--group-tolerance` (seconds): how close onsets must be to be treated as a chord.
 - `--hand-split-midi` (MIDI note number): split point for the RH/LH heuristic (default `60` = middle C).
-- `--time-step` (seconds): grid size for rendering; smaller = more columns, higher fidelity.
-- `--system-width` (columns): how wide each wrapped system is in ASCII/HTML.
+- `--hand-mode` (`auto` | `split`): `auto` (default) uses MIDI track/channel separation when clearly separated, falling back to playable-span & continuity inference; `split` uses register/span inference only.
+- `--time-step` (seconds, optional): omit for rhythm-adaptive compact spacing (default); pass a value (e.g., `0.05`) for fixed linear time-step spacing.
+- `--system-width` (characters): target visible width per wrapped system in ASCII/HTML (default `50`, with a small flex window).
 
 ## Output JSON (high level)
 
@@ -95,13 +96,8 @@ Limitations: no voice separation; cross-hand passages and sustained overlaps can
 ### Stage 2: JSON → ASCII/HTML (how rendering works)
 
 - The stage-one JSON is validated (must contain a top-level `notes` array).
-- Each note is converted into a `RenderNote` and assigned to a column index using half-up rounding:
-  - `column_index = floor((start_sec / time_step_sec) + 0.5)`
-- Notes are bucketed into `rh_columns` / `lh_columns` by `hand`, then each column becomes a “cell” token:
-  - empty column → `-`
-  - non-empty column → concatenation of pitch labels (e.g. `c#e`)
-- Systems are wrapped to `system_width` columns; per-column widths are shared across RH/LH:
-  - `width[i] = max(len(rh_token), len(lh_token), 1)`
-  - a small compaction pass removes exactly one dash from fully empty leading or interior runs (keeping RH/LH aligned)
+- Notes are anchored by `chord_id` onset group so simultaneous RH/LH notes and chords never split across columns or collide with sequential notes.
+- By default (`--time-step` omitted), the song's regular rhythmic pulse is estimated from inter-event intervals and mapped monotonically to compact dash counts (`2` dashes for regular pulse, `1` for faster subdivisions, sublinearly compressed up to `8` for long holds/rests). Passing `--time-step <sec>` switches to fixed linear interval spacing while preserving group anchoring and the ≥1 dash non-collision guarantee.
+- Leading silence before the first note is trimmed (while elapsed `m:ss` timestamps remain anchored to true song time), and systems wrap by visible character width around `--system-width` with a small flex window.
 - ASCII rendering writes `RH:|...|` and `LH:|...| m:ss` (timestamp is the system end time).
-- HTML rendering uses the same cells, but renders each note label as a `<span>` with octave-based background color; chords are bolded.
+- HTML rendering uses the same cells, rendering each note label as a `<span>` with octave-based background color, bolded chords, and inline bold `RH:|`/`LH:|` labels for Google Docs copy/paste compatibility.

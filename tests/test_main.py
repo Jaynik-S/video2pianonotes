@@ -125,6 +125,6 @@ def test_custom_midi_options_and_invalid_numeric_answers(project, midi, monkeypa
     payload = json.loads(event_file.read_text())
     assert 'metadata' not in payload
     assert b'\n' not in event_file.read_bytes()
-    assert event_file.with_suffix('.txt').read_text() == 'RH:|-c|\nLH:|-c| 0:00'
+    assert event_file.with_suffix('.txt').read_text() == 'RH:|c|\nLH:|c| 0:00'
     assert not event_file.with_suffix('.html').exists()
     assert capsys.readouterr().out.count('Invalid value:') >= 4

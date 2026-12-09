@@ -86,7 +86,8 @@ def _render_html_line(
     body = "".join(_render_html_cell(cell, width) for cell, width in zip(cells, widths))
     timestamp = escape(f" {suffix}") if suffix else ""
     return (
-        f'    <div style="{LINE_WRAPPER_STYLE}"><span class="line-label">{label}:|</span>{body}|'
+        f'    <div style="{LINE_WRAPPER_STYLE}"><span class="line-label" '
+        f'style="font-weight:700;">{label}:|</span>{body}|'
         f"{timestamp}</div>"
     )
 
