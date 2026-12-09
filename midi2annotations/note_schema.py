@@ -11,6 +11,9 @@ from .validation import finite_seconds, midi_integer
 SECONDS_FIELD_NAMES = {"start_sec", "end_sec", "duration_sec"}
 
 
+VALID_HAND_MODES = {"auto", "split"}
+
+
 @dataclass(frozen=True)
 class PipelineConfig:
     """Configuration for the MIDI to JSON pipeline."""
@@ -19,10 +22,15 @@ class PipelineConfig:
     hand_split_midi: int = 60
     pretty_json: bool = True
     include_metadata: bool = True
+    hand_mode: str = "auto"
 
     def __post_init__(self) -> None:
         finite_seconds(self.group_tolerance_sec, "group tolerance")
         midi_integer(self.hand_split_midi, "hand split MIDI")
+        if self.hand_mode not in VALID_HAND_MODES:
+            raise ValueError(
+                f"hand_mode must be one of {sorted(VALID_HAND_MODES)}, got '{self.hand_mode}'"
+            )
 
 
 @dataclass(frozen=True)
