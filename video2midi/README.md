@@ -2,7 +2,7 @@
 
 A native Windows calibration interface built with PySide6 Qt Widgets. It uses
 OpenCV and the existing Synthesia-style color detector, note tracker and MIDI
-writer. Playback is silent. Calibration remains manual and pin based.
+writer. Playback is silent. Place pins automatically or adjust them by hand.
 
 ## Setup and launch
 
@@ -32,8 +32,9 @@ to work independently of opening the desktop interface.
 
 1. Open a video and move to a useful frame with highlighted piano keys. Use the
    timeline, frame field, frame buttons or silent playback.
-2. Select all pins and drag the keyboard into place. Adjust the selected span
-   or Alt+wheel to fit its width. Select white or black pins to adjust their rows.
+2. Choose **Keyboard → Auto-place pins** on a frame with a clear view of the
+   keys. Check **First key**, **Base octave** and **Pin count**. To place pins
+   manually, select all and drag, then use Alt+wheel to adjust the span.
 3. Use individual selection, Ctrl-click or Shift-click to tune a pin or region.
    Drag or nudge with arrows; the toolbar controls the pixel increment and anchor.
    Numeric First X/Y and Span fields allow precise placement.
@@ -53,6 +54,23 @@ Pin positions remain stable across resizing, sidebar movement, display scaling,
 zoom and pan. Spacing and rotation transform existing adjustments. **Rebuild pin
 layout** intentionally generates a new keyboard pattern; Undo restores the old
 layout. The pattern fields in Layout tools apply when rebuilding.
+
+### Automatic placement
+
+Auto-place pauses playback and reads the displayed frame once. It uses the
+repeating groups of two and three black keys to estimate spacing and fill
+occasional gaps from lit or covered keys. It works best with a level keyboard
+and at least two visible octaves. If the frame is unclear or pins are locked,
+the current layout stays in place. Try a clearer frame or unlock pins with U.
+Ctrl+Z restores the previous layout and pitch settings in one step.
+
+The shape of the keys gives the first note name. The octave is estimated by
+placing middle C near the center, so verify it for cropped or unusual ranges.
+The app counts base octaves from MIDI 0. A full 88-key piano uses first key
+**A** and base octave **1** (A0 through C8, MIDI 21–108). Older profiles
+without `first_note` still start on C. Auto-placement leaves the color map
+and per-pin reference colors unchanged. Recapture reference colors if the
+sampling positions changed and you use that legacy option.
 
 ## Keyboard and mouse
 

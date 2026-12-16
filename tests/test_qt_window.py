@@ -49,6 +49,7 @@ def test_module_import_does_not_open_video_or_qt():
 
 def test_empty_workspace_exposes_settings_and_disabled_export(window):
     assert not window.export_action.isEnabled()
+    assert not window.sidebar.auto_place.isEnabled()
     assert window.sidebar.findChild(QtWidgets.QWidget, 'tempo') is not None
     assert window.sidebar.findChild(QtWidgets.QWidget, 'keyp_delta') is not None
     assert window.canvas.selection == set()
@@ -551,6 +552,83 @@ def test_locked_pins_resist_window_transforms_and_show_in_status(loaded_window):
     w.canvas.unlock_selection()
     assert 'locked' not in w.selection_label.text()
     assert w.x_spin.isEnabled()
+
+
+def test_auto_placement_leaves_locked_or_unclear_layout_alone(loaded_window):
+    w = loaded_window
+    before = copy.deepcopy(w.settings)
+    w.canvas.select_all()
+    w.canvas.lock_selection()
+    QTest.mouseClick(w.sidebar.auto_place, Qt.LeftButton)
+    assert 'Unlock' in w.statusBar().currentMessage()
+    assert w.canvas.locked == {0, 1}
+    w.canvas.unlock_selection()
+    QTest.mouseClick(w.sidebar.auto_place, Qt.LeftButton)
+    assert 'No clear keyboard' in w.statusBar().currentMessage()
+    assert w.settings == before and w.undo_stack.count() == 0
+
+
+def test_auto_placement_on_video_undo_profile_and_export(window, tmp_path, monkeypatch):
+    import cv2
+    import mido
+    import numpy as np
+    from video2midi.detection import DetectionRegion
+    from video2midi.settings import load_settings
+
+    w = window
+    path = tmp_path/'keyboard.avi'
+    image = np.zeros((360, 1040, 3), np.uint8)
+    image[200:340] = 240
+    for boundary in range(1, 52):
+        if boundary % 7 not in (2, 5):
+            x = boundary * 20
+            image[200:280, x-6:x+6] = 10
+    writer = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*'FFV1'), 20, (1040, 360))
+    assert writer.isOpened()
+    for i in range(20):
+        frame = image.copy()
+        if 4 <= i < 12:
+            # A0, A#0, middle C, C8.
+            for x, y in [(10, 310), (20, 240), (470, 310), (1030, 310)]:
+                frame[y-20:y+20, x-5:x+5] = (50, 200, 100)
+        writer.write(frame)
+    writer.release()
+    w.settings.calibration_width, w.settings.calibration_height = 520, 180
+    w.settings.keyp_colors[0] = [100, 200, 50]
+    w.settings.keyp_delta = 5
+    w.settings.detection_mode = 'legacy'
+    w.open_video(path)
+    wait_until(lambda: w.image is not None)
+    before = copy.deepcopy(w.settings)
+    w.canvas.set_zoom_native(2)
+    w.toggle_play()
+    QTest.mouseClick(w.sidebar.auto_place, Qt.LeftButton)
+    assert not w.play_timer.isActive()
+    assert w.undo_stack.count() == 1
+    assert w.settings.keys_pos_cnt == len(w.settings.keys_pos) == 88
+    assert w.settings.first_midi == 21
+    assert w.sidebar.controls['first_note'][0].currentText() == 'A'
+    assert w.calibration.pixel(39) == pytest.approx((470, 300), abs=3)
+    assert DetectionRegion.from_calibration(w.calibration).strike_y == pytest.approx(200, abs=2)
+    w.select_row(True)
+    assert len(w.canvas.selection) == 36 and 3 not in w.canvas.selection
+    assert 'MIDI 22–106' in w.selection_label.text()
+    w.undo_stack.undo()
+    assert w.settings == before
+    w.undo_stack.redo()
+    w.calibration_path = tmp_path/'keyboard.ini'
+    assert w.save_calibration()
+    assert load_settings(w.calibration_path) == w.settings
+    errors = []
+    monkeypatch.setattr(w, 'show_error', errors.append)
+    w.output_path = tmp_path/'auto.mid'
+    w.output_edit.setText(str(w.output_path))
+    w.start_conversion()
+    assert not w.sidebar.auto_place.isEnabled()
+    wait_until(lambda: not w._converting)
+    assert not errors
+    notes = [msg.note for msg in mido.MidiFile(w.output_path) if msg.type == 'note_on' and msg.velocity]
+    assert sorted(notes) == [21, 22, 60, 108]
 
 
 def test_shortcuts_dialog_lists_reconfigured_shortcuts(window, monkeypatch):
