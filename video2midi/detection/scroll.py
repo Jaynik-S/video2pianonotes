@@ -28,7 +28,7 @@ import cv2
 import numpy as np
 
 from video2midi.transcription import TimedNote
-from .regions import BLACK_KEYS, DetectionRegion
+from .regions import DetectionRegion
 
 
 @dataclass(frozen=True)
@@ -972,7 +972,7 @@ class ScrollRollRecognizer:
                 for p in range(p_lo, p_hi + 1):
                     px = float(self._pin_xs[p])
                     psp = float(self._spacings[p])
-                    is_b = (self._key_indices[p] % 12) in BLACK_KEYS
+                    is_b = self._key_indices[p] in self.region.black_indices
                     hw = (0.20 if is_b else 0.26) * psp
                     if x0 <= px - hw and px + hw <= x1:
                         covered.append(p)
@@ -981,7 +981,7 @@ class ScrollRollRecognizer:
                 else:
                     cov_set = set(covered)
                     for p in covered:
-                        is_b = (self._key_indices[p] % 12) in BLACK_KEYS
+                        is_b = self._key_indices[p] in self.region.black_indices
                         if is_b and (p - 1) in cov_set and (p + 1) in cov_set:
                             px_i = min(sw - 1, max(0, int(round(self._pin_xs[p]))))
                             lx_i = min(sw - 1, max(0, int(round(self._pin_xs[p - 1]))))
@@ -1012,7 +1012,7 @@ class ScrollRollRecognizer:
             sts = (np.flatnonzero(~padded[:-1] & padded[1:]) + start_rel).tolist()
             ens = (np.flatnonzero(padded[:-1] & ~padded[1:]) + start_rel).tolist()
 
-            is_black = (ki % 12) in BLACK_KEYS
+            is_black = ki in self.region.black_indices
             hw_c = max(1, int(round(self._spacings[k] * (0.24 if is_black else 0.36))))
             bx0 = max(0, int(round(self._pin_xs[k] - hw_c)))
             bx1 = min(sw, int(round(self._pin_xs[k] + hw_c)) + 1)

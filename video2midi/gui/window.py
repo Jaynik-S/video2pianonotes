@@ -511,7 +511,7 @@ class MainWindow(QMainWindow):
         editable = sorted(self.canvas.editable_selection)
         locked_count = len(self.canvas.locked)
         if selected:
-            lo, hi = self.settings.octave*12+selected[0], self.settings.octave*12+selected[-1]
+            lo, hi = self.settings.first_midi+selected[0], self.settings.first_midi+selected[-1]
             suffix = f' · {locked_count} locked' if locked_count else ''
             self.selection_label.setText(f'{len(selected)} selected · MIDI {lo}–{hi}{suffix}')
         elif locked_count:

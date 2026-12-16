@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import copy
 
+from video2midi.prefs import WHITE_NOTES
+
 from PySide6.QtCore import Signal, Qt
 from PySide6.QtGui import QColor, QIcon, QPixmap
 from PySide6.QtWidgets import (
@@ -40,6 +42,7 @@ class SettingsPanel(QWidget):
         self.content_layout.setContentsMargins(12, 12, 12, 12)
         self.content_layout.setSpacing(12)
         keyboard = self.group('Keyboard')
+        self.combo(keyboard, 'first_note', 'First key', 'CDEFGAB', values=WHITE_NOTES)
         self.spin(keyboard, 'octave', 'Base octave', 0, 7)
         self.spin(keyboard, 'keys_pos_cnt', 'Pin count', 1, 144)
         rebuild = QPushButton('Rebuild pin layout')

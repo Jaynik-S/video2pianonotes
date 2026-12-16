@@ -70,6 +70,26 @@ def test_region_derives_editable_upper_band_from_manual_pin_rows():
     assert value.local_spacings == pytest.approx([24] * 13)
 
 
+def test_a0_layout_round_trips_and_rebuilds_with_correct_rows(tmp_path):
+    settings = VideoSettings(first_note=9, octave=1, keys_pos_cnt=88, xoffset_whitekeys=10,
+                             yoffset_whitekeys=200, whitekey_width=20)
+    Calibration(settings, 1040, 220).rebuild()
+    path = tmp_path/'piano.ini'
+    save_settings(path, settings)
+    loaded = load_settings(path)
+    assert loaded.first_midi == 21
+    assert loaded.first_midi + len(loaded.keys_pos) - 1 == 108
+    geometry = region(loaded, size=(1040, 220))
+    assert len(geometry.black_indices) == 36
+    assert sorted(geometry.black_indices)[:6] == [1, 4, 6, 9, 11, 13]
+    assert geometry.local_spacings == pytest.approx([20] * 88)
+    path.write_text('[options]\noctave=2\n')
+    assert load_settings(path, loaded).first_midi == 24
+    path.write_text('[options]\nfirst_note=3\n')
+    with pytest.raises(ValueError, match='first_note'):
+        load_settings(path)
+
+
 def test_explicit_region_scales_from_reference_independently_of_resize_window():
     options = keyboard(strike_y=190, analysis_top=10, analysis_bottom=170,
                        resize=True, resize_width=80, resize_height=40)

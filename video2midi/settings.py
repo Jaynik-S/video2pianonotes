@@ -10,7 +10,7 @@ import tempfile
 from configparser import ConfigParser, Error as ConfigError
 from pathlib import Path
 
-from video2midi.prefs import VideoSettings, _pad_arrays, prefs
+from video2midi.prefs import WHITE_NOTES, VideoSettings, _pad_arrays, prefs
 
 
 # The left-hand names are the established INI contract.
@@ -25,6 +25,7 @@ _SCALARS = {
 	'ignore_notes_with_minimal_duration': ('ignore_minimal_duration', bool),
 	'sensitivity': ('keyp_delta', float),
 	'octave': ('octave', int),
+	'first_note': ('first_note', int),
 	'output_midi_tempo': ('tempo', float),
 	'midi_file_format': ('midi_file_format', int),
 	'frame_start': ('startframe', int),
@@ -92,6 +93,7 @@ def load_settings(path, base=None) -> VideoSettings:
 	# Detector selection belongs to the loaded profile, never the previous video.
 	# Retain historical base inheritance for all unrelated preferences.
 	options.detection_mode, options.detection_version = 'adaptive', 1
+	options.first_note = 0  # Profiles predating automatic placement always started on C.
 	path = Path(path)
 	try:
 		config = _new_config()
@@ -206,6 +208,8 @@ def validate_settings(options=None) -> None:
 	if options.endframe != -1 and options.endframe < options.startframe:
 		raise ValueError('endframe must be -1 or at least startframe')
 	_integer(options.octave, 'octave', 0, 7)
+	if options.first_note not in WHITE_NOTES:
+		raise ValueError('first_note must be a white key')
 	_integer(options.keys_pos_cnt, 'keys_pos_cnt', 1, 144)
 	_integer(options.midi_file_format, 'midi_file_format', 0, 2)
 	_integer(options.split_key, 'split_key', -1, 143)

@@ -136,9 +136,9 @@ class Calibration:
 		angle = options.keys_angle * math.pi / 180
 		cosine, sine = math.cos(angle), math.sin(angle)
 		for index in range(options.keys_pos_cnt):
-			note = index % 12
+			note = (options.first_note + index) % 12
 			px, py = int(round(x)), 0
-			if note in (1, 3, 6, 8, 10):
+			if options.is_black(index):
 				py = options.yoffset_blackkeys
 				x -= options.whitekey_width
 			if note in (1, 6):

@@ -1,13 +1,10 @@
-"""Frozen, source-coordinate geometry derived from manually calibrated pins."""
+"""Frozen, source-coordinate geometry derived from calibrated pins."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 import math
 from statistics import median
-
-
-BLACK_KEYS = frozenset((1, 3, 6, 8, 10))
 
 
 @dataclass(frozen=True)
@@ -31,6 +28,7 @@ class DetectionRegion:
 	key_indices: tuple[int, ...]
 	pin_x: tuple[float, ...]
 	local_spacings: tuple[float, ...]
+	black_indices: frozenset[int]
 
 	@classmethod
 	def from_calibration(cls, calibration):
@@ -46,19 +44,20 @@ class DetectionRegion:
 				valid.append((index, x, y))
 		if any(right[1] <= left[1] for left, right in zip(valid, valid[1:])):
 			raise ValueError('Adaptive valid pin x positions must be strictly increasing; correct collapsed or reversed pins')
-		white = [pin for pin in valid if pin[0] % 12 not in BLACK_KEYS]
+		black_indices = frozenset(index for index, _, _ in valid if options.is_black(index))
+		white = [pin for pin in valid if pin[0] not in black_indices]
 		if len(white) < 2:
 			raise ValueError('Adaptive region requires at least two in-image white-key pins to estimate spacing')
 		spacings = []
 		for left, right in zip(white, white[1:]):
-			steps = sum(index % 12 not in BLACK_KEYS for index in range(left[0] + 1, right[0] + 1))
+			steps = sum(not options.is_black(index) for index in range(left[0] + 1, right[0] + 1))
 			spacings.append(((left[1] + right[1]) / 2, (right[1] - left[1]) / steps))
 		local = tuple(median(item[1] for item in sorted(spacings, key=lambda item: abs(item[0] - pin[1]))[:5])
 					  for pin in valid)
 		spacing = median(local)
 		strike = _coordinate(options.strike_y, 'strike_y')
 		if strike == -1:
-			black = [pin for pin in valid if pin[0] % 12 in BLACK_KEYS]
+			black = [pin for pin in valid if pin[0] in black_indices]
 			white_row = median(pin[2] for pin in white)
 			separation = white_row - median(pin[2] for pin in black) if black else 0
 			if separation <= 0:
@@ -81,7 +80,7 @@ class DetectionRegion:
 				   max(0, math.floor((valid[0][1] - local[0] / 2) * sx)), pixel_top,
 				   min(calibration.source_width, math.ceil((valid[-1][1] + local[-1] / 2) * sx)), pixel_bottom,
 				   strike * sy, tuple(pin[0] for pin in valid), tuple(pin[1] * sx for pin in valid),
-				   tuple(value * sx for value in local))
+				   tuple(value * sx for value in local), black_indices)
 
 	def to_source(self, x, y):
 		"""Transform absolute reference coordinates without legacy pixel truncation."""

@@ -220,7 +220,7 @@ def benchmark(args):
             options.octave = args.octave
         if options.debug:
             raise ValueError('Debug profiles write frames outside --output-dir; disable debug in the explicit profile')
-    actual_origin = options.octave * 12 if options is not None else None
+    actual_origin = options.first_midi if options is not None else None
     expected_origin = reference['pitch_origin']['first_pin_midi']
     pitch_contract = {'expected_first_pin_midi': expected_origin, 'profile_first_pin_midi': actual_origin,
                       'matches': actual_origin == expected_origin if actual_origin is not None else None,
