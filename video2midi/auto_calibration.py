@@ -81,10 +81,16 @@ def _locate_keys(gray, y, fit):
     if end - top < spacing or end + .25 * spacing >= height:
         return None
     white_y = min(height - 1, end + round(.24 * (end - top)))
-    black_y = (top + white_y) / 2  # Keep the adaptive strike estimate at the keyboard top.
     threshold = (light[y] + dark[y]) / 2
     if dark[white_y] < threshold:
         return None
+    # A glowing strike line can obscure the top of the black keys. Adaptive
+    # extrapolates one row separation above the black pins to find the strike.
+    start = max(0, top - round(.6 * spacing))
+    brightness = dark[start:top + 1]
+    if brightness.max() > max(brightness[0], brightness[-1]) + 30:
+        top = start + int(brightness.argmax())
+    black_y = (top + white_y) / 2
 
     # White keys occupy half-integer grid positions. Include the end keys
     # even when there is no adjacent black key (e.g. the final B and C).

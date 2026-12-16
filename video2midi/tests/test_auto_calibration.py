@@ -61,6 +61,14 @@ def test_dim_keyboard_with_glowing_keys_and_falling_bars():
     assert np.array_equal(before, frame)
 
 
+def test_glow_above_black_keys_sets_the_inferred_strike_row():
+    frame, _ = keyboard(21, 88, 20, 0)
+    frame[194:196] = 255
+    found = detect_keyboard(frame)
+    assert found is not None
+    assert 2 * found.points[1][1] - found.points[0][1] == pytest.approx(194, abs=1)
+
+
 def test_no_placement_on_title_noise_or_stripes():
     frame = np.zeros((360, 720, 3), np.uint8)
     assert detect_keyboard(frame) is None
