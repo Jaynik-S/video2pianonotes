@@ -95,7 +95,7 @@ def classify_frame(image, settings: VideoSettings, calibration: Calibration, *, 
             cv2.rectangle(image, (x-1, y-1), (x+1, y+1), (255, 0, 255))
     if settings.rollcheck:
         for index in range(1, len(detections) - 1):
-            black_key = index % 12 in (1, 3, 6, 8, 10)
+            black_key = settings.is_black(index)
             suppress = not black_key if settings.rollcheck_priority == 0 else black_key
             if suppress and (detections[index-1].state or detections[index+1].state):
                 detections[index] = replace(detections[index], state=0, channel=0)
@@ -213,7 +213,7 @@ def convert_video(
 
         def emit(notes):
             for note in notes:
-                pitch = options.octave * 12 + note.key
+                pitch = options.first_midi + note.key
                 if not 0 <= pitch <= 127:
                     raise ValueError(f'MIDI pitch {pitch} is outside 0..127; lower the base octave or key count')
                 midi.addNote(0, note.channel, pitch, note.start_sec * options.tempo / 60.0,

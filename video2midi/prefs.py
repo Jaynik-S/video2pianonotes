@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass, field
 
+WHITE_NOTES = (0, 2, 4, 5, 7, 9, 11)
+
 
 def _default_colors():
 	return [
@@ -88,7 +90,15 @@ class VideoSettings:
 	adaptive_sensitivity: float = 1.0
 	detection_mode: str = 'adaptive'
 	detection_version: int = 1
+	first_note: int = 0
 	_ini_data: dict = field(default_factory=dict, repr=False, compare=False)
+
+	@property
+	def first_midi(self):
+		return self.octave * 12 + self.first_note
+
+	def is_black(self, index):
+		return (self.first_note + index) % 12 not in WHITE_NOTES
 
 	def __post_init__(self):
 		_pad_arrays(self)

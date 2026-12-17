@@ -166,9 +166,8 @@ class VideoPreview(QWidget):
     def editable_selection(self):
         return self.selection - self.locked
 
-    @staticmethod
-    def _is_black(index):
-        return (index % 12) in (1, 3, 6, 8, 10)
+    def _is_black(self, index):
+        return self.calibration.settings.is_black(index)
 
     def select_all(self):
         if self.calibration:
@@ -366,7 +365,7 @@ class VideoPreview(QWidget):
                 painter.setPen(QPen(QColor(*bar.rgb), 2, Qt.DashLine))
                 painter.drawRect(QRectF(first, last))
                 painter.setPen(QColor('#e7eef5'))
-                pitch = self.calibration.settings.octave * 12 + bar.key_index
+                pitch = self.calibration.settings.first_midi + bar.key_index
                 painter.drawText(first + QPointF(2, -4), f'Pin {bar.key_index+1} · MIDI {pitch} · {bar.confidence:.0%}')
         painter.setPen(QColor('#e7eef5'))
         painter.fillRect(QRectF(16, 16, min(self.width()-32, 450), 25), QColor(21, 27, 34, 220))

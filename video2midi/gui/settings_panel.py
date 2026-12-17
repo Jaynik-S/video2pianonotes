@@ -12,6 +12,8 @@ from PySide6.QtWidgets import (
     QHBoxLayout, QLabel,
 )
 
+from video2midi.prefs import WHITE_NOTES
+
 
 def commit_on_edit(widget, callback):
     """Commit deliberate changes, keeping unedited saved float precision intact."""
@@ -40,6 +42,11 @@ class SettingsPanel(QWidget):
         self.content_layout.setContentsMargins(12, 12, 12, 12)
         self.content_layout.setSpacing(12)
         keyboard = self.group('Keyboard')
+        self.auto_place = QPushButton('Auto-place pins')
+        self.auto_place.setToolTip('Find the keyboard in this frame and set the pins, first key and base octave. '
+                                   'Use Ctrl+Z to undo.')
+        keyboard.addRow(self.auto_place)
+        self.combo(keyboard, 'first_note', 'First key', 'CDEFGAB', values=WHITE_NOTES)
         self.spin(keyboard, 'octave', 'Base octave', 0, 7)
         self.spin(keyboard, 'keys_pos_cnt', 'Pin count', 1, 144)
         rebuild = QPushButton('Rebuild pin layout')
@@ -263,8 +270,7 @@ class SettingsPanel(QWidget):
     def set_coordinate_context(self, calibration):
         size = (f'{calibration.reference_width} × {calibration.reference_height}' if calibration
                 else 'the saved calibration reference size (source size when unset)')
-        tip = (f'Coordinates use reference-image pixels: {size}. Manual key alignment is required. '
-               'Auto is a suggestion from the manual pin geometry, not automatic keyboard detection or exact calibration. ')
+        tip = f'Coordinates use reference-image pixels: {size}. Auto estimates this value from pin positions. '
         for name in ('strike_y', 'analysis_top', 'analysis_bottom'):
             self.controls[name][0].setToolTip(tip + (
                 'Strike is the physical impact / end of the falling field; it may be above a keyboard bezel or white-key tops.'

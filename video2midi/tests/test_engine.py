@@ -43,6 +43,16 @@ def test_metadata_reads_source_dimensions_and_frame_count(conversion):
     assert (info.path, info.width, info.height, info.fps, info.frame_count) == (conversion.source, 160, 80, 25, 48)
 
 
+def test_piano_starting_on_a0_exports_correct_pitches(conversion):
+    import mido
+    from video2midi.engine import convert_video
+    conversion.settings.first_note = 9
+    conversion.settings.octave = 1
+    convert_video(conversion)
+    notes = [msg.note for msg in mido.MidiFile(conversion.output) if msg.type == 'note_on' and msg.velocity]
+    assert sorted(notes) == [21, 22, 23, 24]
+
+
 def test_channel_only_success_message_names_a_generated_file(conversion):
     from dataclasses import replace
     from video2midi.engine import convert_video

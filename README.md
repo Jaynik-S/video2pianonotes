@@ -87,6 +87,8 @@ directly. The preview supports silent playback, frame stepping, zoom and pan.
 Settings appear in a resizable sidebar; advanced detection and output options
 remain available in collapsed sections.
 
+- Choose **Keyboard → Auto-place pins** on a clear frame. Check the first key
+  and base octave, especially on cropped keyboards. Ctrl+Z restores your layout.
 - Click a pin; Ctrl-click adds/removes pins; Shift-click selects a key range.
   Drag empty space for a rectangle selection, or Ctrl+A to select all pins.
 - Drag the selection or use arrows to move it. Shift gives finer movement,

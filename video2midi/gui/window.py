@@ -18,6 +18,7 @@ from PySide6.QtWidgets import (
 from video2midi.prefs import VideoSettings
 from video2midi.settings import load_settings, save_settings, validate_settings
 from video2midi.calibration import Calibration
+from video2midi.auto_calibration import detect_keyboard
 from video2midi.engine import ConversionRequest
 from .preview import VideoPreview
 from .workers import PreviewController, ConversionController
@@ -318,6 +319,7 @@ class MainWindow(QMainWindow):
         self.sidebar = SettingsPanel()
         self.sidebar.setMinimumWidth(280)
         self.sidebar.changeRequested.connect(self.apply_changes)
+        self.sidebar.auto_place.clicked.connect(self.auto_place_pins)
         self.sidebar.rebuildRequested.connect(self.rebuild)
         self.sidebar.captureRequested.connect(self.capture_reference)
         self.sidebar.pickRequested.connect(self.pick_color)
@@ -393,6 +395,7 @@ class MainWindow(QMainWindow):
         self.sidebar.set_coordinate_context(self.calibration)
         enabled = self.info is not None and not self._converting and not self._loading
         self.export_action.setEnabled(enabled)
+        self.sidebar.auto_place.setEnabled(enabled and self.image is not None)
         self.sidebar.setEnabled(not self._converting and not self._loading)
         self.open_action.setEnabled(not self._converting)
         self.calibration_tools.setEnabled(enabled)
@@ -453,7 +456,7 @@ class MainWindow(QMainWindow):
 
     def apply_changes(self, updates, label='Change settings'):
         if self._converting:
-            return
+            return False
         before = copy.deepcopy(self.settings)
         after = copy.deepcopy(self.settings)
         for name, value in updates.items():
@@ -463,9 +466,10 @@ class MainWindow(QMainWindow):
         except ValueError as exc:
             self.show_error(str(exc))
             self.refresh()
-            return
+            return False
         if before != after:
             self.undo_stack.push(SettingsCommand(self, before, after, label))
+        return True
 
     def begin_edit(self):
         self.pause()
@@ -511,7 +515,7 @@ class MainWindow(QMainWindow):
         editable = sorted(self.canvas.editable_selection)
         locked_count = len(self.canvas.locked)
         if selected:
-            lo, hi = self.settings.octave*12+selected[0], self.settings.octave*12+selected[-1]
+            lo, hi = self.settings.first_midi+selected[0], self.settings.first_midi+selected[-1]
             suffix = f' · {locked_count} locked' if locked_count else ''
             self.selection_label.setText(f'{len(selected)} selected · MIDI {lo}–{hi}{suffix}')
         elif locked_count:
@@ -556,6 +560,30 @@ class MainWindow(QMainWindow):
         span = max(positions)-min(positions)
         if span > 0:
             self.transform('scale', self.span_spin.value()/span)
+
+    def auto_place_pins(self):
+        if self.image is None or self.calibration is None or self._loading or self._converting or self._closing:
+            return
+        if self.canvas.locked:
+            self.statusBar().showMessage('Unlock pins before replacing the keyboard layout.')
+            return
+        self.pause()
+        keyboard = detect_keyboard(self.image)
+        if keyboard is None:
+            self.statusBar().showMessage('No clear keyboard found. Try a frame with the full keyboard in view.')
+            return
+
+        positions = []
+        for point in keyboard.points:
+            x, y = self.calibration.from_source(*point)
+            positions.append([x - self.settings.xoffset_whitekeys, y - self.settings.yoffset_whitekeys])
+        updates = dict(keys_pos=positions, keys_pos_cnt=len(positions),
+                       first_note=keyboard.first_note, octave=keyboard.base_octave)
+        if not self.apply_changes(updates, 'Auto-place pins'):
+            return
+        first = self.settings.first_midi
+        self.statusBar().showMessage(f'Placed {len(positions)} pins (MIDI {first}–{first + len(positions) - 1}). '
+                                     'Check the base octave. Ctrl+Z to undo.')
 
     def rebuild(self):
         if self.calibration is None:
@@ -632,7 +660,7 @@ class MainWindow(QMainWindow):
         self.time_label.setText(f'{int(seconds//60):02}:{seconds%60:06.3f}')
         if was_loading:
             self.refresh()
-            self.statusBar().showMessage('Video ready. Select and drag pins; F1 shows all shortcuts.')
+            self.statusBar().showMessage('Video ready. Choose Auto-place pins on a clear frame or drag the pins manually.')
         if not self._converting and not self.classify_timer.isActive():
             self.classify_timer.start()
 
