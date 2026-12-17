@@ -91,6 +91,14 @@ def test_render_config_rejects_bad_width(width):
         RenderConfig(system_width=width)
 
 
+def test_hand_mode_and_auto_time_step_validation():
+    assert RenderConfig(time_step_sec=None).time_step_sec is None
+    with pytest.raises(ValueError, match="hand_mode"):
+        PipelineConfig(hand_mode="invalid")
+    with pytest.raises(ValueError, match="hand_mode"):
+        infer_hands([], [], 60, hand_mode="invalid")
+
+
 @pytest.mark.parametrize("field,value", [("start_sec", -1), ("start_sec", math.nan), ("end_sec", math.inf), ("end_sec", -1), ("pitch_midi", 128), ("velocity", 128), ("metadata", None)])
 def test_normalization_rejects_invalid_raw_notes(field, value):
     from dataclasses import replace

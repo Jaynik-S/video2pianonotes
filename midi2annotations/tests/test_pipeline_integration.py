@@ -43,8 +43,8 @@ def test_midi_json_ascii_html_cli_preserves_timing_hands_text_and_colors(tmp_pat
     assert payload["metadata"]["hand_split_midi"] == 61
     assert b"\n" not in events.read_bytes()
 
-    assert main([str(events), "--ascii", str(text), "--html", str(page), "--time-step", "0.25", "--system-width", "3"]) == 0
-    expected = "RH:|e-c#|\nLH:|ccc#| 0:00\n\nRH:|d|\nLH:|-| 0:01"
+    assert main([str(events), "--ascii", str(text), "--html", str(page), "--time-step", "0.25", "--system-width", "6"]) == 0
+    expected = "RH:|e--c#-|\nLH:|cc-c#-| 0:00\n\nRH:|d|\nLH:|-| 0:01"
     assert text.read_bytes() == expected.replace("\n", os.linesep).encode("utf-8")
     markup = page.read_text(encoding="utf-8")
     lines = [html.unescape(re.sub(r"<[^>]+>", "", line)) for line in re.findall(r'<div style="[^"]+">(.*?)</div>', markup)]

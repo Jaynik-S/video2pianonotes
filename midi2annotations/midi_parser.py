@@ -140,7 +140,11 @@ def _extract_notes(midi_data: "pretty_midi.PrettyMIDI") -> list[ExtractedNote]:
             continue
 
         instrument_name = _instrument_name(instrument)
+        track_name = (getattr(instrument, "name", None) or "").strip()
         for note in instrument.notes:
+            note_metadata: dict[str, Any] = {"is_drum": bool(instrument.is_drum)}
+            if track_name:
+                note_metadata["track_name"] = track_name
             extracted_notes.append(
                 ExtractedNote(
                     pitch_midi=int(note.pitch),
@@ -152,7 +156,7 @@ def _extract_notes(midi_data: "pretty_midi.PrettyMIDI") -> list[ExtractedNote]:
                     instrument_name=instrument_name,
                     is_drum=bool(instrument.is_drum),
                     extraction_order=extraction_order,
-                    metadata={"is_drum": bool(instrument.is_drum)},
+                    metadata=note_metadata,
                 )
             )
             extraction_order += 1

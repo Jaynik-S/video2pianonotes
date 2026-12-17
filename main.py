@@ -85,7 +85,7 @@ def configure(kind, source, root):
         'full': 'existing video GUI, MIDI + JSON + ASCII + HTML',
         'video': 'existing video GUI and MIDI output',
         'midi': 'JSON + ASCII + HTML, 30 ms chord tolerance, MIDI split 60',
-        'json': 'ASCII + HTML, 50 ms grid, 50-column systems',
+        'json': 'ASCII + HTML, auto spacing, 50-char systems',
     }
     print('\nDefaults: '+defaults_label[kind]+'.')
     if yes_no('Use default options?'):
@@ -120,8 +120,13 @@ def configure(kind, source, root):
         values['parse_config'] = PipelineConfig(tolerance, split, pretty, metadata)
     if kind != 'video' and values.get('formats', options.formats):
         defaults = options.render_config
-        step = number('Time step (seconds)', defaults.time_step_sec, float,
-                      lambda value: RenderConfig(time_step_sec=value))
+        step_default = 'auto' if defaults.time_step_sec is None else defaults.time_step_sec
+        step = number(
+            'Time step (seconds, or auto)',
+            step_default,
+            lambda raw: None if raw.lower() == 'auto' else float(raw),
+            lambda value: RenderConfig(time_step_sec=value),
+        )
         width = number('Columns per system', defaults.system_width, int,
                        lambda value: RenderConfig(system_width=value))
         values['render_config'] = RenderConfig(step, width)

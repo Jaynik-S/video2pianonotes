@@ -28,7 +28,12 @@ def run_pipeline(
     extracted_notes, metadata = parse_midi_file(input_path)
     notes = normalize_notes(extracted_notes)
     groups = build_chord_groups(notes, effective_config.group_tolerance_sec)
-    infer_hands(notes, groups, effective_config.hand_split_midi)
+    infer_hands(
+        notes,
+        groups,
+        effective_config.hand_split_midi,
+        hand_mode=effective_config.hand_mode,
+    )
 
     result = ParseResult(metadata=metadata, notes=notes, groups=groups)
     payload = build_export_dict(result, effective_config)
@@ -87,6 +92,12 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Register split threshold used by the RH/LH heuristic",
     )
     parser.add_argument(
+        "--hand-mode",
+        choices=("auto", "split"),
+        default="auto",
+        help="Hand inference strategy: 'auto' uses track separation when available, 'split' uses register/span splitting",
+    )
+    parser.add_argument(
         "--pretty",
         action=argparse.BooleanOptionalAction,
         default=True,
@@ -103,14 +114,14 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--time-step",
         type=float,
-        default=0.05,
-        help="Fixed time step in seconds used to quantize JSON note starts into columns",
+        default=None,
+        help="Fixed time step in seconds for linear spacing (omit for rhythm-adaptive spacing)",
     )
     parser.add_argument(
         "--system-width",
         type=int,
         default=50,
-        help="Number of logical columns per wrapped system in ASCII/HTML rendering",
+        help="Target visible width per wrapped system in ASCII/HTML rendering",
     )
     return parser
 
@@ -131,6 +142,7 @@ def main(argv: list[str] | None = None) -> int:
                 hand_split_midi=args.hand_split_midi,
                 pretty_json=args.pretty,
                 include_metadata=args.include_metadata,
+                hand_mode=args.hand_mode,
             )
             payload = run_pipeline(args.input, args.output, config=config)
             note_count = len(payload["notes"])

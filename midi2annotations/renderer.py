@@ -1,17 +1,20 @@
-"""ASCII renderer built on top of the fixed-grid quantized score."""
+"""ASCII renderer built on top of the group-anchored spaced score."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 import math
 
-from .quantizer import QuantizedScore, RenderNote
+from .quantizer import QuantizedScore, RenderNote, ScoreEvent
 from .validation import positive_integer
+
+
+MAX_FLEX_WIDTH = 4
 
 
 @dataclass(frozen=True)
 class ColumnCell:
-    """A single logical time cell for one hand."""
+    """A single visual cell (event or gap run) for one hand."""
 
     token: str
     notes: tuple[RenderNote, ...]
@@ -19,7 +22,7 @@ class ColumnCell:
 
 @dataclass(frozen=True)
 class RenderSystem:
-    """A wrapped system containing RH and LH cells plus per-column widths."""
+    """A wrapped system containing RH and LH cells plus shared visual widths."""
 
     start_column: int
     rh_cells: tuple[ColumnCell, ...]
@@ -43,12 +46,12 @@ def build_hand_sequence(
 
 
 def build_render_systems(score: QuantizedScore, system_width: int) -> list[RenderSystem]:
-    """Split the full score into wrapped systems with shared RH/LH column widths."""
+    """Wrap score events into visible-width systems with shared RH/LH alignment."""
 
     positive_integer(system_width, "system_width")
 
-    total_columns = score.total_columns
-    if total_columns == 0:
+    events = score.events if score.events else _fallback_events_from_columns(score)
+    if not events:
         return [
             RenderSystem(
                 start_column=0,
@@ -59,36 +62,94 @@ def build_render_systems(score: QuantizedScore, system_width: int) -> list[Rende
             )
         ]
 
-    rh_sequence = build_hand_sequence(score.rh_columns, total_columns)
-    lh_sequence = build_hand_sequence(score.lh_columns, total_columns)
     duration_sec = _extract_duration_sec(score)
+    flex = min(MAX_FLEX_WIDTH, system_width // 10)
+    max_width = system_width + flex
 
     systems: list[RenderSystem] = []
-    for start in range(0, total_columns, system_width):
-        rh_chunk = tuple(rh_sequence[start : start + system_width])
-        lh_chunk = tuple(lh_sequence[start : start + system_width])
-        base_widths = tuple(
-            max(len(rh_cell.token), len(lh_cell.token), 1)
-            for rh_cell, lh_cell in zip(rh_chunk, lh_chunk)
-        )
-        widths = tuple(_compact_empty_run_widths(rh_chunk, lh_chunk, base_widths))
-        end_time_sec = (start + len(rh_chunk)) * score.time_step_sec
-        if duration_sec is not None:
-            end_time_sec = min(end_time_sec, duration_sec)
+    total_events = len(events)
+    event_index = 0
+    carry_dashes = 0
+    carry_time_sec = events[0].start_sec
+
+    while event_index < total_events or carry_dashes > 0:
+        rh_cells: list[ColumnCell] = []
+        lh_cells: list[ColumnCell] = []
+        widths: list[int] = []
+        cur_width = 0
+        start_col = events[event_index].column_index if event_index < total_events else 0
+        end_time_sec = carry_time_sec
+
+        # Emit any carried dashes from an oversized single gap (only possible in fixed-step
+        # mode with multi-second pauses or very narrow system widths).
+        if carry_dashes > 0:
+            take = min(carry_dashes, system_width)
+            _append_gap_cell(rh_cells, lh_cells, widths, take)
+            cur_width += take
+            carry_dashes -= take
+            if carry_dashes > 0:
+                systems.append(
+                    _make_system(start_col, rh_cells, lh_cells, widths, end_time_sec, duration_sec)
+                )
+                continue
+
+        while event_index < total_events:
+            event = events[event_index]
+            unit_width = event.width + event.gap_after
+            candidate_width = cur_width + unit_width
+
+            if cur_width > 0:
+                if candidate_width > max_width:
+                    break
+                if candidate_width > system_width:
+                    is_last_event = event_index == total_events - 1
+                    line_is_short = cur_width < system_width - flex
+                    pause_follows = (
+                        event_index > 0
+                        and event.gap_after > events[event_index - 1].gap_after
+                    )
+                    if not (is_last_event or line_is_short or pause_follows):
+                        break
+            elif unit_width > max_width:
+                # Single event + its trailing gap exceeds max_width on a fresh line
+                # (e.g., multi-second rest in fixed --time-step mode): keep the event
+                # intact and carry only the overflow trailing dashes to the next system.
+                _append_event_cell(rh_cells, lh_cells, widths, event)
+                cur_width += event.width
+                end_time_sec = event.start_sec
+                event_index += 1
+
+                if event.gap_after > 0:
+                    room = max(0, system_width - cur_width)
+                    emit_now = min(event.gap_after, room)
+                    if emit_now > 0:
+                        _append_gap_cell(rh_cells, lh_cells, widths, emit_now)
+                        cur_width += emit_now
+                    carry_dashes = event.gap_after - emit_now
+                    if carry_dashes > 0 and event_index < total_events:
+                        next_t = events[event_index].start_sec
+                        fraction = emit_now / event.gap_after
+                        end_time_sec = event.start_sec + fraction * max(0.0, next_t - event.start_sec)
+                        carry_time_sec = end_time_sec
+                break
+
+            _append_event_cell(rh_cells, lh_cells, widths, event)
+            cur_width += event.width
+            if event.gap_after > 0:
+                _append_gap_cell(rh_cells, lh_cells, widths, event.gap_after)
+                cur_width += event.gap_after
+            end_time_sec = event.start_sec
+            event_index += 1
+
         systems.append(
-            RenderSystem(
-                start_column=start,
-                rh_cells=rh_chunk,
-                lh_cells=lh_chunk,
-                cell_widths=widths,
-                end_time_sec=end_time_sec,
-            )
+            _make_system(start_col, rh_cells, lh_cells, widths, end_time_sec, duration_sec)
         )
+
     return systems
 
 
 def render_ascii(score: QuantizedScore, system_width: int = 50) -> str:
-    """Render the quantized score into wrapped ASCII notation."""
+    """Render the spaced score into wrapped ASCII notation."""
 
     systems = build_render_systems(score, system_width=system_width)
     blocks: list[str] = []
@@ -112,6 +173,79 @@ def format_elapsed_time(seconds: float) -> str:
     return f"{minutes}:{remainder:02d}"
 
 
+def _append_event_cell(
+    rh_cells: list[ColumnCell],
+    lh_cells: list[ColumnCell],
+    widths: list[int],
+    event: ScoreEvent,
+) -> None:
+    rh_cells.append(ColumnCell(token=event.rh_token or "-", notes=event.rh_notes))
+    lh_cells.append(ColumnCell(token=event.lh_token or "-", notes=event.lh_notes))
+    widths.append(event.width)
+
+
+def _append_gap_cell(
+    rh_cells: list[ColumnCell],
+    lh_cells: list[ColumnCell],
+    widths: list[int],
+    gap_width: int,
+) -> None:
+    gap_cell = ColumnCell(token="-", notes=tuple())
+    rh_cells.append(gap_cell)
+    lh_cells.append(gap_cell)
+    widths.append(gap_width)
+
+
+def _make_system(
+    start_column: int,
+    rh_cells: list[ColumnCell],
+    lh_cells: list[ColumnCell],
+    widths: list[int],
+    end_time_sec: float,
+    duration_sec: float | None,
+) -> RenderSystem:
+    if duration_sec is not None:
+        end_time_sec = min(end_time_sec, duration_sec)
+    return RenderSystem(
+        start_column=start_column,
+        rh_cells=tuple(rh_cells),
+        lh_cells=tuple(lh_cells),
+        cell_widths=tuple(widths),
+        end_time_sec=end_time_sec,
+    )
+
+
+def _fallback_events_from_columns(score: QuantizedScore) -> tuple[ScoreEvent, ...]:
+    """Reconstruct ScoreEvents when a caller constructs QuantizedScore manually without events."""
+
+    occupied_cols = sorted(set(score.rh_columns) | set(score.lh_columns))
+    if not occupied_cols:
+        return ()
+
+    events: list[ScoreEvent] = []
+    for idx, col in enumerate(occupied_cols):
+        rh = tuple(sorted(score.rh_columns.get(col, ()), key=lambda n: (n.pitch_midi, n.id)))
+        lh = tuple(sorted(score.lh_columns.get(col, ()), key=lambda n: (n.pitch_midi, n.id)))
+        all_notes = rh + lh
+        rh_token = "".join(note.pitch_label for note in rh)
+        lh_token = "".join(note.pitch_label for note in lh)
+        gap_after = max(1, occupied_cols[idx + 1] - col - 1) if idx + 1 < len(occupied_cols) else 0
+        events.append(
+            ScoreEvent(
+                chord_id=min(note.chord_id for note in all_notes),
+                start_sec=min(note.start_sec for note in all_notes),
+                column_index=col,
+                rh_notes=rh,
+                lh_notes=lh,
+                rh_token=rh_token,
+                lh_token=lh_token,
+                width=max(len(rh_token), len(lh_token), 1),
+                gap_after=gap_after,
+            )
+        )
+    return tuple(events)
+
+
 def _render_ascii_line(
     label: str,
     cells: tuple[ColumnCell, ...],
@@ -129,36 +263,6 @@ def _render_ascii_cell(cell: ColumnCell, width: int) -> str:
     if not cell.notes:
         return "-" * width
     return f"{cell.token}{'-' * (width - len(cell.token))}"
-
-
-def _compact_empty_run_widths(
-    rh_cells: tuple[ColumnCell, ...],
-    lh_cells: tuple[ColumnCell, ...],
-    base_widths: tuple[int, ...],
-) -> list[int]:
-    widths = list(base_widths)
-    occupancy = [bool(rh_cell.notes or lh_cell.notes) for rh_cell, lh_cell in zip(rh_cells, lh_cells)]
-
-    if not any(occupancy):
-        return [0] * len(widths)
-
-    last_occupied_index = max(index for index, is_occupied in enumerate(occupancy) if is_occupied)
-    index = 0
-    while index < len(occupancy):
-        if occupancy[index]:
-            index += 1
-            continue
-
-        run_start = index
-        while index < len(occupancy) and not occupancy[index]:
-            index += 1
-
-        is_leading_run = run_start == 0
-        is_trailing_run = run_start > last_occupied_index
-        if (is_leading_run or not is_trailing_run) and widths[run_start] > 0:
-            widths[run_start] -= 1
-
-    return widths
 
 
 def _extract_duration_sec(score: QuantizedScore) -> float | None:

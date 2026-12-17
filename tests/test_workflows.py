@@ -61,7 +61,7 @@ def test_midi_workflow_uses_existing_pipeline_and_default_outputs(project, midi)
     assert [(n['pitch_midi'], n['start_sec'], n['end_sec'], n['hand']) for n in payload['notes']] == [
         (48, .2, .5, 'LH'), (72, .2, .7, 'RH'),
     ]
-    assert result['ascii'].read_text() == 'RH:|---c|\nLH:|---c| 0:00'
+    assert result['ascii'].read_text() == 'RH:|c|\nLH:|c| 0:00'
     assert 'background:#8e7cc3' in result['html'].read_text()
 
 

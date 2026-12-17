@@ -25,6 +25,7 @@ def build_export_dict(result: ParseResult, config: PipelineConfig) -> dict[str, 
                 "group_count": len(result.groups),
                 "group_tolerance_sec": round(config.group_tolerance_sec, 6),
                 "hand_split_midi": config.hand_split_midi,
+                "hand_mode": config.hand_mode,
             }
         )
         for key in ("tempo_estimate_bpm", "initial_tempo_bpm", "duration_sec"):
