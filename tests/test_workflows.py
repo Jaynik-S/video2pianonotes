@@ -57,6 +57,9 @@ def test_only_youtube_http_urls_are_recognized(url, valid):
 def test_midi_workflow_uses_existing_pipeline_and_default_outputs(project, midi):
     result = run_workflow('midi', midi, root=project)
     assert set(result) == {'json', 'ascii', 'html'}
+    assert result['json'].parent == project/'data/annotations/artifacts'
+    assert result['ascii'].parent == project/'data/annotations/artifacts'
+    assert result['html'].parent == project/'data/annotations'
     payload = json.loads(result['json'].read_text())
     assert [(n['pitch_midi'], n['start_sec'], n['end_sec'], n['hand']) for n in payload['notes']] == [
         (48, .2, .5, 'LH'), (72, .2, .7, 'RH'),
@@ -68,10 +71,12 @@ def test_midi_workflow_uses_existing_pipeline_and_default_outputs(project, midi)
 def test_json_only_and_json_render_workflows(project, midi):
     result = run_workflow('midi', midi, WorkflowOptions(formats=()), root=project)
     assert set(result) == {'json'}
+    assert result['json'].parent == project/'data/annotations/artifacts'
+    assert discover_inputs('json', project) == [result['json']]
     rendered = run_workflow('json', result['json'], WorkflowOptions(formats=('html',), stem='custom'), root=project)
     assert set(rendered) == {'html'}
-    assert rendered['html'].name == 'custom.html'
-    assert not (project/'data/annotations/custom.txt').exists()
+    assert rendered['html'] == project/'data/annotations/custom.html'
+    assert not (project/'data/annotations/artifacts/custom.txt').exists()
 
 
 @pytest.mark.parametrize('kind,expected', [('video', {'midi', 'channel_1'}),
@@ -108,14 +113,61 @@ def test_video_failure_preserves_old_outputs_and_cleans_staging(project, convert
     assert not list((project/'data/annotations').iterdir())
 
 
-def test_declining_output_replacement_changes_nothing(project, midi):
-    old = project/'data/annotations/song with spaces.json'
+def test_video_workflow_loads_per_video_config_from_configs_subfolder(project, converter):
+    video, calls = converter
+    config = project/'data/videos/configs/input clip.mp4.ini'
+    config.parent.mkdir(parents=True, exist_ok=True)
+    config.write_text('[options]\n')
+    run_workflow('video', video, root=project)
+    cmd = calls[0][0]
+    assert Path(cmd[cmd.index('--config')+1]) == config.resolve()
+
+
+def test_declining_output_replacement_auto_increments_and_preserves_existing(project, midi):
+    artifacts = project/'data/annotations/artifacts'
+    artifacts.mkdir(parents=True, exist_ok=True)
+    old = artifacts/'song with spaces.json'
     old.write_bytes(b'previous')
+    seen = []
+
     def decline(paths):
+        seen.append(paths)
+        return False
+
+    first = run_workflow('midi', midi, root=project, confirm=decline)
+    assert seen and old in seen[0]
+    assert old.read_bytes() == b'previous'
+    assert first['json'] == artifacts/'song with spaces_1.json'
+    assert first['ascii'] == artifacts/'song with spaces_1.txt'
+    assert first['html'] == project/'data/annotations/song with spaces_1.html'
+    assert all(p.is_file() for p in first.values())
+
+    second = run_workflow('midi', midi, root=project, confirm=decline)
+    assert second['json'] == artifacts/'song with spaces_2.json'
+    assert second['ascii'] == artifacts/'song with spaces_2.txt'
+    assert second['html'] == project/'data/annotations/song with spaces_2.html'
+
+
+def test_declining_channel_midi_replacement_auto_increments(project, converter):
+    video, _ = converter
+    existing_channel = project/'data/midi/input clip_channel_1.mid'
+    existing_channel.write_bytes(b'old channel')
+    result = run_workflow('video', video, root=project, confirm=lambda paths: False)
+    assert existing_channel.read_bytes() == b'old channel'
+    assert result['channel_1'] == project/'data/midi/input clip_1_channel_1.mid'
+    assert result['channel_1'].is_file()
+
+
+def test_explicit_cancel_from_confirm_changes_nothing(project, midi):
+    artifacts = project/'data/annotations/artifacts'
+    artifacts.mkdir(parents=True, exist_ok=True)
+    old = artifacts/'song with spaces.json'
+    old.write_bytes(b'previous')
+    def cancel(paths):
         assert old in paths
         raise workflows.WorkflowCancelled('Cancelled')
     with pytest.raises(workflows.WorkflowCancelled):
-        run_workflow('midi', midi, root=project, confirm=decline)
+        run_workflow('midi', midi, root=project, confirm=cancel)
     assert old.read_bytes() == b'previous'
     assert list(old.parent.iterdir()) == [old]
 

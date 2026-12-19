@@ -388,6 +388,27 @@ def test_save_as_establishes_destination_for_later_save(loaded_window, monkeypat
     assert w.save_calibration()
     assert load_settings(target).tempo == 137
     assert not (tmp_path/'piano.avi.ini').exists()
+    assert not (tmp_path/'configs/piano.avi.ini').exists()
+
+
+def test_default_save_and_choose_calibration_use_configs_subfolder(loaded_window, monkeypatch, tmp_path):
+    from pathlib import Path
+    from video2midi.settings import load_settings
+    w = loaded_window
+    w.apply_changes({'tempo': 144}, 'Change tempo')
+    assert w.save_calibration()
+    expected = tmp_path/'configs/piano.avi.ini'
+    assert expected.is_file()
+    assert not (tmp_path/'piano.avi.ini').exists()
+    assert load_settings(expected).tempo == 144
+
+    seen_defaults = []
+    def fake_open(parent, title, default, filt):
+        seen_defaults.append(Path(default))
+        return ('', '')
+    monkeypatch.setattr(QtWidgets.QFileDialog, 'getOpenFileName', fake_open)
+    w.choose_calibration()
+    assert seen_defaults == [expected.resolve()]
 
 
 def test_visiting_numeric_fields_preserves_unrounded_settings(loaded_window):
@@ -509,11 +530,13 @@ raise SystemExit(main(sys.argv[1:]))
     monkeypatch.setattr(workflows.subprocess, 'run', run)
     assert cli.main(['full', str(source)]) == 0
     midi = tmp_path/'data/midi/piano.mid'
-    payload = json.loads((tmp_path/'data/annotations/piano.json').read_text())
+    payload = json.loads((tmp_path/'data/annotations/artifacts/piano.json').read_text())
     assert midi.exists()
     assert [n['pitch_midi'] for n in payload['notes']] == [48, 49]
-    assert (tmp_path/'data/annotations/piano.txt').exists()
+    assert (tmp_path/'data/annotations/artifacts/piano.txt').exists()
     assert (tmp_path/'data/annotations/piano.html').exists()
+    assert not (tmp_path/'data/annotations/piano.json').exists()
+    assert not (tmp_path/'data/annotations/piano.txt').exists()
     assert not list(midi.parent.glob('.v2m-*'))
 
 

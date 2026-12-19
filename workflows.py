@@ -14,13 +14,15 @@ from urllib.parse import urlsplit
 
 from midi2annotations.note_schema import PipelineConfig
 from midi2annotations.quantizer import RenderConfig
+from video2midi.settings import find_video_config
 
 
 ROOT = Path(__file__).resolve().parent
+ANNOTATIONS_ARTIFACTS_SUBDIR = 'artifacts'
 INPUTS = {
     'video': ('videos', ('.mp4', '.mkv', '.avi', '.webm', '.mpg', '.mpeg', '.mov', '.m4v')),
     'midi': ('midi', ('.mid', '.midi')),
-    'json': ('annotations', ('.json',)),
+    'json': (f'annotations/{ANNOTATIONS_ARTIFACTS_SUBDIR}', ('.json',)),
 }
 
 
@@ -140,6 +142,21 @@ def download_video(url: str, root: Path = ROOT) -> Path:
     return target
 
 
+def next_available_outputs(planned: dict[str, Path], stem: str,
+                           protected: set[Path] = frozenset()) -> dict[str, Path]:
+    """Append _1, _2, ... to stem until none of the planned outputs exist or collide with protected inputs."""
+    index = 1
+    while True:
+        candidate_stem = f'{stem}_{index}'
+        candidates = {
+            key: path.with_name(f'{candidate_stem}{path.suffix}')
+            for key, path in planned.items()
+        }
+        if not any(candidate.exists() or candidate in protected for candidate in candidates.values()):
+            return candidates
+        index += 1
+
+
 def _convert_video(source, output, config, root, confirm):
     if not config.is_file():
         raise FileNotFoundError(f'Video configuration file not found: {config}')
@@ -160,11 +177,21 @@ def _convert_video(source, output, config, root, confirm):
         channels = sorted(p for p in Path(temporary).iterdir()
                           if p.is_file() and p.stem.startswith(output.stem+'_channel_')
                           and p.suffix == output.suffix)
-        if confirm:
-            confirm([output.parent/p.name for p in channels])
+        channel_targets = [output.parent/p.name for p in channels]
+        if confirm and any(target.exists() for target in channel_targets):
+            if confirm(channel_targets) is False:
+                index = 1
+                while True:
+                    candidate_targets = [
+                        output.parent/f'{output.stem}_{index}{channel.name[len(output.stem):]}'
+                        for channel in channels
+                    ]
+                    if not any(target.exists() for target in candidate_targets):
+                        channel_targets = candidate_targets
+                        break
+                    index += 1
         results = {}
-        for channel in channels:
-            target = output.parent/channel.name
+        for channel, target in zip(channels, channel_targets):
             os.replace(channel, target)
             results[channel.stem[len(output.stem)+1:]] = target
         os.replace(staged, output)
@@ -192,22 +219,27 @@ def run_workflow(kind: str, source: str | Path, options: WorkflowOptions | None 
         path = resolve_input(source, input_kind, root)
     stem = options.stem or path.stem
     output_dir = Path(options.output_dir or root/'data'/('midi' if kind == 'video' else 'annotations')).expanduser().resolve()
+    artifacts_dir = output_dir/ANNOTATIONS_ARTIFACTS_SUBDIR
     planned = {}
     if kind in {'full', 'video'}:
         midi_dir = output_dir if kind == 'video' else Path(options.midi_dir or root/'data/midi').expanduser().resolve()
         planned['midi'] = midi_dir/f'{stem}.mid'
     if kind in {'full', 'midi'}:
-        planned['json'] = output_dir/f'{stem}.json'
+        planned['json'] = artifacts_dir/f'{stem}.json'
     if kind != 'video':
         for fmt in options.formats:
-            planned[fmt] = output_dir/f'{stem}.{ "txt" if fmt == "ascii" else "html"}'
+            if fmt == 'ascii':
+                planned['ascii'] = artifacts_dir/f'{stem}.txt'
+            else:
+                planned['html'] = output_dir/f'{stem}.html'
     if path in planned.values():
         raise ValueError('An output path would replace the selected input file')
-    if confirm:
-        confirm(list(planned.values()))
+    if confirm and any(target.exists() for target in planned.values()):
+        if confirm(list(planned.values())) is False:
+            planned = next_available_outputs(planned, stem, protected={path})
     results = {}
     if kind in {'full', 'video'}:
-        config = Path(options.video_config or root/'video2midi/.v2m.ini').expanduser().resolve()
+        config = Path(options.video_config or find_video_config(path) or root/'video2midi/.v2m.ini').expanduser().resolve()
         results.update(_convert_video(path, planned['midi'], config, root, confirm))
         path = results['midi']
     if kind in {'midi', 'full'}:

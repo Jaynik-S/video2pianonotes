@@ -8,16 +8,20 @@ from pathlib import Path
 import subprocess
 import sys
 
+from video2midi.settings import find_video_config
 from workflows import (
     ROOT, INPUTS, PipelineConfig, RenderConfig, WorkflowCancelled, WorkflowError,
     WorkflowOptions, discover_inputs, is_youtube_url, resolve_input, run_workflow,
 )
 
 
-MENU = {
+MAIN_MENU = {
     '1': ('full', 'Full pipeline: video/URL -> piano annotations'),
     '2': ('video', 'Video/URL -> MIDI'),
     '3': ('midi', 'MIDI -> piano annotations'),
+}
+CONFIG_MENU = {
+    **MAIN_MENU,
     '4': ('json', 'Note-event JSON -> ASCII/HTML'),
 }
 
@@ -81,22 +85,14 @@ def choose_input(kind, root):
 
 def configure(kind, source, root):
     options = WorkflowOptions()
-    defaults_label = {
-        'full': 'existing video GUI, MIDI + JSON + ASCII + HTML',
-        'video': 'existing video GUI and MIDI output',
-        'midi': 'JSON + ASCII + HTML, 30 ms chord tolerance, MIDI split 60',
-        'json': 'ASCII + HTML, auto spacing, 50-char systems',
-    }
-    print('\nDefaults: '+defaults_label[kind]+'.')
-    if yes_no('Use default options?'):
-        return options
     values = {}
     folder = root/'data'/('midi' if kind == 'video' else 'annotations')
     values['output_dir'] = Path(ask('Output directory', folder)).expanduser().resolve()
     local_stem = source.stem if isinstance(source, Path) else None
     values['stem'] = ask('Output name without extension (blank uses input/video title)', local_stem) or None
     if kind in {'full', 'video'}:
-        values['video_config'] = Path(ask('Video configuration file', root/'video2midi/.v2m.ini')).expanduser().resolve()
+        default_config = (find_video_config(source) if isinstance(source, Path) else None) or root/'video2midi/.v2m.ini'
+        values['video_config'] = Path(ask('Video configuration file', default_config)).expanduser().resolve()
         if kind == 'full':
             values['midi_dir'] = Path(ask('Intermediate MIDI directory', root/'data/midi')).expanduser().resolve()
     if kind != 'video':
@@ -136,15 +132,17 @@ def configure(kind, source, root):
 def confirm_outputs(paths):
     existing = list(dict.fromkeys(path for path in paths if path.exists()))
     if not existing:
-        return
+        return True
     for path in existing:
         if not path.is_file():
             raise ValueError(f'Output path is not a file: {path}')
     print('\nExisting outputs:')
     for path in existing:
         print(f'  {path}')
-    if not yes_no('Replace these files?', default=False):
-        raise WorkflowCancelled('Cancelled; existing outputs were preserved.')
+    if yes_no('Replace these files? (n saves with a numbered suffix)', default=False):
+        return True
+    print('Keeping existing files; saving with a numbered suffix.')
+    return False
 
 
 def print_outputs(outputs):
@@ -153,23 +151,25 @@ def print_outputs(outputs):
         print(f'  {path}')
 
 
-def interactive(root):
+def interactive(root, *, config_mode=False):
+    menu = CONFIG_MENU if config_mode else MAIN_MENU
+    header = '\nVideo-to-Piano-Notes (config mode)' if config_mode else '\nVideo-to-Piano-Notes'
     while True:
-        print('\nVideo-to-Piano-Notes')
-        for key, (_, label) in MENU.items():
+        print(header)
+        for key, (_, label) in menu.items():
             print(f'  {key}. {label}')
         print('  0. Exit')
         choice = ask('Workflow', '1')
         if choice == '0':
             return 0
-        if choice not in MENU:
+        if choice not in menu:
             print('Choose a listed workflow number.')
             continue
-        kind = MENU[choice][0]
+        kind = menu[choice][0]
         source = choose_input('video' if kind == 'full' else kind, root)
         if source is None:
             continue
-        options = configure(kind, source, root)
+        options = configure(kind, source, root) if config_mode else WorkflowOptions()
         outputs = run_workflow(kind, source, options, root=root, confirm=confirm_outputs)
         print_outputs(outputs)
         return 0
@@ -178,24 +178,40 @@ def interactive(root):
 def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
     try:
-        if not args:
-            return interactive(ROOT)
         # These forwarding routes retain every existing module CLI argument.
-        if args[0] == 'video':
+        if args and args[0] == 'video':
             return subprocess.run([sys.executable, '-m', 'video2midi.v2m', *args[1:]], cwd=ROOT).returncode
-        if args[0] == 'annotations':
+        if args and args[0] == 'annotations':
             from midi2annotations.main import main as annotations_main
             return annotations_main(args[1:])
         parser = argparse.ArgumentParser(
-            description='Run without arguments for the interactive workflow menu.',
+            description='Run without arguments for the streamlined interactive menu, or pass --config for advanced options.',
         )
-        commands = parser.add_subparsers(dest='workflow', required=True)
+        parser.add_argument(
+            '--config',
+            action='store_true',
+            help='Show advanced workflow options and detailed configuration prompts',
+        )
+        commands = parser.add_subparsers(dest='workflow')
         full = commands.add_parser('full', help='Full pipeline from a local video or YouTube URL')
         full.add_argument('input', help='Video path, filename/stem in data/videos, or YouTube URL')
+        full.add_argument(
+            '--config',
+            action='store_true',
+            default=argparse.SUPPRESS,
+            help='Prompt for detailed pipeline configuration before running',
+        )
         commands.add_parser('video', help='Forward the existing video-to-MIDI CLI arguments')
         commands.add_parser('annotations', help='Forward the existing MIDI/JSON annotation CLI arguments')
         parsed = parser.parse_args(args)
-        outputs = run_workflow('full', parsed.input, root=ROOT)
+        if parsed.workflow is None:
+            return interactive(ROOT, config_mode=parsed.config)
+        if parsed.config:
+            source = parsed.input if is_youtube_url(parsed.input) else resolve_input(parsed.input, 'video', ROOT)
+            options = configure('full', source, ROOT)
+            outputs = run_workflow('full', source, options, root=ROOT, confirm=confirm_outputs)
+        else:
+            outputs = run_workflow('full', parsed.input, root=ROOT)
         print_outputs(outputs)
         return 0
     except WorkflowCancelled as exc:

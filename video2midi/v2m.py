@@ -26,9 +26,14 @@ def default_output_path(path: str) -> str:
     return str(DEFAULT_MIDI_DIR / (Path(path).stem + '.mid'))
 
 
-def resolve_config_path(cli_config: str | None) -> str:
+def resolve_config_path(cli_config: str | None, video_path: str | None = None) -> str:
     if cli_config:
         return cli_config
+    if video_path:
+        from video2midi.settings import find_video_config
+        found = find_video_config(video_path)
+        if found is not None:
+            return str(found)
     if DEFAULT_CONFIG_PATH.exists():
         return str(DEFAULT_CONFIG_PATH)
     if Path('v2m.ini').exists():
@@ -43,7 +48,7 @@ def main(argv=None) -> int:
         return 1
     try:
         from video2midi.gui.app import run
-        return run(args.input, resolve_config_path(args.config_path), args.output_midi)
+        return run(args.input, resolve_config_path(args.config_path, args.input), args.output_midi)
     except ImportError as exc:
         print(f'Video GUI dependency could not be loaded: {exc}\n'
               f'Install requirements with this Python: "{sys.executable}" -m pip install -r "{REPO_ROOT / "requirements.txt"}"', file=sys.stderr)

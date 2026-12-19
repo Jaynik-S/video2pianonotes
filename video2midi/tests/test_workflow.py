@@ -69,7 +69,8 @@ def test_unsuccessful_conversion_preserves_old_midi_without_annotating(workflow,
     result = run(mode)
     assert result.returncode != 0
     assert old.read_bytes() == previous
-    assert not (directory/'data/annotations/song.json').exists()
+    assert not (directory/'data/annotations/artifacts/song.json').exists()
+    assert not (directory/'data/annotations/song.html').exists()
     assert list((directory/'data/midi').iterdir()) == [old]
 
 
@@ -79,8 +80,9 @@ def test_successful_conversion_publishes_outputs_and_cleans_staging(workflow, mo
     result = run(mode)
     assert result.returncode == 0, result.stderr
     assert (directory/'data/midi/song.mid').read_bytes() == (directory/'reference.mid').read_bytes()
-    for suffix in ['json', 'txt', 'html']:
-        assert (directory/f'data/annotations/song.{suffix}').is_file()
+    assert (directory/'data/annotations/artifacts/song.json').is_file()
+    assert (directory/'data/annotations/artifacts/song.txt').is_file()
+    assert (directory/'data/annotations/song.html').is_file()
     if mode == 'channels':
         assert (directory/'data/midi/song_channel_1.mid').exists()
     assert not list((directory/'data/midi').glob('.v2m-*'))

@@ -13,6 +13,25 @@ from pathlib import Path
 from video2midi.prefs import WHITE_NOTES, VideoSettings, _pad_arrays, prefs
 
 
+VIDEO_CONFIGS_SUBDIR = 'configs'
+
+
+def default_video_config_path(video_path: str | Path) -> Path:
+	"""Return the default per-video calibration path under <video_dir>/configs/."""
+	source = Path(video_path)
+	return source.parent / VIDEO_CONFIGS_SUBDIR / f'{source.name}.ini'
+
+
+def find_video_config(video_path: str | Path) -> Path | None:
+	"""Look up an existing per-video calibration INI in <video_dir>/configs/."""
+	source = Path(video_path)
+	configs_dir = source.parent / VIDEO_CONFIGS_SUBDIR
+	for candidate in (configs_dir / f'{source.name}.ini', configs_dir / f'{source.stem}.ini'):
+		if candidate.is_file():
+			return candidate.resolve()
+	return None
+
+
 # The left-hand names are the established INI contract.
 _SCALARS = {
 	'midi_track_name': ('miditrackname', str),
@@ -131,6 +150,7 @@ def save_settings(path, settings) -> None:
 	_pad_arrays(options)
 	validate_settings(options)
 	path = Path(path)
+	path.parent.mkdir(parents=True, exist_ok=True)
 	config = _new_config()
 	config.read_dict(options._ini_data)
 	if path.exists():

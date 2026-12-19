@@ -14,9 +14,11 @@ video2pianonotes/
 ├── video2midi/        # video → MIDI tool (forked from svsdval/video2midi)
 ├── midi2annotations/  # MIDI → annotations tool (Jaynik-S/PianoAnnotations)
 ├── data/
-│   ├── videos/        # input videos (local or downloaded from YouTube)
-│   ├── midi/          # intermediate MIDI files
-│   └── annotations/   # final annotation outputs
+│   ├── videos/            # input videos (local or downloaded from YouTube)
+│   │   └── configs/       # per-video calibration .ini files
+│   ├── midi/              # intermediate MIDI files
+│   └── annotations/       # final HTML annotations
+│       └── artifacts/     # intermediate note-event JSON and ASCII .txt files
 ├── requirements.txt   # merged dependencies for the full pipeline
 ├── README.md
 ├── main.py            # central interactive CLI
@@ -43,7 +45,7 @@ require **FFmpeg on PATH** for MKV conversion.
 
 ## Usage
 
-Start the interactive launcher:
+Start the streamlined interactive launcher:
 
 ```bash
 python main.py
@@ -55,24 +57,27 @@ Choose a workflow:
 1. Full pipeline: video/URL -> piano annotations
 2. Video/URL -> MIDI
 3. MIDI -> piano annotations
-4. Note-event JSON -> ASCII/HTML
 0. Exit
 ```
 
 - Select a discovered file by number, enter a file path, or paste a YouTube URL
-  for either video workflow. Files are listed from `data/videos/`, `data/midi/`,
-  or `data/annotations/`, with matching extensions regardless of case.
-- Press Enter to accept defaults. Choose custom options to change output
-  locations/names, the video INI, JSON options, grouping tolerance, RH/LH split,
-  render time step, wrapping width, or export formats. MIDI workflows can also
-  export JSON only.
+  for either video workflow. Files are listed from `data/videos/` or `data/midi/`
+  (and `data/annotations/artifacts/` in `--config` mode), with matching extensions
+  regardless of case.
+- Default `python main.py` runs immediately with sensible defaults (launching the
+  GUI for video workflows and generating MIDI + JSON/TXT artifacts + HTML).
+- Run `python main.py --config` for advanced workflows (including `4. Note-event
+  JSON -> ASCII/HTML`) and detailed configuration prompts (output paths/names,
+  video INI, JSON options, grouping tolerance, RH/LH split, render time step,
+  wrapping width, or export formats).
 - Video conversion opens the native **PySide6 calibration workspace**. Adjust
   the pins, sample the key colors, and choose **Export MIDI** (Q with the preview
   focused, or Ctrl+Enter). Annotation stages continue after successful export
   and closing the video workspace. Close-after-export is enabled by default.
-- Existing output files require confirmation in interactive mode. Downloaded
-  videos with an existing title receive a numbered suffix instead of replacing
-  a local video.
+- Existing output files ask for confirmation in interactive mode. Answering `n`
+  preserves existing files and automatically saves with a numbered suffix
+  (`_1`, `_2`, ...) instead of aborting. Downloaded videos with an existing title
+  also receive a numbered suffix.
 - Use `0` to exit/back out of file selection, `q` at prompts to cancel, or Ctrl+C
   to interrupt. Completed output paths are printed at the end.
 
@@ -101,11 +106,12 @@ remain available in collapsed sections.
 - Select a color-map entry and choose **Pick from video** to sample its color.
   Ctrl+Z/Y undo and redo calibration/settings edits. F1 lists all shortcuts.
 
-Existing INI profiles are supported. Newly saved profiles record their fixed
-calibration dimensions. For old profiles made in an automatically fitted window,
-use **Layout tools → Legacy coordinate size** if their original window dimensions
-must be restored. Save defaults to a per-video `<video>.ini`; Save As establishes
-the destination for subsequent saves. The source video is never modified.
+Existing INI profiles are supported and stored under `data/videos/configs/`.
+Newly saved profiles record their fixed calibration dimensions. For old profiles
+made in an automatically fitted window, use **Layout tools → Legacy coordinate
+size** if their original window dimensions must be restored. Save defaults to a
+per-video `data/videos/configs/<video>.ini`; Save As establishes the destination
+for subsequent saves. The source video is never modified.
 
 Conversion runs in a worker while the window remains responsive. **Stop and
 save partial** flushes held notes and exports the processed portion; **Cancel**
@@ -120,9 +126,10 @@ module CLIs and their arguments remain available too.
 
 ```bash
 python main.py full my-song.mkv
+python main.py --config
 python main.py video data/videos/my-song.mkv --output-midi data/midi/my-song.mid
-python main.py annotations data/midi/my-song.mid --output data/annotations/my-song.json
-python main.py annotations data/annotations/my-song.json --ascii data/annotations/my-song.txt --html data/annotations/my-song.html
+python main.py annotations data/midi/my-song.mid --output data/annotations/artifacts/my-song.json
+python main.py annotations data/annotations/artifacts/my-song.json --ascii data/annotations/artifacts/my-song.txt --html data/annotations/my-song.html
 
 ./run.sh https://www.youtube.com/watch?v=dQw4w9WgXcQ
 ./run.sh my-song
@@ -146,8 +153,8 @@ YouTube URL / local video
   [ video2midi ]  →  data/midi/<stem>.mid
         │
         ▼
-[ midi2annotations ] →  data/annotations/<stem>.json
-                        data/annotations/<stem>.txt
+[ midi2annotations ] →  data/annotations/artifacts/<stem>.json
+                        data/annotations/artifacts/<stem>.txt
                         data/annotations/<stem>.html
 ```
 

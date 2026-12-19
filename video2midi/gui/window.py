@@ -16,7 +16,9 @@ from PySide6.QtWidgets import (
 )
 
 from video2midi.prefs import VideoSettings
-from video2midi.settings import load_settings, save_settings, validate_settings
+from video2midi.settings import (
+    default_video_config_path, find_video_config, load_settings, save_settings, validate_settings,
+)
 from video2midi.calibration import Calibration
 from video2midi.auto_calibration import detect_keyboard
 from video2midi.engine import ConversionRequest
@@ -705,7 +707,12 @@ class MainWindow(QMainWindow):
     def choose_calibration(self):
         if self._converting or not self.confirm_unsaved():
             return
-        default = str(self.source)+'.ini' if self.source else str(self.config_path or ROOT/'video2midi/.v2m.ini')
+        if self.source:
+            default_path = find_video_config(self.source) or default_video_config_path(self.source)
+            default = str(default_path if default_path.exists() else default_path.parent)
+        else:
+            configs_dir = ROOT / 'data/videos/configs'
+            default = str(self.config_path or (configs_dir if configs_dir.is_dir() else ROOT/'video2midi/.v2m.ini'))
         name, _ = QFileDialog.getOpenFileName(self, 'Load calibration', default, 'Calibration (*.ini);;All files (*)')
         if name:
             try:
@@ -722,9 +729,10 @@ class MainWindow(QMainWindow):
 
     def save_calibration(self, save_as=False):
         self.commit_focused_edit()
-        target = self.calibration_path or (Path(str(self.source)+'.ini') if self.source else self.config_path)
+        target = self.calibration_path or (default_video_config_path(self.source) if self.source else self.config_path)
         if save_as or target is None:
-            name, _ = QFileDialog.getSaveFileName(self, 'Save calibration', str(target or ROOT/'calibration.ini'), 'Calibration (*.ini)')
+            fallback = target or ROOT / 'data/videos/configs/calibration.ini'
+            name, _ = QFileDialog.getSaveFileName(self, 'Save calibration', str(fallback), 'Calibration (*.ini)')
             if not name:
                 return False
             target = Path(name)

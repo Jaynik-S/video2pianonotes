@@ -4,7 +4,13 @@ __pycache__/
 .pytest_cache/
 data/videos/*
 !data/videos/.gitkeep
+!data/videos/configs/
+data/videos/configs/*
+!data/videos/configs/.gitkeep
 data/midi/*
 !data/midi/.gitkeep
 data/annotations/*
 !data/annotations/.gitkeep
+!data/annotations/artifacts/
+data/annotations/artifacts/*
+!data/annotations/artifacts/.gitkeep
