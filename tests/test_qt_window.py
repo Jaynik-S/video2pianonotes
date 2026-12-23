@@ -663,3 +663,54 @@ def test_shortcuts_dialog_lists_reconfigured_shortcuts(window, monkeypatch):
     assert title == 'Shortcuts'
     for expected in ('Ctrl + Wheel', 'Alt + Wheel', 'Shift + ← / →', 'Ctrl + Shift + ← / →', 'Shift + ↑ / ↓', 'L / U'):
         assert expected in text
+
+
+def test_branding_empty_state_and_panel_collapse(window, loaded_window):
+    # Empty state: video2pianonotes branding, empty overlay active, all accordions collapsed
+    assert window.windowTitle() == 'video2pianonotes[*]'
+    assert not window.windowIcon().isNull()
+    assert window.stage_stack.currentWidget() is window.empty_overlay
+    assert not window.sidebar.keyboard_section.is_expanded()
+    assert not window.sidebar.detection_section.is_expanded()
+    assert not window.sidebar.color_section.is_expanded()
+    assert not window.sidebar.output_section.is_expanded()
+
+    # Loaded state: filename + video2pianonotes title, canvas active, Detection/Color/Output expanded, Keyboard collapsed
+    assert loaded_window.windowTitle() == 'piano.avi — video2pianonotes[*]'
+    assert loaded_window.stage_stack.currentWidget() is loaded_window.canvas
+    assert not loaded_window.sidebar.keyboard_section.is_expanded()
+    assert loaded_window.sidebar.detection_section.is_expanded()
+    assert loaded_window.sidebar.color_section.is_expanded()
+    assert loaded_window.sidebar.output_section.is_expanded()
+
+    # Right panel collapse toggle hides/restores inspector cleanly
+    loaded_window.panel_toggle_button.setChecked(False)
+    assert not loaded_window.sidebar.isVisible()
+    loaded_window.panel_toggle_button.setChecked(True)
+    assert loaded_window.sidebar.isVisible()
+
+
+def test_obsidian_controls_mode_toggle_color_rows_and_needle_slider(loaded_window):
+    w = loaded_window
+    # Mode toggle switches between legacy (clip default) and adaptive via undo stack
+    assert w.settings.detection_mode == 'legacy'
+    w.sidebar.mode_toggle.modeChanged.emit('adaptive')
+    assert w.settings.detection_mode == 'adaptive'
+    w.undo_stack.undo()
+    assert w.settings.detection_mode == 'legacy'
+    w.undo_stack.redo()
+    assert w.settings.detection_mode == 'adaptive'
+
+    # Color map row selection & inline channel combo commit through undo stack
+    row0 = w.sidebar.color_rows[0]
+    row0.channel_combo.setCurrentIndex(2)  # Ch 3 -> 0-based channel 2
+    assert w.settings.keyp_colors_channel[0] == 2
+    w.undo_stack.undo()
+    assert w.settings.keyp_colors_channel[0] == 0
+
+    # Needle slider commits sensitivity edits through undo stack
+    w.sidebar.delta_slider.setValue(42)
+    w.sidebar.delta_slider.editingFinished.emit()
+    assert w.settings.keyp_delta == 42
+    w.undo_stack.undo()
+    assert w.settings.keyp_delta == 20
