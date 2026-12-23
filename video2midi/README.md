@@ -152,5 +152,3 @@ worker scheduling. The original synthetic MIDI event baselines remain in the
 regression suite; successful execution alone is insufficient proof of parity.
 
 This converter originated from [svsdval/video2midi](https://github.com/svsdval/video2midi).
-The original visual examples and installation screenshots remain in `docs/` as
-historical reference.

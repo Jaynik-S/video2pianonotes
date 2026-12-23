@@ -24,7 +24,7 @@
 ## Visuals
 
 > [!NOTE]
-> **Screenshots pending capture:** The repository does not yet include tracked screenshots of the current PySide6 desktop workspace or rendered HTML annotations (the legacy screenshots in `video2midi/docs/` belong to the original upstream UI and are kept only as historical reference).
+> **Screenshots pending capture:** The repository does not yet include tracked screenshots of the current PySide6 desktop workspace or rendered HTML annotations.
 >
 > Recommended captures to add:
 > - Save a screenshot of the PySide6 calibration workspace (with auto-placed pins and adaptive bar preview) to `docs/images/calibration-workspace.png`
