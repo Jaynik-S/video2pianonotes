@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .chord_grouping import build_chord_groups
 from .exporter import build_export_dict, export_to_json
-from .file_output import atomic_text_output
+from .file_output import atomic_text_output, open_directory
 from .hand_inference import infer_hands
 from .html_renderer import render_html
 from .midi_parser import MidiParserError, normalize_notes, parse_midi_file
@@ -167,6 +167,8 @@ def main(argv: list[str] | None = None) -> int:
             if args.html_output:
                 destinations.append(f"HTML to {args.html_output}")
             print(f"Rendered {' and '.join(destinations)}")
+            if args.html_output:
+                open_directory(Path(args.html_output).resolve().parent)
             return 0
 
         raise ValueError("Input must be a .mid, .midi, or .json file")

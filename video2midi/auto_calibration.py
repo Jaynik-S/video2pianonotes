@@ -1,11 +1,89 @@
 """Find a horizontal piano keyboard in one decoded BGR frame."""
 
 from dataclasses import dataclass
+import statistics
 
 import cv2
 import numpy as np
 
-from video2midi.prefs import WHITE_NOTES
+from video2midi.prefs import DEFAULT_BASE_OCTAVE, WHITE_NOTES
+
+MIN_AUTO_OCTAVE_NOTES = 4
+PIANO_MIN_MIDI = 21  # A0
+PIANO_MAX_MIDI = 108  # C8
+MIDDLE_C_MIDI = 60  # C4
+
+
+@dataclass(frozen=True)
+class OctaveDetection:
+    """Result of auto-determining the song's base octave."""
+
+    octave: int
+    source: str  # 'auto' or 'fallback'
+    reason: str
+    note_count: int
+
+
+def determine_base_octave(
+    key_indices,
+    first_note: int = 0,
+    *,
+    fallback: int = DEFAULT_BASE_OCTAVE,
+    min_notes: int = MIN_AUTO_OCTAVE_NOTES,
+) -> OctaveDetection:
+    """Choose the best base octave (0..7) from detected note key indices.
+
+    Prefers octaves that keep notes within the standard 88-key piano range
+    (MIDI 21..108) while centering the note distribution on Middle C (MIDI 60),
+    using the median (primary) and mean (secondary) for outlier robustness.
+    Ties favor the higher octave, matching ``Keyboard.base_octave``.
+    Falls back to ``fallback`` when there are too few notes or no candidate
+    fits inside MIDI 0..127.
+    """
+    keys = [int(k) for k in key_indices]
+    count = len(keys)
+    if count < min_notes:
+        return OctaveDetection(
+            octave=fallback,
+            source='fallback',
+            reason=f'insufficient notes ({count} < {min_notes})',
+            note_count=count,
+        )
+
+    min_key = min(keys)
+    max_key = max(keys)
+    med_key = statistics.median(keys)
+    mean_key = statistics.mean(keys)
+
+    candidates = []
+    for octave in range(0, 8):
+        base_midi = octave * 12 + first_note
+        lo = base_midi + min_key
+        hi = base_midi + max_key
+        if lo < 0 or hi > 127:
+            continue
+        out_of_piano = sum(1 for k in keys if not (PIANO_MIN_MIDI <= base_midi + k <= PIANO_MAX_MIDI))
+        out_ratio = out_of_piano / count
+        med_midi = base_midi + med_key
+        mean_midi = base_midi + mean_key
+        center_error = abs(med_midi - MIDDLE_C_MIDI) + 0.5 * abs(mean_midi - MIDDLE_C_MIDI)
+        candidates.append(((out_ratio, center_error, -octave), octave, lo, hi, med_midi))
+
+    if not candidates:
+        return OctaveDetection(
+            octave=fallback,
+            source='fallback',
+            reason=f'note span {max_key - min_key + 1} keys cannot fit in MIDI 0..127',
+            note_count=count,
+        )
+
+    _, best_octave, lo, hi, med_midi = min(candidates, key=lambda item: item[0])
+    return OctaveDetection(
+        octave=best_octave,
+        source='auto',
+        reason=f'{count} notes, MIDI {lo}–{hi}, median {med_midi:.1f}',
+        note_count=count,
+    )
 
 
 @dataclass(frozen=True)

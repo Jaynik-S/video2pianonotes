@@ -214,3 +214,41 @@ def test_saving_into_legacy_windows_ini_preserves_existing_accented_unknown_data
     saved = path.read_text(encoding='utf-8')
     assert 'Pi\u00f1ata' in saved
     assert 'Cr\u00e8me' in saved
+
+
+def test_auto_octave_config_defaults_overrides_and_roundtrip(tmp_path):
+    # Missing octave option enables auto_octave by default.
+    blank = tmp_path / 'blank.ini'
+    blank.write_text('[options]\noutput_midi_tempo=120\n')
+    loaded = persistence.load_settings(blank)
+    assert loaded.auto_octave is True
+    assert loaded.octave == 3
+
+    # Missing file with no base also defaults to auto_octave.
+    assert persistence.load_settings(tmp_path / 'nonexistent.ini').auto_octave is True
+
+    # Explicit octave integer in INI preserves manual override.
+    explicit = tmp_path / 'explicit.ini'
+    explicit.write_text('[options]\noctave=2\n')
+    manual = persistence.load_settings(explicit)
+    assert manual.auto_octave is False
+    assert manual.octave == 2
+
+    # Explicit octave=auto keyword enables auto_octave.
+    auto_kw = tmp_path / 'auto_kw.ini'
+    auto_kw.write_text('[options]\noctave=auto\n')
+    auto_loaded = persistence.load_settings(auto_kw)
+    assert auto_loaded.auto_octave is True
+    assert auto_loaded.octave == 3
+
+    # Saving an auto-detected octave keeps auto_octave=1 and records the octave value.
+    saved = tmp_path / 'saved_auto.ini'
+    auto_loaded.octave = 1
+    persistence.save_settings(saved, auto_loaded)
+    reloaded = persistence.load_settings(saved)
+    assert reloaded.auto_octave is True
+    assert reloaded.octave == 1
+
+    # Explicit octave overrides an auto base.
+    assert persistence.load_settings(explicit, reloaded).auto_octave is False
+    assert persistence.load_settings(explicit, reloaded).octave == 2

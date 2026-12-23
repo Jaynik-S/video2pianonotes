@@ -158,8 +158,10 @@ def test_custom_midi_options_and_invalid_numeric_answers(project, midi, monkeypa
 @pytest.mark.parametrize('argv', [['--config', 'full', 'input clip'], ['full', 'input clip', '--config']])
 def test_full_subcommand_accepts_config_flag(project, converter, monkeypatch, argv):
     monkeypatch.setattr(cli, 'ROOT', project)
-    answers(monkeypatch, ['', 'configured', '', '', 'html', '0.03', '60', 'y', 'y', 'auto', '50'])
+    answers(monkeypatch, ['', 'configured', '', '2', '', 'html', '0.03', '60', 'y', 'y', 'auto', '50'])
     assert cli.main(argv) == 0
+    cmd = converter[1][0][0]
+    assert '--octave' in cmd and cmd[cmd.index('--octave')+1] == '2'
     assert (project/'data/midi/configured.mid').is_file()
     assert (project/'data/annotations/artifacts/configured.json').is_file()
     assert (project/'data/annotations/configured.html').is_file()

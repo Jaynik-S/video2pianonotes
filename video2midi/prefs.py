@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 
 WHITE_NOTES = (0, 2, 4, 5, 7, 9, 11)
+DEFAULT_BASE_OCTAVE = 3
 
 
 def _default_colors():
@@ -47,7 +48,8 @@ class VideoSettings:
 	minimal_duration: float = .1
 	ignore_minimal_duration: bool = False
 	keyp_delta: float = 90
-	octave: int = 3
+	octave: int = DEFAULT_BASE_OCTAVE
+	auto_octave: bool = False
 	tempo: float = 120
 	midi_file_format: int = 0
 	startframe: int = 1

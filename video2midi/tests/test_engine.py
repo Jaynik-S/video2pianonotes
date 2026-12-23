@@ -223,3 +223,37 @@ def test_shared_classifier_preserves_preview_spark_state_and_export_split(conver
     image[16, 12] = (255, 255, 255)
     export = classify_frame(image, conversion.settings, calibration)
     assert (export[0].state, export[0].channel) == (1, 1)
+
+
+def test_auto_octave_detects_or_falls_back_and_respects_manual_override(conversion):
+    import mido
+    from video2midi.engine import convert_video
+
+    # Manual override stays exact (plain case has 4 notes at keys 0, 1, 2, 3).
+    conversion.settings.octave = 1
+    conversion.settings.auto_octave = False
+    manual = convert_video(conversion)
+    assert (manual.octave, manual.octave_source) == (1, 'manual')
+    assert sorted(m.note for m in mido.MidiFile(conversion.output) if m.type == 'note_on' and m.velocity) == [12, 13, 14, 15]
+
+    # Auto mode picks octave placing keys [0, 1, 2, 3] near Middle C (octave 5 -> MIDI 60..63).
+    conversion.settings.octave = 3
+    conversion.settings.auto_octave = True
+    auto = convert_video(conversion)
+    assert auto.octave_source == 'auto'
+    assert auto.octave == 5
+    assert 'auto' in auto.message
+    assert sorted(m.note for m in mido.MidiFile(conversion.output) if m.type == 'note_on' and m.velocity) == [60, 61, 62, 63]
+
+    # With fewer than 4 notes (partial stop after 3 notes), falls back to 3.
+    polls = 0
+    def stop():
+        nonlocal polls
+        polls += 1
+        return 'partial' if polls == 8 else None
+    conversion.settings.octave = 3
+    conversion.settings.auto_octave = True
+    fallback = convert_video(conversion, stop_requested=stop)
+    assert (fallback.octave, fallback.octave_source) == (3, 'fallback')
+    assert 'fallback' in fallback.message
+    assert sorted(m.note for m in mido.MidiFile(conversion.output) if m.type == 'note_on' and m.velocity) == [36, 37, 38]

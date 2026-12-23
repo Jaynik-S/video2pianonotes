@@ -12,6 +12,7 @@ import sys
 import tempfile
 from urllib.parse import urlsplit
 
+from midi2annotations.file_output import open_directory
 from midi2annotations.note_schema import PipelineConfig
 from midi2annotations.quantizer import RenderConfig
 from video2midi.settings import find_video_config
@@ -40,6 +41,7 @@ class WorkflowOptions:
     midi_dir: Path | None = None
     stem: str | None = None
     video_config: Path | None = None
+    base_octave: int | str | None = None
     formats: tuple[str, ...] = ('ascii', 'html')
     parse_config: PipelineConfig = field(default_factory=PipelineConfig)
     render_config: RenderConfig = field(default_factory=RenderConfig)
@@ -50,6 +52,12 @@ class WorkflowOptions:
         if self.stem is not None and (not self.stem.strip() or self.stem in {'.', '..'}
                                       or any(c in self.stem for c in '/\\\0')):
             raise ValueError('Output name must be a filename without directories')
+        if self.base_octave is not None:
+            if isinstance(self.base_octave, str):
+                if self.base_octave.strip().lower() != 'auto':
+                    raise ValueError("Base octave must be an integer in 0..7 or 'auto'")
+            elif isinstance(self.base_octave, bool) or not isinstance(self.base_octave, int) or not 0 <= self.base_octave <= 7:
+                raise ValueError("Base octave must be an integer in 0..7 or 'auto'")
 
 
 def discover_inputs(kind: str, root: Path = ROOT) -> list[Path]:
@@ -157,19 +165,19 @@ def next_available_outputs(planned: dict[str, Path], stem: str,
         index += 1
 
 
-def _convert_video(source, output, config, root, confirm):
+def _convert_video(source, output, config, root, confirm, base_octave=None):
     if not config.is_file():
         raise FileNotFoundError(f'Video configuration file not found: {config}')
     output.parent.mkdir(parents=True, exist_ok=True)
     print('\nVideo -> MIDI: calibrate in the Qt workspace, then choose Export MIDI (Q).')
     with tempfile.TemporaryDirectory(prefix='.v2m-', dir=output.parent) as temporary:
         staged = Path(temporary)/output.name
+        command = [sys.executable, '-m', 'video2midi.v2m', str(source),
+                   '--output-midi', str(staged), '--config', str(config)]
+        if base_octave is not None:
+            command.extend(['--octave', str(base_octave).strip().lower()])
         try:
-            subprocess.run(
-                [sys.executable, '-m', 'video2midi.v2m', str(source),
-                 '--output-midi', str(staged), '--config', str(config)],
-                cwd=root, check=True,
-            )
+            subprocess.run(command, cwd=root, check=True)
         except subprocess.CalledProcessError as exc:
             raise WorkflowError(f'Video conversion was cancelled or failed (exit {exc.returncode})') from exc
         if not staged.is_file() or staged.stat().st_size == 0:
@@ -240,7 +248,7 @@ def run_workflow(kind: str, source: str | Path, options: WorkflowOptions | None 
     results = {}
     if kind in {'full', 'video'}:
         config = Path(options.video_config or find_video_config(path) or root/'video2midi/.v2m.ini').expanduser().resolve()
-        results.update(_convert_video(path, planned['midi'], config, root, confirm))
+        results.update(_convert_video(path, planned['midi'], config, root, confirm, options.base_octave))
         path = results['midi']
     if kind in {'midi', 'full'}:
         from midi2annotations.main import run_pipeline
@@ -258,4 +266,10 @@ def run_workflow(kind: str, source: str | Path, options: WorkflowOptions | None 
         print('\nJSON -> ' + ' / '.join(fmt.upper() for fmt in options.formats) + '...')
         run_render_pipeline(path, planned.get('ascii'), planned.get('html'), options.render_config)
         results.update({fmt: planned[fmt] for fmt in options.formats})
+    opened_dirs: set[Path] = set()
+    if kind == 'full' or 'html' in results:
+        target_dir = (results['html'].parent if 'html' in results else output_dir).resolve()
+        if target_dir not in opened_dirs and target_dir.is_dir():
+            opened_dirs.add(target_dir)
+            open_directory(target_dir)
     return results

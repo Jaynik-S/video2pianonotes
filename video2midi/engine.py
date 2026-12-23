@@ -12,6 +12,7 @@ from typing import Callable
 
 import cv2
 
+from video2midi.auto_calibration import determine_base_octave
 from video2midi.calibration import Calibration
 from video2midi.detection.session import AdaptiveSession, output_notes
 from video2midi.midi import midinotes
@@ -44,6 +45,9 @@ class ConversionResult:
     outputs: tuple[Path, ...]
     note_count: int
     message: str
+    octave: int | None = None
+    octave_source: str = 'manual'
+    octave_reason: str = ''
 
 
 def _video_info(capture, path, *, allow_unknown_count=False):
@@ -219,13 +223,14 @@ def convert_video(
                 midi.addNote(0, note.channel, pitch, note.start_sec * options.tempo / 60.0,
                              note.duration_sec * options.tempo / 60.0, 100)
 
+        detected_notes = []
         if options.detection_mode == 'adaptive':
             session = AdaptiveSession(options, info.width, info.height)
             raw, partial, cancelled = _adaptive_frames(capture, info, options, session, end,
                                                        report_progress, stop_requested)
             if cancelled:
                 return ConversionResult('cancelled', (), 0, 'Conversion cancelled')
-            emit(output_notes(raw, options))
+            detected_notes = list(output_notes(raw, options))
         else:
             frame = options.startframe
             total, processed, last_reported = end - frame + 1, 0, -1
@@ -240,7 +245,7 @@ def convert_video(
             partial = False
             while success and image is not None and frame <= end:
                 detections = classify_frame(image, options, calibration, debug=bool(options.debug))
-                emit(tracker.update(frame, [item.channel if item.state else None for item in detections]))
+                detected_notes.extend(tracker.update(frame, [item.channel if item.state else None for item in detections]))
                 if options.debug:
                     cv2.imwrite(str(Path(tempfile.gettempdir()) / f'frame{frame}.jpg'), image)
                 frame += 1
@@ -260,9 +265,19 @@ def convert_video(
                 if frame > end:
                     break
                 success, image = capture.read()
-            emit(tracker.finish(frame))
+            detected_notes.extend(tracker.finish(frame))
             if report_progress is not None and last_reported != processed:
                 report_progress(processed, total)
+
+        if options.auto_octave:
+            octave_info = determine_base_octave((note.key for note in detected_notes), options.first_note)
+            options.octave = octave_info.octave
+            octave_source = octave_info.source
+            octave_reason = octave_info.reason
+        else:
+            octave_source = 'manual'
+            octave_reason = 'manual override'
+        emit(detected_notes)
     finally:
         capture.release()
 
@@ -272,12 +287,18 @@ def convert_video(
         return ConversionResult('cancelled', (), 0, 'Conversion cancelled')
     partial = partial or final_stop == 'partial'
     if not midi.notes:
-        return ConversionResult('empty', (), 0, 'No notes to save..')
+        return ConversionResult(
+            'empty', (), 0, 'No notes to save..',
+            octave=options.octave, octave_source=octave_source, octave_reason=octave_reason,
+        )
     if options.sync_notes_start_pos:
         midi.sync_start_pos(options.sync_notes_start_pos_time_delta * options.tempo / 60.0, False)
     note_count = midi.serialized_note_count
     if not note_count:
-        return ConversionResult('empty', (), 0, 'No notes to save..')
+        return ConversionResult(
+            'empty', (), 0, 'No notes to save..',
+            octave=options.octave, octave_source=octave_source, octave_reason=octave_reason,
+        )
     output = Path(request.output)
     channels = midi.serialized_channels if options.save_to_disk_per_channel else ()
     if not request.explicit_output:
@@ -296,5 +317,14 @@ def convert_video(
         outputs.extend(output.with_name(f'{output.stem}_channel_{channel+1}{output.suffix}')
                        for channel in channels)
     destination = str(outputs[0]) if len(outputs) == 1 else f'{len(outputs)} MIDI files in {output.parent}'
-    message = f'Saved {note_count} notes to {destination}'
-    return ConversionResult('partial' if partial else 'saved', tuple(outputs), note_count, message)
+    if octave_source == 'auto':
+        octave_note = f' (base octave: {options.octave}, auto — {octave_reason})'
+    elif octave_source == 'fallback':
+        octave_note = f' (base octave: {options.octave}, fallback — {octave_reason})'
+    else:
+        octave_note = f' (base octave: {options.octave}, manual)'
+    message = f'Saved {note_count} notes to {destination}{octave_note}'
+    return ConversionResult(
+        'partial' if partial else 'saved', tuple(outputs), note_count, message,
+        octave=options.octave, octave_source=octave_source, octave_reason=octave_reason,
+    )

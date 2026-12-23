@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from video2midi.settings import find_video_config
+from video2midi.settings import find_video_config, load_settings
 from workflows import (
     ROOT, INPUTS, PipelineConfig, RenderConfig, WorkflowCancelled, WorkflowError,
     WorkflowOptions, discover_inputs, is_youtube_url, resolve_input, run_workflow,
@@ -92,7 +92,28 @@ def configure(kind, source, root):
     values['stem'] = ask('Output name without extension (blank uses input/video title)', local_stem) or None
     if kind in {'full', 'video'}:
         default_config = (find_video_config(source) if isinstance(source, Path) else None) or root/'video2midi/.v2m.ini'
-        values['video_config'] = Path(ask('Video configuration file', default_config)).expanduser().resolve()
+        video_config = Path(ask('Video configuration file', default_config)).expanduser().resolve()
+        values['video_config'] = video_config
+        octave_default = 'auto'
+        try:
+            loaded = load_settings(video_config)
+            if not loaded.auto_octave:
+                octave_default = str(loaded.octave)
+        except (ValueError, OSError):
+            pass
+
+        def parse_octave(raw):
+            text = raw.strip().lower()
+            if text == 'auto':
+                return 'auto'
+            value = int(text)
+            if not 0 <= value <= 7:
+                raise ValueError('must be an integer in 0..7 or auto')
+            return value
+
+        octave_choice = number('Base octave (0-7, or auto)', octave_default, parse_octave, lambda _: None)
+        if octave_choice != octave_default or octave_choice != 'auto':
+            values['base_octave'] = octave_choice
         if kind == 'full':
             values['midi_dir'] = Path(ask('Intermediate MIDI directory', root/'data/midi')).expanduser().resolve()
     if kind != 'video':

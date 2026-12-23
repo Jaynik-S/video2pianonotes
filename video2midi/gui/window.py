@@ -20,8 +20,8 @@ from video2midi.calibration import Calibration
 from video2midi.engine import ConversionRequest
 from video2midi.prefs import VideoSettings
 from video2midi.settings import (
-    default_video_config_path, find_video_config, load_settings, save_settings,
-    validate_settings,
+    default_video_config_path, find_video_config, is_shared_default_config,
+    load_settings, save_settings, validate_settings,
 )
 from .preview import VideoPreview
 from .settings_panel import SettingsPanel, commit_on_edit
@@ -115,7 +115,7 @@ def _format_time_short(seconds: float) -> str:
 
 
 class MainWindow(QMainWindow):
-    def __init__(self, source=None, config_path=None, output_path=None, settings=None):
+    def __init__(self, source=None, config_path=None, output_path=None, settings=None, *, octave_override=None):
         super().__init__()
         app = QApplication.instance()
         if app is not None and not app.styleSheet():
@@ -128,6 +128,11 @@ class MainWindow(QMainWindow):
             else load_settings(config_path) if config_path
             else VideoSettings()
         )
+        if octave_override == 'auto':
+            self.settings.auto_octave = True
+        elif octave_override is not None:
+            self.settings.octave = int(octave_override)
+            self.settings.auto_octave = False
         self._base_settings = copy.deepcopy(self.settings)
         self.config_path = Path(config_path) if config_path else None
         self.calibration_path = None
@@ -1010,6 +1015,7 @@ class MainWindow(QMainWindow):
         updates = dict(
             keys_pos=positions, keys_pos_cnt=len(positions),
             first_note=keyboard.first_note, octave=keyboard.base_octave,
+            auto_octave=False,
         )
         if not self.apply_changes(updates, 'Auto-place pins'):
             return
@@ -1354,6 +1360,23 @@ class MainWindow(QMainWindow):
             self.complete_conversion(result)
 
     def complete_conversion(self, result):
+        if result.octave is not None and result.octave_source in ('auto', 'fallback'):
+            self.settings.octave = result.octave
+            self.sidebar.refresh(self.settings, self.canvas.selection)
+            if result.octave_source == 'auto':
+                target_cfg = self.calibration_path or (
+                    self.config_path if self.config_path and self.config_path.exists() else None
+                )
+                if (
+                    target_cfg is not None
+                    and not is_shared_default_config(target_cfg)
+                    and self.undo_stack.isClean()
+                ):
+                    try:
+                        save_settings(target_cfg, self.settings)
+                        print(f'Saved auto-detected base octave {result.octave} to {target_cfg}', flush=True)
+                    except (ValueError, OSError) as exc:
+                        print(f'Warning: could not save auto-detected base octave to {target_cfg}: {exc}', flush=True)
         self.statusBar().showMessage(result.message)
         if result.status in ('saved', 'partial'):
             self.exit_code = 0

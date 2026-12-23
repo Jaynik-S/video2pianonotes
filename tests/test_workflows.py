@@ -243,3 +243,109 @@ def test_download_failure_preserves_local_video_and_cleans_staging(project, monk
         workflows.download_video('https://youtu.be/abc', project)
     assert original.read_bytes() == b'previous video'
     assert list(original.parent.iterdir()) == [original]
+
+
+def test_annotations_directory_opens_once_for_full_and_html_runs(project, converter, midi, suppress_explorer):
+    video, _ = converter
+    # Full pipeline opens annotations once.
+    suppress_explorer.clear()
+    run_workflow('full', video, root=project)
+    assert suppress_explorer == [project/'data/annotations']
+
+    # Full pipeline without HTML still opens annotations once on completion.
+    suppress_explorer.clear()
+    run_workflow('full', video, WorkflowOptions(formats=('ascii',), stem='full_ascii'), root=project)
+    assert suppress_explorer == [project/'data/annotations']
+
+    # Video-only does not open annotations.
+    suppress_explorer.clear()
+    run_workflow('video', video, WorkflowOptions(stem='vid_only'), root=project)
+    assert suppress_explorer == []
+
+    # MIDI -> HTML (both) opens annotations once.
+    suppress_explorer.clear()
+    result = run_workflow('midi', midi, WorkflowOptions(stem='both_out'), root=project)
+    assert suppress_explorer == [project/'data/annotations']
+
+    # MIDI -> ASCII only does not open annotations.
+    suppress_explorer.clear()
+    run_workflow('midi', midi, WorkflowOptions(formats=('ascii',), stem='ascii_only'), root=project)
+    assert suppress_explorer == []
+
+    # JSON -> HTML opens annotations once.
+    suppress_explorer.clear()
+    run_workflow('json', result['json'], WorkflowOptions(formats=('html',), stem='html_only'), root=project)
+    assert suppress_explorer == [project/'data/annotations']
+
+
+def test_video_workflow_passes_base_octave_override(project, converter):
+    video, calls = converter
+    run_workflow('video', video, WorkflowOptions(base_octave=2), root=project)
+    cmd = calls[0][0]
+    assert cmd[cmd.index('--octave')+1] == '2'
+    run_workflow('video', video, WorkflowOptions(base_octave='auto', stem='auto_vid'), root=project)
+    cmd = calls[1][0]
+    assert cmd[cmd.index('--octave')+1] == 'auto'
+    with pytest.raises(ValueError, match='Base octave'):
+        WorkflowOptions(base_octave=8)
+
+
+def test_open_directory_cross_platform_and_graceful_failure(tmp_path, monkeypatch, capsys):
+    from midi2annotations import file_output
+
+    folder = tmp_path/'annotations'
+    folder.mkdir()
+
+    # Windows Explorer path
+    started = []
+    monkeypatch.setattr(file_output.sys, 'platform', 'win32')
+    monkeypatch.setattr(file_output.os, 'startfile', started.append, raising=False)
+    assert file_output.open_directory(folder) is True
+    assert started == [str(folder.resolve())]
+
+    # macOS Finder path
+    popens = []
+    monkeypatch.setattr(file_output.sys, 'platform', 'darwin')
+    monkeypatch.setattr(file_output.subprocess, 'Popen', lambda cmd, **kw: popens.append(cmd))
+    assert file_output.open_directory(folder) is True
+    assert popens == [['open', str(folder.resolve())]]
+
+    # Linux xdg-open path
+    popens.clear()
+    monkeypatch.setattr(file_output.sys, 'platform', 'linux')
+    monkeypatch.setenv('DISPLAY', ':0')
+    monkeypatch.setattr(file_output.shutil, 'which', lambda name: '/usr/bin/xdg-open')
+    assert file_output.open_directory(folder) is True
+    assert popens == [['/usr/bin/xdg-open', str(folder.resolve())]]
+
+    # Linux headless environment warns gracefully without raising
+    monkeypatch.delenv('DISPLAY', raising=False)
+    monkeypatch.delenv('WAYLAND_DISPLAY', raising=False)
+    assert file_output.open_directory(folder) is False
+    assert 'Warning:' in capsys.readouterr().err
+
+    # OS error warns gracefully without raising
+    monkeypatch.setattr(file_output.sys, 'platform', 'win32')
+    def boom(path):
+        raise OSError('explorer unavailable')
+    monkeypatch.setattr(file_output.os, 'startfile', boom, raising=False)
+    assert file_output.open_directory(folder) is False
+    assert 'explorer unavailable' in capsys.readouterr().err
+
+
+def test_annotations_cli_opens_folder_only_when_html_written(project, midi, monkeypatch):
+    from midi2annotations import main as ann_main
+
+    opened = []
+    monkeypatch.setattr(ann_main, 'open_directory', lambda path: opened.append(Path(path)) or True)
+    json_path = project/'data/annotations/artifacts/cli_test.json'
+    assert ann_main.main([str(midi), '--output', str(json_path)]) == 0
+    assert opened == []
+
+    ascii_path = project/'data/annotations/artifacts/cli_test.txt'
+    assert ann_main.main([str(json_path), '--ascii', str(ascii_path)]) == 0
+    assert opened == []
+
+    html_path = project/'data/annotations/cli_test.html'
+    assert ann_main.main([str(json_path), '--html', str(html_path)]) == 0
+    assert opened == [html_path.parent.resolve()]

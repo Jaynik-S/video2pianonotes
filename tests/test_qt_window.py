@@ -714,3 +714,48 @@ def test_obsidian_controls_mode_toggle_color_rows_and_needle_slider(loaded_windo
     assert w.settings.keyp_delta == 42
     w.undo_stack.undo()
     assert w.settings.keyp_delta == 20
+
+
+def test_auto_octave_gui_summary_manual_override_and_config_save(loaded_window, tmp_path):
+    from video2midi.engine import ConversionResult
+    from video2midi.settings import SHARED_DEFAULT_CONFIG, load_settings, save_settings
+
+    w = loaded_window
+    per_video_cfg = tmp_path/'song.mp4.ini'
+    save_settings(per_video_cfg, w.settings)
+    w.calibration_path = per_video_cfg
+
+    # Enable auto-detect base octave and verify header summary cue.
+    w.apply_changes({'auto_octave': True, 'octave': 3}, 'Enable auto octave')
+    w.undo_stack.setClean()
+    assert w.sidebar.auto_octave_check.isChecked()
+    assert 'Auto oct' in w.sidebar.keyboard_section.summary_label.text()
+
+    # Auto-detected result updates spinbox/summary and persists to per-video config.
+    result = ConversionResult(
+        'saved', (tmp_path/'out.mid',), 24,
+        'Saved 24 notes (base octave: 2, auto — 24 notes, MIDI 36–84, median 60.0)',
+        octave=2, octave_source='auto', octave_reason='24 notes, MIDI 36–84, median 60.0',
+    )
+    w.complete_conversion(result)
+    assert w.settings.octave == 2
+    assert w.settings.auto_octave is True
+    assert w.sidebar.controls['octave'][0].value() == 2
+    saved = load_settings(per_video_cfg)
+    assert saved.octave == 2 and saved.auto_octave is True
+
+    # Shared default .v2m.ini is never overwritten by auto-detection.
+    before_shared = SHARED_DEFAULT_CONFIG.read_bytes()
+    w.calibration_path = SHARED_DEFAULT_CONFIG
+    w.complete_conversion(result)
+    assert SHARED_DEFAULT_CONFIG.read_bytes() == before_shared
+
+    # Editing Oct spinbox directly switches to manual override in one undo step.
+    w.calibration_path = per_video_cfg
+    w.sidebar.emit_change('octave', 4)
+    assert w.settings.octave == 4
+    assert w.settings.auto_octave is False
+    assert 'Auto oct' not in w.sidebar.keyboard_section.summary_label.text()
+    w.undo_stack.undo()
+    assert w.settings.octave == 2
+    assert w.settings.auto_octave is True

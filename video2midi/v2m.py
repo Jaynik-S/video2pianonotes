@@ -14,11 +14,25 @@ DEFAULT_CONFIG_PATH = MODULE_DIR / '.v2m.ini'
 DEFAULT_MIDI_DIR = DATA_DIR / 'midi'
 
 
+def _parse_octave(raw: str) -> int | str:
+    value = raw.strip().lower()
+    if value == 'auto':
+        return 'auto'
+    try:
+        parsed = int(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("octave must be an integer in 0..7 or 'auto'") from exc
+    if not 0 <= parsed <= 7:
+        raise argparse.ArgumentTypeError("octave must be an integer in 0..7 or 'auto'")
+    return parsed
+
+
 def parse_args(argv: list[str]) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description='Convert a piano video into MIDI using the Qt calibration GUI.')
     parser.add_argument('input', nargs='?', help='Video file path; omit to open the desktop workspace')
     parser.add_argument('--output-midi', dest='output_midi', help='Path to the output MIDI file')
     parser.add_argument('--config', dest='config_path', help='Path to the shared .ini config file')
+    parser.add_argument('--octave', type=_parse_octave, help='Override base octave (0-7) or "auto"')
     return parser.parse_args(argv)
 
 
@@ -48,7 +62,8 @@ def main(argv=None) -> int:
         return 1
     try:
         from video2midi.gui.app import run
-        return run(args.input, resolve_config_path(args.config_path, args.input), args.output_midi)
+        return run(args.input, resolve_config_path(args.config_path, args.input), args.output_midi,
+                   octave_override=args.octave)
     except ImportError as exc:
         print(f'Video GUI dependency could not be loaded: {exc}\n'
               f'Install requirements with this Python: "{sys.executable}" -m pip install -r "{REPO_ROOT / "requirements.txt"}"', file=sys.stderr)

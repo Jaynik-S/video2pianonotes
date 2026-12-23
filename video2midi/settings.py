@@ -14,6 +14,15 @@ from video2midi.prefs import WHITE_NOTES, VideoSettings, _pad_arrays, prefs
 
 
 VIDEO_CONFIGS_SUBDIR = 'configs'
+SHARED_DEFAULT_CONFIG = Path(__file__).resolve().parent / '.v2m.ini'
+
+
+def is_shared_default_config(path: str | Path) -> bool:
+	"""Return True when path refers to the repository's shared default .v2m.ini."""
+	try:
+		return Path(path).expanduser().resolve() == SHARED_DEFAULT_CONFIG.resolve()
+	except OSError:
+		return False
 
 
 def default_video_config_path(video_path: str | Path) -> Path:
@@ -44,6 +53,7 @@ _SCALARS = {
 	'ignore_notes_with_minimal_duration': ('ignore_minimal_duration', bool),
 	'sensitivity': ('keyp_delta', float),
 	'octave': ('octave', int),
+	'auto_octave': ('auto_octave', bool),
 	'first_note': ('first_note', int),
 	'output_midi_tempo': ('tempo', float),
 	'midi_file_format': ('midi_file_format', int),
@@ -119,9 +129,24 @@ def load_settings(path, base=None) -> VideoSettings:
 		if path.exists():
 			_read_config(path, config)
 			for key, (attribute, converter) in _SCALARS.items():
+				if key in ('octave', 'auto_octave'):
+					continue
 				if config.has_option('options', key):
 					value = config.getboolean('options', key) if converter is bool else converter(config.get('options', key))
 					setattr(options, attribute, value)
+			has_octave = config.has_option('options', 'octave')
+			has_auto_octave = config.has_option('options', 'auto_octave')
+			if has_octave:
+				raw_octave = config.get('options', 'octave').strip()
+				if raw_octave.lower() == 'auto':
+					options.auto_octave = True
+				else:
+					options.octave = int(raw_octave)
+					options.auto_octave = config.getboolean('options', 'auto_octave') if has_auto_octave else False
+			elif has_auto_octave:
+				options.auto_octave = config.getboolean('options', 'auto_octave')
+			elif base is None:
+				options.auto_octave = True
 			for key, (attribute, converter, width) in _ARRAYS.items():
 				if not config.has_option('options', key):
 					continue
@@ -137,6 +162,8 @@ def load_settings(path, base=None) -> VideoSettings:
 				setattr(options, attribute, values)
 			options._ini_data = {'DEFAULT': dict(config.defaults())}
 			options._ini_data.update({section: dict(config.items(section, raw=True)) for section in config.sections()})
+		elif base is None:
+			options.auto_octave = True
 		_pad_arrays(options)
 		validate_settings(options)
 	except (ValueError, TypeError, IndexError, ConfigError, UnicodeError) as exc:

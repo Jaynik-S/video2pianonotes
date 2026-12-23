@@ -7,6 +7,13 @@ import pytest
 import workflows
 
 
+@pytest.fixture(autouse=True)
+def suppress_explorer(monkeypatch):
+    opened = []
+    monkeypatch.setattr(workflows, 'open_directory', lambda path: opened.append(Path(path)) or True)
+    return opened
+
+
 @pytest.fixture
 def project(tmp_path):
     for directory in ['data/videos', 'data/midi', 'data/annotations', 'video2midi']:

@@ -79,3 +79,37 @@ def test_no_placement_on_title_noise_or_stripes():
         frame[200:280, x:x+10] = 0
     assert detect_keyboard(frame) is None
     assert detect_keyboard(np.random.default_rng(0).integers(0, 256, frame.shape, dtype=np.uint8)) is None
+
+
+def test_determine_base_octave_centers_and_constrains_to_piano_range():
+    from video2midi.auto_calibration import determine_base_octave
+
+    # Notes spanning key indices 13..61 (like a high-offset 89-key layout) center on Middle C at oct 1.
+    high = determine_base_octave([13, 25, 36, 48, 48, 52, 55, 61], first_note=0)
+    assert high.source == 'auto'
+    assert high.octave == 1
+    assert 'MIDI 25–73' in high.reason
+
+    # Notes with low key 2 and high key 60: octave 1 pushes key 2 below A0 (MIDI 14 < 21), so picks octave 2.
+    wide_low = determine_base_octave([2, 14, 31, 43, 45, 50, 55, 60], first_note=0)
+    assert wide_low.source == 'auto'
+    assert wide_low.octave == 2
+
+    # High note at key 73: octave 3 is closer to Middle C (med 65) but pushes key 73 to MIDI 109 (> C8=108),
+    # so the piano-range constraint selects octave 2 (MIDI 36–97).
+    wide_high = determine_base_octave([12, 20, 24, 28, 30, 32, 36, 73], first_note=0)
+    assert wide_high.source == 'auto'
+    assert wide_high.octave == 2
+
+    # Insufficient notes fall back gracefully to 3.
+    few = determine_base_octave([40, 42, 44], first_note=0)
+    assert (few.octave, few.source) == (3, 'fallback')
+    assert 'insufficient' in few.reason
+
+    empty = determine_base_octave([], first_note=0)
+    assert (empty.octave, empty.source) == (3, 'fallback')
+
+    # Span exceeding 128 MIDI notes cannot fit anywhere -> fallback to 3.
+    impossible = determine_base_octave([0, 40, 80, 140], first_note=0)
+    assert (impossible.octave, impossible.source) == (3, 'fallback')
+    assert 'cannot fit' in impossible.reason

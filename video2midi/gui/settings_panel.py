@@ -164,6 +164,12 @@ class SettingsPanel(QWidget):
         self._add_pair(setup_grid, 1, 1, 'Step', self.step)
         body.addLayout(setup_grid)
 
+        self.auto_octave_check = self._make_check(body, 'auto_octave', 'Auto-detect base octave')
+        self.auto_octave_check.setToolTip(
+            'Automatically determine the base octave from detected notes (falls back to 3). '
+            'Editing Oct switches to a manual override.'
+        )
+
         # Selection status & tools
         self.selection_label = QLabel('No pins selected')
         self.selection_label.setFont(mono_font(10.5))
@@ -724,6 +730,9 @@ class SettingsPanel(QWidget):
 
     def emit_change(self, name, value):
         if self.settings is not None:
+            if name == 'octave' and self.settings.auto_octave:
+                self.changeRequested.emit({'octave': value, 'auto_octave': False}, 'Set base octave')
+                return
             self.changeRequested.emit({name: value}, name.replace('_', ' '))
 
     def _make_spin(self, name, low, high, decimals=None, read=None, write=None):
@@ -869,7 +878,8 @@ class SettingsPanel(QWidget):
         if self._has_video and s.keys_pos_cnt > 0:
             lo = midi_note_name(s.first_midi)
             hi = midi_note_name(s.first_midi + s.keys_pos_cnt - 1)
-            self.keyboard_section.set_summary(f'{s.keys_pos_cnt} · {lo}–{hi}')
+            suffix = ' · Auto oct' if s.auto_octave else ''
+            self.keyboard_section.set_summary(f'{s.keys_pos_cnt} · {lo}–{hi}{suffix}')
         else:
             self.keyboard_section.set_summary('—')
 
@@ -987,6 +997,12 @@ class SettingsPanel(QWidget):
             self.controls[name][0].setToolTip(tolerance_tip)
         self.color_delta.setToolTip(tolerance_tip)
         self.delta_slider.setToolTip(tolerance_tip)
+
+        self.controls['octave'][0].setToolTip(
+            'Auto-determined from detected notes on export (falls back to 3). Edit to override manually.'
+            if settings.auto_octave
+            else 'Manual base octave override. Check Auto-detect base octave to determine from the song.'
+        )
 
         self._update_headers()
         self._update_region_summary()
